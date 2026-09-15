@@ -1,0 +1,12 @@
+numpy==1.26.4
+opencv-python==4.10.0.84
+tensorflow==2.15.0
+tensorflow-datasets==4.9.3
+tensorflow-metadata==1.15.0
+protobuf==3.20.3
+torch==2.2.0
+torchvision==0.17.0
+torchaudio==2.2.0
+transformers==4.40.1
+tokenizers==0.19.1
+timm==0.9.10
