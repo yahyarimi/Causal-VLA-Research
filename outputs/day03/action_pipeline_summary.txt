@@ -1,0 +1,65 @@
+================================================================================
+DAY 3 - OPENVLA ACTION PIPELINE
+================================================================================
+
+Physical action
+[ 0.02 -0.03  0.01  0.04 -0.02  0.06  1.  ]
+
+Normalized action
+[ 0.39999986 -0.60000004  0.24999984  0.39999993 -0.20000004  0.59999992
+  1.        ]
+
+Number of bin edges:
+256
+
+Number of bin centers:
+255
+
+First five bin centers:
+[-0.99607843 -0.98823529 -0.98039216 -0.97254902 -0.96470588]
+
+Last five bin centers:
+[0.96470588 0.97254902 0.98039216 0.98823529 0.99607843]
+
+Discretized action indices
+[179  51 160 179 102 204 256]
+
+Decoded normalized action
+[ 0.4        -0.60392157  0.25098039  0.4        -0.20392157  0.59607843
+  0.99607843]
+
+Reconstructed physical action
+[ 0.02       -0.03019608  0.01003922  0.04       -0.02039216  0.05960784
+  0.99607843]
+
+Reconstruction error
+[-1.04083409e-17 -1.96078431e-04  3.92156863e-05 -2.08166817e-17
+ -3.92156863e-04 -3.92156863e-04 -3.92156863e-03]
+
+Absolute reconstruction error
+[1.04083409e-17 1.96078431e-04 3.92156863e-05 2.08166817e-17
+ 3.92156863e-04 3.92156863e-04 3.92156863e-03]
+
+Maximum absolute error:
+0.0039215686274509665
+
+Per-dimension comparison
+--------------------------------------------------------------------------------
+dx       physical= 0.020000   normalized= 0.400000   bin=179   decoded= 0.400000   reconstructed= 0.020000   abs_error=0.00000000
+dy       physical=-0.030000   normalized=-0.600000   bin= 51   decoded=-0.603922   reconstructed=-0.030196   abs_error=0.00019608
+dz       physical= 0.010000   normalized= 0.250000   bin=160   decoded= 0.250980   reconstructed= 0.010039   abs_error=0.00003922
+dRx      physical= 0.040000   normalized= 0.400000   bin=179   decoded= 0.400000   reconstructed= 0.040000   abs_error=0.00000000
+dRy      physical=-0.020000   normalized=-0.200000   bin=102   decoded=-0.203922   reconstructed=-0.020392   abs_error=0.00039216
+dRz      physical= 0.060000   normalized= 0.600000   bin=204   decoded= 0.596078   reconstructed= 0.059608   abs_error=0.00039216
+gripper  physical= 1.000000   normalized= 1.000000   bin=256   decoded= 0.996078   reconstructed= 0.996078   abs_error=0.00392157
+
+Normalization mask:
+[ True  True  True  True  True  True False]
+
+Interpretation:
+The first six action dimensions are percentile-normalized. The final gripper dimension bypasses percentile normalization.
+Any small reconstruction difference in the continuous dimensions is caused by discrete action binning.
+
+================================================================================
+ACTION PIPELINE TEST COMPLETE
+================================================================================

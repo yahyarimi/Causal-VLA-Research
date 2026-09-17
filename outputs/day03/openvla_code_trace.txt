@@ -1,0 +1,101 @@
+================================================================================
+DAY 3 - OPENVLA -> LIBERO SOURCE TRACE
+================================================================================
+
+OpenVLA repository:
+/home/abbayahayya/msc_thesis/third_party/openvla
+
+OpenVLA commit:
+c8f03f48af692657d3060c19588038c7220e9af9
+
+Relevant source files
+--------------------------------------------------------------------------------
+LIBERO evaluation loop           experiments/robot/libero/run_libero_eval.py
+                                 exists=True
+LIBERO preprocessing             experiments/robot/libero/libero_utils.py
+                                 exists=True
+Generic robot action utilities   experiments/robot/robot_utils.py
+                                 exists=True
+OpenVLA inference utilities      experiments/robot/openvla_utils.py
+                                 exists=True
+HF OpenVLA action prediction     prismatic/extern/hf/modeling_prismatic.py
+                                 exists=True
+Action tokenizer                 prismatic/vla/action_tokenizer.py
+                                 exists=True
+RLDS normalization               prismatic/vla/datasets/rlds/utils/data_utils.py
+                                 exists=True
+
+Critical symbols
+--------------------------------------------------------------------------------
+
+[get_libero_image]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:38:    get_libero_image,
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:196:                    img = get_libero_image(obs, resize_size)
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/libero_utils.py:50:def get_libero_image(obs, resize_size):
+
+[get_action]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/robot_utils.py:63:def get_action(cfg, model, obs, task_label, processor=None):
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:45:    get_action,
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:211:                    action = get_action(
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/bridge/run_bridgev2_eval.py:31:    get_action,
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/bridge/run_bridgev2_eval.py:144:                    action = get_action(
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/models/vlas/openvla.py:84:                max_new_tokens=self.get_action_dim(unnorm_key),
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/models/vlas/openvla.py:90:        predicted_action_token_ids = generated_ids[0, -self.get_action_dim(unnorm_key) :]
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/models/vlas/openvla.py:94:        action_norm_stats = self.get_action_stats(unnorm_key)
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/models/vlas/openvla.py:121:    def get_action_dim(self, unnorm_key: Optional[str] = None) -> int:
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/models/vlas/openvla.py:127:    def get_action_stats(self, unnorm_key: Optional[str] = None) -> Dict:
+
+[get_vla_action]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/robot_utils.py:12:    get_vla_action,
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/robot_utils.py:66:        action = get_vla_action(
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/openvla_utils.py:127:def get_vla_action(vla, processor, base_vla_name, obs, task_label, unnorm_key, center_crop=False):
+
+[predict_action]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/openvla_utils.py:69:            "Otherwise, you may run into errors when trying to call `predict_action()` due to an absent `unnorm_key`."
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/openvla_utils.py:169:    action = vla.predict_action(**inputs, unnorm_key=unnorm_key, do_sample=False)
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/models/vlas/openvla.py:36:    def predict_action(
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/extern/hf/modeling_prismatic.py:506:    def predict_action(
+
+[normalize_gripper_action]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/robot_utils.py:75:def normalize_gripper_action(action, binarize=True):
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:49:    normalize_gripper_action,
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:220:                    action = normalize_gripper_action(action, binarize=True)
+
+[invert_gripper_action]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/robot_utils.py:95:def invert_gripper_action(action):
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:48:    invert_gripper_action,
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:225:                        action = invert_gripper_action(action)
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:25:    invert_gripper_actions,
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:205:    gripper_action = invert_gripper_actions(tf.clip_by_value(trajectory["action"]["gripper_closedness_action"], 0, 1))
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:246:    gripper_action = invert_gripper_actions(gripper_action)
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:357:            invert_gripper_actions(trajectory["action"][:, -1:]),
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:381:            invert_gripper_actions(tf.clip_by_value(trajectory["action"][:, -1:], 0, 1)),
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:436:            invert_gripper_actions(tf.clip_by_value(trajectory["action"][:, -1:], 0, 1)),
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/oxe/transforms.py:473:            invert_gripper_actions(tf.clip_by_value(trajectory["action"][:, -1:], 0, 1)),
+
+[env.step]
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:191:                        obs, reward, done, info = env.step(get_libero_dummy_action(cfg.model_family))
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/run_libero_eval.py:228:                    obs, reward, done, info = env.step(action.tolist())
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/regenerate_libero_dataset.py:124:                obs, reward, done, info = env.step(get_libero_dummy_action("llava"))
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/libero/regenerate_libero_dataset.py:176:                obs, reward, done, info = env.step(action.tolist())
+/home/abbayahayya/msc_thesis/third_party/openvla/experiments/robot/bridge/run_bridgev2_eval.py:160:                    obs, _, _, _, _ = env.step(action)
+
+[BOUNDS_Q99]
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/utils/data_utils.py:53:    BOUNDS_Q99 = "bounds_q99"       # Normalize [quantile_01, ..., quantile_99] --> [-1, ..., 1]
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/utils/data_utils.py:76:    elif normalization_type in [NormalizationType.BOUNDS, NormalizationType.BOUNDS_Q99]:
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/rlds/utils/data_utils.py:81:            elif normalization_type == NormalizationType.BOUNDS_Q99:
+/home/abbayahayya/msc_thesis/third_party/openvla/prismatic/vla/datasets/datasets.py:99:            action_proprio_normalization_type=NormalizationType.BOUNDS_Q99,
+
+================================================================================
+Pipeline:
+LIBERO observation
+ -> get_libero_image()
+ -> get_action()
+ -> get_vla_action()
+ -> processor(prompt, image)
+ -> predict_action()
+ -> token decoding
+ -> action unnormalization
+ -> gripper conversion
+ -> env.step(action)
+================================================================================

@@ -1,0 +1,69 @@
+================================================================================
+DAY 3 - OPENVLA INPUT PIPELINE
+================================================================================
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Task suite:
+libero_spatial
+
+Task ID:
+0
+
+Language instruction:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+
+Official dummy action:
+[0, 0, 0, 0, 0, 0, -1]
+
+Standard OpenVLA prompt:
+--------------------------------------------------------------------------------
+In: What action should the robot take to pick up the black bowl between the plate and the ramekin and place it on the plate?
+Out:
+--------------------------------------------------------------------------------
+
+Raw LIBERO image
+  shape : (256, 256, 3)
+  dtype : uint8
+  min   : 5
+  max   : 237
+  mean  : 119.86386108398438
+
+Human upright image
+  shape : (256, 256, 3)
+  dtype : uint8
+  min   : 5
+  max   : 237
+  mean  : 119.86386108398438
+
+OpenVLA rotated image
+  shape : (256, 256, 3)
+  dtype : uint8
+  min   : 5
+  max   : 237
+  mean  : 119.86386108398438
+
+Official OpenVLA resized image
+  shape : (224, 224, 3)
+  dtype : uint8
+  min   : 0
+  max   : 253
+  mean  : 119.10964073129252
+
+OpenVLA center-cropped image
+  shape : (224, 224, 3)
+  dtype : uint8
+  min   : 0
+  max   : 249
+  mean  : 118.28579400510205
+
+Saved files:
+/home/abbayahayya/msc_thesis/project/outputs/day03/openvla_inputs/01_libero_raw.png
+/home/abbayahayya/msc_thesis/project/outputs/day03/openvla_inputs/02_human_upright.png
+/home/abbayahayya/msc_thesis/project/outputs/day03/openvla_inputs/03_openvla_rotated_180.png
+/home/abbayahayya/msc_thesis/project/outputs/day03/openvla_inputs/04_openvla_224.png
+/home/abbayahayya/msc_thesis/project/outputs/day03/openvla_inputs/05_openvla_224_center_crop_0p9.png
+/home/abbayahayya/msc_thesis/project/outputs/day03/openvla_inputs/input_pipeline_summary.txt
+
+================================================================================
+OPENVLA INPUT PIPELINE INSPECTION COMPLETE
+================================================================================

@@ -1,0 +1,47 @@
+================================================================================
+DAY 3 - VLA POLICY INTERFACE TEST
+================================================================================
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Instruction:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+
+Policy image shape:
+(224, 224, 3)
+
+Baseline policy output:
+[0.100 0.000 0.000 0.000 0.000 0.000 -1.000]
+
+Baseline metadata:
+{'policy_type': 'mock_baseline', 'instruction': 'pick up the black bowl between the plate and the ramekin and place it on the plate', 'image_shape': (224, 224, 3)}
+
+Number of executed policy steps:
+10
+
+EEF before:
+[-0.21124163 -0.0110906   1.17424952]
+
+EEF after:
+[-0.20134545 -0.01101489  1.17246382]
+
+EEF delta:
+[ 9.89617574e-03  7.57118374e-05 -1.78569276e-03]
+
+Reasoning-conditioned interface:
+The target bowl is between the plate and the ramekin; move the end-effector toward it.
+
+Reasoning policy action:
+[ 0.1  0.   0.   0.   0.   0.  -1. ]
+
+Supports explicit reasoning:
+True
+
+Action shape validation:
+(7,)
+
+Action finite:
+True
+
+================================================================================
+POLICY INTERFACE TEST COMPLETE
+================================================================================
