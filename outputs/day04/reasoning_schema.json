@@ -1,0 +1,7 @@
+{
+  "subtask": "approach_target",
+  "target_entity": "akita_black_bowl_1",
+  "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+  "action_intention": "move_toward_target",
+  "expected_next_state": "end_effector_closer_to_target"
+}

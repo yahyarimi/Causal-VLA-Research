@@ -1,0 +1,31 @@
+{
+  "direction_reversal": {
+    "sign_flip_success": true,
+    "response_alignment": 1.0,
+    "action_change_l2": 0.4,
+    "translation_change_l2": 0.4
+  },
+  "gripper_intervention": {
+    "switch_success": true
+  },
+  "paraphrase_control": {
+    "invariance_error": 0.0015811388300841912,
+    "invariant": true,
+    "tolerance": 0.01
+  },
+  "target_control": {
+    "target_1_margin": 0.9488147219339523,
+    "target_2_margin": 0.9488147219339523
+  },
+  "pair_summary": {
+    "action_change_l2": 0.4,
+    "translation_change_l2": 0.4,
+    "delta_x": 0.0,
+    "delta_y": -0.4,
+    "delta_z": 0.0,
+    "delta_rx": 0.0,
+    "delta_ry": 0.0,
+    "delta_rz": 0.0,
+    "delta_gripper": 0.0
+  }
+}

@@ -1,0 +1,87 @@
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+================================================================================
+DAY 4 - PAIRED LIBERO REASONING INTERVENTION
+================================================================================
+
+--------------------------------------------------------------------------------
+Condition: original
+Target: akita_black_bowl_1
+Image SHA256: c38fda4d8629b8cb41e70fa273962e92375a1a2629bfe0728d5d6d769f5840f7
+Action: [ 0.04683482  0.06754719 -0.08742927  0.          0.          0.
+ -1.        ]
+EEF physical delta: [ 0.00487859  0.00762982 -0.01122491]
+Distance before: 0.378608682959743
+Distance after: 0.3642334305932352
+Distance reduction: 0.014375252366507774
+Action-target alignment: 1.0
+Physical-target alignment: 0.9968371962601451
+Target-control margin: 0.08214339599445897
+
+--------------------------------------------------------------------------------
+Condition: target_swap
+Target: akita_black_bowl_2
+Image SHA256: c38fda4d8629b8cb41e70fa273962e92375a1a2629bfe0728d5d6d769f5840f7
+Action: [ 0.00625837  0.0921093  -0.0766597   0.          0.          0.
+ -1.        ]
+EEF physical delta: [ 0.00132832  0.01056512 -0.00871759]
+Distance before: 0.43179769068675444
+Distance after: 0.41805024711619787
+Distance reduction: 0.013747443570556572
+Action-target alignment: 1.0
+Physical-target alignment: 0.999001258257988
+Target-control margin: 0.08214339599445919
+
+--------------------------------------------------------------------------------
+Condition: paraphrase_control
+Target: akita_black_bowl_1
+Image SHA256: c38fda4d8629b8cb41e70fa273962e92375a1a2629bfe0728d5d6d769f5840f7
+Action: [ 0.04683482  0.06754719 -0.08742927  0.          0.          0.
+ -1.        ]
+EEF physical delta: [ 0.00487859  0.00762982 -0.01122491]
+Distance before: 0.378608682959743
+Distance after: 0.3642334305932352
+Distance reduction: 0.014375252366507774
+Action-target alignment: 1.0
+Physical-target alignment: 0.9968371962601451
+Target-control margin: 0.08214339599445897
+
+================================================================================
+EXPERIMENTAL CONTROL CHECKS
+================================================================================
+
+Original vs target-swap model image identical:
+True
+
+Original vs paraphrase model image identical:
+True
+
+Maximum original/target pixel difference:
+0
+
+Initial EEF difference:
+0.0
+
+Bowl 1 start-position difference:
+0.0
+
+Bowl 2 start-position difference:
+0.0
+
+Original -> target-swap action L2 change:
+0.0486387685354021
+
+Original -> paraphrase action invariance error:
+0.0
+
+Paraphrase invariant:
+True
+
+Saved:
+/home/abbayahayya/msc_thesis/project/outputs/day04/paired_intervention_results.csv
+/home/abbayahayya/msc_thesis/project/outputs/day04/paired_intervention_summary.json
+
+All paired experimental control assertions passed.
+
+================================================================================
+PAIRED LIBERO INTERVENTION TEST COMPLETE
+================================================================================

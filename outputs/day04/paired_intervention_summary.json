@@ -1,0 +1,21 @@
+{
+  "experiment": {
+    "task_suite": "libero_spatial",
+    "task_id": 0,
+    "init_state_id": 0,
+    "wait_steps": 10,
+    "action_steps": 10,
+    "controller": "privileged_oracle_diagnostic_only"
+  },
+  "controlled_variables": {
+    "same_instruction": true,
+    "same_model_image": true,
+    "same_initial_eef": true,
+    "same_object_positions": true
+  },
+  "paired_results": {
+    "target_intervention_action_change_l2": 0.0486387685354021,
+    "paraphrase_action_invariance_error": 0.0,
+    "paraphrase_invariant": true
+  }
+}

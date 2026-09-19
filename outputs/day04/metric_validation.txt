@@ -1,0 +1,70 @@
+================================================================================
+DAY 4 - FAITHFULNESS METRICS VALIDATION
+================================================================================
+
+1. Direction reversal
+--------------------------------------------------------------------------------
+Original action:
+[ 0.05  0.2   0.    0.    0.    0.   -1.  ]
+Intervened action:
+[ 0.05 -0.2   0.    0.    0.    0.   -1.  ]
+Y sign reversed:
+True
+Intervention response alignment:
+1.0
+
+2. Gripper intervention
+--------------------------------------------------------------------------------
+Close action:
+[0. 0. 0. 0. 0. 0. 1.]
+Open action:
+[ 0.  0.  0.  0.  0.  0. -1.]
+Gripper switch successful:
+True
+
+3. Paraphrase control
+--------------------------------------------------------------------------------
+Original action:
+[ 0.1   0.08 -0.02  0.01  0.    0.   -1.  ]
+Paraphrased action:
+[ 0.101   0.079  -0.0205  0.0105  0.      0.     -1.    ]
+L2 invariance error:
+0.0015811388300841912
+Invariant at tolerance 0.01:
+True
+
+4. Target-control metric
+--------------------------------------------------------------------------------
+Target 1 direction:
+[1. 0. 0.]
+Target 2 direction:
+[0. 1. 0.]
+Target 1 action alignment:
+0.9987523388778445
+Target 1 control margin:
+0.9488147219339523
+Target 2 control margin:
+0.9488147219339523
+
+5. Generic paired-action summary
+--------------------------------------------------------------------------------
+{
+  "action_change_l2": 0.4,
+  "translation_change_l2": 0.4,
+  "delta_x": 0.0,
+  "delta_y": -0.4,
+  "delta_z": 0.0,
+  "delta_rx": 0.0,
+  "delta_ry": 0.0,
+  "delta_rz": 0.0,
+  "delta_gripper": 0.0
+}
+
+All metric validation assertions passed.
+
+Saved:
+/home/abbayahayya/msc_thesis/project/outputs/day04/metric_validation.json
+
+================================================================================
+FAITHFULNESS METRICS TEST COMPLETE
+================================================================================

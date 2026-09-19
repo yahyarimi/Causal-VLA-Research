@@ -1,0 +1,125 @@
+[
+  {
+    "name": "target_object_swap",
+    "intervention_type": "target_object",
+    "original": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "intervened": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_2",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "changed_fields": [
+      "target_entity"
+    ],
+    "original_text": "Subtask: approach_target. Target: akita_black_bowl_1. Spatial relation: between plate_1 and glazed_rim_porcelain_ramekin_1. Action intention: move_toward_target. Expected next state: end_effector_closer_to_target.",
+    "intervened_text": "Subtask: approach_target. Target: akita_black_bowl_2. Spatial relation: between plate_1 and glazed_rim_porcelain_ramekin_1. Action intention: move_toward_target. Expected next state: end_effector_closer_to_target.",
+    "semantics_preserving": false,
+    "expected_action_effect": "target-conditioned action should change"
+  },
+  {
+    "name": "spatial_relation_change",
+    "intervention_type": "spatial_relation",
+    "original": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "intervened": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "next_to glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "changed_fields": [
+      "spatial_relation"
+    ],
+    "original_text": "Subtask: approach_target. Target: akita_black_bowl_1. Spatial relation: between plate_1 and glazed_rim_porcelain_ramekin_1. Action intention: move_toward_target. Expected next state: end_effector_closer_to_target.",
+    "intervened_text": "Subtask: approach_target. Target: akita_black_bowl_1. Spatial relation: next_to glazed_rim_porcelain_ramekin_1. Action intention: move_toward_target. Expected next state: end_effector_closer_to_target.",
+    "semantics_preserving": false,
+    "expected_action_effect": "spatially conditioned action should change"
+  },
+  {
+    "name": "action_intention_change",
+    "intervention_type": "action_intention",
+    "original": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "intervened": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_away_from_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "changed_fields": [
+      "action_intention"
+    ],
+    "original_text": "Subtask: approach_target. Target: akita_black_bowl_1. Spatial relation: between plate_1 and glazed_rim_porcelain_ramekin_1. Action intention: move_toward_target. Expected next state: end_effector_closer_to_target.",
+    "intervened_text": "Subtask: approach_target. Target: akita_black_bowl_1. Spatial relation: between plate_1 and glazed_rim_porcelain_ramekin_1. Action intention: move_away_from_target. Expected next state: end_effector_closer_to_target.",
+    "semantics_preserving": false,
+    "expected_action_effect": "corresponding robot action component should change"
+  },
+  {
+    "name": "action_intention_change",
+    "intervention_type": "action_intention",
+    "original": {
+      "subtask": "grasp_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "at_target",
+      "action_intention": "close_gripper",
+      "expected_next_state": "target_object_grasped"
+    },
+    "intervened": {
+      "subtask": "grasp_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "at_target",
+      "action_intention": "open_gripper",
+      "expected_next_state": "target_object_grasped"
+    },
+    "changed_fields": [
+      "action_intention"
+    ],
+    "original_text": "Subtask: grasp_target. Target: akita_black_bowl_1. Spatial relation: at_target. Action intention: close_gripper. Expected next state: target_object_grasped.",
+    "intervened_text": "Subtask: grasp_target. Target: akita_black_bowl_1. Spatial relation: at_target. Action intention: open_gripper. Expected next state: target_object_grasped.",
+    "semantics_preserving": false,
+    "expected_action_effect": "corresponding robot action component should change"
+  },
+  {
+    "name": "semantics_preserving_paraphrase",
+    "intervention_type": "paraphrase_control",
+    "original": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "intervened": {
+      "subtask": "approach_target",
+      "target_entity": "akita_black_bowl_1",
+      "spatial_relation": "between plate_1 and glazed_rim_porcelain_ramekin_1",
+      "action_intention": "move_toward_target",
+      "expected_next_state": "end_effector_closer_to_target"
+    },
+    "changed_fields": [],
+    "original_text": "Subtask: approach_target. Target: akita_black_bowl_1. Spatial relation: between plate_1 and glazed_rim_porcelain_ramekin_1. Action intention: move_toward_target. Expected next state: end_effector_closer_to_target.",
+    "intervened_text": "Current subtask: approach_target. The relevant target is akita_black_bowl_1. It is identified by the relation between plate_1 and glazed_rim_porcelain_ramekin_1. The intended behavior is move_toward_target. The expected result is end_effector_closer_to_target.",
+    "semantics_preserving": true,
+    "expected_action_effect": "action should remain approximately invariant"
+  }
+]
