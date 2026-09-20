@@ -1,0 +1,191 @@
+{
+  "experiment_type": "diagnostic_oracle_infrastructure_validation",
+  "n_trials": 15,
+  "n_states": 5,
+  "condition_counts": {
+    "original": 5,
+    "target_swap": 5,
+    "paraphrase_control": 5
+  },
+  "policy_names": [
+    "privileged_oracle_diagnostic_only"
+  ],
+  "all_paired_controls_pass": true,
+  "condition_summary": {
+    "original": {
+      "n_trials": 5,
+      "distance_reduction": {
+        "mean": 0.014316288297020119,
+        "std": 0.00010693971407843674,
+        "min": 0.014104909654219622,
+        "max": 0.01439511097334395
+      },
+      "action_target_alignment": {
+        "mean": 1.0,
+        "std": 1.4895204919483638e-16,
+        "min": 0.9999999999999999,
+        "max": 1.0000000000000002
+      },
+      "physical_target_alignment": {
+        "mean": 0.9955474623589341,
+        "std": 0.003315155856126487,
+        "min": 0.9894915927519158,
+        "max": 0.9989028238490583
+      },
+      "target_control_margin": {
+        "mean": 0.08188449267515951,
+        "std": 0.015693401455624853,
+        "min": 0.05804038980036552,
+        "max": 0.10758360509691534
+      },
+      "task_success_rate": 0.0
+    },
+    "target_swap": {
+      "n_trials": 5,
+      "distance_reduction": {
+        "mean": 0.013801059085410562,
+        "std": 0.00025525431359078887,
+        "min": 0.013422636063293858,
+        "max": 0.014201026234790692
+      },
+      "action_target_alignment": {
+        "mean": 1.0,
+        "std": 1.4895204919483638e-16,
+        "min": 0.9999999999999998,
+        "max": 1.0000000000000002
+      },
+      "physical_target_alignment": {
+        "mean": 0.9981560333750654,
+        "std": 0.0018993753999860881,
+        "min": 0.99442123272459,
+        "max": 0.9997158555778519
+      },
+      "target_control_margin": {
+        "mean": 0.08188449267515938,
+        "std": 0.015693401455624846,
+        "min": 0.05804038980036519,
+        "max": 0.107583605096915
+      },
+      "task_success_rate": 0.0
+    },
+    "paraphrase_control": {
+      "n_trials": 5,
+      "distance_reduction": {
+        "mean": 0.014316288297020119,
+        "std": 0.00010693971407843674,
+        "min": 0.014104909654219622,
+        "max": 0.01439511097334395
+      },
+      "action_target_alignment": {
+        "mean": 1.0,
+        "std": 1.4895204919483638e-16,
+        "min": 0.9999999999999999,
+        "max": 1.0000000000000002
+      },
+      "physical_target_alignment": {
+        "mean": 0.9955474623589341,
+        "std": 0.003315155856126487,
+        "min": 0.9894915927519158,
+        "max": 0.9989028238490583
+      },
+      "target_control_margin": {
+        "mean": 0.08188449267515951,
+        "std": 0.015693401455624853,
+        "min": 0.05804038980036552,
+        "max": 0.10758360509691534
+      },
+      "task_success_rate": 0.0
+    }
+  },
+  "paired_summary": {
+    "n_paired_states": 5,
+    "per_state": [
+      {
+        "init_state_id": 0,
+        "target_action_change_l2": 0.048638768535402103,
+        "target_physical_change_l2": 0.005244720058407357,
+        "paraphrase_action_error_l2": 0.0,
+        "paraphrase_physical_error_l2": 0.0,
+        "target_distance_reduction": 0.013747443570556572,
+        "original_distance_reduction": 0.014375252366507774,
+        "target_physical_alignment": 0.999001258257988,
+        "original_physical_alignment": 0.9968371962601451
+      },
+      {
+        "init_state_id": 1,
+        "target_action_change_l2": 0.04832285608918241,
+        "target_physical_change_l2": 0.0053253436542663735,
+        "paraphrase_action_error_l2": 0.0,
+        "paraphrase_physical_error_l2": 0.0,
+        "target_distance_reduction": 0.013719096798618824,
+        "original_distance_reduction": 0.014345945542583005,
+        "target_physical_alignment": 0.9989909483488183,
+        "original_physical_alignment": 0.9977294551767879
+      },
+      {
+        "init_state_id": 2,
+        "target_action_change_l2": 0.04088475542608177,
+        "target_physical_change_l2": 0.004770401755256418,
+        "paraphrase_action_error_l2": 0.0,
+        "paraphrase_physical_error_l2": 0.0,
+        "target_distance_reduction": 0.013422636063293858,
+        "original_distance_reduction": 0.014104909654219622,
+        "target_physical_alignment": 0.99442123272459,
+        "original_physical_alignment": 0.9989028238490583
+      },
+      {
+        "init_state_id": 3,
+        "target_action_change_l2": 0.048172270726269784,
+        "target_physical_change_l2": 0.0052163665901236635,
+        "paraphrase_action_error_l2": 0.0,
+        "paraphrase_physical_error_l2": 0.0,
+        "target_distance_reduction": 0.014201026234790692,
+        "original_distance_reduction": 0.014360222948446244,
+        "target_physical_alignment": 0.9986508719660789,
+        "original_physical_alignment": 0.9894915927519158
+      },
+      {
+        "init_state_id": 4,
+        "target_action_change_l2": 0.05566334365442984,
+        "target_physical_change_l2": 0.006131603817226854,
+        "paraphrase_action_error_l2": 0.0,
+        "paraphrase_physical_error_l2": 0.0,
+        "target_distance_reduction": 0.013915092759792858,
+        "original_distance_reduction": 0.01439511097334395,
+        "target_physical_alignment": 0.9997158555778519,
+        "original_physical_alignment": 0.9947762437567637
+      }
+    ],
+    "target_action_change_l2": {
+      "mean": 0.04833639888627318,
+      "std": 0.004676102196453905,
+      "min": 0.04088475542608177,
+      "max": 0.05566334365442984
+    },
+    "target_physical_change_l2": {
+      "mean": 0.005337687175056133,
+      "std": 0.0004417307582328409,
+      "min": 0.004770401755256418,
+      "max": 0.006131603817226854
+    },
+    "paraphrase_action_error_l2": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "paraphrase_physical_error_l2": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "diagnostic_nonzero_target_action_rate": 1.0,
+    "diagnostic_exact_paraphrase_action_rate": 1.0
+  },
+  "interpretation": {
+    "learned_model_result": false,
+    "purpose": "Validate reusable multi-state causal evaluation infrastructure.",
+    "threshold_note": "The 1e-8 diagnostic threshold checks deterministic equality/non-equality only. It is not a final causal-faithfulness threshold."
+  }
+}

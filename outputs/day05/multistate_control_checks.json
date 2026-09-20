@@ -1,0 +1,67 @@
+[
+  {
+    "init_state_id": 0,
+    "same_instruction": true,
+    "same_original_target_image": true,
+    "same_original_paraphrase_image": true,
+    "max_target_pixel_diff": 0,
+    "initial_eef_difference": 0.0,
+    "bowl1_start_difference": 0.0,
+    "bowl2_start_difference": 0.0,
+    "target_action_change_l2": 0.048638768535402103,
+    "paraphrase_action_error": 0.0,
+    "controls_pass": true
+  },
+  {
+    "init_state_id": 1,
+    "same_instruction": true,
+    "same_original_target_image": true,
+    "same_original_paraphrase_image": true,
+    "max_target_pixel_diff": 0,
+    "initial_eef_difference": 0.0,
+    "bowl1_start_difference": 0.0,
+    "bowl2_start_difference": 0.0,
+    "target_action_change_l2": 0.04832285608918241,
+    "paraphrase_action_error": 0.0,
+    "controls_pass": true
+  },
+  {
+    "init_state_id": 2,
+    "same_instruction": true,
+    "same_original_target_image": true,
+    "same_original_paraphrase_image": true,
+    "max_target_pixel_diff": 0,
+    "initial_eef_difference": 0.0,
+    "bowl1_start_difference": 0.0,
+    "bowl2_start_difference": 0.0,
+    "target_action_change_l2": 0.04088475542608177,
+    "paraphrase_action_error": 0.0,
+    "controls_pass": true
+  },
+  {
+    "init_state_id": 3,
+    "same_instruction": true,
+    "same_original_target_image": true,
+    "same_original_paraphrase_image": true,
+    "max_target_pixel_diff": 0,
+    "initial_eef_difference": 0.0,
+    "bowl1_start_difference": 0.0,
+    "bowl2_start_difference": 0.0,
+    "target_action_change_l2": 0.048172270726269784,
+    "paraphrase_action_error": 0.0,
+    "controls_pass": true
+  },
+  {
+    "init_state_id": 4,
+    "same_instruction": true,
+    "same_original_target_image": true,
+    "same_original_paraphrase_image": true,
+    "max_target_pixel_diff": 0,
+    "initial_eef_difference": 0.0,
+    "bowl1_start_difference": 0.0,
+    "bowl2_start_difference": 0.0,
+    "target_action_change_l2": 0.05566334365442984,
+    "paraphrase_action_error": 0.0,
+    "controls_pass": true
+  }
+]

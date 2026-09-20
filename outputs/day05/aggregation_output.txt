@@ -1,0 +1,98 @@
+================================================================================
+DAY 5 - MULTI-STATE RESULT AGGREGATION
+================================================================================
+
+Number of trial rows:
+15
+
+Condition counts:
+  original: 5
+  paraphrase_control: 5
+  target_swap: 5
+
+Initial states:
+[0, 1, 2, 3, 4]
+
+Policies:
+['privileged_oracle_diagnostic_only']
+
+================================================================================
+CONDITION-LEVEL SUMMARY
+================================================================================
+
+Condition:
+original
+Trials: 5
+Mean distance reduction: 0.014316288297020119
+Mean physical alignment: 0.9955474623589341
+Mean target-control margin: 0.08188449267515951
+Task success rate: 0.0
+
+Condition:
+paraphrase_control
+Trials: 5
+Mean distance reduction: 0.014316288297020119
+Mean physical alignment: 0.9955474623589341
+Mean target-control margin: 0.08188449267515951
+Task success rate: 0.0
+
+Condition:
+target_swap
+Trials: 5
+Mean distance reduction: 0.013801059085410562
+Mean physical alignment: 0.9981560333750654
+Mean target-control margin: 0.08188449267515938
+Task success rate: 0.0
+
+================================================================================
+PAIRED INTERVENTION SUMMARY
+================================================================================
+
+Paired states: 5
+
+Target-action change L2:
+{
+  "mean": 0.04833639888627318,
+  "std": 0.004676102196453905,
+  "min": 0.04088475542608177,
+  "max": 0.05566334365442984
+}
+
+Target physical-trajectory change L2:
+{
+  "mean": 0.005337687175056133,
+  "std": 0.0004417307582328409,
+  "min": 0.004770401755256418,
+  "max": 0.006131603817226854
+}
+
+Paraphrase action error L2:
+{
+  "mean": 0.0,
+  "std": 0.0,
+  "min": 0.0,
+  "max": 0.0
+}
+
+Paraphrase physical error L2:
+{
+  "mean": 0.0,
+  "std": 0.0,
+  "min": 0.0,
+  "max": 0.0
+}
+
+Diagnostic non-zero target action response rate:
+1.0
+
+Diagnostic exact paraphrase action invariance rate:
+1.0
+
+All aggregation assertions passed.
+
+Saved:
+/home/abbayahayya/msc_thesis/project/outputs/day05/experiment_summary.json
+
+================================================================================
+RESULT AGGREGATION COMPLETE
+================================================================================
