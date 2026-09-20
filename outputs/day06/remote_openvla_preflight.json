@@ -1,0 +1,48 @@
+{
+  "timestamp_utc": "2026-09-20T23:34:43.452678+00:00",
+  "timestamp_system_local": "2026-09-21T07:34:43.452686+08:00",
+  "experiment": "openvla_libero_remote_smoke_test",
+  "checkpoint": {
+    "checkpoint": "openvla/openvla-7b",
+    "is_local_path": false,
+    "dataset_statistics_present": false,
+    "dataset_statistics_path": null
+  },
+  "model_family": "openvla",
+  "precision": "bf16",
+  "load_in_8bit": false,
+  "load_in_4bit": false,
+  "center_crop": true,
+  "requested_unnorm_key": "libero_spatial",
+  "task_suite": "libero_spatial",
+  "task_id": 0,
+  "init_state_id": 0,
+  "seed": 7,
+  "wait_steps": 10,
+  "execute_steps": 1,
+  "openvla_commit": "c8f03f48af692657d3060c19588038c7220e9af9",
+  "project_commit": "83c02ceaffe58e8ca00a23e4061aa74c51447a05",
+  "packages": {
+    "torch": "2.2.0+cu121",
+    "torchvision": "0.17.0+cu121",
+    "transformers": "4.40.1",
+    "tokenizers": "0.19.1",
+    "numpy": "1.26.4",
+    "mujoco": "2.3.7",
+    "robosuite": "1.4.1",
+    "flash_attn": null,
+    "bitsandbytes": null
+  },
+  "hardware": {
+    "cuda_available": true,
+    "torch_cuda_build": "12.1",
+    "requested_precision": "bf16",
+    "minimum_runner_vram_gib": 20.0,
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_vram_gib": 3.681884765625,
+    "bf16_supported": true,
+    "hardware_eligible": false
+  },
+  "checkpoint_loaded": false,
+  "inference_executed": false
+}

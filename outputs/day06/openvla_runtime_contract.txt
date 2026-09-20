@@ -1,0 +1,162 @@
+================================================================================
+DAY 6 - OPENVLA RUNTIME CONTRACT AUDIT
+================================================================================
+
+OpenVLA commit:
+c8f03f48af692657d3060c19588038c7220e9af9
+
+================================================================================
+CFG ATTRIBUTES USED BY OPENVLA UTILITIES
+================================================================================
+
+Source: experiments/robot/openvla_utils.py
+
+get_processor (line 75)
+  cfg.pretrained_checkpoint
+
+get_vla (line 31)
+  cfg.load_in_4bit
+  cfg.load_in_8bit
+  cfg.pretrained_checkpoint
+
+get_vla_action (line 127)
+  no direct cfg.* references
+
+Source: experiments/robot/robot_utils.py
+
+get_action (line 63)
+  cfg.center_crop
+  cfg.model_family
+  cfg.pretrained_checkpoint
+  cfg.unnorm_key
+
+Combined cfg attributes:
+   center_crop
+   load_in_4bit
+   load_in_8bit
+   model_family
+   pretrained_checkpoint
+   unnorm_key
+
+================================================================================
+CONFIG CLASSES IN OFFICIAL LIBERO EVALUATION
+================================================================================
+
+Class GenerateConfig (line 55)
+--------------------------------------------------------------------------------
+line   61 | model_family
+            type    = str
+            default = 'openvla'
+line   62 | pretrained_checkpoint
+            type    = Union[str, Path]
+            default = ''
+line   63 | load_in_8bit
+            type    = bool
+            default = False
+line   64 | load_in_4bit
+            type    = bool
+            default = False
+line   66 | center_crop
+            type    = bool
+            default = True
+line   71 | task_suite_name
+            type    = str
+            default = 'libero_spatial'
+line   72 | num_steps_wait
+            type    = int
+            default = 10
+line   73 | num_trials_per_task
+            type    = int
+            default = 50
+line   78 | run_id_note
+            type    = Optional[str]
+            default = None
+line   79 | local_log_dir
+            type    = str
+            default = './experiments/logs'
+line   81 | use_wandb
+            type    = bool
+            default = False
+line   82 | wandb_project
+            type    = str
+            default = 'YOUR_WANDB_PROJECT'
+line   83 | wandb_entity
+            type    = str
+            default = 'YOUR_WANDB_ENTITY'
+line   85 | seed
+            type    = int
+            default = 7
+
+================================================================================
+EXACT FUNCTION IMPLEMENTATIONS
+================================================================================
+
+experiments/robot/openvla_utils.py :: get_vla
+--------------------------------------------------------------------------------
+  31: def get_vla(cfg):
+  32:     """Loads and returns a VLA model from checkpoint."""
+  33:     # Load VLA checkpoint.
+  34:     print("[*] Instantiating Pretrained VLA model")
+  35:     print("[*] Loading in BF16 with Flash-Attention Enabled")
+  36: 
+  37:     # Register OpenVLA model to HF Auto Classes (not needed if the model is on HF Hub)
+  38:     AutoConfig.register("openvla", OpenVLAConfig)
+  39:     AutoImageProcessor.register(OpenVLAConfig, PrismaticImageProcessor)
+  40:     AutoProcessor.register(OpenVLAConfig, PrismaticProcessor)
+  41:     AutoModelForVision2Seq.register(OpenVLAConfig, OpenVLAForActionPrediction)
+  42: 
+  43:     vla = AutoModelForVision2Seq.from_pretrained(
+  44:         cfg.pretrained_checkpoint,
+  45:         attn_implementation="flash_attention_2",
+  46:         torch_dtype=torch.bfloat16,
+  47:         load_in_8bit=cfg.load_in_8bit,
+  48:         load_in_4bit=cfg.load_in_4bit,
+  49:         low_cpu_mem_usage=True,
+  50:         trust_remote_code=True,
+  51:     )
+  52: 
+  53:     # Move model to device.
+  54:     # Note: `.to()` is not supported for 8-bit or 4-bit bitsandbytes models, but the model will
+  55:     #       already be set to the right devices and casted to the correct dtype upon loading.
+  56:     if not cfg.load_in_8bit and not cfg.load_in_4bit:
+  57:         vla = vla.to(DEVICE)
+  58: 
+  59:     # Load dataset stats used during finetuning (for action un-normalization).
+  60:     dataset_statistics_path = os.path.join(cfg.pretrained_checkpoint, "dataset_statistics.json")
+  61:     if os.path.isfile(dataset_statistics_path):
+  62:         with open(dataset_statistics_path, "r") as f:
+  63:             norm_stats = json.load(f)
+  64:         vla.norm_stats = norm_stats
+  65:     else:
+  66:         print(
+  67:             "WARNING: No local dataset_statistics.json file found for current checkpoint.\n"
+  68:             "You can ignore this if you are loading the base VLA (i.e. not fine-tuned) checkpoint."
+  69:             "Otherwise, you may run into errors when trying to call `predict_action()` due to an absent `unnorm_key`."
+  70:         )
+  71: 
+  72:     return vla
+
+experiments/robot/openvla_utils.py :: get_processor
+--------------------------------------------------------------------------------
+  75: def get_processor(cfg):
+  76:     """Get VLA model's Hugging Face processor."""
+  77:     processor = AutoProcessor.from_pretrained(cfg.pretrained_checkpoint, trust_remote_code=True)
+  78:     return processor
+
+experiments/robot/robot_utils.py :: get_action
+--------------------------------------------------------------------------------
+  63: def get_action(cfg, model, obs, task_label, processor=None):
+  64:     """Queries the model to get an action."""
+  65:     if cfg.model_family == "openvla":
+  66:         action = get_vla_action(
+  67:             model, processor, cfg.pretrained_checkpoint, obs, task_label, cfg.unnorm_key, center_crop=cfg.center_crop
+  68:         )
+  69:         assert action.shape == (ACTION_DIM,)
+  70:     else:
+  71:         raise ValueError("Unexpected `model_family` found in config.")
+  72:     return action
+
+================================================================================
+RUNTIME CONTRACT AUDIT COMPLETE
+No checkpoint was loaded.
+================================================================================

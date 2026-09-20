@@ -1,0 +1,102 @@
+================================================================================
+DAY 6 - OPENVLA BASELINE INTEGRATION PREFLIGHT
+================================================================================
+
+Repository revisions
+--------------------------------------------------------------------------------
+OpenVLA full commit : c8f03f48af692657d3060c19588038c7220e9af9
+OpenVLA short commit: c8f03f4
+Project full commit : 83c02ceaffe58e8ca00a23e4061aa74c51447a05
+Project short commit: 83c02ce
+
+Python package versions
+--------------------------------------------------------------------------------
+torch          : 2.2.0+cu121
+torchvision    : 0.17.0+cu121
+transformers   : 4.40.1
+tokenizers     : 0.19.1
+numpy          : 1.26.4
+tensorflow     : 2.15.0
+robosuite      : 1.4.1
+mujoco         : 2.3.7
+
+CUDA / GPU
+--------------------------------------------------------------------------------
+torch CUDA available: True
+torch CUDA build: 12.1
+GPU index: 0
+GPU name: NVIDIA GeForce RTX 3050 Laptop GPU
+GPU VRAM GiB: 3.682
+BF16 supported: True
+
+Disk
+--------------------------------------------------------------------------------
+Project filesystem free GiB: 46.92
+
+Checkpoint directory
+--------------------------------------------------------------------------------
+Path: /home/abbayahayya/msc_thesis/checkpoints
+Top-level entries: 0
+
+================================================================================
+SOURCE FILE:
+experiments/robot/openvla_utils.py
+================================================================================
+line   31 | get_vla
+            get_vla(cfg)
+line   75 | get_processor
+            get_processor(cfg)
+line  127 | get_vla_action
+            get_vla_action(vla, processor, base_vla_name, obs, task_label, unnorm_key, center_crop=False)
+
+================================================================================
+SOURCE FILE:
+experiments/robot/robot_utils.py
+================================================================================
+line   63 | get_action
+            get_action(cfg, model, obs, task_label, processor=None)
+line   75 | normalize_gripper_action
+            normalize_gripper_action(action, binarize=True)
+line   95 | invert_gripper_action
+            invert_gripper_action(action)
+
+================================================================================
+SOURCE FILE:
+experiments/robot/libero/libero_utils.py
+================================================================================
+line   18 | get_libero_env
+            get_libero_env(task, model_family, resolution=256)
+line   28 | get_libero_dummy_action
+            get_libero_dummy_action(model_family)
+line   50 | get_libero_image
+            get_libero_image(obs, resize_size)
+
+================================================================================
+SOURCE FILE:
+prismatic/extern/hf/modeling_prismatic.py
+================================================================================
+line  506 | OpenVLAForActionPrediction.predict_action
+            predict_action(self, input_ids=None, unnorm_key=None, **kwargs)
+line  554 | OpenVLAForActionPrediction.get_action_dim
+            get_action_dim(self, unnorm_key=None)
+
+================================================================================
+SOURCE FILE:
+prismatic/vla/action_tokenizer.py
+================================================================================
+line   49 | ActionTokenizer.decode_token_ids_to_actions
+            decode_token_ids_to_actions(self, action_token_ids)
+
+================================================================================
+CRITICAL SOURCE FILE CHECK
+================================================================================
+experiments/robot/openvla_utils.py -> True
+experiments/robot/robot_utils.py -> True
+experiments/robot/libero/libero_utils.py -> True
+prismatic/extern/hf/modeling_prismatic.py -> True
+prismatic/vla/action_tokenizer.py -> True
+
+================================================================================
+PREFLIGHT COMPLETE
+No OpenVLA model weights were loaded.
+================================================================================

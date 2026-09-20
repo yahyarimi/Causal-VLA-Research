@@ -1,0 +1,36 @@
+{
+  "checkpoint_loaded": false,
+  "official_get_vla_action_exercised": true,
+  "checkpoint_identifier": "/remote/checkpoints/openvla_libero_checkpoint",
+  "center_crop": true,
+  "unnorm_key": "libero_spatial",
+  "prompt": "In: What action should the robot take to pick up the black bowl between the plate and the ramekin and place it on the plate?\nOut:",
+  "prompt_exact_match": true,
+  "processor_image_size": [
+    224,
+    224
+  ],
+  "processor_image_mode": "RGB",
+  "processor_device": "cuda:0",
+  "processor_dtype": "torch.bfloat16",
+  "do_sample": false,
+  "raw_model_action": [
+    0.029999999329447746,
+    -0.03999999910593033,
+    0.019999999552965164,
+    0.009999999776482582,
+    0.0,
+    -0.009999999776482582,
+    0.9960784316062927
+  ],
+  "libero_action": [
+    0.029999999329447746,
+    -0.03999999910593033,
+    0.019999999552965164,
+    0.009999999776482582,
+    0.0,
+    -0.009999999776482582,
+    -1.0
+  ],
+  "all_assertions_passed": true
+}

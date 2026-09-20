@@ -1,0 +1,52 @@
+================================================================================
+DAY 6 - REMOTE OPENVLA SMOKE TEST
+================================================================================
+
+Checkpoint:
+openvla/openvla-7b
+
+Precision mode:
+bf16
+
+Task:
+libero_spatial 0
+
+Initial state:
+0
+
+Center crop:
+True
+
+Hardware
+--------------------------------------------------------------------------------
+{
+  "cuda_available": true,
+  "torch_cuda_build": "12.1",
+  "requested_precision": "bf16",
+  "minimum_runner_vram_gib": 20.0,
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_vram_gib": 3.681884765625,
+  "bf16_supported": true,
+  "hardware_eligible": false
+}
+
+Dependency snapshot
+--------------------------------------------------------------------------------
+{
+  "torch": "2.2.0+cu121",
+  "torchvision": "0.17.0+cu121",
+  "transformers": "4.40.1",
+  "tokenizers": "0.19.1",
+  "numpy": "1.26.4",
+  "mujoco": "2.3.7",
+  "robosuite": "1.4.1",
+  "flash_attn": null,
+  "bitsandbytes": null
+}
+
+Saved preflight:
+/home/abbayahayya/msc_thesis/project/outputs/day06/remote_openvla_preflight.json
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day06/05_remote_openvla_smoke_test.py", line 837, in <module>
+    raise RuntimeError(
+RuntimeError: The pinned OpenVLA get_vla() loader uses attn_implementation='flash_attention_2', but flash-attn is not installed. Install a compatible FlashAttention build on the remote GPU environment before real model loading.

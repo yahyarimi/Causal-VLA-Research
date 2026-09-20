@@ -1,0 +1,54 @@
+{
+  "checkpoint_loaded": false,
+  "config": {
+    "base_vla_name": "openvla",
+    "unnorm_key": "libero_spatial",
+    "center_crop": false
+  },
+  "open_case": {
+    "raw_model_action": [
+      0.10000000149011612,
+      -0.20000000298023224,
+      0.05000000074505806,
+      0.0,
+      0.0,
+      0.0,
+      0.9960784316062927
+    ],
+    "libero_action": [
+      0.10000000149011612,
+      -0.20000000298023224,
+      0.05000000074505806,
+      0.0,
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "raw_gripper": 0.9960784316062927,
+    "libero_gripper": -1.0
+  },
+  "close_case": {
+    "raw_model_action": [
+      -0.05000000074505806,
+      0.10000000149011612,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "libero_action": [
+      -0.05000000074505806,
+      0.10000000149011612,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "raw_gripper": 0.0,
+    "libero_gripper": 1.0
+  },
+  "reasoning_rejected_by_baseline": true,
+  "all_assertions_passed": true
+}

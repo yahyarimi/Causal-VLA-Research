@@ -1,0 +1,41 @@
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+================================================================================
+DAY 6 - OPENVLA EVALUATOR COMPATIBILITY TEST
+================================================================================
+
+Instruction:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+
+Image shape:
+(224, 224, 3)
+
+Raw model action:
+[0.1        0.         0.         0.         0.         0.
+ 0.99607843]
+
+Final LIBERO action:
+[ 0.1  0.   0.   0.   0.   0.  -1. ]
+
+EEF before:
+[-0.21124163 -0.0110906   1.17424952]
+
+EEF after:
+[-0.20134545 -0.01101489  1.17246382]
+
+EEF delta:
+[ 9.89617574e-03  7.57118374e-05 -1.78569276e-03]
+
+Positive X physical response:
+True
+
+TrialRecord field count:
+31
+
+All OpenVLA evaluator compatibility assertions passed.
+
+Saved:
+/home/abbayahayya/msc_thesis/project/outputs/day06/openvla_evaluator_compatibility.json
+
+================================================================================
+OPENVLA EVALUATOR COMPATIBILITY TEST COMPLETE
+================================================================================

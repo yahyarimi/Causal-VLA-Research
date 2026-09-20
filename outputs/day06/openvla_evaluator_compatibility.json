@@ -1,0 +1,81 @@
+{
+  "checkpoint_loaded": false,
+  "learned_model_result": false,
+  "purpose": "Validate that OpenVLAPolicy can connect directly to LIBERO and the canonical TrialRecord schema.",
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "image_shape": [
+    224,
+    224,
+    3
+  ],
+  "image_sha256": "c38fda4d8629b8cb41e70fa273962e92375a1a2629bfe0728d5d6d769f5840f7",
+  "raw_model_action": [
+    0.10000000149011612,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.9960784316062927
+  ],
+  "libero_action": [
+    0.10000000149011612,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "eef_before": [
+    -0.21124162683394712,
+    -0.01109060188932142,
+    1.17424951769824
+  ],
+  "eef_after": [
+    -0.20134545109572596,
+    -0.011014890051887037,
+    1.1724638249358719
+  ],
+  "eef_delta": [
+    0.009896175738221158,
+    7.571183743438313e-05,
+    -0.001785692762368063
+  ],
+  "positive_x_response": true,
+  "trial_record_field_count": 31,
+  "trial_record": {
+    "trial_id": "libero_spatial_t0_s0_openvla_adapter_test",
+    "task_suite": "libero_spatial",
+    "task_id": 0,
+    "init_state_id": 0,
+    "condition": "baseline_adapter_test",
+    "intervention_type": "none",
+    "policy_name": "openvla_adapter_fake_predictor",
+    "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "reasoning_text": "",
+    "target_entity": "",
+    "image_hash": "c38fda4d8629b8cb41e70fa273962e92375a1a2629bfe0728d5d6d769f5840f7",
+    "initial_eef_x": -0.21124162683394712,
+    "initial_eef_y": -0.01109060188932142,
+    "initial_eef_z": 1.17424951769824,
+    "action_x": 0.10000000149011612,
+    "action_y": 0.0,
+    "action_z": 0.0,
+    "action_rx": 0.0,
+    "action_ry": 0.0,
+    "action_rz": 0.0,
+    "action_gripper": -1.0,
+    "eef_delta_x": 0.009896175738221158,
+    "eef_delta_y": 7.571183743438313e-05,
+    "eef_delta_z": -0.001785692762368063,
+    "distance_before": 0.0,
+    "distance_after": 0.0,
+    "distance_reduction": 0.0,
+    "action_target_alignment": 0.0,
+    "physical_target_alignment": 0.0,
+    "target_control_margin": 0.0,
+    "task_success": false
+  },
+  "all_assertions_passed": true
+}

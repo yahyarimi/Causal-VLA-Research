@@ -1,0 +1,56 @@
+================================================================================
+DAY 6 - OFFICIAL OPENVLA PREDICTOR CONTRACT TEST
+================================================================================
+
+Checkpoint identifier:
+/remote/checkpoints/openvla_libero_checkpoint
+
+Captured prompt:
+--------------------------------------------------------------------------------
+In: What action should the robot take to pick up the black bowl between the plate and the ramekin and place it on the plate?
+Out:
+
+Expected prompt:
+--------------------------------------------------------------------------------
+In: What action should the robot take to pick up the black bowl between the plate and the ramekin and place it on the plate?
+Out:
+
+Prompt exact match:
+True
+
+Processor image size:
+(224, 224)
+
+Processor image mode:
+RGB
+
+Processor .to() device:
+cuda:0
+
+Processor .to() dtype:
+torch.bfloat16
+
+Captured unnorm_key:
+libero_spatial
+
+Captured do_sample:
+False
+
+Captured input IDs:
+[[1, 2, 3]]
+
+Raw OpenVLA action:
+[ 0.03       -0.04        0.02        0.01        0.         -0.01
+  0.99607843]
+
+Final LIBERO action:
+[ 0.03 -0.04  0.02  0.01  0.   -0.01 -1.  ]
+
+All official predictor contract assertions passed.
+
+Saved:
+/home/abbayahayya/msc_thesis/project/outputs/day06/official_predictor_contract.json
+
+================================================================================
+OFFICIAL PREDICTOR CONTRACT TEST COMPLETE
+================================================================================
