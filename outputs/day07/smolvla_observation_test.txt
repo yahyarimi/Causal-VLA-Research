@@ -1,0 +1,124 @@
+2026-09-23 15:37:08.938287: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-23 15:37:09.278266: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-23 15:37:09.278361: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-23 15:37:09.334728: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-23 15:37:09.448593: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-23 15:37:10.867611: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-23 15:37:18.740450: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-23 15:37:18.746866: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-23 15:37:18.747969: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+===========================================================================
+DAY 7: SMOLVLA OBSERVATION COMPATIBILITY
+===========================================================================
+
+Expected checkpoint inputs:
+observation.images.image -> [3, 256, 256]
+observation.images.image2 -> [3, 256, 256]
+observation.state -> [8]
+
+Expected outputs:
+action -> [7]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Camera observations:
+
+ observation.images.image
+{
+  "raw_libero_key": "agentview_image",
+  "shape": [
+    256,
+    256,
+    3
+  ],
+  "dtype": "uint8",
+  "min": 5,
+  "max": 237
+}
+
+ observation.images.image2
+{
+  "raw_libero_key": "robot0_eye_in_hand_image",
+  "shape": [
+    256,
+    256,
+    3
+  ],
+  "dtype": "uint8",
+  "min": 0,
+  "max": 253
+}
+
+Robot-state observations:
+
+ robot0_eef_pos
+{
+  "shape": [
+    3
+  ],
+  "dtype": "float64",
+  "values": [
+    -0.21124162683394712,
+    -0.01109060188932142,
+    1.17424951769824
+  ]
+}
+
+ robot0_eef_quat
+{
+  "shape": [
+    4
+  ],
+  "dtype": "float64",
+  "values": [
+    0.9996096147738874,
+    -0.0009063364830717566,
+    -0.02792358454698793,
+    -0.00026463527139481893
+  ]
+}
+
+ robot0_gripper_qpos
+{
+  "shape": [
+    2
+  ],
+  "dtype": "float64",
+  "values": [
+    0.03872336505859045,
+    -0.0387222020954563
+  ]
+}
+
+ robot0_joint_pos
+{
+  "shape": [
+    7
+  ],
+  "dtype": "float64",
+  "values": [
+    -0.0001202076711145541,
+    -0.17083961150272312,
+    -0.024117516306866763,
+    -2.452570577651038,
+    -0.006118417875690699,
+    2.2259099851211865,
+    0.7677687395090691
+  ]
+}
+
+===========================================================================
+OBSERVATION INSPECTION COMPLETE
+Camera shapes verified.
+Robot-state components inspected.
+Final state conversion remains to be verified.
+
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day07/smolvla_observation_contract.json
+===========================================================================

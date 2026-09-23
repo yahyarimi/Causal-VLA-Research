@@ -1,0 +1,124 @@
+{
+  "checkpoint_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "task_suite": "libero_spatial",
+  "task_id": 0,
+  "init_state_id": 0,
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "expected_input_features": {
+    "observation.images.image": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        256,
+        256
+      ]
+    },
+    "observation.images.image2": {
+      "type": "VISUAL",
+      "shape": [
+        3,
+        256,
+        256
+      ]
+    },
+    "observation.state": {
+      "type": "STATE",
+      "shape": [
+        8
+      ]
+    }
+  },
+  "expected_output_features": {
+    "action": {
+      "type": "ACTION",
+      "shape": [
+        7
+      ]
+    }
+  },
+  "camera_observations": {
+    "observation.images.image": {
+      "raw_libero_key": "agentview_image",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 5,
+      "max": 237
+    },
+    "observation.images.image2": {
+      "raw_libero_key": "robot0_eye_in_hand_image",
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "dtype": "uint8",
+      "min": 0,
+      "max": 253
+    }
+  },
+  "raw_state_components": {
+    "robot0_eef_pos": {
+      "shape": [
+        3
+      ],
+      "dtype": "float64",
+      "values": [
+        -0.21124162683394712,
+        -0.01109060188932142,
+        1.17424951769824
+      ]
+    },
+    "robot0_eef_quat": {
+      "shape": [
+        4
+      ],
+      "dtype": "float64",
+      "values": [
+        0.9996096147738874,
+        -0.0009063364830717566,
+        -0.02792358454698793,
+        -0.00026463527139481893
+      ]
+    },
+    "robot0_gripper_qpos": {
+      "shape": [
+        2
+      ],
+      "dtype": "float64",
+      "values": [
+        0.03872336505859045,
+        -0.0387222020954563
+      ]
+    },
+    "robot0_joint_pos": {
+      "shape": [
+        7
+      ],
+      "dtype": "float64",
+      "values": [
+        -0.0001202076711145541,
+        -0.17083961150272312,
+        -0.024117516306866763,
+        -2.452570577651038,
+        -0.006118417875690699,
+        2.2259099851211865,
+        0.7677687395090691
+      ]
+    }
+  },
+  "preprocessor_top_level_keys": [
+    "name",
+    "steps"
+  ],
+  "postprocessor_top_level_keys": [
+    "name",
+    "steps"
+  ],
+  "final_state_vector_constructed": false,
+  "model_loaded": false,
+  "camera_shape_checks_passed": true
+}

@@ -1,0 +1,93 @@
+======================================================================
+DAY 7: SMOLVLA CHECKPOINT INSPECTION
+======================================================================
+
+Inspecting model: HuggingFaceVLA/smolvla_libero
+
+Exact checkpoint revision:
+6721902bc4d61e50a3bfdb11dfb4cb626f05d102
+
+Repository files:
+{'filename': '.gitattributes', 'size_bytes': 1519}
+{'filename': 'README.md', 'size_bytes': 1679}
+{'filename': 'config.json', 'size_bytes': 2109}
+{'filename': 'model.safetensors', 'size_bytes': 1218047032}
+{'filename': 'policy_postprocessor.json', 'size_bytes': 660}
+{'filename': 'policy_postprocessor_step_1_unnormalizer_processor.safetensors', 'size_bytes': 416}
+{'filename': 'policy_preprocessor.json', 'size_bytes': 1709}
+{'filename': 'policy_preprocessor_step_5_normalizer_processor.safetensors', 'size_bytes': 416}
+
+Downloading configuration: config.json
+
+Downloading configuration: policy_preprocessor.json
+
+Downloading configuration: policy_postprocessor.json
+
+======================================================================
+MODEL CONFIGURATION
+======================================================================
+
+type:
+"smolvla"
+
+device:
+"cuda"
+
+input_features:
+{
+  "observation.images.image": {
+    "type": "VISUAL",
+    "shape": [
+      3,
+      256,
+      256
+    ]
+  },
+  "observation.images.image2": {
+    "type": "VISUAL",
+    "shape": [
+      3,
+      256,
+      256
+    ]
+  },
+  "observation.state": {
+    "type": "STATE",
+    "shape": [
+      8
+    ]
+  }
+}
+
+output_features:
+{
+  "action": {
+    "type": "ACTION",
+    "shape": [
+      7
+    ]
+  }
+}
+
+chunk_size:
+50
+
+n_action_steps:
+1
+
+num_steps:
+10
+
+vlm_model_name:
+"HuggingFaceTB/SmolVLM2-500M-Instruct"
+
+freeze_vision_encoder:
+true
+
+train_expert_only:
+true
+
+Inspection saved:
+/home/abbayahayya/msc_thesis/project/outputs/day07/smolvla_metadata/inspection_results.json
+
+Checkpoint metadata inspection complete.

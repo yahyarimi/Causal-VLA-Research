@@ -1,0 +1,86 @@
+==========================================
+DAY 7: LOCAL COMPUTE FEASIBILITY AUDIT
+==========================================
+
+DATE
+2026-09-23T15:26:10+08:00
+
+GIT STATUS
+?? outputs/day07/
+
+LATEST RESEARCH COMMITS
+7e62175 Day 6: integrate OpenVLA baseline and remote runner
+83c02ce Day 5: build reproducible causal evaluation harness
+28cc89c Day 4: implement causal reasoning intervention framework
+b072d01 Day 3: trace OpenVLA LIBERO inference pipeline
+b5c2329 Complete Day 2 LIBERO simulation and action interface analysis
+9b937d7 Complete Day 2 LIBERO simulation and action interface analysis
+bbc1134 Complete Day 1 VLA research environment setup
+
+GPU HARDWARE
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB]
+NVIDIA GeForce RTX 3050 Laptop GPU, 4096 MiB, 11 MiB, 3760 MiB
+
+SYSTEM MEMORY
+               total        used        free      shared  buff/cache   available
+Mem:            14Gi       3.4Gi       8.2Gi       744Mi       3.8Gi        11Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+AVAILABLE STORAGE
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4   96G   44G   47G  49% /
+
+EXISTING LIBERO DATASET SIZE
+8.0K	/home/abbayahayya/msc_thesis/data/libero
+
+PYTHON AND ML PACKAGES
+Python: 3.10.13
+PyTorch: 2.2.0+cu121
+CUDA available: True
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+Total GPU memory: 3.682 GiB
+transformers: 4.40.1
+huggingface-hub: 0.36.2
+accelerate: 1.15.0
+safetensors: 0.8.0
+lerobot: NOT INSTALLED
+libero: 0.1.0
+mujoco: 2.3.7
+robosuite: 1.4.1
+
+EXISTING EXPERIMENT OUTPUTS
+
+day04
+intervention_test.txt
+metric_validation.json
+metric_validation.txt
+paired_intervention_results.csv
+paired_intervention_summary.json
+paired_libero_test.txt
+reasoning_interventions.json
+reasoning_schema.json
+
+day05
+aggregation_output.txt
+experiment_config.json
+experiment_summary.json
+multistate_control_checks.json
+multistate_run.txt
+multistate_trials.csv
+multistate_trials.json
+trial_schema_example.json
+
+day06
+dependency_gate_test.txt
+official_predictor_contract.json
+official_predictor_contract.txt
+openvla_adapter_test.json
+openvla_adapter_test.txt
+openvla_evaluator_compatibility.json
+openvla_evaluator_compatibility.txt
+openvla_preflight.txt
+openvla_runtime_contract.txt
+remote_openvla_preflight.json
+remote_runner_preflight.txt
+
+FEASIBILITY AUDIT COMPLETE
