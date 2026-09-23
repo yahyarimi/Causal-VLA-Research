@@ -1,0 +1,32 @@
+===========================================================================
+DAY 8: OFFLINE SMOLVLA PROCESSOR VALIDATION
+===========================================================================
+
+Creating independent processor copies...
+Local tokenizer configured.
+Preprocessing device set to CPU.
+
+Verifying normalization files...
+Preserved: policy_preprocessor_step_5_normalizer_processor.safetensors
+Preserved: policy_postprocessor_step_1_unnormalizer_processor.safetensors
+
+Loading pretrained processor pipelines...
+
+Preprocessor steps:
+RenameObservationsProcessorStep
+AddBatchDimensionProcessorStep
+NewLineTaskProcessorStep
+TokenizerProcessorStep
+DeviceProcessorStep
+NormalizerProcessorStep
+
+Postprocessor steps:
+DeviceProcessorStep
+UnnormalizerProcessorStep
+
+Report saved: /home/abbayahayya/msc_thesis/project/outputs/day08/smolvla_offline_processor_report.json
+
+===========================================================================
+OFFLINE PROCESSOR VALIDATION PASSED
+No model inference performed.
+===========================================================================

@@ -1,0 +1,35 @@
+========================================================================
+DAY 8 - SMOLVLA ENVIRONMENT VALIDATION
+========================================================================
+
+Python
+3.12.13 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:38:16) [GCC 14.3.0]
+
+Packages
+------------------------------------------------------------------------
+lerobot             : 0.6.1
+torch               : 2.11.0
+torchvision         : 0.26.0
+transformers        : 5.5.4
+accelerate          : 1.15.0
+huggingface-hub     : 1.32.0
+safetensors         : 0.8.0
+numpy               : 2.2.6
+num2words           : 0.5.14
+
+CUDA
+------------------------------------------------------------------------
+CUDA available: True
+PyTorch CUDA build: 13.0
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU
+GPU total memory GiB: 3.682
+GPU free memory GiB: 3.595
+GPU used memory GiB: 0.086
+BF16 supported: True
+
+SmolVLA imports
+------------------------------------------------------------------------
+SmolVLAPolicy import: PASS
+make_pre_post_processors import: PASS
+
+Environment validation complete.

@@ -1,0 +1,13 @@
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/smolvlm_with_expert.py:78:        load_vlm_weights: bool = True,
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/smolvlm_with_expert.py:90:        if load_vlm_weights:
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/smolvlm_with_expert.py:92:            self.vlm = AutoModelForImageTextToText.from_pretrained(
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/smolvlm_with_expert.py:99:            config = AutoConfig.from_pretrained(model_id)
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/smolvlm_with_expert.py:101:        self.processor = AutoProcessor.from_pretrained(model_id)
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py:50:policy = SmolVLAPolicy.from_pretrained("lerobot/smolvla_base")
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py:434:        if not self.config.load_vlm_weights:
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py:439:                "Set `load_vlm_weights=True` to fine-tune the existing policy."
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py:497:            model_id=self.config.vlm_model_name,
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py:500:            load_vlm_weights=self.config.load_vlm_weights,
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/processor_smolvla.py:70:            tokenizer_name=config.vlm_model_name,
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/configuration_smolvla.py:84:    vlm_model_name: str = "HuggingFaceTB/SmolVLM2-500M-Video-Instruct"  # Select the VLM backbone.
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/configuration_smolvla.py:85:    load_vlm_weights: bool = False  # Set to False in case of training the expert from scratch. True when init from pretrained SmolVLA weights

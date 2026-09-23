@@ -1,0 +1,42 @@
+{
+  "timestamp_utc": "2026-09-23T08:39:12.715372+00:00",
+  "model_id": "HuggingFaceVLA/smolvla_libero",
+  "revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "checkpoint_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "files": [
+    {
+      "filename": "config.json",
+      "size_bytes": 2109,
+      "exists": true
+    },
+    {
+      "filename": "model.safetensors",
+      "size_bytes": 1218047032,
+      "exists": true
+    },
+    {
+      "filename": "policy_preprocessor.json",
+      "size_bytes": 1709,
+      "exists": true
+    },
+    {
+      "filename": "policy_postprocessor.json",
+      "size_bytes": 660,
+      "exists": true
+    },
+    {
+      "filename": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "size_bytes": 416,
+      "exists": true
+    },
+    {
+      "filename": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+      "size_bytes": 416,
+      "exists": true
+    }
+  ],
+  "all_required_files_present": true,
+  "model_weights_downloaded": true,
+  "model_loaded": false,
+  "inference_performed": false
+}

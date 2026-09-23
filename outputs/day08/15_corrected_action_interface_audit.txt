@@ -1,0 +1,47 @@
+======================================================================
+DAY 8: CORRECTED ACTION-INTERFACE AUDIT
+======================================================================
+
+Previously generated learned action:
+a[0] = 0.50702047
+a[1] = 0.35288244
+a[2] = 0.12111331
+a[3] = -0.00139178
+a[4] = -0.02621220
+a[5] = 0.01430257
+a[6] = -1.01344085
+
+Registered policy types:
+['act', 'diffusion', 'eo1', 'evo1', 'groot', 'fastwam', 'gaussian_actor', 'lingbot_va', 'molmoact2', 'multi_task_dit', 'pi0', 'pi0_fast', 'pi05', 'smolvla', 'tdmpc', 'vla_jepa', 'vqbet', 'wall_x', 'xvla']
+
+Loading SmolVLA configuration...
+Configuration type: SmolVLAConfig
+
+Official environment preprocessor:
+LiberoProcessorStep
+
+Official environment postprocessor:
+No action-transformation steps.
+
+Official processor factory implementation:
+    def get_env_processors(self):
+        return (
+            PolicyProcessorPipeline(steps=[LiberoProcessorStep()]),
+            PolicyProcessorPipeline(steps=[]),
+        )
+
+
+Action components outside [-1, 1]:
+[6]
+
+Candidate bounded action:
+[0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0]
+
+Absolute change caused by bounding:
+[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.013440847396850586]
+
+Report saved: /home/abbayahayya/msc_thesis/project/outputs/day08/smolvla_action_interface_report.json
+
+======================================================================
+ACTION-INTERFACE AUDIT COMPLETE
+======================================================================

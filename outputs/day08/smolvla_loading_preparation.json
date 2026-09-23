@@ -1,0 +1,33 @@
+{
+  "smolvla_checkpoint": "HuggingFaceVLA/smolvla_libero",
+  "smolvla_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "backbone_model": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+  "backbone_revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+  "backbone_assets_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets",
+  "selected_backbone_files": [
+    "added_tokens.json",
+    "chat_template.json",
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "preprocessor_config.json",
+    "processor_config.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ],
+  "tensor_count": 788,
+  "tensor_dtype_counts": {
+    "F32": 42,
+    "BF16": 746
+  },
+  "estimated_tensor_storage_bytes": {
+    "F32": 16127488,
+    "BF16": 1201804608
+  },
+  "backbone_configuration_loaded": true,
+  "backbone_processor_loaded": true,
+  "smolvla_model_loaded": false,
+  "learned_inference_executed": false
+}

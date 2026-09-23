@@ -1,0 +1,44 @@
+===========================================================================
+DAY 8: CONTROLLED SMOLVLA CPU LOADING
+===========================================================================
+
+Available system RAM: 10.225 GiB
+
+Loading local SmolVLA configuration...
+Saved device: cuda
+Saved load_vlm_weights: True
+
+Experimental configuration:
+Device: cpu
+Load separate backbone weights: False
+Local backbone assets: /home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets
+
+Process RSS before loading: 0.808 GiB
+
+Constructing SmolVLA and loading pretrained parameters...
+Loading weights from local directory
+
+Checkpoint loading completed.
+
+Total model parameters: 604,934,176
+
+Parameter devices:
+{'cpu': 604934176}
+
+Parameter dtypes:
+{'torch.float32': 149570176, 'torch.bfloat16': 455364000}
+
+Loading duration: 11.78 seconds
+Current process RAM: 2.271 GiB
+Peak process RAM: 3.405 GiB
+Remaining available RAM: 9.021 GiB
+
+Strict checkpoint restoration: PASS
+
+Report saved:
+/home/abbayahayya/msc_thesis/project/outputs/day08/smolvla_cpu_loading_report.json
+
+===========================================================================
+CPU LOADING EXPERIMENT COMPLETE
+No inference executed.
+===========================================================================

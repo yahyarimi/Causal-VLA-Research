@@ -1,0 +1,49 @@
+========================================================================
+DAY 8: PREPARE SMOLVLA MODEL LOADING
+========================================================================
+
+SmolVLA configuration
+Underlying VLM: HuggingFaceTB/SmolVLM2-500M-Instruct
+Saved load_vlm_weights value: True
+Saved device: cuda
+
+Checkpoint tensor metadata
+Tensor count: 788
+Tensor dtypes: {'F32': 42, 'BF16': 746}
+Estimated tensor storage bytes: {'F32': 16127488, 'BF16': 1201804608}
+
+Backbone revision:
+7b375e1b73b11138ff12fe22c8f2822d8fe03467
+
+Selected backbone assets:
+added_tokens.json
+chat_template.json
+config.json
+generation_config.json
+merges.txt
+preprocessor_config.json
+processor_config.json
+special_tokens_map.json
+tokenizer.json
+tokenizer_config.json
+vocab.json
+
+Estimated download size: 4.63 MiB
+
+Downloading lightweight backbone assets...
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:   9%|▉         | 1/11 [00:01<00:16,  1.65s/it]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 11 files:  18%|█▊        | 2/11 [00:03<00:13,  1.52s/it]Fetching 11 files:  27%|██▋       | 3/11 [00:05<00:14,  1.84s/it]Fetching 11 files:  36%|███▋      | 4/11 [00:07<00:14,  2.09s/it]Fetching 11 files:  45%|████▌     | 5/11 [00:09<00:10,  1.79s/it]Fetching 11 files:  55%|█████▍    | 6/11 [00:09<00:06,  1.29s/it]Fetching 11 files:  64%|██████▎   | 7/11 [00:11<00:06,  1.65s/it]Fetching 11 files:  73%|███████▎  | 8/11 [00:12<00:04,  1.42s/it]Fetching 11 files:  82%|████████▏ | 9/11 [00:14<00:02,  1.48s/it]Fetching 11 files:  91%|█████████ | 10/11 [00:16<00:01,  1.59s/it]Fetching 11 files: 100%|██████████| 11/11 [00:16<00:00,  1.26s/it]Fetching 11 files: 100%|██████████| 11/11 [00:16<00:00,  1.51s/it]
+
+Testing local configuration...
+Backbone configuration: SmolVLMConfig
+
+Testing local processor...
+Backbone processor: SmolVLMProcessor
+
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day08/smolvla_loading_preparation.json
+
+========================================================================
+MODEL-LOADING PREPARATION COMPLETE
+No separate backbone weights downloaded.
+No neural network instantiated.
+========================================================================

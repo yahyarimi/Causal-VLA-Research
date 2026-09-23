@@ -1,0 +1,19 @@
+====================================
+DAY 8: STORAGE AUDIT
+====================================
+
+AVAILABLE STORAGE
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p4   96G   53G   39G  58% /
+
+SMOLVLA ENVIRONMENT SIZE
+5.3G	/home/abbayahayya/miniconda3/envs/smolvla_local
+
+PIP CACHE SIZE
+6.5G	/home/abbayahayya/.cache/pip
+
+HUGGING FACE CACHE SIZE
+12K	/home/abbayahayya/.cache/huggingface
+
+INSTALLED PACKAGE CONSISTENCY
+No broken requirements found.

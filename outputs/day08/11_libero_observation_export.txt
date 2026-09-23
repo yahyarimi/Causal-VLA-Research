@@ -1,0 +1,45 @@
+2026-09-23 16:59:45.992309: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-23 16:59:46.014409: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-23 16:59:46.014439: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-23 16:59:46.015041: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-23 16:59:46.018867: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-23 16:59:46.792712: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-23 16:59:52.598744: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-23 16:59:52.600621: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-23 16:59:52.601715: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+===========================================================================
+DAY 8: GENUINE LIBERO OBSERVATION EXPORT
+===========================================================================
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+Agent-view camera: shape=(256, 256, 3), dtype=uint8
+Wrist camera: shape=(256, 256, 3), dtype=uint8
+End-effector position: shape=(3,), dtype=float64
+End-effector quaternion: shape=(4,), dtype=float64
+Gripper joint positions: shape=(2,), dtype=float64
+
+Task instruction:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+
+Agent-view SHA256:
+f4b7406a3b58fc6c0c11abc54da8e85b029572d9f14f8b53ab9b10b37fc214b7
+
+Wrist-camera SHA256:
+54c83b3a6ee70196721a8fb90030efeb9816b2de0c4670963c8a4efed608d376
+
+Saved observation:
+/home/abbayahayya/msc_thesis/project/outputs/day08/libero_spatial_task00_state00_raw.npz
+
+Saved report:
+/home/abbayahayya/msc_thesis/project/outputs/day08/libero_observation_export_report.json
+
+===========================================================================
+OBSERVATION EXPORT PASSED
+===========================================================================

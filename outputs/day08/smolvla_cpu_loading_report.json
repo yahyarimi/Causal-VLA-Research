@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-09-23T08:52:28.455964+00:00",
+  "checkpoint": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "checkpoint_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "backbone_assets": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets",
+  "backbone_revision": "7b375e1b73b11138ff12fe22c8f2822d8fe03467",
+  "torch_version": "2.11.0+cu130",
+  "initial_available_ram_gib": 10.2251,
+  "initial_process_rss_gib": 0.8045,
+  "device": "cpu",
+  "separate_backbone_weights_loaded": false,
+  "strict_checkpoint_loading": true,
+  "model_loaded": true,
+  "inference_executed": false,
+  "configuration_overrides": {
+    "device": "cpu",
+    "load_vlm_weights": false,
+    "vlm_model_name": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets"
+  },
+  "model_parameter_count": 604934176,
+  "parameter_devices": {
+    "cpu": 604934176
+  },
+  "parameter_dtypes": {
+    "torch.float32": 149570176,
+    "torch.bfloat16": 455364000
+  },
+  "loading_duration_seconds": 11.776,
+  "final_process_rss_gib": 2.2708,
+  "peak_process_rss_gib": 3.4047,
+  "final_available_ram_gib": 9.021
+}

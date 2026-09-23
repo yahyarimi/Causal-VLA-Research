@@ -1,0 +1,66 @@
+{
+  "checkpoint_revision": "6721902bc4d61e50a3bfdb11dfb4cb626f05d102",
+  "original_inference_report": "/home/abbayahayya/msc_thesis/project/outputs/day08/first_smolvla_inference_report.json",
+  "registered_policy_types": [
+    "act",
+    "diffusion",
+    "eo1",
+    "evo1",
+    "groot",
+    "fastwam",
+    "gaussian_actor",
+    "lingbot_va",
+    "molmoact2",
+    "multi_task_dit",
+    "pi0",
+    "pi0_fast",
+    "pi05",
+    "smolvla",
+    "tdmpc",
+    "vla_jepa",
+    "vqbet",
+    "wall_x",
+    "xvla"
+  ],
+  "configuration_type": "SmolVLAConfig",
+  "environment": "libero_spatial",
+  "environment_postprocessor_steps": [],
+  "declared_action_bounds": [
+    -1.0,
+    1.0
+  ],
+  "original_learned_action": [
+    0.5070204734802246,
+    0.352882444858551,
+    0.12111330777406693,
+    -0.001391784055158496,
+    -0.02621220424771309,
+    0.01430257223546505,
+    -1.0134408473968506
+  ],
+  "out_of_range_indices": [
+    6
+  ],
+  "candidate_bounded_action": [
+    0.5070204734802246,
+    0.352882444858551,
+    0.12111330777406693,
+    -0.001391784055158496,
+    -0.02621220424771309,
+    0.01430257223546505,
+    -1.0
+  ],
+  "absolute_bounding_difference": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.013440847396850586
+  ],
+  "candidate_bounding_applied_to_simulator": false,
+  "model_loaded_during_audit": false,
+  "inference_executed_during_audit": false,
+  "simulator_action_executed": false
+}

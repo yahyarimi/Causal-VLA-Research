@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-09-23T09:00:06.102935+00:00",
+  "suite": "libero_spatial",
+  "task_id": 0,
+  "initial_state_id": 0,
+  "seed": 7,
+  "warmup_steps": 10,
+  "camera_resolution": 256,
+  "task_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "agentview_sha256": "f4b7406a3b58fc6c0c11abc54da8e85b029572d9f14f8b53ab9b10b37fc214b7",
+  "wrist_sha256": "54c83b3a6ee70196721a8fb90030efeb9816b2de0c4670963c8a4efed608d376",
+  "eef_position": [
+    -0.21124162683394712,
+    -0.01109060188932142,
+    1.17424951769824
+  ],
+  "eef_quaternion": [
+    0.9996096147738874,
+    -0.0009063364830717566,
+    -0.02792358454698793,
+    -0.00026463527139481893
+  ],
+  "gripper_qpos": [
+    0.03872336505859045,
+    -0.0387222020954563
+  ],
+  "camera_rotation_applied": false,
+  "state_conversion_applied": false,
+  "learned_model_loaded": false,
+  "learned_action_executed": false,
+  "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day08/libero_spatial_task00_state00_raw.npz"
+}

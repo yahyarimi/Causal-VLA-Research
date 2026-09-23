@@ -1,0 +1,23 @@
+{
+  "checkpoint": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "runtime_processor_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_cpu_processors",
+  "local_backbone": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets",
+  "execution_device": "cpu",
+  "normalization_statistics_preserved": true,
+  "original_checkpoint_modified": false,
+  "preprocessor_loaded": true,
+  "postprocessor_loaded": true,
+  "preprocessor_steps": [
+    "RenameObservationsProcessorStep",
+    "AddBatchDimensionProcessorStep",
+    "NewLineTaskProcessorStep",
+    "TokenizerProcessorStep",
+    "DeviceProcessorStep",
+    "NormalizerProcessorStep"
+  ],
+  "postprocessor_steps": [
+    "DeviceProcessorStep",
+    "UnnormalizerProcessorStep"
+  ],
+  "model_inference_executed": false
+}

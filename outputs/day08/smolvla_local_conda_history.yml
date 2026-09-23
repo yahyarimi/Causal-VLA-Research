@@ -1,0 +1,6 @@
+name: smolvla_local
+channels:
+  - defaults
+dependencies:
+  - python=3.12
+prefix: /home/abbayahayya/miniconda3/envs/smolvla_local
