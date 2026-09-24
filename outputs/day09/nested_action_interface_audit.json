@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-09-24T06:50:36.809242+00:00",
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "environment_objects": [
+    {
+      "label": "env",
+      "class": "libero.libero.envs.env_wrapper.OffScreenRenderEnv",
+      "action_dim": "None",
+      "step_source_file": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py"
+    },
+    {
+      "label": "env.env",
+      "class": "libero.libero.envs.problems.libero_tabletop_manipulation.Libero_Tabletop_Manipulation",
+      "action_dim": 7,
+      "action_spec_low": [
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "action_spec_high": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "step_source_file": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py"
+    }
+  ],
+  "bounds_source": "env.env.action_spec",
+  "action_low": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "learned_action": [
+    0.5070204734802246,
+    0.352882444858551,
+    0.12111330777406693,
+    -0.001391784055158496,
+    -0.02621220424771309,
+    0.01430257223546505,
+    -1.0134408473968506
+  ],
+  "below_bound_indices": [
+    6
+  ],
+  "above_bound_indices": [],
+  "out_of_bound_indices": [
+    6
+  ],
+  "candidate_bounded_action": [
+    0.5070204734802246,
+    0.352882444858551,
+    0.12111330777406693,
+    -0.001391784055158496,
+    -0.02621220424771309,
+    0.01430257223546505,
+    -1.0
+  ],
+  "bounding_difference": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.013440847396850586
+  ],
+  "learned_action_executed": false
+}

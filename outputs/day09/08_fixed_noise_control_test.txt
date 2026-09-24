@@ -1,0 +1,107 @@
+==============================================================================
+DAY 9: SMOLVLA FIXED-NOISE CONTROL TEST
+==============================================================================
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+
+Policy configuration:
+chunk_size: 50
+n_action_steps: 1
+max_action_dim: 32
+num_steps: 10
+
+Loading pretrained SmolVLA...
+Loading weights from local directory
+Model loading seconds: 10.374767013999644
+
+Preparing observations...
+Initial normalized state shape: (1, 8)
+
+Required flow-matching noise shape: (1, 50, 32)
+Fixed noise shape: (1, 50, 32)
+Fixed noise dtype: torch.float32
+Fixed noise device: cpu
+
+Running condition A1:
+same initial observation + fixed noise
+
+Running condition A2:
+same initial observation + same fixed noise
+
+Running condition B:
+same initial observation + alternate noise
+
+Running condition C:
+changed observation + fixed noise
+
+==============================================================================
+CONTROLLED ACTION RESULTS
+==============================================================================
+
+A1: [0.1312943994998932, 0.10279697924852371, 0.26083672046661377, -0.004175334237515926, 0.023614957928657532, -0.01834223046898842, -0.9914076328277588]
+A2: [0.1312943994998932, 0.10279697924852371, 0.26083672046661377, -0.004175334237515926, 0.023614957928657532, -0.01834223046898842, -0.9914076328277588]
+B : [0.016703832894563675, 0.1351618468761444, 0.12017770856618881, -0.0028386912308633327, -0.019688837230205536, -0.0010549239814281464, -0.9996530413627625]
+C : [0.1579986810684204, 0.1212325245141983, 0.2693599462509155, -0.006141223944723606, 0.024071522057056427, -0.01963666081428528, -0.9904323220252991]
+
+A1 vs A2 (same observation, same noise):
+{
+  "difference": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "action_l2": 0.0,
+  "translation_l2": 0.0,
+  "rotation_l2": 0.0,
+  "gripper_abs_difference": 0.0,
+  "max_abs_difference": 0.0
+}
+
+A1 vs B (same observation, different noise):
+{
+  "difference": [
+    -0.11459057033061981,
+    0.0323648676276207,
+    -0.14065900444984436,
+    0.0013366430066525936,
+    -0.04330379515886307,
+    0.017287306487560272,
+    -0.008245408535003662
+  ],
+  "action_l2": 0.19028210639953613,
+  "translation_l2": 0.18429172039031982,
+  "rotation_l2": 0.04664607718586922,
+  "gripper_abs_difference": 0.008245408535003662,
+  "max_abs_difference": 0.14065900444984436
+}
+
+A1 vs C (different observation, same noise):
+{
+  "difference": [
+    0.02670428156852722,
+    0.01843554526567459,
+    0.008523225784301758,
+    -0.0019658897072076797,
+    0.00045656412839889526,
+    -0.0012944303452968597,
+    0.0009753108024597168
+  ],
+  "action_l2": 0.03365015983581543,
+  "translation_l2": 0.033550459891557693,
+  "rotation_l2": 0.0023976494558155537,
+  "gripper_abs_difference": 0.0009753108024597168,
+  "max_abs_difference": 0.02670428156852722
+}
+
+Exact repeat: True
+Repeat within 1e-7: True
+
+Report saved: /home/abbayahayya/msc_thesis/project/outputs/day09/fixed_noise_control_test.json
+
+==============================================================================
+FIXED-NOISE REPRODUCIBILITY: PASS
+==============================================================================

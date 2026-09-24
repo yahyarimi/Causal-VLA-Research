@@ -1,0 +1,108 @@
+{
+  "timestamp_utc": "2026-09-24T06:57:31.127199+00:00",
+  "suite": "libero_spatial",
+  "task_id": 0,
+  "init_state_id": 0,
+  "seed": 7,
+  "warmup_steps": 10,
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "day8_inference_report": "/home/abbayahayya/msc_thesis/project/outputs/day08/first_smolvla_inference_report.json",
+  "day8_observation_report": "/home/abbayahayya/msc_thesis/project/outputs/day08/libero_observation_export_report.json",
+  "agentview_expected_sha256": "f4b7406a3b58fc6c0c11abc54da8e85b029572d9f14f8b53ab9b10b37fc214b7",
+  "agentview_current_sha256": "f4b7406a3b58fc6c0c11abc54da8e85b029572d9f14f8b53ab9b10b37fc214b7",
+  "agentview_exact_match": true,
+  "wrist_expected_sha256": "54c83b3a6ee70196721a8fb90030efeb9816b2de0c4670963c8a4efed608d376",
+  "wrist_current_sha256": "54c83b3a6ee70196721a8fb90030efeb9816b2de0c4670963c8a4efed608d376",
+  "wrist_exact_match": true,
+  "action_low": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "raw_model_action": [
+    0.5070204734802246,
+    0.352882444858551,
+    0.12111330777406693,
+    -0.001391784055158496,
+    -0.02621220424771309,
+    0.01430257223546505,
+    -1.0134408473968506
+  ],
+  "executed_environment_action": [
+    0.5070204734802246,
+    0.352882444858551,
+    0.12111330777406693,
+    -0.001391784055158496,
+    -0.02621220424771309,
+    0.01430257223546505,
+    -1.0
+  ],
+  "action_clipping_delta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.013440847396850586
+  ],
+  "action_was_clipped": true,
+  "eef_before": [
+    -0.21124162683394712,
+    -0.01109060188932142,
+    1.17424951769824
+  ],
+  "eef_after": [
+    -0.2086045009159154,
+    -0.009136164032570029,
+    1.174809684484304
+  ],
+  "eef_delta": [
+    0.002637125918031724,
+    0.001954437856751392,
+    0.0005601667860639648
+  ],
+  "eef_delta_l2": 0.003329871960251155,
+  "quaternion_before": [
+    0.9996096147738874,
+    -0.0009063364830717566,
+    -0.02792358454698793,
+    -0.00026463527139481893
+  ],
+  "quaternion_after": [
+    0.9996934271959216,
+    0.000317102035371497,
+    -0.02475017445434234,
+    -0.0006163862841821239
+  ],
+  "gripper_before": [
+    0.03872336505859045,
+    -0.0387222020954563
+  ],
+  "gripper_after": [
+    0.03890245864483838,
+    -0.03879554475840548
+  ],
+  "gripper_delta": [
+    0.00017909358624793037,
+    -7.334266294917874e-05
+  ],
+  "reward": 0.0,
+  "task_success": false,
+  "learned_actions_executed": 1,
+  "closed_loop_rollout": false,
+  "new_model_inference_performed": false
+}

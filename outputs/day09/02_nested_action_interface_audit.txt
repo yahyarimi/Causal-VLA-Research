@@ -1,0 +1,83 @@
+2026-09-24 14:50:18.937036: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-24 14:50:18.961995: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-24 14:50:18.962024: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-24 14:50:18.962738: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-24 14:50:18.969144: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-24 14:50:19.411440: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-24 14:50:24.411124: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-24 14:50:24.414482: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-24 14:50:24.416668: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+==============================================================================
+DAY 9: NESTED LIBERO ACTION-INTERFACE AUDIT
+==============================================================================
+
+Day-8 learned action:
+[0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0134408473968506]
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Discovered environment objects:
+env: libero.libero.envs.env_wrapper.OffScreenRenderEnv
+env.env: libero.libero.envs.problems.libero_tabletop_manipulation.Libero_Tabletop_Manipulation
+
+------------------------------------------------------------------------------
+OBJECT: env
+CLASS: libero.libero.envs.env_wrapper.OffScreenRenderEnv
+action_dim: None
+action_spec: None
+action_space: None
+step source file: /home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py
+
+step() implementation:
+    def step(self, action):
+        return self.env.step(action)
+
+------------------------------------------------------------------------------
+OBJECT: env.env
+CLASS: libero.libero.envs.problems.libero_tabletop_manipulation.Libero_Tabletop_Manipulation
+action_dim: 7
+action_spec: (array([-1.000, -1.000, -1.000, -1.000, -1.000, -1.000, -1.000]), array([1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000]))
+action_spec low: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+action_spec high: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+action_space: None
+step source file: /home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py
+
+step() implementation:
+    def step(self, action):
+        if self.action_dim == 4 and len(action) > 4:
+            # Convert OSC_POSITION action
+            action = np.array(action)
+            action = np.concatenate((action[:3], action[-1:]), axis=-1)
+
+        obs, reward, done, info = super().step(action)
+        done = self._check_success()
+
+        return obs, reward, done, info
+
+==============================================================================
+BOUND DISCOVERY
+==============================================================================
+Bounds discovered from: env.env.action_spec
+Lower bounds: [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+Upper bounds: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+Out-of-bound indices: [6]
+
+Candidate bounded action: [0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0]
+
+Bounding difference: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.013440847396850586]
+
+Report saved:
+/home/abbayahayya/msc_thesis/project/outputs/day09/nested_action_interface_audit.json
+
+==============================================================================
+NESTED ACTION-INTERFACE AUDIT PASSED
+No learned action executed.
+==============================================================================

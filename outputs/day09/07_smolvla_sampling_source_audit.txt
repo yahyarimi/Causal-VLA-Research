@@ -1,0 +1,1348 @@
+========================================================================
+SMOLVLA SAMPLING / ACTION QUEUE SOURCE AUDIT
+========================================================================
+
+--- lines 54-101 ---
+   54: 
+   55: import math
+   56: from collections import deque
+   57: from typing import TypedDict, Unpack
+   58: 
+   59: import torch
+   60: import torch.nn.functional as F  # noqa: N812
+   61: from torch import Tensor, nn
+   62: 
+   63: from lerobot.utils.constants import ACTION, OBS_LANGUAGE_ATTENTION_MASK, OBS_LANGUAGE_TOKENS, OBS_STATE
+   64: from lerobot.utils.import_utils import require_package
+   65: 
+   66: from ..common.flow_matching import euler_integrate, sample_noise, sample_time_beta
+   67: from ..common.vla_utils import (
+   68:     create_sinusoidal_pos_embedding,
+   69:     make_att_2d_masks,
+   70:     pad_vector,
+   71:     resize_with_pad,
+   72: )
+   73: from ..pretrained import PreTrainedPolicy
+   74: from ..rtc.modeling_rtc import RTCProcessor
+   75: from ..utils import (
+   76:     populate_queues,
+   77: )
+   78: from .configuration_smolvla import SmolVLAConfig
+   79: from .smolvlm_with_expert import SmolVLMWithExpertModel
+   80: 
+   81: 
+   82: class ActionSelectKwargs(TypedDict, total=False):
+   83:     inference_delay: int | None
+   84:     prev_chunk_left_over: Tensor | None
+   85:     execution_horizon: int | None
+   86: 
+   87: 
+   88: def normalize(x, min_val, max_val):
+   89:     return (x - min_val) / (max_val - min_val)
+   90: 
+   91: 
+   92: def unnormalize(x, min_val, max_val):
+   93:     return x * (max_val - min_val) + min_val
+   94: 
+   95: 
+   96: def safe_arcsin(value):
+   97:     # This ensures that the input stays within
+   98:     # [−1,1] to avoid invalid values for arcsin
+   99:     return torch.arcsin(torch.clamp(value, -1.0, 1.0))
+  100: 
+  101: 
+
+--- lines 184-231 ---
+  184: 
+  185:             # In case of calling init_rtc_processor after the model is created
+  186:             # We need to set the rtc_processor to the model
+  187:             # During the normal initialization process the model is not created yet
+  188:             model_value = getattr(self, "model", None)
+  189:             if model_value is not None:
+  190:                 model_value.rtc_processor = self.rtc_processor
+  191: 
+  192:     def get_optim_params(self) -> dict:
+  193:         return self.parameters()
+  194: 
+  195:     def _get_action_chunk(
+  196:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  197:     ) -> Tensor:
+  198:         # TODO: Check if this for loop is needed.
+  199:         # Context: In fact, self.queues contains only ACTION field, and in inference, we don't have action in the batch
+  200:         # In the case of offline inference, we have the action in the batch
+  201:         # that why without the k != ACTION check, it will raise an error because we are trying to stack
+  202:         # on an empty container.
+  203:         for k in batch:
+  204:             if k in self._queues and k != ACTION:
+  205:                 batch[k] = torch.stack(list(self._queues[k]), dim=1)
+  206: 
+  207:         images, img_masks = self.prepare_images(batch)
+  208:         state = self.prepare_state(batch)
+  209:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+  210:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+  211: 
+  212:         actions = self.model.sample_actions(
+  213:             images, img_masks, lang_tokens, lang_masks, state, noise=noise, **kwargs
+  214:         )
+  215: 
+  216:         # Unpad actions
+  217:         original_action_dim = self.config.action_feature.shape[0]
+  218:         actions = actions[:, :, :original_action_dim]
+  219: 
+  220:         if self.config.adapt_to_pi_aloha:
+  221:             actions = self._pi_aloha_encode_actions(actions)
+  222: 
+  223:         return actions
+  224: 
+  225:     def _prepare_batch(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
+  226:         if self.config.adapt_to_pi_aloha:
+  227:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  228: 
+  229:         return batch
+  230: 
+  231:     @torch.no_grad()
+
+--- lines 201-248 ---
+  201:         # that why without the k != ACTION check, it will raise an error because we are trying to stack
+  202:         # on an empty container.
+  203:         for k in batch:
+  204:             if k in self._queues and k != ACTION:
+  205:                 batch[k] = torch.stack(list(self._queues[k]), dim=1)
+  206: 
+  207:         images, img_masks = self.prepare_images(batch)
+  208:         state = self.prepare_state(batch)
+  209:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+  210:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+  211: 
+  212:         actions = self.model.sample_actions(
+  213:             images, img_masks, lang_tokens, lang_masks, state, noise=noise, **kwargs
+  214:         )
+  215: 
+  216:         # Unpad actions
+  217:         original_action_dim = self.config.action_feature.shape[0]
+  218:         actions = actions[:, :, :original_action_dim]
+  219: 
+  220:         if self.config.adapt_to_pi_aloha:
+  221:             actions = self._pi_aloha_encode_actions(actions)
+  222: 
+  223:         return actions
+  224: 
+  225:     def _prepare_batch(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
+  226:         if self.config.adapt_to_pi_aloha:
+  227:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  228: 
+  229:         return batch
+  230: 
+  231:     @torch.no_grad()
+  232:     def predict_action_chunk(
+  233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  234:     ) -> Tensor:
+  235:         self.eval()
+  236: 
+  237:         batch = self._prepare_batch(batch)
+  238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  239: 
+  240:         actions = self._get_action_chunk(batch, noise, **kwargs)
+  241:         return actions
+  242: 
+  243:     @torch.no_grad()
+  244:     def select_action(
+  245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  246:     ) -> Tensor:
+  247:         """Select a single action given environment observations.
+  248: 
+
+--- lines 220-267 ---
+  220:         if self.config.adapt_to_pi_aloha:
+  221:             actions = self._pi_aloha_encode_actions(actions)
+  222: 
+  223:         return actions
+  224: 
+  225:     def _prepare_batch(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
+  226:         if self.config.adapt_to_pi_aloha:
+  227:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  228: 
+  229:         return batch
+  230: 
+  231:     @torch.no_grad()
+  232:     def predict_action_chunk(
+  233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  234:     ) -> Tensor:
+  235:         self.eval()
+  236: 
+  237:         batch = self._prepare_batch(batch)
+  238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  239: 
+  240:         actions = self._get_action_chunk(batch, noise, **kwargs)
+  241:         return actions
+  242: 
+  243:     @torch.no_grad()
+  244:     def select_action(
+  245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  246:     ) -> Tensor:
+  247:         """Select a single action given environment observations.
+  248: 
+  249:         This method wraps `select_actions` in order to return one action at a time for execution in the
+  250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the
+  251:         queue is empty.
+  252:         """
+  253: 
+  254:         assert not self._rtc_enabled(), (
+  255:             "RTC is not supported for select_action, use it with predict_action_chunk"
+  256:         )
+  257: 
+  258:         self.eval()
+  259:         batch = self._prepare_batch(batch)
+  260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  261: 
+  262:         if self._check_get_actions_condition():
+  263:             actions = self._get_action_chunk(batch, noise)
+  264: 
+  265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+
+--- lines 221-268 ---
+  221:             actions = self._pi_aloha_encode_actions(actions)
+  222: 
+  223:         return actions
+  224: 
+  225:     def _prepare_batch(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:
+  226:         if self.config.adapt_to_pi_aloha:
+  227:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  228: 
+  229:         return batch
+  230: 
+  231:     @torch.no_grad()
+  232:     def predict_action_chunk(
+  233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  234:     ) -> Tensor:
+  235:         self.eval()
+  236: 
+  237:         batch = self._prepare_batch(batch)
+  238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  239: 
+  240:         actions = self._get_action_chunk(batch, noise, **kwargs)
+  241:         return actions
+  242: 
+  243:     @torch.no_grad()
+  244:     def select_action(
+  245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  246:     ) -> Tensor:
+  247:         """Select a single action given environment observations.
+  248: 
+  249:         This method wraps `select_actions` in order to return one action at a time for execution in the
+  250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the
+  251:         queue is empty.
+  252:         """
+  253: 
+  254:         assert not self._rtc_enabled(), (
+  255:             "RTC is not supported for select_action, use it with predict_action_chunk"
+  256:         )
+  257: 
+  258:         self.eval()
+  259:         batch = self._prepare_batch(batch)
+  260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  261: 
+  262:         if self._check_get_actions_condition():
+  263:             actions = self._get_action_chunk(batch, noise)
+  264: 
+  265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+  268: 
+
+--- lines 228-275 ---
+  228: 
+  229:         return batch
+  230: 
+  231:     @torch.no_grad()
+  232:     def predict_action_chunk(
+  233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  234:     ) -> Tensor:
+  235:         self.eval()
+  236: 
+  237:         batch = self._prepare_batch(batch)
+  238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  239: 
+  240:         actions = self._get_action_chunk(batch, noise, **kwargs)
+  241:         return actions
+  242: 
+  243:     @torch.no_grad()
+  244:     def select_action(
+  245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  246:     ) -> Tensor:
+  247:         """Select a single action given environment observations.
+  248: 
+  249:         This method wraps `select_actions` in order to return one action at a time for execution in the
+  250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the
+  251:         queue is empty.
+  252:         """
+  253: 
+  254:         assert not self._rtc_enabled(), (
+  255:             "RTC is not supported for select_action, use it with predict_action_chunk"
+  256:         )
+  257: 
+  258:         self.eval()
+  259:         batch = self._prepare_batch(batch)
+  260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  261: 
+  262:         if self._check_get_actions_condition():
+  263:             actions = self._get_action_chunk(batch, noise)
+  264: 
+  265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+  268: 
+  269:         return self._queues[ACTION].popleft()
+  270: 
+  271:     def _check_get_actions_condition(self) -> bool:
+  272:         return len(self._queues[ACTION]) == 0
+  273: 
+  274:     def _rtc_enabled(self) -> bool:
+  275:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+
+--- lines 232-279 ---
+  232:     def predict_action_chunk(
+  233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  234:     ) -> Tensor:
+  235:         self.eval()
+  236: 
+  237:         batch = self._prepare_batch(batch)
+  238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  239: 
+  240:         actions = self._get_action_chunk(batch, noise, **kwargs)
+  241:         return actions
+  242: 
+  243:     @torch.no_grad()
+  244:     def select_action(
+  245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  246:     ) -> Tensor:
+  247:         """Select a single action given environment observations.
+  248: 
+  249:         This method wraps `select_actions` in order to return one action at a time for execution in the
+  250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the
+  251:         queue is empty.
+  252:         """
+  253: 
+  254:         assert not self._rtc_enabled(), (
+  255:             "RTC is not supported for select_action, use it with predict_action_chunk"
+  256:         )
+  257: 
+  258:         self.eval()
+  259:         batch = self._prepare_batch(batch)
+  260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  261: 
+  262:         if self._check_get_actions_condition():
+  263:             actions = self._get_action_chunk(batch, noise)
+  264: 
+  265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+  268: 
+  269:         return self._queues[ACTION].popleft()
+  270: 
+  271:     def _check_get_actions_condition(self) -> bool:
+  272:         return len(self._queues[ACTION]) == 0
+  273: 
+  274:     def _rtc_enabled(self) -> bool:
+  275:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  276: 
+  277:     def forward(
+  278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = "mean"
+  279:     ) -> dict[str, Tensor]:
+
+--- lines 233-280 ---
+  233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  234:     ) -> Tensor:
+  235:         self.eval()
+  236: 
+  237:         batch = self._prepare_batch(batch)
+  238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  239: 
+  240:         actions = self._get_action_chunk(batch, noise, **kwargs)
+  241:         return actions
+  242: 
+  243:     @torch.no_grad()
+  244:     def select_action(
+  245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]
+  246:     ) -> Tensor:
+  247:         """Select a single action given environment observations.
+  248: 
+  249:         This method wraps `select_actions` in order to return one action at a time for execution in the
+  250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the
+  251:         queue is empty.
+  252:         """
+  253: 
+  254:         assert not self._rtc_enabled(), (
+  255:             "RTC is not supported for select_action, use it with predict_action_chunk"
+  256:         )
+  257: 
+  258:         self.eval()
+  259:         batch = self._prepare_batch(batch)
+  260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  261: 
+  262:         if self._check_get_actions_condition():
+  263:             actions = self._get_action_chunk(batch, noise)
+  264: 
+  265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+  268: 
+  269:         return self._queues[ACTION].popleft()
+  270: 
+  271:     def _check_get_actions_condition(self) -> bool:
+  272:         return len(self._queues[ACTION]) == 0
+  273: 
+  274:     def _rtc_enabled(self) -> bool:
+  275:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  276: 
+  277:     def forward(
+  278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = "mean"
+  279:     ) -> dict[str, Tensor]:
+  280:         """Do a full training forward pass to compute the loss.
+
+--- lines 251-298 ---
+  251:         queue is empty.
+  252:         """
+  253: 
+  254:         assert not self._rtc_enabled(), (
+  255:             "RTC is not supported for select_action, use it with predict_action_chunk"
+  256:         )
+  257: 
+  258:         self.eval()
+  259:         batch = self._prepare_batch(batch)
+  260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  261: 
+  262:         if self._check_get_actions_condition():
+  263:             actions = self._get_action_chunk(batch, noise)
+  264: 
+  265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+  268: 
+  269:         return self._queues[ACTION].popleft()
+  270: 
+  271:     def _check_get_actions_condition(self) -> bool:
+  272:         return len(self._queues[ACTION]) == 0
+  273: 
+  274:     def _rtc_enabled(self) -> bool:
+  275:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  276: 
+  277:     def forward(
+  278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = "mean"
+  279:     ) -> dict[str, Tensor]:
+  280:         """Do a full training forward pass to compute the loss.
+  281: 
+  282:         Args:
+  283:             batch: Training batch containing observations and actions.
+  284:             noise: Optional noise tensor for flow matching.
+  285:             time: Optional time tensor for flow matching.
+  286:             reduction: How to reduce the loss. Options:
+  287:                 - "mean": Return scalar mean loss (default, backward compatible)
+  288:                 - "none": Return per-sample losses of shape (batch_size,) for RA-BC weighting
+  289:         """
+  290:         if self.config.adapt_to_pi_aloha:
+  291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])
+  293: 
+  294:         images, img_masks = self.prepare_images(batch)
+  295:         state = self.prepare_state(batch)
+  296:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+  297:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+  298:         actions = self.prepare_action(batch)
+
+--- lines 266-313 ---
+  266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.
+  267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])
+  268: 
+  269:         return self._queues[ACTION].popleft()
+  270: 
+  271:     def _check_get_actions_condition(self) -> bool:
+  272:         return len(self._queues[ACTION]) == 0
+  273: 
+  274:     def _rtc_enabled(self) -> bool:
+  275:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  276: 
+  277:     def forward(
+  278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = "mean"
+  279:     ) -> dict[str, Tensor]:
+  280:         """Do a full training forward pass to compute the loss.
+  281: 
+  282:         Args:
+  283:             batch: Training batch containing observations and actions.
+  284:             noise: Optional noise tensor for flow matching.
+  285:             time: Optional time tensor for flow matching.
+  286:             reduction: How to reduce the loss. Options:
+  287:                 - "mean": Return scalar mean loss (default, backward compatible)
+  288:                 - "none": Return per-sample losses of shape (batch_size,) for RA-BC weighting
+  289:         """
+  290:         if self.config.adapt_to_pi_aloha:
+  291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])
+  293: 
+  294:         images, img_masks = self.prepare_images(batch)
+  295:         state = self.prepare_state(batch)
+  296:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+  297:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+  298:         actions = self.prepare_action(batch)
+  299:         actions_is_pad = batch.get("action_is_pad")
+  300:         loss_dict = {}
+  301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)
+  302:         original_action_dim = self.config.action_feature.shape[0]
+  303:         losses = losses[:, :, :original_action_dim]
+  304:         loss_dict["losses_after_forward"] = losses.clone().mean().item()
+  305: 
+  306:         if actions_is_pad is not None:
+  307:             in_episode_bound = ~actions_is_pad
+  308:             losses = losses * in_episode_bound.unsqueeze(-1)
+  309:             loss_dict["losses_after_in_ep_bound"] = losses.clone().mean().item()
+  310: 
+  311:         # Remove padding
+  312:         losses = losses[:, :, : self.config.max_action_dim]
+  313:         loss_dict["losses_after_rm_padding"] = losses.clone().mean().item()
+
+--- lines 272-319 ---
+  272:         return len(self._queues[ACTION]) == 0
+  273: 
+  274:     def _rtc_enabled(self) -> bool:
+  275:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  276: 
+  277:     def forward(
+  278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = "mean"
+  279:     ) -> dict[str, Tensor]:
+  280:         """Do a full training forward pass to compute the loss.
+  281: 
+  282:         Args:
+  283:             batch: Training batch containing observations and actions.
+  284:             noise: Optional noise tensor for flow matching.
+  285:             time: Optional time tensor for flow matching.
+  286:             reduction: How to reduce the loss. Options:
+  287:                 - "mean": Return scalar mean loss (default, backward compatible)
+  288:                 - "none": Return per-sample losses of shape (batch_size,) for RA-BC weighting
+  289:         """
+  290:         if self.config.adapt_to_pi_aloha:
+  291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])
+  293: 
+  294:         images, img_masks = self.prepare_images(batch)
+  295:         state = self.prepare_state(batch)
+  296:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+  297:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+  298:         actions = self.prepare_action(batch)
+  299:         actions_is_pad = batch.get("action_is_pad")
+  300:         loss_dict = {}
+  301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)
+  302:         original_action_dim = self.config.action_feature.shape[0]
+  303:         losses = losses[:, :, :original_action_dim]
+  304:         loss_dict["losses_after_forward"] = losses.clone().mean().item()
+  305: 
+  306:         if actions_is_pad is not None:
+  307:             in_episode_bound = ~actions_is_pad
+  308:             losses = losses * in_episode_bound.unsqueeze(-1)
+  309:             loss_dict["losses_after_in_ep_bound"] = losses.clone().mean().item()
+  310: 
+  311:         # Remove padding
+  312:         losses = losses[:, :, : self.config.max_action_dim]
+  313:         loss_dict["losses_after_rm_padding"] = losses.clone().mean().item()
+  314: 
+  315:         if reduction == "none":
+  316:             # Return per-sample losses (B,) by averaging over valid (time, action) entries
+  317:             if actions_is_pad is None:
+  318:                 per_sample_loss = losses.mean(dim=(1, 2))
+  319:             else:
+
+--- lines 289-336 ---
+  289:         """
+  290:         if self.config.adapt_to_pi_aloha:
+  291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+  292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])
+  293: 
+  294:         images, img_masks = self.prepare_images(batch)
+  295:         state = self.prepare_state(batch)
+  296:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+  297:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+  298:         actions = self.prepare_action(batch)
+  299:         actions_is_pad = batch.get("action_is_pad")
+  300:         loss_dict = {}
+  301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)
+  302:         original_action_dim = self.config.action_feature.shape[0]
+  303:         losses = losses[:, :, :original_action_dim]
+  304:         loss_dict["losses_after_forward"] = losses.clone().mean().item()
+  305: 
+  306:         if actions_is_pad is not None:
+  307:             in_episode_bound = ~actions_is_pad
+  308:             losses = losses * in_episode_bound.unsqueeze(-1)
+  309:             loss_dict["losses_after_in_ep_bound"] = losses.clone().mean().item()
+  310: 
+  311:         # Remove padding
+  312:         losses = losses[:, :, : self.config.max_action_dim]
+  313:         loss_dict["losses_after_rm_padding"] = losses.clone().mean().item()
+  314: 
+  315:         if reduction == "none":
+  316:             # Return per-sample losses (B,) by averaging over valid (time, action) entries
+  317:             if actions_is_pad is None:
+  318:                 per_sample_loss = losses.mean(dim=(1, 2))
+  319:             else:
+  320:                 num_valid = ((~actions_is_pad).sum(dim=1) * losses.shape[-1]).clamp_min(1)
+  321:                 per_sample_loss = losses.sum(dim=(1, 2)) / num_valid
+  322:             loss_dict["loss"] = per_sample_loss.mean().item()
+  323:             return per_sample_loss, loss_dict
+  324:         else:
+  325:             # Default: return scalar mean loss over valid (time, action) entries
+  326:             if actions_is_pad is None:
+  327:                 loss = losses.mean()
+  328:             else:
+  329:                 num_valid = ((~actions_is_pad).sum() * losses.shape[-1]).clamp_min(1)
+  330:                 loss = losses.sum() / num_valid
+  331:             loss_dict["loss"] = loss.item()
+  332:             return loss, loss_dict
+  333: 
+  334:     def prepare_images(self, batch):
+  335:         """Apply SmolVLA preprocessing to the images, like resizing to 224x224 and padding to keep aspect ratio, and
+  336:         convert pixel range from [0.0, 1.0] to [-1.0, 1.0] as requested by SigLIP.
+
+--- lines 473-520 ---
+  473:     ┌──────────────────────────────┐
+  474:     │                 actions      │
+  475:     │                    ▲         │
+  476:     │ ┌─────────┐      ┌─|────┐    │
+  477:     │ |         │────► │      │    │
+  478:     │ |         │ kv   │      │    │
+  479:     │ |         │────► │Action│    │
+  480:     │ |   VLM   │cache │Expert│    |
+  481:     │ │         │────► |      │    │
+  482:     │ │         │      │      │    │
+  483:     │ └▲──▲───▲─┘      └───▲──┘    |
+  484:     │  │  |   |            │       |
+  485:     │  |  |   |          noise     │
+  486:     │  │  │ state                  │
+  487:     │  │ language tokens           │
+  488:     │  image(s)                    │
+  489:     └──────────────────────────────┘
+  490:     """
+  491: 
+  492:     def __init__(self, config: SmolVLAConfig, rtc_processor: RTCProcessor | None = None):
+  493:         super().__init__()
+  494:         self.config = config
+  495: 
+  496:         self.vlm_with_expert = SmolVLMWithExpertModel(
+  497:             model_id=self.config.vlm_model_name,
+  498:             freeze_vision_encoder=self.config.freeze_vision_encoder,
+  499:             train_expert_only=self.config.train_expert_only,
+  500:             load_vlm_weights=self.config.load_vlm_weights,
+  501:             attention_mode=self.config.attention_mode,
+  502:             num_expert_layers=self.config.num_expert_layers,
+  503:             num_vlm_layers=self.config.num_vlm_layers,
+  504:             self_attn_every_n_layers=self.config.self_attn_every_n_layers,
+  505:             expert_width_multiplier=self.config.expert_width_multiplier,
+  506:             device=self.config.device if self.config.device is not None else "auto",
+  507:         )
+  508:         self.state_proj = nn.Linear(
+  509:             self.config.max_state_dim, self.vlm_with_expert.config.text_config.hidden_size
+  510:         )
+  511:         self.action_in_proj = nn.Linear(self.config.max_action_dim, self.vlm_with_expert.expert_hidden_size)
+  512:         self.action_out_proj = nn.Linear(self.vlm_with_expert.expert_hidden_size, self.config.max_action_dim)
+  513: 
+  514:         self.action_time_mlp_in = nn.Linear(
+  515:             self.vlm_with_expert.expert_hidden_size * 2, self.vlm_with_expert.expert_hidden_size
+  516:         )
+  517:         self.action_time_mlp_out = nn.Linear(
+  518:             self.vlm_with_expert.expert_hidden_size, self.vlm_with_expert.expert_hidden_size
+  519:         )
+  520: 
+
+--- lines 534-581 ---
+  534:         if config.compile_model:
+  535:             torch.set_float32_matmul_precision("high")
+  536:             self.sample_actions = torch.compile(self.sample_actions, mode=config.compile_mode)
+  537:             self.forward = torch.compile(self.forward, mode=config.compile_mode)
+  538: 
+  539:     def _rtc_enabled(self):
+  540:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  541: 
+  542:     def set_requires_grad(self):
+  543:         for params in self.state_proj.parameters():
+  544:             params.requires_grad = self.config.train_state_proj
+  545: 
+  546:     def sample_noise(self, shape, device):
+  547:         return sample_noise(shape, device)
+  548: 
+  549:     def sample_time(self, bsize, device):
+  550:         return sample_time_beta(bsize, device, alpha=1.5, beta=1.0, scale=0.999, offset=0.001)
+  551: 
+  552:     def embed_prefix(
+  553:         self, images, img_masks, lang_tokens, lang_masks, state: torch.Tensor = None
+  554:     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+  555:         """Embed images with SigLIP and language tokens with embedding layer to prepare
+  556:         for SmolVLM transformer processing.
+  557:         """
+  558:         embs = []
+  559:         pad_masks = []
+  560:         att_masks = []
+  561:         for _img_idx, (
+  562:             img,
+  563:             img_mask,
+  564:         ) in enumerate(zip(images, img_masks, strict=False)):
+  565:             if self.add_image_special_tokens:
+  566:                 image_start_token = (
+  567:                     self.vlm_with_expert.embed_language_tokens(
+  568:                         self.global_image_start_token.to(device=self.vlm_with_expert.vlm.device)
+  569:                     )
+  570:                     .unsqueeze(0)
+  571:                     .expand(img.shape[0], -1, -1)
+  572:                 )
+  573:                 image_start_mask = torch.ones_like(
+  574:                     image_start_token[:, :, 0], dtype=torch.bool, device=image_start_token.device
+  575:                 )
+  576:                 att_masks += [0] * (image_start_mask.shape[-1])
+  577:                 embs.append(image_start_token)
+  578:                 pad_masks.append(image_start_mask)
+  579: 
+  580:             img_emb = self.vlm_with_expert.embed_image(img)
+  581:             img_emb = img_emb
+
+--- lines 535-582 ---
+  535:             torch.set_float32_matmul_precision("high")
+  536:             self.sample_actions = torch.compile(self.sample_actions, mode=config.compile_mode)
+  537:             self.forward = torch.compile(self.forward, mode=config.compile_mode)
+  538: 
+  539:     def _rtc_enabled(self):
+  540:         return self.config.rtc_config is not None and self.config.rtc_config.enabled
+  541: 
+  542:     def set_requires_grad(self):
+  543:         for params in self.state_proj.parameters():
+  544:             params.requires_grad = self.config.train_state_proj
+  545: 
+  546:     def sample_noise(self, shape, device):
+  547:         return sample_noise(shape, device)
+  548: 
+  549:     def sample_time(self, bsize, device):
+  550:         return sample_time_beta(bsize, device, alpha=1.5, beta=1.0, scale=0.999, offset=0.001)
+  551: 
+  552:     def embed_prefix(
+  553:         self, images, img_masks, lang_tokens, lang_masks, state: torch.Tensor = None
+  554:     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+  555:         """Embed images with SigLIP and language tokens with embedding layer to prepare
+  556:         for SmolVLM transformer processing.
+  557:         """
+  558:         embs = []
+  559:         pad_masks = []
+  560:         att_masks = []
+  561:         for _img_idx, (
+  562:             img,
+  563:             img_mask,
+  564:         ) in enumerate(zip(images, img_masks, strict=False)):
+  565:             if self.add_image_special_tokens:
+  566:                 image_start_token = (
+  567:                     self.vlm_with_expert.embed_language_tokens(
+  568:                         self.global_image_start_token.to(device=self.vlm_with_expert.vlm.device)
+  569:                     )
+  570:                     .unsqueeze(0)
+  571:                     .expand(img.shape[0], -1, -1)
+  572:                 )
+  573:                 image_start_mask = torch.ones_like(
+  574:                     image_start_token[:, :, 0], dtype=torch.bool, device=image_start_token.device
+  575:                 )
+  576:                 att_masks += [0] * (image_start_mask.shape[-1])
+  577:                 embs.append(image_start_token)
+  578:                 pad_masks.append(image_start_mask)
+  579: 
+  580:             img_emb = self.vlm_with_expert.embed_image(img)
+  581:             img_emb = img_emb
+  582: 
+
+--- lines 678-725 ---
+  678:         action_time_mask = torch.ones(bsize, action_time_dim, dtype=torch.bool, device=device)
+  679:         pad_masks.append(action_time_mask)
+  680: 
+  681:         # Set attention masks so that image, language and state inputs do not attend to action tokens
+  682:         att_masks += [1] * self.config.chunk_size
+  683:         embs = torch.cat(embs, dim=1)
+  684:         pad_masks = torch.cat(pad_masks, dim=1)
+  685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)
+  686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))
+  687:         return embs, pad_masks, att_masks
+  688: 
+  689:     def forward(
+  690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+  691:     ) -> Tensor:
+  692:         """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+  693:         if noise is None:
+  694:             noise = self.sample_noise(actions.shape, actions.device)
+  695: 
+  696:         if time is None:
+  697:             time = self.sample_time(actions.shape[0], actions.device)
+  698: 
+  699:         time_expanded = time[:, None, None]
+  700:         x_t = time_expanded * noise + (1 - time_expanded) * actions
+  701:         u_t = noise - actions
+  702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  703:             images, img_masks, lang_tokens, lang_masks, state=state
+  704:         )
+  705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)
+  706: 
+  707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+  708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)
+  709: 
+  710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)
+  711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1
+  712:         (_, suffix_out), _ = self.vlm_with_expert.forward(
+  713:             attention_mask=att_2d_masks,
+  714:             position_ids=position_ids,
+  715:             past_key_values=None,
+  716:             inputs_embeds=[prefix_embs, suffix_embs],
+  717:             use_cache=False,
+  718:         )
+  719:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  720:         # Original openpi code, upcast attention output
+  721:         suffix_out = suffix_out.to(dtype=torch.float32)
+  722:         v_t = self.action_out_proj(suffix_out)
+  723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+  724:         return losses
+  725: 
+
+--- lines 681-728 ---
+  681:         # Set attention masks so that image, language and state inputs do not attend to action tokens
+  682:         att_masks += [1] * self.config.chunk_size
+  683:         embs = torch.cat(embs, dim=1)
+  684:         pad_masks = torch.cat(pad_masks, dim=1)
+  685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)
+  686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))
+  687:         return embs, pad_masks, att_masks
+  688: 
+  689:     def forward(
+  690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+  691:     ) -> Tensor:
+  692:         """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+  693:         if noise is None:
+  694:             noise = self.sample_noise(actions.shape, actions.device)
+  695: 
+  696:         if time is None:
+  697:             time = self.sample_time(actions.shape[0], actions.device)
+  698: 
+  699:         time_expanded = time[:, None, None]
+  700:         x_t = time_expanded * noise + (1 - time_expanded) * actions
+  701:         u_t = noise - actions
+  702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  703:             images, img_masks, lang_tokens, lang_masks, state=state
+  704:         )
+  705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)
+  706: 
+  707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+  708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)
+  709: 
+  710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)
+  711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1
+  712:         (_, suffix_out), _ = self.vlm_with_expert.forward(
+  713:             attention_mask=att_2d_masks,
+  714:             position_ids=position_ids,
+  715:             past_key_values=None,
+  716:             inputs_embeds=[prefix_embs, suffix_embs],
+  717:             use_cache=False,
+  718:         )
+  719:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  720:         # Original openpi code, upcast attention output
+  721:         suffix_out = suffix_out.to(dtype=torch.float32)
+  722:         v_t = self.action_out_proj(suffix_out)
+  723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+  724:         return losses
+  725: 
+  726:     def sample_actions(
+  727:         self,
+  728:         images,
+
+--- lines 682-729 ---
+  682:         att_masks += [1] * self.config.chunk_size
+  683:         embs = torch.cat(embs, dim=1)
+  684:         pad_masks = torch.cat(pad_masks, dim=1)
+  685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)
+  686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))
+  687:         return embs, pad_masks, att_masks
+  688: 
+  689:     def forward(
+  690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+  691:     ) -> Tensor:
+  692:         """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+  693:         if noise is None:
+  694:             noise = self.sample_noise(actions.shape, actions.device)
+  695: 
+  696:         if time is None:
+  697:             time = self.sample_time(actions.shape[0], actions.device)
+  698: 
+  699:         time_expanded = time[:, None, None]
+  700:         x_t = time_expanded * noise + (1 - time_expanded) * actions
+  701:         u_t = noise - actions
+  702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  703:             images, img_masks, lang_tokens, lang_masks, state=state
+  704:         )
+  705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)
+  706: 
+  707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+  708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)
+  709: 
+  710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)
+  711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1
+  712:         (_, suffix_out), _ = self.vlm_with_expert.forward(
+  713:             attention_mask=att_2d_masks,
+  714:             position_ids=position_ids,
+  715:             past_key_values=None,
+  716:             inputs_embeds=[prefix_embs, suffix_embs],
+  717:             use_cache=False,
+  718:         )
+  719:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  720:         # Original openpi code, upcast attention output
+  721:         suffix_out = suffix_out.to(dtype=torch.float32)
+  722:         v_t = self.action_out_proj(suffix_out)
+  723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+  724:         return losses
+  725: 
+  726:     def sample_actions(
+  727:         self,
+  728:         images,
+  729:         img_masks,
+
+--- lines 688-735 ---
+  688: 
+  689:     def forward(
+  690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+  691:     ) -> Tensor:
+  692:         """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+  693:         if noise is None:
+  694:             noise = self.sample_noise(actions.shape, actions.device)
+  695: 
+  696:         if time is None:
+  697:             time = self.sample_time(actions.shape[0], actions.device)
+  698: 
+  699:         time_expanded = time[:, None, None]
+  700:         x_t = time_expanded * noise + (1 - time_expanded) * actions
+  701:         u_t = noise - actions
+  702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  703:             images, img_masks, lang_tokens, lang_masks, state=state
+  704:         )
+  705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)
+  706: 
+  707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+  708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)
+  709: 
+  710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)
+  711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1
+  712:         (_, suffix_out), _ = self.vlm_with_expert.forward(
+  713:             attention_mask=att_2d_masks,
+  714:             position_ids=position_ids,
+  715:             past_key_values=None,
+  716:             inputs_embeds=[prefix_embs, suffix_embs],
+  717:             use_cache=False,
+  718:         )
+  719:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  720:         # Original openpi code, upcast attention output
+  721:         suffix_out = suffix_out.to(dtype=torch.float32)
+  722:         v_t = self.action_out_proj(suffix_out)
+  723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+  724:         return losses
+  725: 
+  726:     def sample_actions(
+  727:         self,
+  728:         images,
+  729:         img_masks,
+  730:         lang_tokens,
+  731:         lang_masks,
+  732:         state,
+  733:         noise=None,
+  734:         **kwargs: Unpack[ActionSelectKwargs],
+  735:     ) -> Tensor:
+
+--- lines 689-736 ---
+  689:     def forward(
+  690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+  691:     ) -> Tensor:
+  692:         """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+  693:         if noise is None:
+  694:             noise = self.sample_noise(actions.shape, actions.device)
+  695: 
+  696:         if time is None:
+  697:             time = self.sample_time(actions.shape[0], actions.device)
+  698: 
+  699:         time_expanded = time[:, None, None]
+  700:         x_t = time_expanded * noise + (1 - time_expanded) * actions
+  701:         u_t = noise - actions
+  702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  703:             images, img_masks, lang_tokens, lang_masks, state=state
+  704:         )
+  705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)
+  706: 
+  707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+  708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)
+  709: 
+  710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)
+  711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1
+  712:         (_, suffix_out), _ = self.vlm_with_expert.forward(
+  713:             attention_mask=att_2d_masks,
+  714:             position_ids=position_ids,
+  715:             past_key_values=None,
+  716:             inputs_embeds=[prefix_embs, suffix_embs],
+  717:             use_cache=False,
+  718:         )
+  719:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  720:         # Original openpi code, upcast attention output
+  721:         suffix_out = suffix_out.to(dtype=torch.float32)
+  722:         v_t = self.action_out_proj(suffix_out)
+  723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+  724:         return losses
+  725: 
+  726:     def sample_actions(
+  727:         self,
+  728:         images,
+  729:         img_masks,
+  730:         lang_tokens,
+  731:         lang_masks,
+  732:         state,
+  733:         noise=None,
+  734:         **kwargs: Unpack[ActionSelectKwargs],
+  735:     ) -> Tensor:
+  736:         """Do a full inference forward and compute the action (batch_size x num_steps x num_motors)"""
+
+--- lines 721-768 ---
+  721:         suffix_out = suffix_out.to(dtype=torch.float32)
+  722:         v_t = self.action_out_proj(suffix_out)
+  723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+  724:         return losses
+  725: 
+  726:     def sample_actions(
+  727:         self,
+  728:         images,
+  729:         img_masks,
+  730:         lang_tokens,
+  731:         lang_masks,
+  732:         state,
+  733:         noise=None,
+  734:         **kwargs: Unpack[ActionSelectKwargs],
+  735:     ) -> Tensor:
+  736:         """Do a full inference forward and compute the action (batch_size x num_steps x num_motors)"""
+  737:         bsize = state.shape[0]
+  738:         device = state.device
+  739: 
+  740:         if noise is None:
+  741:             actions_shape = (bsize, self.config.chunk_size, self.config.max_action_dim)
+  742:             noise = self.sample_noise(actions_shape, device)
+  743: 
+  744:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  745:             images, img_masks, lang_tokens, lang_masks, state=state
+  746:         )
+  747:         prefix_att_2d_masks = make_att_2d_masks(prefix_pad_masks, prefix_att_masks)
+  748:         prefix_position_ids = torch.cumsum(prefix_pad_masks, dim=1) - 1
+  749:         # Compute image and language key value cache
+  750:         _, past_key_values = self.vlm_with_expert.forward(
+  751:             attention_mask=prefix_att_2d_masks,
+  752:             position_ids=prefix_position_ids,
+  753:             past_key_values=None,
+  754:             inputs_embeds=[prefix_embs, None],
+  755:             use_cache=self.config.use_cache,
+  756:         )
+  757:         num_steps = self.config.num_steps
+  758: 
+  759:         return euler_integrate(
+  760:             lambda input_x_t, current_timestep: self.denoise_step(
+  761:                 x_t=input_x_t,
+  762:                 prefix_pad_masks=prefix_pad_masks,
+  763:                 past_key_values=past_key_values,
+  764:                 timestep=current_timestep,
+  765:             ),
+  766:             noise,
+  767:             num_steps,
+  768:             rtc_processor=self.rtc_processor,
+
+--- lines 728-775 ---
+  728:         images,
+  729:         img_masks,
+  730:         lang_tokens,
+  731:         lang_masks,
+  732:         state,
+  733:         noise=None,
+  734:         **kwargs: Unpack[ActionSelectKwargs],
+  735:     ) -> Tensor:
+  736:         """Do a full inference forward and compute the action (batch_size x num_steps x num_motors)"""
+  737:         bsize = state.shape[0]
+  738:         device = state.device
+  739: 
+  740:         if noise is None:
+  741:             actions_shape = (bsize, self.config.chunk_size, self.config.max_action_dim)
+  742:             noise = self.sample_noise(actions_shape, device)
+  743: 
+  744:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  745:             images, img_masks, lang_tokens, lang_masks, state=state
+  746:         )
+  747:         prefix_att_2d_masks = make_att_2d_masks(prefix_pad_masks, prefix_att_masks)
+  748:         prefix_position_ids = torch.cumsum(prefix_pad_masks, dim=1) - 1
+  749:         # Compute image and language key value cache
+  750:         _, past_key_values = self.vlm_with_expert.forward(
+  751:             attention_mask=prefix_att_2d_masks,
+  752:             position_ids=prefix_position_ids,
+  753:             past_key_values=None,
+  754:             inputs_embeds=[prefix_embs, None],
+  755:             use_cache=self.config.use_cache,
+  756:         )
+  757:         num_steps = self.config.num_steps
+  758: 
+  759:         return euler_integrate(
+  760:             lambda input_x_t, current_timestep: self.denoise_step(
+  761:                 x_t=input_x_t,
+  762:                 prefix_pad_masks=prefix_pad_masks,
+  763:                 past_key_values=past_key_values,
+  764:                 timestep=current_timestep,
+  765:             ),
+  766:             noise,
+  767:             num_steps,
+  768:             rtc_processor=self.rtc_processor,
+  769:             rtc_enabled=self._rtc_enabled(),
+  770:             inference_delay=kwargs.get("inference_delay"),
+  771:             prev_chunk_left_over=kwargs.get("prev_chunk_left_over"),
+  772:             execution_horizon=kwargs.get("execution_horizon"),
+  773:         )
+  774: 
+  775:     def denoise_step(
+
+--- lines 730-777 ---
+  730:         lang_tokens,
+  731:         lang_masks,
+  732:         state,
+  733:         noise=None,
+  734:         **kwargs: Unpack[ActionSelectKwargs],
+  735:     ) -> Tensor:
+  736:         """Do a full inference forward and compute the action (batch_size x num_steps x num_motors)"""
+  737:         bsize = state.shape[0]
+  738:         device = state.device
+  739: 
+  740:         if noise is None:
+  741:             actions_shape = (bsize, self.config.chunk_size, self.config.max_action_dim)
+  742:             noise = self.sample_noise(actions_shape, device)
+  743: 
+  744:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+  745:             images, img_masks, lang_tokens, lang_masks, state=state
+  746:         )
+  747:         prefix_att_2d_masks = make_att_2d_masks(prefix_pad_masks, prefix_att_masks)
+  748:         prefix_position_ids = torch.cumsum(prefix_pad_masks, dim=1) - 1
+  749:         # Compute image and language key value cache
+  750:         _, past_key_values = self.vlm_with_expert.forward(
+  751:             attention_mask=prefix_att_2d_masks,
+  752:             position_ids=prefix_position_ids,
+  753:             past_key_values=None,
+  754:             inputs_embeds=[prefix_embs, None],
+  755:             use_cache=self.config.use_cache,
+  756:         )
+  757:         num_steps = self.config.num_steps
+  758: 
+  759:         return euler_integrate(
+  760:             lambda input_x_t, current_timestep: self.denoise_step(
+  761:                 x_t=input_x_t,
+  762:                 prefix_pad_masks=prefix_pad_masks,
+  763:                 past_key_values=past_key_values,
+  764:                 timestep=current_timestep,
+  765:             ),
+  766:             noise,
+  767:             num_steps,
+  768:             rtc_processor=self.rtc_processor,
+  769:             rtc_enabled=self._rtc_enabled(),
+  770:             inference_delay=kwargs.get("inference_delay"),
+  771:             prev_chunk_left_over=kwargs.get("prev_chunk_left_over"),
+  772:             execution_horizon=kwargs.get("execution_horizon"),
+  773:         )
+  774: 
+  775:     def denoise_step(
+  776:         self,
+  777:         prefix_pad_masks,
+
+--- lines 748-795 ---
+  748:         prefix_position_ids = torch.cumsum(prefix_pad_masks, dim=1) - 1
+  749:         # Compute image and language key value cache
+  750:         _, past_key_values = self.vlm_with_expert.forward(
+  751:             attention_mask=prefix_att_2d_masks,
+  752:             position_ids=prefix_position_ids,
+  753:             past_key_values=None,
+  754:             inputs_embeds=[prefix_embs, None],
+  755:             use_cache=self.config.use_cache,
+  756:         )
+  757:         num_steps = self.config.num_steps
+  758: 
+  759:         return euler_integrate(
+  760:             lambda input_x_t, current_timestep: self.denoise_step(
+  761:                 x_t=input_x_t,
+  762:                 prefix_pad_masks=prefix_pad_masks,
+  763:                 past_key_values=past_key_values,
+  764:                 timestep=current_timestep,
+  765:             ),
+  766:             noise,
+  767:             num_steps,
+  768:             rtc_processor=self.rtc_processor,
+  769:             rtc_enabled=self._rtc_enabled(),
+  770:             inference_delay=kwargs.get("inference_delay"),
+  771:             prev_chunk_left_over=kwargs.get("prev_chunk_left_over"),
+  772:             execution_horizon=kwargs.get("execution_horizon"),
+  773:         )
+  774: 
+  775:     def denoise_step(
+  776:         self,
+  777:         prefix_pad_masks,
+  778:         past_key_values,
+  779:         x_t,
+  780:         timestep,
+  781:     ):
+  782:         """Apply one denoising step of the noise `x_t` at a given timestep."""
+  783:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, timestep)
+  784: 
+  785:         suffix_len = suffix_pad_masks.shape[1]
+  786:         batch_size = prefix_pad_masks.shape[0]
+  787:         prefix_len = prefix_pad_masks.shape[1]
+  788:         prefix_pad_2d_masks = prefix_pad_masks[:, None, :].expand(batch_size, suffix_len, prefix_len)
+  789: 
+  790:         suffix_att_2d_masks = make_att_2d_masks(suffix_pad_masks, suffix_att_masks)
+  791: 
+  792:         full_att_2d_masks = torch.cat([prefix_pad_2d_masks, suffix_att_2d_masks], dim=2)
+  793:         prefix_offsets = torch.sum(prefix_pad_masks, dim=-1)[:, None]
+  794:         position_ids = prefix_offsets + torch.cumsum(suffix_pad_masks, dim=1) - 1
+  795: 
+
+--- lines 754-801 ---
+  754:             inputs_embeds=[prefix_embs, None],
+  755:             use_cache=self.config.use_cache,
+  756:         )
+  757:         num_steps = self.config.num_steps
+  758: 
+  759:         return euler_integrate(
+  760:             lambda input_x_t, current_timestep: self.denoise_step(
+  761:                 x_t=input_x_t,
+  762:                 prefix_pad_masks=prefix_pad_masks,
+  763:                 past_key_values=past_key_values,
+  764:                 timestep=current_timestep,
+  765:             ),
+  766:             noise,
+  767:             num_steps,
+  768:             rtc_processor=self.rtc_processor,
+  769:             rtc_enabled=self._rtc_enabled(),
+  770:             inference_delay=kwargs.get("inference_delay"),
+  771:             prev_chunk_left_over=kwargs.get("prev_chunk_left_over"),
+  772:             execution_horizon=kwargs.get("execution_horizon"),
+  773:         )
+  774: 
+  775:     def denoise_step(
+  776:         self,
+  777:         prefix_pad_masks,
+  778:         past_key_values,
+  779:         x_t,
+  780:         timestep,
+  781:     ):
+  782:         """Apply one denoising step of the noise `x_t` at a given timestep."""
+  783:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, timestep)
+  784: 
+  785:         suffix_len = suffix_pad_masks.shape[1]
+  786:         batch_size = prefix_pad_masks.shape[0]
+  787:         prefix_len = prefix_pad_masks.shape[1]
+  788:         prefix_pad_2d_masks = prefix_pad_masks[:, None, :].expand(batch_size, suffix_len, prefix_len)
+  789: 
+  790:         suffix_att_2d_masks = make_att_2d_masks(suffix_pad_masks, suffix_att_masks)
+  791: 
+  792:         full_att_2d_masks = torch.cat([prefix_pad_2d_masks, suffix_att_2d_masks], dim=2)
+  793:         prefix_offsets = torch.sum(prefix_pad_masks, dim=-1)[:, None]
+  794:         position_ids = prefix_offsets + torch.cumsum(suffix_pad_masks, dim=1) - 1
+  795: 
+  796:         outputs_embeds, _ = self.vlm_with_expert.forward(
+  797:             attention_mask=full_att_2d_masks,
+  798:             position_ids=position_ids,
+  799:             past_key_values=past_key_values,
+  800:             inputs_embeds=[None, suffix_embs],
+  801:             use_cache=self.config.use_cache,
+
+--- lines 763-810 ---
+  763:                 past_key_values=past_key_values,
+  764:                 timestep=current_timestep,
+  765:             ),
+  766:             noise,
+  767:             num_steps,
+  768:             rtc_processor=self.rtc_processor,
+  769:             rtc_enabled=self._rtc_enabled(),
+  770:             inference_delay=kwargs.get("inference_delay"),
+  771:             prev_chunk_left_over=kwargs.get("prev_chunk_left_over"),
+  772:             execution_horizon=kwargs.get("execution_horizon"),
+  773:         )
+  774: 
+  775:     def denoise_step(
+  776:         self,
+  777:         prefix_pad_masks,
+  778:         past_key_values,
+  779:         x_t,
+  780:         timestep,
+  781:     ):
+  782:         """Apply one denoising step of the noise `x_t` at a given timestep."""
+  783:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, timestep)
+  784: 
+  785:         suffix_len = suffix_pad_masks.shape[1]
+  786:         batch_size = prefix_pad_masks.shape[0]
+  787:         prefix_len = prefix_pad_masks.shape[1]
+  788:         prefix_pad_2d_masks = prefix_pad_masks[:, None, :].expand(batch_size, suffix_len, prefix_len)
+  789: 
+  790:         suffix_att_2d_masks = make_att_2d_masks(suffix_pad_masks, suffix_att_masks)
+  791: 
+  792:         full_att_2d_masks = torch.cat([prefix_pad_2d_masks, suffix_att_2d_masks], dim=2)
+  793:         prefix_offsets = torch.sum(prefix_pad_masks, dim=-1)[:, None]
+  794:         position_ids = prefix_offsets + torch.cumsum(suffix_pad_masks, dim=1) - 1
+  795: 
+  796:         outputs_embeds, _ = self.vlm_with_expert.forward(
+  797:             attention_mask=full_att_2d_masks,
+  798:             position_ids=position_ids,
+  799:             past_key_values=past_key_values,
+  800:             inputs_embeds=[None, suffix_embs],
+  801:             use_cache=self.config.use_cache,
+  802:         )
+  803:         if past_key_values is not None:
+  804:             # Self-attention layers append suffix K/V in place; restore the prefix for the next step.
+  805:             past_key_values.crop(prefix_len)
+  806:         suffix_out = outputs_embeds[1]
+  807:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  808:         suffix_out = suffix_out.to(dtype=torch.float32)
+  809:         v_t = self.action_out_proj(suffix_out)
+  810:         return v_t
+
+--- lines 770-810 ---
+  770:             inference_delay=kwargs.get("inference_delay"),
+  771:             prev_chunk_left_over=kwargs.get("prev_chunk_left_over"),
+  772:             execution_horizon=kwargs.get("execution_horizon"),
+  773:         )
+  774: 
+  775:     def denoise_step(
+  776:         self,
+  777:         prefix_pad_masks,
+  778:         past_key_values,
+  779:         x_t,
+  780:         timestep,
+  781:     ):
+  782:         """Apply one denoising step of the noise `x_t` at a given timestep."""
+  783:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, timestep)
+  784: 
+  785:         suffix_len = suffix_pad_masks.shape[1]
+  786:         batch_size = prefix_pad_masks.shape[0]
+  787:         prefix_len = prefix_pad_masks.shape[1]
+  788:         prefix_pad_2d_masks = prefix_pad_masks[:, None, :].expand(batch_size, suffix_len, prefix_len)
+  789: 
+  790:         suffix_att_2d_masks = make_att_2d_masks(suffix_pad_masks, suffix_att_masks)
+  791: 
+  792:         full_att_2d_masks = torch.cat([prefix_pad_2d_masks, suffix_att_2d_masks], dim=2)
+  793:         prefix_offsets = torch.sum(prefix_pad_masks, dim=-1)[:, None]
+  794:         position_ids = prefix_offsets + torch.cumsum(suffix_pad_masks, dim=1) - 1
+  795: 
+  796:         outputs_embeds, _ = self.vlm_with_expert.forward(
+  797:             attention_mask=full_att_2d_masks,
+  798:             position_ids=position_ids,
+  799:             past_key_values=past_key_values,
+  800:             inputs_embeds=[None, suffix_embs],
+  801:             use_cache=self.config.use_cache,
+  802:         )
+  803:         if past_key_values is not None:
+  804:             # Self-attention layers append suffix K/V in place; restore the prefix for the next step.
+  805:             past_key_values.crop(prefix_len)
+  806:         suffix_out = outputs_embeds[1]
+  807:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+  808:         suffix_out = suffix_out.to(dtype=torch.float32)
+  809:         v_t = self.action_out_proj(suffix_out)
+  810:         return v_t
+
+AUDIT COMPLETE

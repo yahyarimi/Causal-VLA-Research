@@ -1,0 +1,117 @@
+2026-09-24 15:08:30.558653: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-24 15:08:30.580936: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-24 15:08:30.580967: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-24 15:08:30.581586: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-24 15:08:30.585364: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-24 15:08:31.020225: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-24 15:08:35.530358: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-24 15:08:35.531893: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-24 15:08:35.532827: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+==============================================================================
+DAY 9: FIRST SHORT CLOSED-LOOP SMOLVLA ROLLOUT
+==============================================================================
+
+Requested learned-control steps: 5
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Initial agent-view hash match: True
+Initial wrist hash match: True
+
+Simulator action bounds:
+low = [-1.0, -1.0, -1.0, -1.0, -1.0, -1.0, -1.0]
+high = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+
+Launching persistent SmolVLA policy...
+[SmolVLA] WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+[SmolVLA] WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+[SmolVLA] Loading weights from local directory
+[SmolVLA] BRIDGE_READY	{"device": "cpu", "model_loading_seconds": 10.359849172000395, "process_rss_gib": 2.132495880126953, "pid": 21238}
+
+Model loaded once.
+Loading time: 10.359849172000395 seconds
+[SmolVLA] BRIDGE_RESET	{"ok": true}
+
+============================================================
+LEARNED STEP 1/5
+============================================================
+[SmolVLA] BRIDGE_RESULT	{"raw_model_action": [0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0134408473968506], "normalized_action": [1.3240163326263428, 0.7029825448989868, 0.47554028034210205, -0.049244463443756104, -0.5025097131729126, 0.25050151348114014, -0.9649897813796997], "inference_seconds": 11.107905269000184, "process_rss_gib": 2.1940155029296875, "request_id": "rollout-000"}
+Raw action: [0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0134408473968506]
+Executed action: [0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0]
+Clipped indices: [6]
+Inference seconds: 11.107905269000184
+EEF step displacement: 0.003329871960251155 m
+Reward: 0.0
+Task success: False
+
+============================================================
+LEARNED STEP 2/5
+============================================================
+[SmolVLA] BRIDGE_RESULT	{"raw_model_action": [0.35671961307525635, 0.04032642021775246, 0.38249674439430237, -0.0014722116757184267, 0.012526281177997589, 0.006047947332262993, -0.9965421557426453], "normalized_action": [0.8760573863983154, -0.1229085922241211, 1.063277244567871, -0.051293909549713135, 0.10857516527175903, 0.14463263750076294, -0.9480702877044678], "inference_seconds": 11.172326783000244, "process_rss_gib": 2.198413848876953, "request_id": "rollout-001"}
+Raw action: [0.35671961307525635, 0.04032642021775246, 0.38249674439430237, -0.0014722116757184267, 0.012526281177997589, 0.006047947332262993, -0.9965421557426453]
+Executed action: [0.35671961307525635, 0.04032642021775246, 0.38249674439430237, -0.0014722116757184267, 0.012526281177997589, 0.006047947332262993, -0.9965421557426453]
+Clipped indices: []
+Inference seconds: 11.172326783000244
+EEF step displacement: 0.004625034938904548 m
+Reward: 0.0
+Task success: False
+
+============================================================
+LEARNED STEP 3/5
+============================================================
+[SmolVLA] BRIDGE_RESULT	{"raw_model_action": [0.1692684292793274, -0.025064639747142792, 0.28995269536972046, 0.0069000753574073315, 0.042165353894233704, -0.00814608484506607, -0.9999236464500427], "normalized_action": [0.3173750638961792, -0.295696496963501, 0.8551861643791199, 0.1620478630065918, 0.5761203169822693, -0.037411510944366455, -0.9514559507369995], "inference_seconds": 11.21008823000011, "process_rss_gib": 2.202808380126953, "request_id": "rollout-002"}
+Raw action: [0.1692684292793274, -0.025064639747142792, 0.28995269536972046, 0.0069000753574073315, 0.042165353894233704, -0.00814608484506607, -0.9999236464500427]
+Executed action: [0.1692684292793274, -0.025064639747142792, 0.28995269536972046, 0.0069000753574073315, 0.042165353894233704, -0.00814608484506607, -0.9999236464500427]
+Clipped indices: []
+Inference seconds: 11.21008823000011
+EEF step displacement: 0.0036115256562636016 m
+Reward: 0.0
+Task success: False
+
+============================================================
+LEARNED STEP 4/5
+============================================================
+[SmolVLA] BRIDGE_RESULT	{"raw_model_action": [0.6787144541740417, 0.4337145984172821, 0.3652234673500061, -0.07191572338342667, -0.04967786371707916, -0.0014518145471811295, -1.0291342735290527], "normalized_action": [1.8357356786727905, 0.9165716171264648, 1.0244371891021729, -1.8463283777236938, -0.8726716041564941, 0.04844518378376961, -0.9807026386260986], "inference_seconds": 11.285153512999841, "process_rss_gib": 2.202808380126953, "request_id": "rollout-003"}
+Raw action: [0.6787144541740417, 0.4337145984172821, 0.3652234673500061, -0.07191572338342667, -0.04967786371707916, -0.0014518145471811295, -1.0291342735290527]
+Executed action: [0.6787144541740417, 0.4337145984172821, 0.3652234673500061, -0.07191572338342667, -0.04967786371707916, -0.0014518145471811295, -1.0]
+Clipped indices: [6]
+Inference seconds: 11.285153512999841
+EEF step displacement: 0.006447413693845763 m
+Reward: 0.0
+Task success: False
+
+============================================================
+LEARNED STEP 5/5
+============================================================
+[SmolVLA] BRIDGE_RESULT	{"raw_model_action": [0.6747646331787109, 0.3649262487888336, 0.12354474514722824, -0.0004992500762455165, -0.00432828813791275, -0.003362883348017931, -1.0017508268356323], "normalized_action": [1.8239636421203613, 0.7348068356513977, 0.48100751638412476, -0.026500999927520752, -0.15729928016662598, 0.02393496036529541, -0.9532853364944458], "inference_seconds": 11.317610270999921, "process_rss_gib": 2.202808380126953, "request_id": "rollout-004"}
+Raw action: [0.6747646331787109, 0.3649262487888336, 0.12354474514722824, -0.0004992500762455165, -0.00432828813791275, -0.003362883348017931, -1.0017508268356323]
+Executed action: [0.6747646331787109, 0.3649262487888336, 0.12354474514722824, -0.0004992500762455165, -0.00432828813791275, -0.003362883348017931, -1.0]
+Clipped indices: [6]
+Inference seconds: 11.317610270999921
+EEF step displacement: 0.00855229398299075 m
+Reward: 0.0
+Task success: False
+
+==============================================================================
+SHORT CLOSED-LOOP ROLLOUT SUMMARY
+==============================================================================
+Learned steps executed: 5
+Mean inference time: 11.218616813200061 seconds
+Inference std: 0.07576197826593287 seconds
+Net EEF displacement: 0.025649806144225868 m
+EEF trajectory path length: 0.026566140232255817 m
+Total clipped action components: 3
+Task success: False
+
+JSON report: /home/abbayahayya/msc_thesis/project/outputs/day09/short_closed_loop_rollout.json
+CSV report: /home/abbayahayya/msc_thesis/project/outputs/day09/short_closed_loop_rollout.csv
+
+FIRST CLOSED-LOOP SMOLVLA ROLLOUT: PASS
+[SmolVLA] BRIDGE_SHUTDOWN	{"ok": true}

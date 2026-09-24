@@ -1,0 +1,58 @@
+2026-09-24 15:03:59.416057: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-24 15:03:59.439460: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-24 15:03:59.439490: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-24 15:03:59.440094: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-24 15:03:59.444299: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-24 15:03:59.934627: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-24 15:04:04.779041: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-24 15:04:04.780721: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+2026-09-24 15:04:04.781538: I external/local_xla/xla/stream_executor/cuda/cuda_executor.cc:901] successful NUMA node read from SysFS had negative value (-1), but there must be at least one NUMA node, so returning NUMA node zero. See more at https://github.com/torvalds/linux/blob/v6.0/Documentation/ABI/testing/sysfs-bus-pci#L344-L355
+==============================================================================
+DAY 9: PERSISTENT SMOLVLA BRIDGE PREFLIGHT
+==============================================================================
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Agent-view hash match: True
+Wrist hash match: True
+
+Launching persistent SmolVLA CPU server...
+[SmolVLA] WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+[SmolVLA] WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+[SmolVLA] Loading weights from local directory
+[SmolVLA] BRIDGE_READY	{"device": "cpu", "model_loading_seconds": 11.796440700000176, "process_rss_gib": 2.1216049194335938, "pid": 21142}
+
+Bridge ready:
+{
+  "device": "cpu",
+  "model_loading_seconds": 11.796440700000176,
+  "process_rss_gib": 2.1216049194335938,
+  "pid": 21142
+}
+[SmolVLA] BRIDGE_RESULT	{"raw_model_action": [0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0134408473968506], "normalized_action": [1.3240163326263428, 0.7029825448989868, 0.47554028034210205, -0.049244463443756104, -0.5025097131729126, 0.25050151348114014, -0.9649897813796997], "inference_seconds": 11.439575382000157, "process_rss_gib": 2.1839027404785156, "request_id": "preflight-000"}
+
+Bridge learned action:
+[0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0134408473968506]
+
+Matches Day-8 prediction within 1e-6: True
+Maximum absolute difference: 0.0
+
+Environment-valid candidate:
+[0.5070204734802246, 0.352882444858551, 0.12111330777406693, -0.001391784055158496, -0.02621220424771309, 0.01430257223546505, -1.0]
+
+Report saved:
+/home/abbayahayya/msc_thesis/project/outputs/day09/policy_bridge_preflight.json
+
+==============================================================================
+POLICY BRIDGE PREFLIGHT: PASS
+Persistent model loaded once.
+No learned action executed.
+==============================================================================
+[SmolVLA] BRIDGE_SHUTDOWN	{"ok": true}
