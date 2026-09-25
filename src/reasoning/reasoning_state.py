@@ -338,38 +338,19 @@ class ReasoningState:
         self,
     ) -> str:
 
-        lines = [
-            "<reasoning_context>",
-        ]
+        """
+        Compact model-facing serialization.
 
+        Field order is fixed to preserve structure while
+        reducing the risk of tokenizer truncation.
+        """
 
-        for field in FIELD_ORDER:
-
-            label = (
-                FIELD_LABELS[
-                    field
-                ]
-            )
-
-            value = (
-                getattr(
-                    self,
-                    field,
-                ).text
-            )
-
-            lines.append(
-                f"{label}: {value}"
-            )
-
-
-        lines.append(
-            "</reasoning_context>"
-        )
-
-
-        return "\n".join(
-            lines
+        return (
+            f"Step {self.q_t.text}; "
+            f"target {self.e_t.text}; "
+            f"relation {self.rho_t.text}; "
+            f"action {self.u_t.text}; "
+            f"goal {self.g_t.text}"
         )
 
 
@@ -377,9 +358,7 @@ class ReasoningState:
 # Prompt composition
 # ============================================================
 
-REASONING_SEPARATOR = (
-    "\n\n"
-)
+REASONING_SEPARATOR = "\n"
 
 
 def compose_reasoning_conditioned_task(

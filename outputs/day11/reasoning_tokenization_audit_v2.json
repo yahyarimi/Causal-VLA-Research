@@ -1,0 +1,276 @@
+{
+  "calendar_date": "2026-09-26",
+  "block": 2,
+  "stage": 1,
+  "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz",
+  "preflight_file": "/home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_interface_preflight_v2.json",
+  "records": [
+    {
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "character_count": 82,
+      "token_tensor": {
+        "shape": [
+          1,
+          20
+        ],
+        "dtype": "torch.int64",
+        "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+      },
+      "active_token_count": 20,
+      "mask_tensor": {
+        "shape": [
+          1,
+          20
+        ],
+        "dtype": "torch.bool",
+        "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+      }
+    },
+    {
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "character_count": 199,
+      "token_tensor": {
+        "shape": [
+          1,
+          45
+        ],
+        "dtype": "torch.int64",
+        "sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec"
+      },
+      "active_token_count": 45,
+      "mask_tensor": {
+        "shape": [
+          1,
+          45
+        ],
+        "dtype": "torch.bool",
+        "sha256": "0692c63c7217f704f37fe5c0fb3637f1c9e0fdfc927fdacfd808e797e564609c"
+      }
+    },
+    {
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "character_count": 196,
+      "token_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.int64",
+        "sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95"
+      },
+      "active_token_count": 46,
+      "mask_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.bool",
+        "sha256": "771ad5f36d8ddbc637447837e43fa3694136e48b4c1d7ffe0c6d047b9250399e"
+      }
+    },
+    {
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "character_count": 203,
+      "token_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.int64",
+        "sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a"
+      },
+      "active_token_count": 46,
+      "mask_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.bool",
+        "sha256": "771ad5f36d8ddbc637447837e43fa3694136e48b4c1d7ffe0c6d047b9250399e"
+      }
+    },
+    {
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "character_count": 200,
+      "token_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.int64",
+        "sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb"
+      },
+      "active_token_count": 46,
+      "mask_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.bool",
+        "sha256": "771ad5f36d8ddbc637447837e43fa3694136e48b4c1d7ffe0c6d047b9250399e"
+      }
+    },
+    {
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "character_count": 201,
+      "token_tensor": {
+        "shape": [
+          1,
+          45
+        ],
+        "dtype": "torch.int64",
+        "sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4"
+      },
+      "active_token_count": 45,
+      "mask_tensor": {
+        "shape": [
+          1,
+          45
+        ],
+        "dtype": "torch.bool",
+        "sha256": "0692c63c7217f704f37fe5c0fb3637f1c9e0fdfc927fdacfd808e797e564609c"
+      }
+    },
+    {
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "character_count": 199,
+      "token_tensor": {
+        "shape": [
+          1,
+          45
+        ],
+        "dtype": "torch.int64",
+        "sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c"
+      },
+      "active_token_count": 45,
+      "mask_tensor": {
+        "shape": [
+          1,
+          45
+        ],
+        "dtype": "torch.bool",
+        "sha256": "0692c63c7217f704f37fe5c0fb3637f1c9e0fdfc927fdacfd808e797e564609c"
+      }
+    },
+    {
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "character_count": 202,
+      "token_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.int64",
+        "sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109"
+      },
+      "active_token_count": 46,
+      "mask_tensor": {
+        "shape": [
+          1,
+          46
+        ],
+        "dtype": "torch.bool",
+        "sha256": "771ad5f36d8ddbc637447837e43fa3694136e48b4c1d7ffe0c6d047b9250399e"
+      }
+    }
+  ],
+  "comparisons_to_factual": [
+    {
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "same_shape_as_factual": false,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": null,
+      "first_changed_token_position": null,
+      "last_changed_token_position": null
+    },
+    {
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "same_shape_as_factual": false,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": null,
+      "first_changed_token_position": null,
+      "last_changed_token_position": null
+    },
+    {
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "same_shape_as_factual": false,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": null,
+      "first_changed_token_position": null,
+      "last_changed_token_position": null
+    },
+    {
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "same_shape_as_factual": false,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": null,
+      "first_changed_token_position": null,
+      "last_changed_token_position": null
+    },
+    {
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "same_shape_as_factual": true,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": 1,
+      "first_changed_token_position": 39,
+      "last_changed_token_position": 39
+    },
+    {
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "same_shape_as_factual": true,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": 2,
+      "first_changed_token_position": 42,
+      "last_changed_token_position": 43
+    },
+    {
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "same_shape_as_factual": false,
+      "token_sequence_exactly_equal_to_factual": false,
+      "changed_token_count": null,
+      "first_changed_token_position": null,
+      "last_changed_token_position": null
+    }
+  ],
+  "aggregate": {
+    "num_conditions": 8,
+    "num_reasoning_interventions": 6,
+    "token_key": "observation.language.tokens",
+    "mask_key": "observation.language.attention_mask",
+    "tokenization_deterministic": true,
+    "all_reasoning_interventions_visible_in_token_sequence": true,
+    "model_weights_loaded": false,
+    "model_inferences": 0,
+    "simulator_actions": 0
+  }
+}

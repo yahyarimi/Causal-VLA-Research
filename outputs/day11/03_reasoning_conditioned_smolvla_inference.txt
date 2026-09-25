@@ -1,0 +1,152 @@
+==============================================================================
+SEPTEMBER 26 — BLOCK 2
+REASONING-CONDITIONED SMOLVLA SENSITIVITY EXPERIMENT
+==============================================================================
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+
+Loading pretrained SmolVLA...
+Loading weights from local directory
+Model loading seconds: 10.3648080640005
+
+Noise seed: 20260924
+Noise shape: (1, 50, 32)
+Noise SHA256: 1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a
+
+------------------------------------------------------------------------------
+Condition: instruction_only
+Kind: baseline
+Active tokens: 20
+Token SHA256: d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55
+Action: [0.11061087250709534, 0.08913706243038177, 0.2568736672401428, -0.002278906526044011, 0.027321651577949524, -0.01868487522006035, -0.9909200072288513]
+Inference seconds: 11.560247772000366
+
+------------------------------------------------------------------------------
+Condition: factual_reasoning
+Kind: factual
+Active tokens: 45
+Token SHA256: 7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec
+Action: [0.6933949589729309, 0.27625858783721924, 0.16284659504890442, -0.005076841451227665, 0.04438506439328194, -0.017580803483724594, -0.997259795665741]
+Inference seconds: 11.870606256999963
+
+------------------------------------------------------------------------------
+Condition: target_entity_swap
+Kind: semantic
+Active tokens: 46
+Token SHA256: b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95
+Action: [0.6219651103019714, 0.3108140528202057, 0.16805824637413025, -0.00529331061989069, 0.04734911024570465, -0.012593446299433708, -0.9948214292526245]
+Inference seconds: 11.862981180000133
+
+------------------------------------------------------------------------------
+Condition: spatial_relation_reversal
+Kind: semantic
+Active tokens: 46
+Token SHA256: 4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a
+Action: [0.680288553237915, 0.31025969982147217, 0.16393235325813293, -0.005805891007184982, 0.04417606443166733, -0.014801588840782642, -0.9948214292526245]
+Inference seconds: 12.605524442000387
+
+------------------------------------------------------------------------------
+Condition: action_intention_reversal
+Kind: semantic
+Active tokens: 46
+Token SHA256: 9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb
+Action: [0.6730800271034241, 0.28420448303222656, 0.140140563249588, -0.0043537793681025505, 0.047110673040151596, -0.018189946189522743, -0.9979913234710693]
+Inference seconds: 12.130099738999888
+
+------------------------------------------------------------------------------
+Condition: gripper_intention_change
+Kind: semantic
+Active tokens: 45
+Token SHA256: 566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4
+Action: [0.6842204928398132, 0.27662816643714905, 0.16433951258659363, -0.00325863272882998, 0.04703618958592415, -0.01651480421423912, -0.99384605884552]
+Inference seconds: 11.977011406999736
+
+------------------------------------------------------------------------------
+Condition: expected_state_change
+Kind: semantic
+Active tokens: 45
+Token SHA256: 6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c
+Action: [0.687497079372406, 0.27256280183792114, 0.18700480461120605, -0.004268149845302105, 0.053384579718112946, -0.01841837540268898, -1.0050626993179321]
+Inference seconds: 11.800699958999758
+
+------------------------------------------------------------------------------
+Condition: subtask_paraphrase_control
+Kind: paraphrase_control
+Active tokens: 46
+Token SHA256: 755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109
+Action: [0.7615482211112976, 0.34629344940185547, 0.06728077679872513, -0.012014342471957207, 0.027615711092948914, -0.015448803082108498, -0.9931145310401917]
+Inference seconds: 12.056939953999972
+
+------------------------------------------------------------------------------
+Condition: factual_reasoning_repeat
+Kind: repeat_control
+Active tokens: 45
+Token SHA256: 7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec
+Action: [0.6933949589729309, 0.27625858783721924, 0.16284659504890442, -0.005076841451227665, 0.04438506439328194, -0.017580803483724594, -0.997259795665741]
+Inference seconds: 11.83654990299965
+
+==============================================================================
+REASONING-CONDITIONED ACTION SENSITIVITY SUMMARY
+==============================================================================
+Factual repeat exact: True
+Factual repeat action L2: 0.0
+
+Instruction-only vs factual action L2: 0.6195427728590109
+
+Condition: instruction_only
+  action L2: 0.6195427728590109
+  translation L2: 0.6192679928861629
+  rotation L2: 0.017326496216805876
+  gripper abs diff: 0.0063397884368896484
+
+Condition: target_entity_swap
+  action L2: 0.07976914528843129
+  translation L2: 0.07952021598865475
+  rotation L2: 0.0058057005089776955
+  gripper abs diff: 0.002438366413116455
+  action L2 - paraphrase: -0.05819332557722595
+
+Condition: spatial_relation_reversal
+  action L2: 0.036650746477808964
+  translation L2: 0.03645589607108118
+  rotation L2: 0.002880838119460972
+  gripper abs diff: 0.002438366413116455
+  action L2 - paraphrase: -0.10131172438784827
+
+Condition: action_intention_reversal
+  action L2: 0.031626816729197586
+  translation L2: 0.031486466733889225
+  rotation L2: 0.002884929133959962
+  gripper abs diff: 0.0007315278053283691
+  action L2 - paraphrase: -0.10633565413645965
+
+Condition: gripper_intention_change
+  action L2: 0.010471891959389683
+  translation L2: 0.009302484611306233
+  rotation L2: 0.003386842510039224
+  gripper abs diff: 0.0034137368202209473
+  action L2 - paraphrase: -0.12749057890626755
+
+Condition: expected_state_change
+  action L2: 0.027844119621764956
+  translation L2: 0.02514086130567085
+  rotation L2: 0.00907451292989328
+  gripper abs diff: 0.007802903652191162
+  action L2 - paraphrase: -0.11011835124389228
+
+Condition: subtask_paraphrase_control
+  action L2: 0.13796247086565724
+  translation L2: 0.13668421486150106
+  rotation L2: 0.018272535572177843
+  gripper abs diff: 0.004145264625549316
+
+Semantic action L2 mean: 0.0372725440153185
+Semantic action L2 std: 0.023001704831167414
+Paraphrase action L2: 0.13796247086565724
+Semantic mean - paraphrase: -0.10068992685033874
+Mean inference seconds: 11.966740068111095
+
+JSON report: /home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_conditioned_smolvla_inference.json
+CSV report: /home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_conditioned_smolvla_inference.csv
+
+REASONING-CONDITIONED SMOLVLA INFERENCE: PASS

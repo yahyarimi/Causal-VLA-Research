@@ -1,0 +1,66 @@
+==============================================================================
+COMPACT REASONING INTERFACE PREFLIGHT — V2
+==============================================================================
+
+Factual model text:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+Step approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp
+
+------------------------------------------------------------------------------
+Condition: target_entity_swap
+Model text: pick up the black bowl between the plate and the ramekin and place it on the plate
+Step approach; target ramekin; relation between plate and ramekin; action approach gripper open; goal ready grasp
+Semantic changes: ['e_t']
+Surface changes: ['e_t']
+Pair controls: True
+Validation: True
+
+------------------------------------------------------------------------------
+Condition: spatial_relation_reversal
+Model text: pick up the black bowl between the plate and the ramekin and place it on the plate
+Step approach; target black bowl; relation not between plate and ramekin; action approach gripper open; goal ready grasp
+Semantic changes: ['rho_t']
+Surface changes: ['rho_t']
+Pair controls: True
+Validation: True
+
+------------------------------------------------------------------------------
+Condition: action_intention_reversal
+Model text: pick up the black bowl between the plate and the ramekin and place it on the plate
+Step approach; target black bowl; relation between plate and ramekin; action move away gripper open; goal ready grasp
+Semantic changes: ['u_t']
+Surface changes: ['u_t']
+Pair controls: True
+Validation: True
+
+------------------------------------------------------------------------------
+Condition: gripper_intention_change
+Model text: pick up the black bowl between the plate and the ramekin and place it on the plate
+Step approach; target black bowl; relation between plate and ramekin; action approach gripper closed; goal ready grasp
+Semantic changes: ['u_t']
+Surface changes: ['u_t']
+Pair controls: True
+Validation: True
+
+------------------------------------------------------------------------------
+Condition: expected_state_change
+Model text: pick up the black bowl between the plate and the ramekin and place it on the plate
+Step approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal remain away
+Semantic changes: ['g_t']
+Surface changes: ['g_t']
+Pair controls: True
+Validation: True
+
+------------------------------------------------------------------------------
+Condition: subtask_paraphrase_control
+Model text: pick up the black bowl between the plate and the ramekin and place it on the plate
+Step move closer; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp
+Semantic changes: []
+Surface changes: ['q_t']
+Pair controls: True
+Validation: True
+
+All compact interventions valid: True
+Report: /home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_interface_preflight_v2.json
+
+COMPACT REASONING INTERFACE PREFLIGHT: PASS

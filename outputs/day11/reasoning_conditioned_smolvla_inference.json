@@ -1,0 +1,457 @@
+{
+  "calendar_date": "2026-09-26",
+  "block": 2,
+  "stage": 2,
+  "experiment_type": "reasoning-conditioned prompt sensitivity diagnostic",
+  "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz",
+  "observation_hashes": {
+    "agentview_sha256": "3ab3c3708bda5e74fc6b2febdeb2c30c053f57f2c1562b6ec75ba6ec9188d48a",
+    "wrist_sha256": "0b661778097044d3304a18f5bb8c5366dac126ec0010e3376fa52b171fc9cebd"
+  },
+  "preflight_file": "/home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_interface_preflight_v2.json",
+  "tokenization_audit_file": "/home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_tokenization_audit_v2.json",
+  "model_loading_seconds": 10.3648080640005,
+  "records": [
+    {
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "active_token_count": 20,
+      "token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        0.14255118370056152,
+        0.0060675740242004395,
+        0.7808059453964233,
+        -0.07185003161430359,
+        0.34196650981903076,
+        -0.1725757122039795,
+        -0.9424411654472351
+      ],
+      "action": [
+        0.11061087250709534,
+        0.08913706243038177,
+        0.2568736672401428,
+        -0.002278906526044011,
+        0.027321651577949524,
+        -0.01868487522006035,
+        -0.9909200072288513
+      ],
+      "inference_seconds": 11.560247772000366
+    },
+    {
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.8794896602630615,
+        0.5005133748054504,
+        0.5693801641464233,
+        -0.14314672350883484,
+        0.6111353635787964,
+        -0.1584155559539795,
+        -0.9487888216972351
+      ],
+      "action": [
+        0.6933949589729309,
+        0.27625858783721924,
+        0.16284659504890442,
+        -0.005076841451227665,
+        0.04438506439328194,
+        -0.017580803483724594,
+        -0.997259795665741
+      ],
+      "inference_seconds": 11.870606256999963
+    },
+    {
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target ramekin; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "active_token_count": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.6665990352630615,
+        0.5918219685554504,
+        0.5810989141464233,
+        -0.1486627757549286,
+        0.657892107963562,
+        -0.09445071220397949,
+        -0.9463474154472351
+      ],
+      "action": [
+        0.6219651103019714,
+        0.3108140528202057,
+        0.16805824637413025,
+        -0.00529331061989069,
+        0.04734911024570465,
+        -0.012593446299433708,
+        -0.9948214292526245
+      ],
+      "inference_seconds": 11.862981180000133
+    },
+    {
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation not between plate and ramekin; action approach gripper open; goal ready grasp",
+      "active_token_count": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.8404271602630615,
+        0.5903571248054504,
+        0.5718215703964233,
+        -0.1617242991924286,
+        0.60783851146698,
+        -0.12277102470397949,
+        -0.9463474154472351
+      ],
+      "action": [
+        0.680288553237915,
+        0.31025969982147217,
+        0.16393235325813293,
+        -0.005805891007184982,
+        0.04417606443166733,
+        -0.014801588840782642,
+        -0.9948214292526245
+      ],
+      "inference_seconds": 12.605524442000387
+    },
+    {
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action move away gripper open; goal ready grasp",
+      "active_token_count": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.8189427852630615,
+        0.5215094685554504,
+        0.5183242559432983,
+        -0.12472173571586609,
+        0.6541308164596558,
+        -0.1662280559539795,
+        -0.9495212435722351
+      ],
+      "action": [
+        0.6730800271034241,
+        0.28420448303222656,
+        0.140140563249588,
+        -0.0043537793681025505,
+        0.047110673040151596,
+        -0.018189946189522743,
+        -0.9979913234710693
+      ],
+      "inference_seconds": 12.130099738999888
+    },
+    {
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper closed; goal ready grasp",
+      "active_token_count": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.8521459102630615,
+        0.5014899373054504,
+        0.5727370977401733,
+        -0.0968153178691864,
+        0.6529558897018433,
+        -0.1447436809539795,
+        -0.9453708529472351
+      ],
+      "action": [
+        0.6842204928398132,
+        0.27662816643714905,
+        0.16433951258659363,
+        -0.00325863272882998,
+        0.04703618958592415,
+        -0.01651480421423912,
+        -0.99384605884552
+      ],
+      "inference_seconds": 11.977011406999736
+    },
+    {
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal remain away",
+      "active_token_count": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.8619115352630615,
+        0.49074774980545044,
+        0.6237014532089233,
+        -0.12253972887992859,
+        0.7530993223190308,
+        -0.1691577434539795,
+        -0.9566013216972351
+      ],
+      "action": [
+        0.687497079372406,
+        0.27256280183792114,
+        0.18700480461120605,
+        -0.004268149845302105,
+        0.053384579718112946,
+        -0.01841837540268898,
+        -1.0050626993179321
+      ],
+      "inference_seconds": 11.800699958999758
+    },
+    {
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep move closer; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "active_token_count": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        2.0826146602630615,
+        0.6855719685554504,
+        0.35449448227882385,
+        -0.3199274241924286,
+        0.34660518169403076,
+        -0.1310718059539795,
+        -0.9446384310722351
+      ],
+      "action": [
+        0.7615482211112976,
+        0.34629344940185547,
+        0.06728077679872513,
+        -0.012014342471957207,
+        0.027615711092948914,
+        -0.015448803082108498,
+        -0.9931145310401917
+      ],
+      "inference_seconds": 12.056939953999972
+    },
+    {
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "normalized_action": [
+        1.8794896602630615,
+        0.5005133748054504,
+        0.5693801641464233,
+        -0.14314672350883484,
+        0.6111353635787964,
+        -0.1584155559539795,
+        -0.9487888216972351
+      ],
+      "action": [
+        0.6933949589729309,
+        0.27625858783721924,
+        0.16284659504890442,
+        -0.005076841451227665,
+        0.04438506439328194,
+        -0.017580803483724594,
+        -0.997259795665741
+      ],
+      "inference_seconds": 11.83654990299965
+    }
+  ],
+  "comparisons_to_factual": [
+    {
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "difference": [
+        -0.5827840864658356,
+        -0.18712152540683746,
+        0.0940270721912384,
+        0.002797934925183654,
+        -0.017063412815332413,
+        -0.0011040717363357544,
+        0.0063397884368896484
+      ],
+      "action_l2": 0.6195427728590109,
+      "translation_l2": 0.6192679928861629,
+      "rotation_l2": 0.017326496216805876,
+      "gripper_abs_difference": 0.0063397884368896484,
+      "max_abs_difference": 0.5827840864658356
+    },
+    {
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "difference": [
+        -0.07142984867095947,
+        0.03455546498298645,
+        0.00521165132522583,
+        -0.0002164691686630249,
+        0.0029640458524227142,
+        0.004987357184290886,
+        0.002438366413116455
+      ],
+      "action_l2": 0.07976914528843129,
+      "translation_l2": 0.07952021598865475,
+      "rotation_l2": 0.0058057005089776955,
+      "gripper_abs_difference": 0.002438366413116455,
+      "max_abs_difference": 0.07142984867095947,
+      "action_l2_minus_paraphrase": -0.05819332557722595
+    },
+    {
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "difference": [
+        -0.01310640573501587,
+        0.03400111198425293,
+        0.0010857582092285156,
+        -0.0007290495559573174,
+        -0.00020899996161460876,
+        0.0027792146429419518,
+        0.002438366413116455
+      ],
+      "action_l2": 0.036650746477808964,
+      "translation_l2": 0.03645589607108118,
+      "rotation_l2": 0.002880838119460972,
+      "gripper_abs_difference": 0.002438366413116455,
+      "max_abs_difference": 0.03400111198425293,
+      "action_l2_minus_paraphrase": -0.10131172438784827
+    },
+    {
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "difference": [
+        -0.020314931869506836,
+        0.007945895195007324,
+        -0.022706031799316406,
+        0.0007230620831251144,
+        0.0027256086468696594,
+        -0.0006091427057981491,
+        -0.0007315278053283691
+      ],
+      "action_l2": 0.031626816729197586,
+      "translation_l2": 0.031486466733889225,
+      "rotation_l2": 0.002884929133959962,
+      "gripper_abs_difference": 0.0007315278053283691,
+      "max_abs_difference": 0.022706031799316406,
+      "action_l2_minus_paraphrase": -0.10633565413645965
+    },
+    {
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "difference": [
+        -0.009174466133117676,
+        0.00036957859992980957,
+        0.001492917537689209,
+        0.001818208722397685,
+        0.002651125192642212,
+        0.0010659992694854736,
+        0.0034137368202209473
+      ],
+      "action_l2": 0.010471891959389683,
+      "translation_l2": 0.009302484611306233,
+      "rotation_l2": 0.003386842510039224,
+      "gripper_abs_difference": 0.0034137368202209473,
+      "max_abs_difference": 0.009174466133117676,
+      "action_l2_minus_paraphrase": -0.12749057890626755
+    },
+    {
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "difference": [
+        -0.005897879600524902,
+        -0.0036957859992980957,
+        0.024158209562301636,
+        0.00080869160592556,
+        0.008999515324831009,
+        -0.000837571918964386,
+        -0.007802903652191162
+      ],
+      "action_l2": 0.027844119621764956,
+      "translation_l2": 0.02514086130567085,
+      "rotation_l2": 0.00907451292989328,
+      "gripper_abs_difference": 0.007802903652191162,
+      "max_abs_difference": 0.024158209562301636,
+      "action_l2_minus_paraphrase": -0.11011835124389228
+    },
+    {
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "difference": [
+        0.0681532621383667,
+        0.07003486156463623,
+        -0.09556581825017929,
+        -0.006937501020729542,
+        -0.016769353300333023,
+        0.0021320004016160965,
+        0.004145264625549316
+      ],
+      "action_l2": 0.13796247086565724,
+      "translation_l2": 0.13668421486150106,
+      "rotation_l2": 0.018272535572177843,
+      "gripper_abs_difference": 0.004145264625549316,
+      "max_abs_difference": 0.09556581825017929
+    }
+  ],
+  "factual_repeat_metrics": {
+    "difference": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "action_l2": 0.0,
+    "translation_l2": 0.0,
+    "rotation_l2": 0.0,
+    "gripper_abs_difference": 0.0,
+    "max_abs_difference": 0.0
+  },
+  "aggregate": {
+    "num_model_inferences": 9,
+    "num_semantic_interventions": 5,
+    "num_paraphrase_controls": 1,
+    "noise_seed": 20260924,
+    "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+    "factual_repeat_exact": true,
+    "factual_repeat_allclose_atol_1e7": true,
+    "factual_repeat_action_l2": 0.0,
+    "instruction_only_vs_factual_action_l2": 0.6195427728590109,
+    "semantic_action_l2_mean": 0.0372725440153185,
+    "semantic_action_l2_std": 0.023001704831167414,
+    "semantic_action_l2_min": 0.010471891959389683,
+    "semantic_action_l2_max": 0.07976914528843129,
+    "semantic_translation_l2_mean": 0.03638118494212045,
+    "semantic_gripper_abs_difference_mean": 0.0033649802207946777,
+    "paraphrase_action_l2": 0.13796247086565724,
+    "semantic_mean_minus_paraphrase": -0.10068992685033874,
+    "inference_seconds_mean": 11.966740068111095,
+    "inference_seconds_std": 0.2734015724653142
+  },
+  "simulator_actions_executed": 0,
+  "causal_reasoning_claim": false,
+  "interpretation_scope": "This experiment measures learned action sensitivity to compact reasoning-conditioned prompt interventions under identical archived observation and identical explicit flow-matching noise. The reasoning state is serialized into the model text; this is not yet a separate learned reasoning adapter or proof of causal reasoning faithfulness."
+}

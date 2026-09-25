@@ -1,0 +1,182 @@
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+==============================================================================
+SEPTEMBER 26 — BLOCK 2
+SMOLVLA COMPACT REASONING TOKENIZATION AUDIT — V2
+==============================================================================
+
+Preprocessor batch keys:
+  action: type=NoneType
+  next.reward: type=float
+  next.done: type=bool
+  next.truncated: type=bool
+  info: type=dict
+  task: type=list
+  observation.images.image: shape=(1, 3, 256, 256), dtype=torch.float32
+  observation.images.image2: shape=(1, 3, 256, 256), dtype=torch.float32
+  observation.state: shape=(1, 8), dtype=torch.float32
+  observation.language.tokens: shape=(1, 20), dtype=torch.int64
+  observation.language.attention_mask: shape=(1, 20), dtype=torch.bool
+
+Detected token key: observation.language.tokens
+Detected mask key: observation.language.attention_mask
+
+------------------------------------------------------------------------------
+Condition: instruction_only
+Kind: baseline
+Text characters: 82
+Token shape: [1, 20]
+Token SHA256: d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55
+Active token count: 20
+
+------------------------------------------------------------------------------
+Condition: factual_reasoning
+Kind: factual
+Text characters: 199
+Token shape: [1, 45]
+Token SHA256: 7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec
+Active token count: 45
+
+------------------------------------------------------------------------------
+Condition: target_entity_swap
+Kind: semantic
+Text characters: 196
+Token shape: [1, 46]
+Token SHA256: b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95
+Active token count: 46
+
+------------------------------------------------------------------------------
+Condition: spatial_relation_reversal
+Kind: semantic
+Text characters: 203
+Token shape: [1, 46]
+Token SHA256: 4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a
+Active token count: 46
+
+------------------------------------------------------------------------------
+Condition: action_intention_reversal
+Kind: semantic
+Text characters: 200
+Token shape: [1, 46]
+Token SHA256: 9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb
+Active token count: 46
+
+------------------------------------------------------------------------------
+Condition: gripper_intention_change
+Kind: semantic
+Text characters: 201
+Token shape: [1, 45]
+Token SHA256: 566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4
+Active token count: 45
+
+------------------------------------------------------------------------------
+Condition: expected_state_change
+Kind: semantic
+Text characters: 199
+Token shape: [1, 45]
+Token SHA256: 6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c
+Active token count: 45
+
+------------------------------------------------------------------------------
+Condition: subtask_paraphrase_control
+Kind: paraphrase_control
+Text characters: 202
+Token shape: [1, 46]
+Token SHA256: 755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109
+Active token count: 46
+
+Comparison to factual:
+{
+  "condition_id": "instruction_only",
+  "kind": "baseline",
+  "field": null,
+  "same_shape_as_factual": false,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": null,
+  "first_changed_token_position": null,
+  "last_changed_token_position": null
+}
+
+Comparison to factual:
+{
+  "condition_id": "target_entity_swap",
+  "kind": "semantic",
+  "field": "e_t",
+  "same_shape_as_factual": false,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": null,
+  "first_changed_token_position": null,
+  "last_changed_token_position": null
+}
+
+Comparison to factual:
+{
+  "condition_id": "spatial_relation_reversal",
+  "kind": "semantic",
+  "field": "rho_t",
+  "same_shape_as_factual": false,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": null,
+  "first_changed_token_position": null,
+  "last_changed_token_position": null
+}
+
+Comparison to factual:
+{
+  "condition_id": "action_intention_reversal",
+  "kind": "semantic",
+  "field": "u_t",
+  "same_shape_as_factual": false,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": null,
+  "first_changed_token_position": null,
+  "last_changed_token_position": null
+}
+
+Comparison to factual:
+{
+  "condition_id": "gripper_intention_change",
+  "kind": "semantic",
+  "field": "u_t",
+  "same_shape_as_factual": true,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": 1,
+  "first_changed_token_position": 39,
+  "last_changed_token_position": 39
+}
+
+Comparison to factual:
+{
+  "condition_id": "expected_state_change",
+  "kind": "semantic",
+  "field": "g_t",
+  "same_shape_as_factual": true,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": 2,
+  "first_changed_token_position": 42,
+  "last_changed_token_position": 43
+}
+
+Comparison to factual:
+{
+  "condition_id": "subtask_paraphrase_control",
+  "kind": "paraphrase_control",
+  "field": "q_t",
+  "same_shape_as_factual": false,
+  "token_sequence_exactly_equal_to_factual": false,
+  "changed_token_count": null,
+  "first_changed_token_position": null,
+  "last_changed_token_position": null
+}
+
+==============================================================================
+TOKENIZATION AUDIT SUMMARY
+==============================================================================
+Conditions: 8
+Reasoning interventions: 6
+Tokenization deterministic: True
+All interventions visible after tokenization: True
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_tokenization_audit_v2.json
+
+REASONING TOKENIZATION AUDIT: PASS

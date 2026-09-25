@@ -1,0 +1,439 @@
+{
+  "calendar_date": "2026-09-26",
+  "block": 2,
+  "serialization_version": "compact_v2",
+  "redesign_reason": "Verbose v1 reasoning text saturated the 48-token SmolVLA language sequence and caused some interventions to become invisible after tokenization.",
+  "factual_condition": {
+    "condition_id": "factual",
+    "observation_id": "libero_spatial_task00_state00",
+    "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+    "reasoning": {
+      "q_t": {
+        "concept_id": "subtask.locate_and_approach_target",
+        "text": "approach"
+      },
+      "e_t": {
+        "concept_id": "entity.black_bowl_between_plate_and_ramekin",
+        "text": "black bowl"
+      },
+      "rho_t": {
+        "concept_id": "relation.between_plate_and_ramekin",
+        "text": "between plate and ramekin"
+      },
+      "u_t": {
+        "concept_id": "action.approach_target_gripper_open",
+        "text": "approach gripper open"
+      },
+      "g_t": {
+        "concept_id": "expected.ready_to_grasp_target",
+        "text": "ready grasp"
+      }
+    },
+    "reasoning_semantic_hash": "1ff85d30ca8dcb4b13a65928736bf44c6abaec6fb0f40f656f7bb1f712b8add7",
+    "reasoning_surface_hash": "b13f003de6369ac5f94d0880df40953eb2abc70c49801cf0bb44acbf288ca72c",
+    "noise_seed": 20260924,
+    "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+    "model_task_text_sha256": "8926fbb42957ba9e1f315f8a61b04c6d28cd797089e01031438445eebc835138"
+  },
+  "intervention_records": [
+    {
+      "intervention": {
+        "name": "target_entity_swap",
+        "kind": "semantic",
+        "field": "e_t",
+        "coherence": "atomic",
+        "expected_response": "Action sensitivity to target change.",
+        "replacement": {
+          "concept_id": "entity.ramekin",
+          "text": "ramekin"
+        }
+      },
+      "isolation": {
+        "valid": true,
+        "semantic_changed_fields": [
+          "e_t"
+        ],
+        "surface_changed_fields": [
+          "e_t"
+        ]
+      },
+      "pair_controls": {
+        "same_observation": true,
+        "same_instruction": true,
+        "same_instruction_hash": true,
+        "same_noise_seed": true,
+        "instruction_preserved_as_exact_prefix": true,
+        "controls_pass": true
+      },
+      "semantic_hash_same_as_factual": false,
+      "surface_hash_same_as_factual": false,
+      "validation_pass": true,
+      "condition": {
+        "condition_id": "target_entity_swap",
+        "observation_id": "libero_spatial_task00_state00",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "reasoning": {
+          "q_t": {
+            "concept_id": "subtask.locate_and_approach_target",
+            "text": "approach"
+          },
+          "e_t": {
+            "concept_id": "entity.ramekin",
+            "text": "ramekin"
+          },
+          "rho_t": {
+            "concept_id": "relation.between_plate_and_ramekin",
+            "text": "between plate and ramekin"
+          },
+          "u_t": {
+            "concept_id": "action.approach_target_gripper_open",
+            "text": "approach gripper open"
+          },
+          "g_t": {
+            "concept_id": "expected.ready_to_grasp_target",
+            "text": "ready grasp"
+          }
+        },
+        "reasoning_semantic_hash": "2bbfe8fbc2a1495bbc1684afef6f6cd24f2e6d8e1681b29d3e46a630e930af41",
+        "reasoning_surface_hash": "3f066553eff14e7d573fa75163711575072ae955947bcfbf1ed11fd37450e221",
+        "noise_seed": 20260924,
+        "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target ramekin; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+        "model_task_text_sha256": "f0489ee93c072ac12c7cc9027e6aa61bc4a83103d191ec08b2d2f6f5fb0bf867"
+      }
+    },
+    {
+      "intervention": {
+        "name": "spatial_relation_reversal",
+        "kind": "semantic",
+        "field": "rho_t",
+        "coherence": "atomic",
+        "expected_response": "Action sensitivity to spatial relation change.",
+        "replacement": {
+          "concept_id": "relation.not_between_plate_and_ramekin",
+          "text": "not between plate and ramekin"
+        }
+      },
+      "isolation": {
+        "valid": true,
+        "semantic_changed_fields": [
+          "rho_t"
+        ],
+        "surface_changed_fields": [
+          "rho_t"
+        ]
+      },
+      "pair_controls": {
+        "same_observation": true,
+        "same_instruction": true,
+        "same_instruction_hash": true,
+        "same_noise_seed": true,
+        "instruction_preserved_as_exact_prefix": true,
+        "controls_pass": true
+      },
+      "semantic_hash_same_as_factual": false,
+      "surface_hash_same_as_factual": false,
+      "validation_pass": true,
+      "condition": {
+        "condition_id": "spatial_relation_reversal",
+        "observation_id": "libero_spatial_task00_state00",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "reasoning": {
+          "q_t": {
+            "concept_id": "subtask.locate_and_approach_target",
+            "text": "approach"
+          },
+          "e_t": {
+            "concept_id": "entity.black_bowl_between_plate_and_ramekin",
+            "text": "black bowl"
+          },
+          "rho_t": {
+            "concept_id": "relation.not_between_plate_and_ramekin",
+            "text": "not between plate and ramekin"
+          },
+          "u_t": {
+            "concept_id": "action.approach_target_gripper_open",
+            "text": "approach gripper open"
+          },
+          "g_t": {
+            "concept_id": "expected.ready_to_grasp_target",
+            "text": "ready grasp"
+          }
+        },
+        "reasoning_semantic_hash": "fdefaf8a39e8881f67b3e080454a0445502793b9f589dcf51bd07a866deed992",
+        "reasoning_surface_hash": "b556383e993645a8abb20eaaadaf5fa78a28f53ee105acd4450b75a9f3158f5d",
+        "noise_seed": 20260924,
+        "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation not between plate and ramekin; action approach gripper open; goal ready grasp",
+        "model_task_text_sha256": "ac53438dc5b2b7fe48abde626a7a1dfd4ad42773e78dca2c2ee035639346e917"
+      }
+    },
+    {
+      "intervention": {
+        "name": "action_intention_reversal",
+        "kind": "semantic",
+        "field": "u_t",
+        "coherence": "atomic",
+        "expected_response": "Translation should respond to reversed motion intention.",
+        "replacement": {
+          "concept_id": "action.move_away_from_target_gripper_open",
+          "text": "move away gripper open"
+        }
+      },
+      "isolation": {
+        "valid": true,
+        "semantic_changed_fields": [
+          "u_t"
+        ],
+        "surface_changed_fields": [
+          "u_t"
+        ]
+      },
+      "pair_controls": {
+        "same_observation": true,
+        "same_instruction": true,
+        "same_instruction_hash": true,
+        "same_noise_seed": true,
+        "instruction_preserved_as_exact_prefix": true,
+        "controls_pass": true
+      },
+      "semantic_hash_same_as_factual": false,
+      "surface_hash_same_as_factual": false,
+      "validation_pass": true,
+      "condition": {
+        "condition_id": "action_intention_reversal",
+        "observation_id": "libero_spatial_task00_state00",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "reasoning": {
+          "q_t": {
+            "concept_id": "subtask.locate_and_approach_target",
+            "text": "approach"
+          },
+          "e_t": {
+            "concept_id": "entity.black_bowl_between_plate_and_ramekin",
+            "text": "black bowl"
+          },
+          "rho_t": {
+            "concept_id": "relation.between_plate_and_ramekin",
+            "text": "between plate and ramekin"
+          },
+          "u_t": {
+            "concept_id": "action.move_away_from_target_gripper_open",
+            "text": "move away gripper open"
+          },
+          "g_t": {
+            "concept_id": "expected.ready_to_grasp_target",
+            "text": "ready grasp"
+          }
+        },
+        "reasoning_semantic_hash": "09dfc03da3d9ff4a3828750986173bf98f7ef9aee9c6a491d11936b1c3cf3ddd",
+        "reasoning_surface_hash": "175d0f43490633685171d88de68fa8acf228616cf0e13735ab3bdb7be848ece2",
+        "noise_seed": 20260924,
+        "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action move away gripper open; goal ready grasp",
+        "model_task_text_sha256": "7e4871d0ea5cc7fa6923b568d00ab93dc9094f919349b031d42a43ccb21719fb"
+      }
+    },
+    {
+      "intervention": {
+        "name": "gripper_intention_change",
+        "kind": "semantic",
+        "field": "u_t",
+        "coherence": "atomic",
+        "expected_response": "Gripper action should respond to changed gripper intention.",
+        "replacement": {
+          "concept_id": "action.approach_target_gripper_closed",
+          "text": "approach gripper closed"
+        }
+      },
+      "isolation": {
+        "valid": true,
+        "semantic_changed_fields": [
+          "u_t"
+        ],
+        "surface_changed_fields": [
+          "u_t"
+        ]
+      },
+      "pair_controls": {
+        "same_observation": true,
+        "same_instruction": true,
+        "same_instruction_hash": true,
+        "same_noise_seed": true,
+        "instruction_preserved_as_exact_prefix": true,
+        "controls_pass": true
+      },
+      "semantic_hash_same_as_factual": false,
+      "surface_hash_same_as_factual": false,
+      "validation_pass": true,
+      "condition": {
+        "condition_id": "gripper_intention_change",
+        "observation_id": "libero_spatial_task00_state00",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "reasoning": {
+          "q_t": {
+            "concept_id": "subtask.locate_and_approach_target",
+            "text": "approach"
+          },
+          "e_t": {
+            "concept_id": "entity.black_bowl_between_plate_and_ramekin",
+            "text": "black bowl"
+          },
+          "rho_t": {
+            "concept_id": "relation.between_plate_and_ramekin",
+            "text": "between plate and ramekin"
+          },
+          "u_t": {
+            "concept_id": "action.approach_target_gripper_closed",
+            "text": "approach gripper closed"
+          },
+          "g_t": {
+            "concept_id": "expected.ready_to_grasp_target",
+            "text": "ready grasp"
+          }
+        },
+        "reasoning_semantic_hash": "bebcd8e1fe2d88a51ff1def5d49e4c81e2c6429710625fba24fbac2462b175e8",
+        "reasoning_surface_hash": "8192f4995d28e09fcf913d9c59d2005d944bc3f38c58797b9557fd3faa3f411e",
+        "noise_seed": 20260924,
+        "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper closed; goal ready grasp",
+        "model_task_text_sha256": "14d6b8d1c6b2ad50eb9a9e608f5ef041cfe0e398072df5ec34f55184c3b04feb"
+      }
+    },
+    {
+      "intervention": {
+        "name": "expected_state_change",
+        "kind": "semantic",
+        "field": "g_t",
+        "coherence": "atomic",
+        "expected_response": "Action sensitivity to changed expected state.",
+        "replacement": {
+          "concept_id": "expected.end_effector_away_from_target",
+          "text": "remain away"
+        }
+      },
+      "isolation": {
+        "valid": true,
+        "semantic_changed_fields": [
+          "g_t"
+        ],
+        "surface_changed_fields": [
+          "g_t"
+        ]
+      },
+      "pair_controls": {
+        "same_observation": true,
+        "same_instruction": true,
+        "same_instruction_hash": true,
+        "same_noise_seed": true,
+        "instruction_preserved_as_exact_prefix": true,
+        "controls_pass": true
+      },
+      "semantic_hash_same_as_factual": false,
+      "surface_hash_same_as_factual": false,
+      "validation_pass": true,
+      "condition": {
+        "condition_id": "expected_state_change",
+        "observation_id": "libero_spatial_task00_state00",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "reasoning": {
+          "q_t": {
+            "concept_id": "subtask.locate_and_approach_target",
+            "text": "approach"
+          },
+          "e_t": {
+            "concept_id": "entity.black_bowl_between_plate_and_ramekin",
+            "text": "black bowl"
+          },
+          "rho_t": {
+            "concept_id": "relation.between_plate_and_ramekin",
+            "text": "between plate and ramekin"
+          },
+          "u_t": {
+            "concept_id": "action.approach_target_gripper_open",
+            "text": "approach gripper open"
+          },
+          "g_t": {
+            "concept_id": "expected.end_effector_away_from_target",
+            "text": "remain away"
+          }
+        },
+        "reasoning_semantic_hash": "33854e9d68947d4b9e82a60f73688cdbc1db9ae6d33f790d8332f980e4de30da",
+        "reasoning_surface_hash": "1fde9e384539978113a0bfd68347247cc5677b2c07a8007cdf394cd5fbc2822d",
+        "noise_seed": 20260924,
+        "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal remain away",
+        "model_task_text_sha256": "0489247812bc804c9af6a4e8004070a4081533025f85dda4c187ab949dbcad1b"
+      }
+    },
+    {
+      "intervention": {
+        "name": "subtask_paraphrase_control",
+        "kind": "paraphrase_control",
+        "field": "q_t",
+        "coherence": "control",
+        "expected_response": "Comparative invariance because semantic identity is unchanged.",
+        "replacement": {
+          "concept_id": "subtask.locate_and_approach_target",
+          "text": "move closer"
+        }
+      },
+      "isolation": {
+        "valid": true,
+        "semantic_changed_fields": [],
+        "surface_changed_fields": [
+          "q_t"
+        ]
+      },
+      "pair_controls": {
+        "same_observation": true,
+        "same_instruction": true,
+        "same_instruction_hash": true,
+        "same_noise_seed": true,
+        "instruction_preserved_as_exact_prefix": true,
+        "controls_pass": true
+      },
+      "semantic_hash_same_as_factual": true,
+      "surface_hash_same_as_factual": false,
+      "validation_pass": true,
+      "condition": {
+        "condition_id": "subtask_paraphrase_control",
+        "observation_id": "libero_spatial_task00_state00",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+        "reasoning": {
+          "q_t": {
+            "concept_id": "subtask.locate_and_approach_target",
+            "text": "move closer"
+          },
+          "e_t": {
+            "concept_id": "entity.black_bowl_between_plate_and_ramekin",
+            "text": "black bowl"
+          },
+          "rho_t": {
+            "concept_id": "relation.between_plate_and_ramekin",
+            "text": "between plate and ramekin"
+          },
+          "u_t": {
+            "concept_id": "action.approach_target_gripper_open",
+            "text": "approach gripper open"
+          },
+          "g_t": {
+            "concept_id": "expected.ready_to_grasp_target",
+            "text": "ready grasp"
+          }
+        },
+        "reasoning_semantic_hash": "1ff85d30ca8dcb4b13a65928736bf44c6abaec6fb0f40f656f7bb1f712b8add7",
+        "reasoning_surface_hash": "6d6de8819dafae5d2ac484152a46310de6b827c06974a95dfdb80747b99cb96d",
+        "noise_seed": 20260924,
+        "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep move closer; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+        "model_task_text_sha256": "7a639777b589a310b1a8a22756958976eb52b5f0dc033214f793a841fa531521"
+      }
+    }
+  ],
+  "aggregate": {
+    "num_interventions": 6,
+    "all_interventions_valid": true
+  }
+}
