@@ -1,0 +1,342 @@
+2026-09-26 06:39:39.933431: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-26 06:39:39.955431: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-26 06:39:39.955461: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-26 06:39:39.956078: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-26 06:39:39.959934: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-26 06:39:40.392691: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-26 06:39:43.534537: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:274] failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+==============================================================================
+SEPTEMBER 25 — BLOCK 2
+MULTI-STATE SEEDED CLOSED-LOOP SMOLVLA EVALUATION
+==============================================================================
+
+Launching persistent SmolVLA CPU server...
+[smolvla-server] WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+[smolvla-server] WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+[smolvla-server] Loading weights from local directory
+Server ready.
+Model loading seconds: 10.383837359000154
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+==============================================================================
+STATE 0
+==============================================================================
+Physical reconstruction: PASS
+Initial RGB hashes match Block 1: True
+Step 1/5
+  noise seed: 20260924
+  raw action: [0.11061087250709534, 0.08913706243038177, 0.2568736672401428, -0.002278906526044011, 0.027321651577949524, -0.01868487522006035, -0.9909200072288513]
+  clipped indices: []
+  inference seconds: 11.319058937000136
+  EEF displacement (m): 0.0012505047106857758
+  reward: 0.0
+  task success: False
+Step 2/5
+  noise seed: 20260925
+  raw action: [0.013263404369354248, 0.1307269185781479, 0.10421698540449142, -0.002081796759739518, -0.01586752012372017, -0.002596816746518016, -0.9947762489318848]
+  clipped indices: []
+  inference seconds: 11.519015391000266
+  EEF displacement (m): 0.002261860907275929
+  reward: 0.0
+  task success: False
+Step 3/5
+  noise seed: 20260926
+  raw action: [0.6152591109275818, 0.28256335854530334, 0.0899737998843193, -0.00022108928533270955, 0.016121767461299896, -0.006239580921828747, -1.0027689933776855]
+  clipped indices: [6]
+  inference seconds: 11.649975232000088
+  EEF displacement (m): 0.00394397225472522
+  reward: 0.0
+  task success: False
+Step 4/5
+  noise seed: 20260927
+  raw action: [0.33240175247192383, 0.2745329737663269, 0.18634745478630066, -0.007349127437919378, 0.022831860929727554, 0.004742204211652279, -0.9970656633377075]
+  clipped indices: []
+  inference seconds: 11.419455147000008
+  EEF displacement (m): 0.0050954425043741244
+  reward: 0.0
+  task success: False
+Step 5/5
+  noise seed: 20260928
+  raw action: [0.15760430693626404, 0.1942877620458603, 0.14852502942085266, -9.999884059652686e-05, -0.005055032670497894, 0.032860562205314636, -1.005437970161438]
+  clipped indices: [6]
+  inference seconds: 11.43329937999988
+  EEF displacement (m): 0.004452944041579887
+  reward: 0.0
+  task success: False
+
+State summary:
+{
+  "state_id": 0,
+  "physical_reconstruction_match": true,
+  "initial_camera_hash_match": true,
+  "steps_executed": 5,
+  "final_task_success": false,
+  "trajectory_path_length_m": 0.017004724418640937,
+  "net_eef_displacement_m": 0.015793229025974038,
+  "mean_inference_seconds": 11.468160817400076,
+  "total_clipped_action_components": 2
+}
+
+==============================================================================
+STATE 1
+==============================================================================
+Physical reconstruction: PASS
+Initial RGB hashes match Block 1: True
+Step 1/5
+  noise seed: 20260924
+  raw action: [0.18806147575378418, 0.09629762172698975, 0.29118379950523376, -0.004942708183079958, 0.029645107686519623, -0.019522445276379585, -0.9904323220252991]
+  clipped indices: []
+  inference seconds: 11.481221119999645
+  EEF displacement (m): 0.0014800746517614582
+  reward: 0.0
+  task success: False
+Step 2/5
+  noise seed: 20260925
+  raw action: [0.03492991626262665, 0.09991342574357986, 0.08749624341726303, -0.0018985611386597157, -0.01446638535708189, -0.003177406033501029, -1.0030667781829834]
+  clipped indices: [6]
+  inference seconds: 11.399562723000145
+  EEF displacement (m): 0.002273450536333433
+  reward: 0.0
+  task success: False
+Step 3/5
+  noise seed: 20260926
+  raw action: [0.7520878911018372, 0.2951289713382721, 0.0869336649775505, -0.0011420573573559523, 0.013606340624392033, -0.005440081004053354, -1.0047354698181152]
+  clipped indices: [6]
+  inference seconds: 11.51175166899975
+  EEF displacement (m): 0.004527012752123074
+  reward: 0.0
+  task success: False
+Step 4/5
+  noise seed: 20260927
+  raw action: [0.4377444088459015, 0.27499496936798096, 0.14573991298675537, -0.007732365746051073, 0.016884900629520416, 0.007299533113837242, -1.0034055709838867]
+  clipped indices: [6]
+  inference seconds: 11.666955959000006
+  EEF displacement (m): 0.006146095759973545
+  reward: 0.0
+  task success: False
+Step 5/5
+  noise seed: 20260928
+  raw action: [0.2432873547077179, 0.16971087455749512, 0.0964626893401146, 0.0002353341260459274, -0.01305121835321188, 0.04154084622859955, -1.009339451789856]
+  clipped indices: [6]
+  inference seconds: 11.361097428999983
+  EEF displacement (m): 0.005134389809208547
+  reward: 0.0
+  task success: False
+
+State summary:
+{
+  "state_id": 1,
+  "physical_reconstruction_match": true,
+  "initial_camera_hash_match": true,
+  "steps_executed": 5,
+  "final_task_success": false,
+  "trajectory_path_length_m": 0.019561023509400057,
+  "net_eef_displacement_m": 0.018301733565382658,
+  "mean_inference_seconds": 11.484117779999906,
+  "total_clipped_action_components": 4
+}
+
+==============================================================================
+STATE 2
+==============================================================================
+Physical reconstruction: PASS
+Initial RGB hashes match Block 1: True
+Step 1/5
+  noise seed: 20260924
+  raw action: [0.23860302567481995, 0.18940795958042145, 0.27989184856414795, -0.010500328615307808, 0.032171692699193954, -0.018875230103731155, -0.9914076328277588]
+  clipped indices: []
+  inference seconds: 11.535954032000063
+  EEF displacement (m): 0.0018597547572308496
+  reward: 0.0
+  task success: False
+Step 2/5
+  noise seed: 20260925
+  raw action: [0.10664647072553635, 0.2079685479402542, 0.11008011549711227, -0.0032363003119826317, -0.00866258516907692, -0.000883602537214756, -0.9938008785247803]
+  clipped indices: []
+  inference seconds: 11.973363961999894
+  EEF displacement (m): 0.003169772476238967
+  reward: 0.0
+  task success: False
+Step 3/5
+  noise seed: 20260926
+  raw action: [0.7377118468284607, 0.3901103138923645, 0.06825853139162064, -0.002516922540962696, 0.012337062507867813, -0.003669759724289179, -1.0059927701950073]
+  clipped indices: [6]
+  inference seconds: 11.68738453800006
+  EEF displacement (m): 0.005541108524886045
+  reward: 0.0
+  task success: False
+Step 4/5
+  noise seed: 20260927
+  raw action: [0.5334210395812988, 0.4036078155040741, 0.14812859892845154, -0.011774326674640179, 0.022216659039258957, 0.006031873635947704, -1.0034055709838867]
+  clipped indices: [6]
+  inference seconds: 11.458211936000225
+  EEF displacement (m): 0.0073762145839594735
+  reward: 0.0
+  task success: False
+Step 5/5
+  noise seed: 20260928
+  raw action: [0.36484917998313904, 0.31486231088638306, 0.09128495305776596, 0.0004580910608638078, -0.004417098127305508, 0.03864741325378418, -1.0083640813827515]
+  clipped indices: [6]
+  inference seconds: 11.363746006999918
+  EEF displacement (m): 0.006901873875196317
+  reward: 0.0
+  task success: False
+
+State summary:
+{
+  "state_id": 2,
+  "physical_reconstruction_match": true,
+  "initial_camera_hash_match": true,
+  "steps_executed": 5,
+  "final_task_success": false,
+  "trajectory_path_length_m": 0.024848724217511654,
+  "net_eef_displacement_m": 0.0239685395405868,
+  "mean_inference_seconds": 11.603732095000032,
+  "total_clipped_action_components": 3
+}
+
+==============================================================================
+STATE 3
+==============================================================================
+Physical reconstruction: PASS
+Initial RGB hashes match Block 1: True
+Step 1/5
+  noise seed: 20260924
+  raw action: [0.09648053348064423, 0.05832934379577637, 0.3156134784221649, -0.0020166283939033747, 0.03768143430352211, -0.021159516647458076, -0.991895318031311]
+  clipped indices: []
+  inference seconds: 11.394184107000001
+  EEF displacement (m): 0.00134827602821283
+  reward: 0.0
+  task success: False
+Step 2/5
+  noise seed: 20260925
+  raw action: [-0.031011641025543213, 0.09922046959400177, 0.15644219517707825, -0.001975208753719926, -0.01443543191999197, -0.004919173661619425, -0.9938008785247803]
+  clipped indices: []
+  inference seconds: 11.367919052000161
+  EEF displacement (m): 0.0025612004379626696
+  reward: 0.0
+  task success: False
+Step 3/5
+  noise seed: 20260926
+  raw action: [0.5572530627250671, 0.23119212687015533, 0.12667259573936462, -4.144659033045173e-05, 0.023118585348129272, -0.0065822238102555275, -1.0003691911697388]
+  clipped indices: [6]
+  inference seconds: 11.550001437999981
+  EEF displacement (m): 0.0033541986689828566
+  reward: 0.0
+  task success: False
+Step 4/5
+  noise seed: 20260927
+  raw action: [0.24516230821609497, 0.21022655069828033, 0.20002806186676025, -0.004773051477968693, 0.026770707219839096, 0.004359333775937557, -0.9965779781341553]
+  clipped indices: []
+  inference seconds: 11.461862481000026
+  EEF displacement (m): 0.004072082702343142
+  reward: 0.0
+  task success: False
+Step 5/5
+  noise seed: 20260928
+  raw action: [0.06733400374650955, 0.12988895177841187, 0.16893738508224487, -2.335134195163846e-05, -0.0052276961505413055, 0.034078843891620636, -1.003487229347229]
+  clipped indices: [6]
+  inference seconds: 11.325105313999757
+  EEF displacement (m): 0.003512955270206612
+  reward: 0.0
+  task success: False
+
+State summary:
+{
+  "state_id": 3,
+  "physical_reconstruction_match": true,
+  "initial_camera_hash_match": true,
+  "steps_executed": 5,
+  "final_task_success": false,
+  "trajectory_path_length_m": 0.01484871310770811,
+  "net_eef_displacement_m": 0.013230181646164501,
+  "mean_inference_seconds": 11.419814478399985,
+  "total_clipped_action_components": 2
+}
+
+==============================================================================
+STATE 4
+==============================================================================
+Physical reconstruction: PASS
+Initial RGB hashes match Block 1: True
+Step 1/5
+  noise seed: 20260924
+  raw action: [0.1694667786359787, 0.1702563613653183, 0.23939287662506104, -0.0075364490039646626, 0.032531529664993286, -0.015981804579496384, -0.9899446368217468]
+  clipped indices: []
+  inference seconds: 11.301209154999924
+  EEF displacement (m): 0.0013456629393235676
+  reward: 0.0
+  task success: False
+Step 2/5
+  noise seed: 20260925
+  raw action: [0.055941104888916016, 0.19189193844795227, 0.10019966214895248, -0.0023404820822179317, -0.006301405839622021, -0.0036152272950857878, -0.9947762489318848]
+  clipped indices: []
+  inference seconds: 11.523980083999959
+  EEF displacement (m): 0.002563979435126659
+  reward: 0.0
+  task success: False
+Step 3/5
+  noise seed: 20260926
+  raw action: [0.6942763924598694, 0.3383694887161255, 0.08183056861162186, -0.0016618233639746904, 0.02581239491701126, -0.0055733309127390385, -1.0071204900741577]
+  clipped indices: [6]
+  inference seconds: 11.500004104000254
+  EEF displacement (m): 0.004688175307319244
+  reward: 0.0
+  task success: False
+Step 4/5
+  noise seed: 20260927
+  raw action: [0.4321741759777069, 0.4150646924972534, 0.12456753104925156, -0.00833461806178093, 0.020754100754857063, 0.005272824317216873, -1.0014548301696777]
+  clipped indices: [6]
+  inference seconds: 11.35873675699986
+  EEF displacement (m): 0.0064843565141110586
+  reward: 0.0
+  task success: False
+Step 5/5
+  noise seed: 20260928
+  raw action: [0.27146610617637634, 0.32447129487991333, 0.06206943839788437, 0.0005802480736747384, -0.004936538636684418, 0.03563977777957916, -1.0122654438018799]
+  clipped indices: [6]
+  inference seconds: 11.32247990499991
+  EEF displacement (m): 0.006191025897286001
+  reward: 0.0
+  task success: False
+
+State summary:
+{
+  "state_id": 4,
+  "physical_reconstruction_match": true,
+  "initial_camera_hash_match": true,
+  "steps_executed": 5,
+  "final_task_success": false,
+  "trajectory_path_length_m": 0.021273200093166533,
+  "net_eef_displacement_m": 0.020365630557502675,
+  "mean_inference_seconds": 11.40128200099998,
+  "total_clipped_action_components": 3
+}
+
+==============================================================================
+MULTI-STATE SEEDED CLOSED-LOOP SUMMARY
+==============================================================================
+Initial states: 5
+Learned actions executed: 25
+Successful states: 0
+Task success rate: 0.0
+Mean inference seconds: 11.475421434359996
+Inference std: 0.1476091328233306
+Mean EEF step displacement (m): 0.0039014554138570917
+Mean trajectory path length (m): 0.01950727706928546
+Mean net EEF displacement (m): 0.018331862867122135
+Total clipped components: 14
+Corresponding noise tensors consistent across states: True
+
+JSON report: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_seeded_closed_loop.json
+CSV report: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_seeded_closed_loop.csv
+
+MULTI-STATE SEEDED CLOSED-LOOP EVALUATION: PASS
