@@ -790,7 +790,7 @@ with open(
     encoding="utf-8",
 ) as f:
 
-    writer = csv.writer(f)
+    writer = csv.writer(f, lineterminator="\n")
 
     writer.writerow(
         [
@@ -855,7 +855,7 @@ with open(
     encoding="utf-8",
 ) as f:
 
-    writer = csv.writer(f)
+    writer = csv.writer(f, lineterminator="\n")
 
     writer.writerow(
         [
