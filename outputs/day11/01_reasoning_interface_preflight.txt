@@ -1,0 +1,107 @@
+==============================================================================
+SEPTEMBER 26 — BLOCK 1
+EXPLICIT REASONING-CONDITIONING INTERFACE PREFLIGHT
+==============================================================================
+
+Base instruction:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+
+Factual semantic hash:
+1ff85d30ca8dcb4b13a65928736bf44c6abaec6fb0f40f656f7bb1f712b8add7
+
+Factual surface hash:
+70ebedb00788d31973e3134b23255c376031f4cc11220f8bb919793466bde314
+
+Reasoning-conditioned model text:
+pick up the black bowl between the plate and the ramekin and place it on the plate
+
+<reasoning_context>
+subtask: Locate the target object and approach it for grasping.
+target_entity: the black bowl between the plate and the ramekin
+spatial_relation: the target is between the plate and the ramekin
+action_intention: move the end effector toward the target while keeping the gripper open
+expected_state: the end effector is positioned near the target and ready to grasp
+</reasoning_context>
+
+------------------------------------------------------------------------------
+Intervention: target_entity_swap
+Kind: semantic
+Field: e_t
+Semantic changed fields: ['e_t']
+Surface changed fields: ['e_t']
+Semantic hash unchanged: False
+Surface hash unchanged: False
+Pair controls pass: True
+Intervention validation: True
+
+------------------------------------------------------------------------------
+Intervention: spatial_relation_reversal
+Kind: semantic
+Field: rho_t
+Semantic changed fields: ['rho_t']
+Surface changed fields: ['rho_t']
+Semantic hash unchanged: False
+Surface hash unchanged: False
+Pair controls pass: True
+Intervention validation: True
+
+------------------------------------------------------------------------------
+Intervention: action_intention_reversal
+Kind: semantic
+Field: u_t
+Semantic changed fields: ['u_t']
+Surface changed fields: ['u_t']
+Semantic hash unchanged: False
+Surface hash unchanged: False
+Pair controls pass: True
+Intervention validation: True
+
+------------------------------------------------------------------------------
+Intervention: gripper_intention_change
+Kind: semantic
+Field: u_t
+Semantic changed fields: ['u_t']
+Surface changed fields: ['u_t']
+Semantic hash unchanged: False
+Surface hash unchanged: False
+Pair controls pass: True
+Intervention validation: True
+
+------------------------------------------------------------------------------
+Intervention: expected_state_change
+Kind: semantic
+Field: g_t
+Semantic changed fields: ['g_t']
+Surface changed fields: ['g_t']
+Semantic hash unchanged: False
+Surface hash unchanged: False
+Pair controls pass: True
+Intervention validation: True
+
+------------------------------------------------------------------------------
+Intervention: subtask_paraphrase_control
+Kind: paraphrase_control
+Field: q_t
+Semantic changed fields: []
+Surface changed fields: ['q_t']
+Semantic hash unchanged: True
+Surface hash unchanged: False
+Pair controls pass: True
+Intervention validation: True
+
+==============================================================================
+REASONING INTERFACE SUMMARY
+==============================================================================
+Interventions: 6
+Semantic interventions: 5
+Paraphrase controls: 1
+Prompt compiler deterministic: True
+Instruction unchanged across pairs: True
+Observation unchanged across pairs: True
+Noise seed unchanged across pairs: True
+All pair controls pass: True
+All interventions valid: True
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day11/reasoning_interface_preflight.json
+
+EXPLICIT REASONING INTERFACE PREFLIGHT: PASS
