@@ -1,0 +1,180 @@
+{
+  "calendar_date": "2026-09-25",
+  "catch_up_execution_date": "2026-09-26",
+  "block": 3,
+  "source_block1": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_fixed_noise_baseline.json",
+  "source_block2": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_seeded_closed_loop.json",
+  "state_results": [
+    {
+      "state_id": 0,
+      "offline_first_action": [
+        0.11061087250709534,
+        0.08913706243038177,
+        0.2568736672401428,
+        -0.002278906526044011,
+        0.027321651577949524,
+        -0.01868487522006035,
+        -0.9909200072288513
+      ],
+      "closed_loop_first_action": [
+        0.11061087250709534,
+        0.08913706243038177,
+        0.2568736672401428,
+        -0.002278906526044011,
+        0.027321651577949524,
+        -0.01868487522006035,
+        -0.9909200072288513
+      ],
+      "first_action_exact_equal": true,
+      "first_action_l2_difference": 0.0,
+      "first_action_max_abs_difference": 0.0,
+      "trajectory_path_length_m": 0.017004724418640937,
+      "net_eef_displacement_m": 0.015793229025974038,
+      "path_efficiency": 0.9287553645186492,
+      "clipped_components": 2
+    },
+    {
+      "state_id": 1,
+      "offline_first_action": [
+        0.18806147575378418,
+        0.09629762172698975,
+        0.29118379950523376,
+        -0.004942708183079958,
+        0.029645107686519623,
+        -0.019522445276379585,
+        -0.9904323220252991
+      ],
+      "closed_loop_first_action": [
+        0.18806147575378418,
+        0.09629762172698975,
+        0.29118379950523376,
+        -0.004942708183079958,
+        0.029645107686519623,
+        -0.019522445276379585,
+        -0.9904323220252991
+      ],
+      "first_action_exact_equal": true,
+      "first_action_l2_difference": 0.0,
+      "first_action_max_abs_difference": 0.0,
+      "trajectory_path_length_m": 0.019561023509400057,
+      "net_eef_displacement_m": 0.018301733565382658,
+      "path_efficiency": 0.9356224921762275,
+      "clipped_components": 4
+    },
+    {
+      "state_id": 2,
+      "offline_first_action": [
+        0.23860302567481995,
+        0.18940795958042145,
+        0.27989184856414795,
+        -0.010500328615307808,
+        0.032171692699193954,
+        -0.018875230103731155,
+        -0.9914076328277588
+      ],
+      "closed_loop_first_action": [
+        0.23860302567481995,
+        0.18940795958042145,
+        0.27989184856414795,
+        -0.010500328615307808,
+        0.032171692699193954,
+        -0.018875230103731155,
+        -0.9914076328277588
+      ],
+      "first_action_exact_equal": true,
+      "first_action_l2_difference": 0.0,
+      "first_action_max_abs_difference": 0.0,
+      "trajectory_path_length_m": 0.024848724217511654,
+      "net_eef_displacement_m": 0.0239685395405868,
+      "path_efficiency": 0.9645782749560817,
+      "clipped_components": 3
+    },
+    {
+      "state_id": 3,
+      "offline_first_action": [
+        0.09648053348064423,
+        0.05832934379577637,
+        0.3156134784221649,
+        -0.0020166283939033747,
+        0.03768143430352211,
+        -0.021159516647458076,
+        -0.991895318031311
+      ],
+      "closed_loop_first_action": [
+        0.09648053348064423,
+        0.05832934379577637,
+        0.3156134784221649,
+        -0.0020166283939033747,
+        0.03768143430352211,
+        -0.021159516647458076,
+        -0.991895318031311
+      ],
+      "first_action_exact_equal": true,
+      "first_action_l2_difference": 0.0,
+      "first_action_max_abs_difference": 0.0,
+      "trajectory_path_length_m": 0.01484871310770811,
+      "net_eef_displacement_m": 0.013230181646164501,
+      "path_efficiency": 0.8909985363847178,
+      "clipped_components": 2
+    },
+    {
+      "state_id": 4,
+      "offline_first_action": [
+        0.1694667786359787,
+        0.1702563613653183,
+        0.23939287662506104,
+        -0.0075364490039646626,
+        0.032531529664993286,
+        -0.015981804579496384,
+        -0.9899446368217468
+      ],
+      "closed_loop_first_action": [
+        0.1694667786359787,
+        0.1702563613653183,
+        0.23939287662506104,
+        -0.0075364490039646626,
+        0.032531529664993286,
+        -0.015981804579496384,
+        -0.9899446368217468
+      ],
+      "first_action_exact_equal": true,
+      "first_action_l2_difference": 0.0,
+      "first_action_max_abs_difference": 0.0,
+      "trajectory_path_length_m": 0.021273200093166533,
+      "net_eef_displacement_m": 0.020365630557502675,
+      "path_efficiency": 0.9573374230633317,
+      "clipped_components": 3
+    }
+  ],
+  "aggregate": {
+    "states": 5,
+    "offline_fixed_noise_repeat_pass_count": 5,
+    "offline_fixed_noise_repeat_all_pass": true,
+    "cross_pipeline_first_action_exact_count": 5,
+    "cross_pipeline_first_action_all_exact": true,
+    "cross_pipeline_first_action_max_abs_difference": 0.0,
+    "cross_pipeline_first_action_l2_max": 0.0,
+    "sampling_noise_action_l2_mean": 0.22441749572753905,
+    "sampling_noise_action_l2_std": 0.018154106742146865,
+    "fixed_noise_cross_state_action_l2_mean": 0.11553307399153709,
+    "fixed_noise_cross_state_action_l2_std": 0.0396071421441668,
+    "sampling_noise_to_cross_state_mean_ratio": 1.9424523902478164,
+    "closed_loop_actions": 25,
+    "closed_loop_positive_motion_steps": 25,
+    "closed_loop_positive_motion_rate": 1.0,
+    "clipped_action_components": 14,
+    "total_action_components": 175,
+    "component_clip_rate": 0.08,
+    "steps_with_any_clipping": 14,
+    "step_clip_rate": 0.56,
+    "mean_path_efficiency": 0.9354584182198016,
+    "path_efficiency_std": 0.02587777367262499,
+    "offline_inference_seconds_mean": 11.35138080379999,
+    "closed_loop_inference_seconds_mean": 11.475421434359996,
+    "closed_loop_minus_offline_latency_seconds": 0.12404063056000503,
+    "corresponding_noise_consistency": true,
+    "short_horizon_success_rate": 0.0
+  },
+  "causal_reasoning_test": false,
+  "interpretation_scope": "This analysis consolidates baseline reproducibility, stochastic-control, cross-pipeline consistency, and short-horizon closed-loop feasibility. It does not test causal reasoning faithfulness."
+}

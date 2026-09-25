@@ -1,0 +1,32 @@
+==============================================================================
+SEPTEMBER 25 — BLOCK 3
+AGGREGATE BASELINE / CONTROL ANALYSIS
+==============================================================================
+
+Fixed-noise repeat states: 5 / 5
+Cross-pipeline exact first actions: 5 / 5
+Maximum offline-vs-live first-action abs difference: 0.0
+
+Sampling-noise action L2 mean: 0.22441749572753905
+Fixed-noise cross-state action L2 mean: 0.11553307399153709
+Noise/state mean ratio: 1.9424523902478164
+
+Closed-loop learned actions: 25
+Steps with physical EEF motion: 25 / 25
+Clipped action components: 14 / 175
+Component clip rate: 0.08
+Steps with any clipping: 14 / 25
+Step clip rate: 0.56
+
+Mean trajectory path efficiency: 0.9354584182198016
+Offline mean inference seconds: 11.35138080379999
+Closed-loop mean inference seconds: 11.475421434359996
+Latency difference: 0.12404063056000503
+
+Corresponding noise consistency: True
+
+JSON report: /home/abbayahayya/msc_thesis/project/outputs/day10/aggregate_baseline_controls.json
+State CSV: /home/abbayahayya/msc_thesis/project/outputs/day10/aggregate_state_controls.csv
+Summary CSV: /home/abbayahayya/msc_thesis/project/outputs/day10/aggregate_baseline_controls.csv
+
+AGGREGATE BASELINE / CONTROL ANALYSIS: PASS
