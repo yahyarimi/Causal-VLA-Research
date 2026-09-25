@@ -1,0 +1,84 @@
+2026-09-26 06:15:19.877055: I tensorflow/core/util/port.cc:113] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-09-26 06:15:20.135691: E external/local_xla/xla/stream_executor/cuda/cuda_dnn.cc:9261] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2026-09-26 06:15:20.135721: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:607] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2026-09-26 06:15:20.180174: E external/local_xla/xla/stream_executor/cuda/cuda_blas.cc:1515] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-09-26 06:15:20.276661: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-09-26 06:15:21.147814: W tensorflow/compiler/tf2tensorrt/utils/py_utils.cc:38] TF-TRT Warning: Could not find TensorRT
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+2026-09-26 06:15:26.058335: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:274] failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+==============================================================================
+SEPTEMBER 25 — BLOCK 1
+MULTI-STATE LIBERO OBSERVATION EXPORT
+==============================================================================
+[info] using task orders [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+Available initial states: 50
+
+============================================================
+EXPORTING STATE 0
+============================================================
+Instruction: pick up the black bowl between the plate and the ramekin and place it on the plate
+EEF position: [-0.21124162683394712, -0.01109060188932142, 1.17424951769824]
+Quaternion norm: 0.9999999999999999
+Agent-view SHA256: 3ab3c3708bda5e74fc6b2febdeb2c30c053f57f2c1562b6ec75ba6ec9188d48a
+Wrist SHA256: 0b661778097044d3304a18f5bb8c5366dac126ec0010e3376fa52b171fc9cebd
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz
+
+============================================================
+EXPORTING STATE 1
+============================================================
+Instruction: pick up the black bowl between the plate and the ramekin and place it on the plate
+EEF position: [-0.20685084988127975, -0.0223248190022488, 1.173981271495001]
+Quaternion norm: 1.0
+Agent-view SHA256: c9a2f9d137dd9e5e49e3b7ea3b3b523cbd0e55e11f64c2cd91c754d3c3c40a21
+Wrist SHA256: 3b248a443406d1d6d7d5bd48432366fe02bea49bc28213f05cac6e6e4cb0488f
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_01.npz
+
+============================================================
+EXPORTING STATE 2
+============================================================
+Instruction: pick up the black bowl between the plate and the ramekin and place it on the plate
+EEF position: [-0.2005013414552943, -0.0032684940542503553, 1.187241832249189]
+Quaternion norm: 1.0
+Agent-view SHA256: e47c37d28cda169030a1d5ba3b8335c1baa72d2a93e159a5b08e536e2ed72115
+Wrist SHA256: 96b17c258df3ac6383d00973f431e4359edb583a96184e50924abc56f09f326c
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_02.npz
+
+============================================================
+EXPORTING STATE 3
+============================================================
+Instruction: pick up the black bowl between the plate and the ramekin and place it on the plate
+EEF position: [-0.21632407063190354, -0.011194121509003938, 1.1665179383448487]
+Quaternion norm: 1.0
+Agent-view SHA256: 9333934e4bc39e7756b0d2952f6f801b9731ea5778649cc51917304df2a76b21
+Wrist SHA256: f826048703713bd67a44a84c10965b31bbbc4d72557576357fe76c1be89b02c9
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_03.npz
+
+============================================================
+EXPORTING STATE 4
+============================================================
+Instruction: pick up the black bowl between the plate and the ramekin and place it on the plate
+EEF position: [-0.20834692754680706, 0.0024688882079502957, 1.164408618740248]
+Quaternion norm: 1.0
+Agent-view SHA256: 0ff10fcae6a03417f706318f61040e1bafa90223ffa279a0bcd9072142555c15
+Wrist SHA256: d1d17179a53a110f0c9670690d743628aa4bf2d2853c4a242400b2d4517c6bf0
+Saved: /home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_04.npz
+
+==============================================================================
+MULTI-STATE EXPORT SUMMARY
+==============================================================================
+States exported: 5
+Unique agent-view images: 5
+Unique wrist images: 5
+
+Manifest saved:
+/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observation_export.json
+
+MULTI-STATE OBSERVATION EXPORT: PASS

@@ -1,0 +1,190 @@
+{
+  "timestamp_utc": "2026-09-25T22:15:58.402105+00:00",
+  "calendar_date": "2026-09-25",
+  "catch_up_execution_date": "2026-09-26",
+  "block": 1,
+  "suite": "libero_spatial",
+  "task_id": 0,
+  "state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seed": 7,
+  "warmup_steps": 10,
+  "resolution": 256,
+  "num_states": 5,
+  "unique_agentview_images": 5,
+  "unique_wrist_images": 5,
+  "records": [
+    {
+      "state_id": 0,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "agentview_shape": [
+        256,
+        256,
+        3
+      ],
+      "wrist_shape": [
+        256,
+        256,
+        3
+      ],
+      "agentview_sha256": "3ab3c3708bda5e74fc6b2febdeb2c30c053f57f2c1562b6ec75ba6ec9188d48a",
+      "wrist_sha256": "0b661778097044d3304a18f5bb8c5366dac126ec0010e3376fa52b171fc9cebd",
+      "eef_position": [
+        -0.21124162683394712,
+        -0.01109060188932142,
+        1.17424951769824
+      ],
+      "eef_quaternion": [
+        0.9996096147738874,
+        -0.0009063364830717566,
+        -0.02792358454698793,
+        -0.00026463527139481893
+      ],
+      "quaternion_norm": 0.9999999999999999,
+      "gripper_qpos": [
+        0.03872336505859045,
+        -0.0387222020954563
+      ]
+    },
+    {
+      "state_id": 1,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_01.npz",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "agentview_shape": [
+        256,
+        256,
+        3
+      ],
+      "wrist_shape": [
+        256,
+        256,
+        3
+      ],
+      "agentview_sha256": "c9a2f9d137dd9e5e49e3b7ea3b3b523cbd0e55e11f64c2cd91c754d3c3c40a21",
+      "wrist_sha256": "3b248a443406d1d6d7d5bd48432366fe02bea49bc28213f05cac6e6e4cb0488f",
+      "eef_position": [
+        -0.20685084988127975,
+        -0.0223248190022488,
+        1.173981271495001
+      ],
+      "eef_quaternion": [
+        0.9995909166949709,
+        -0.000871756662780776,
+        -0.028587210519801107,
+        -0.00010342110704455142
+      ],
+      "quaternion_norm": 1.0,
+      "gripper_qpos": [
+        0.038722029368111324,
+        -0.03872347032053804
+      ]
+    },
+    {
+      "state_id": 2,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_02.npz",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "agentview_shape": [
+        256,
+        256,
+        3
+      ],
+      "wrist_shape": [
+        256,
+        256,
+        3
+      ],
+      "agentview_sha256": "e47c37d28cda169030a1d5ba3b8335c1baa72d2a93e159a5b08e536e2ed72115",
+      "wrist_sha256": "96b17c258df3ac6383d00973f431e4359edb583a96184e50924abc56f09f326c",
+      "eef_position": [
+        -0.2005013414552943,
+        -0.0032684940542503553,
+        1.187241832249189
+      ],
+      "eef_quaternion": [
+        0.9996222395588725,
+        -0.001417677256656369,
+        -0.027441783912465528,
+        -0.0005629086975220514
+      ],
+      "quaternion_norm": 1.0,
+      "gripper_qpos": [
+        0.03872606780519049,
+        -0.03871957080565241
+      ]
+    },
+    {
+      "state_id": 3,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_03.npz",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "agentview_shape": [
+        256,
+        256,
+        3
+      ],
+      "wrist_shape": [
+        256,
+        256,
+        3
+      ],
+      "agentview_sha256": "9333934e4bc39e7756b0d2952f6f801b9731ea5778649cc51917304df2a76b21",
+      "wrist_sha256": "f826048703713bd67a44a84c10965b31bbbc4d72557576357fe76c1be89b02c9",
+      "eef_position": [
+        -0.21632407063190354,
+        -0.011194121509003938,
+        1.1665179383448487
+      ],
+      "eef_quaternion": [
+        0.999571159102656,
+        0.0005669219937775027,
+        -0.029276853499547912,
+        -0.000205763922607188
+      ],
+      "quaternion_norm": 1.0,
+      "gripper_qpos": [
+        0.03872272536181826,
+        -0.038722833248298394
+      ]
+    },
+    {
+      "state_id": 4,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_04.npz",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "agentview_shape": [
+        256,
+        256,
+        3
+      ],
+      "wrist_shape": [
+        256,
+        256,
+        3
+      ],
+      "agentview_sha256": "0ff10fcae6a03417f706318f61040e1bafa90223ffa279a0bcd9072142555c15",
+      "wrist_sha256": "d1d17179a53a110f0c9670690d743628aa4bf2d2853c4a242400b2d4517c6bf0",
+      "eef_position": [
+        -0.20834692754680706,
+        0.0024688882079502957,
+        1.164408618740248
+      ],
+      "eef_quaternion": [
+        0.9995808672828814,
+        -6.959088577451757e-06,
+        -0.02894832482436708,
+        0.0002901782846849392
+      ],
+      "quaternion_norm": 1.0,
+      "gripper_qpos": [
+        0.03872201940664445,
+        -0.03872357034649434
+      ]
+    }
+  ],
+  "learned_model_loaded": false,
+  "learned_actions_executed": 0
+}
