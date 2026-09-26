@@ -1,0 +1,11 @@
+========================================================================
+BLOCK 4 — MANUSCRIPT EVIDENCE VALIDATION
+========================================================================
+PASS seed 20260924: semantic=0.0409065803, surface=0.0504610305, paraphrase=0.1364687031
+PASS seed 20260925: semantic=0.0679546025, surface=0.0505103924, paraphrase=0.1407665747
+PASS seed 20260926: semantic=0.0291266587, surface=0.0244598773, paraphrase=0.0833150061
+PASS: all five semantic component-table rows
+PASS: g-control exclusion and paired sign counts
+PASS: papers/paper1/preliminary_methods_results_2026-09-27.md
+PASS: notes/day12_midterm_evidence_package.md
+MANUSCRIPT QUANTITATIVE EVIDENCE: PASS

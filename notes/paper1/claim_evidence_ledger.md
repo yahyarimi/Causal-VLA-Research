@@ -245,3 +245,36 @@ notes/day12_block3_field_component_analysis.md
 outputs/day12/04_field_component_diagnostics.json
 outputs/day12/06_field_control_sensitivity.json
 outputs/day12/05_action_path_audit.txt
+
+## September 27 — Manuscript Consolidation
+
+A dated preliminary Paper 1 methods/results draft and an October 1
+midterm evidence package have been prepared.
+
+The manuscript uses the actual current interface:
+
+    pi_pretrained(I, C(L, r), epsilon)
+
+It does not describe the deterministic prompt compiler as an
+independently learned reasoning input.
+
+All three seed-group comparison rows, all five semantic action-component
+rows, and the g_t control-selection sensitivity were cross-checked
+against archived machine-readable evidence.
+
+The original three-control result and the exclusion sensitivity
+result are both retained.
+
+The findings remain preliminary diagnostic results, not evidence
+of a trained faithfulness-improving architecture, general task-level
+faithfulness, or improved full-task benchmark success.
+
+Manuscript:
+papers/paper1/preliminary_methods_results_2026-09-27.md
+
+Midterm package:
+notes/day12_midterm_evidence_package.md
+
+Validation:
+outputs/day12/07_manuscript_evidence_validation.txt
+outputs/day12/08_final_paper_quality_gate.txt

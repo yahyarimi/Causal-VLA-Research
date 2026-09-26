@@ -1,0 +1,10 @@
+PASS component row: target_entity_swap
+PASS component row: spatial_relation_reversal
+PASS component row: action_intention_reversal
+PASS component row: gripper_intention_change
+PASS component row: expected_state_change
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day12/07_final_paper_quality_gate.py", line 97, in <module>
+    assert term in paper, f"Missing manuscript qualification: {term}"
+           ^^^^^^^^^^^^^
+AssertionError: Missing manuscript qualification: not a separately
