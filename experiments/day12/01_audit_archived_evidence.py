@@ -58,13 +58,13 @@ def check(name, passed, detail=None):
     }
     checks.append(result)
 
-    print(
-        ("PASS" if passed else "FAIL"),
-        "|",
-        name,
-        "|",
-        detail if detail is not None else "",
-    )
+    status = "PASS" if passed else "FAIL"
+    message = f"{status} | {name}"
+
+    if detail is not None:
+        message += f" | {detail}"
+
+    print(message)
 
 
 def close(a, b, atol=1e-9):
