@@ -437,6 +437,7 @@ csv_path = OUTPUT / "04_field_component_summary.csv"
 with csv_path.open("w", newline="", encoding="utf-8") as file:
     writer = csv.DictWriter(
         file,
+        lineterminator="\n",
         fieldnames=list(csv_rows[0]),
     )
 
@@ -449,6 +450,7 @@ field_path = OUTPUT / "04_field_paired_comparisons.csv"
 with field_path.open("w", newline="", encoding="utf-8") as file:
     writer = csv.DictWriter(
         file,
+        lineterminator="\n",
         fieldnames=list(field_comparisons[0]),
     )
 

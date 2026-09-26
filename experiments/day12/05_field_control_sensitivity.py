@@ -250,6 +250,7 @@ csv_path = OUT / "06_field_control_sensitivity.csv"
 with csv_path.open("w", newline="", encoding="utf-8") as handle:
     writer = csv.DictWriter(
         handle,
+        lineterminator="\n",
         fieldnames=list(paired[0]),
     )
     writer.writeheader()
