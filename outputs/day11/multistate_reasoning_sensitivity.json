@@ -1,0 +1,1811 @@
+{
+  "calendar_date": "2026-09-26",
+  "block": 3,
+  "experiment_type": "multi-state reasoning-conditioned prompt sensitivity replication",
+  "state_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "noise_seed": 20260924,
+  "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+  "model_loading_seconds": 10.341716435999842,
+  "state_summaries": [
+    {
+      "state_id": 0,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz",
+      "agentview_sha256": "3ab3c3708bda5e74fc6b2febdeb2c30c053f57f2c1562b6ec75ba6ec9188d48a",
+      "wrist_sha256": "0b661778097044d3304a18f5bb8c5366dac126ec0010e3376fa52b171fc9cebd",
+      "factual_repeat_exact": true,
+      "factual_repeat_action_l2": 0.0,
+      "semantic_action_l2_mean": 0.0372725440153185,
+      "paraphrase_action_l2": 0.13796247086565724,
+      "semantic_mean_minus_paraphrase": -0.10068992685033874,
+      "semantic_interventions_above_paraphrase": 0,
+      "comparisons": [
+        {
+          "state_id": 0,
+          "condition_id": "instruction_only",
+          "kind": "baseline",
+          "field": null,
+          "difference": [
+            -0.5827840864658356,
+            -0.18712152540683746,
+            0.0940270721912384,
+            0.002797934925183654,
+            -0.017063412815332413,
+            -0.0011040717363357544,
+            0.0063397884368896484
+          ],
+          "action_l2": 0.6195427728590109,
+          "translation_l2": 0.6192679928861629,
+          "rotation_l2": 0.017326496216805876,
+          "gripper_abs_difference": 0.0063397884368896484,
+          "max_abs_difference": 0.5827840864658356
+        },
+        {
+          "state_id": 0,
+          "condition_id": "target_entity_swap",
+          "kind": "semantic",
+          "field": "e_t",
+          "difference": [
+            -0.07142984867095947,
+            0.03455546498298645,
+            0.00521165132522583,
+            -0.0002164691686630249,
+            0.0029640458524227142,
+            0.004987357184290886,
+            0.002438366413116455
+          ],
+          "action_l2": 0.07976914528843129,
+          "translation_l2": 0.07952021598865475,
+          "rotation_l2": 0.0058057005089776955,
+          "gripper_abs_difference": 0.002438366413116455,
+          "max_abs_difference": 0.07142984867095947,
+          "action_l2_minus_paraphrase": -0.05819332557722595
+        },
+        {
+          "state_id": 0,
+          "condition_id": "spatial_relation_reversal",
+          "kind": "semantic",
+          "field": "rho_t",
+          "difference": [
+            -0.01310640573501587,
+            0.03400111198425293,
+            0.0010857582092285156,
+            -0.0007290495559573174,
+            -0.00020899996161460876,
+            0.0027792146429419518,
+            0.002438366413116455
+          ],
+          "action_l2": 0.036650746477808964,
+          "translation_l2": 0.03645589607108118,
+          "rotation_l2": 0.002880838119460972,
+          "gripper_abs_difference": 0.002438366413116455,
+          "max_abs_difference": 0.03400111198425293,
+          "action_l2_minus_paraphrase": -0.10131172438784827
+        },
+        {
+          "state_id": 0,
+          "condition_id": "action_intention_reversal",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.020314931869506836,
+            0.007945895195007324,
+            -0.022706031799316406,
+            0.0007230620831251144,
+            0.0027256086468696594,
+            -0.0006091427057981491,
+            -0.0007315278053283691
+          ],
+          "action_l2": 0.031626816729197586,
+          "translation_l2": 0.031486466733889225,
+          "rotation_l2": 0.002884929133959962,
+          "gripper_abs_difference": 0.0007315278053283691,
+          "max_abs_difference": 0.022706031799316406,
+          "action_l2_minus_paraphrase": -0.10633565413645965
+        },
+        {
+          "state_id": 0,
+          "condition_id": "gripper_intention_change",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.009174466133117676,
+            0.00036957859992980957,
+            0.001492917537689209,
+            0.001818208722397685,
+            0.002651125192642212,
+            0.0010659992694854736,
+            0.0034137368202209473
+          ],
+          "action_l2": 0.010471891959389683,
+          "translation_l2": 0.009302484611306233,
+          "rotation_l2": 0.003386842510039224,
+          "gripper_abs_difference": 0.0034137368202209473,
+          "max_abs_difference": 0.009174466133117676,
+          "action_l2_minus_paraphrase": -0.12749057890626755
+        },
+        {
+          "state_id": 0,
+          "condition_id": "expected_state_change",
+          "kind": "semantic",
+          "field": "g_t",
+          "difference": [
+            -0.005897879600524902,
+            -0.0036957859992980957,
+            0.024158209562301636,
+            0.00080869160592556,
+            0.008999515324831009,
+            -0.000837571918964386,
+            -0.007802903652191162
+          ],
+          "action_l2": 0.027844119621764956,
+          "translation_l2": 0.02514086130567085,
+          "rotation_l2": 0.00907451292989328,
+          "gripper_abs_difference": 0.007802903652191162,
+          "max_abs_difference": 0.024158209562301636,
+          "action_l2_minus_paraphrase": -0.11011835124389228
+        },
+        {
+          "state_id": 0,
+          "condition_id": "subtask_paraphrase_control",
+          "kind": "paraphrase_control",
+          "field": "q_t",
+          "difference": [
+            0.0681532621383667,
+            0.07003486156463623,
+            -0.09556581825017929,
+            -0.006937501020729542,
+            -0.016769353300333023,
+            0.0021320004016160965,
+            0.004145264625549316
+          ],
+          "action_l2": 0.13796247086565724,
+          "translation_l2": 0.13668421486150106,
+          "rotation_l2": 0.018272535572177843,
+          "gripper_abs_difference": 0.004145264625549316,
+          "max_abs_difference": 0.09556581825017929
+        }
+      ]
+    },
+    {
+      "state_id": 1,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_01.npz",
+      "agentview_sha256": "c9a2f9d137dd9e5e49e3b7ea3b3b523cbd0e55e11f64c2cd91c754d3c3c40a21",
+      "wrist_sha256": "3b248a443406d1d6d7d5bd48432366fe02bea49bc28213f05cac6e6e4cb0488f",
+      "factual_repeat_exact": true,
+      "factual_repeat_action_l2": 0.0,
+      "semantic_action_l2_mean": 0.0474155226020049,
+      "paraphrase_action_l2": 0.1321565340210833,
+      "semantic_mean_minus_paraphrase": -0.08474101141907839,
+      "semantic_interventions_above_paraphrase": 0,
+      "comparisons": [
+        {
+          "state_id": 1,
+          "condition_id": "instruction_only",
+          "kind": "baseline",
+          "field": null,
+          "difference": [
+            -0.5249930620193481,
+            -0.1729390025138855,
+            0.1477995216846466,
+            -0.0036021352279931307,
+            -0.014192704111337662,
+            -0.0030076410621404648,
+            0.005364477634429932
+          ],
+          "action_l2": 0.5723832143960905,
+          "translation_l2": 0.5721628372842466,
+          "rotation_l2": 0.014948382285431541,
+          "gripper_abs_difference": 0.005364477634429932,
+          "max_abs_difference": 0.5249930620193481
+        },
+        {
+          "state_id": 1,
+          "condition_id": "target_entity_swap",
+          "kind": "semantic",
+          "field": "e_t",
+          "difference": [
+            -0.0933830738067627,
+            0.04582756757736206,
+            0.00800749659538269,
+            -0.0006083899643272161,
+            0.004728645086288452,
+            0.004568571224808693,
+            0.0010973215103149414
+          ],
+          "action_l2": 0.10454420407471648,
+          "translation_l2": 0.10432969100587829,
+          "rotation_l2": 0.006603186029253151,
+          "gripper_abs_difference": 0.0010973215103149414,
+          "max_abs_difference": 0.0933830738067627,
+          "action_l2_minus_paraphrase": -0.02761232994636681
+        },
+        {
+          "state_id": 1,
+          "condition_id": "spatial_relation_reversal",
+          "kind": "semantic",
+          "field": "rho_t",
+          "difference": [
+            -0.017038285732269287,
+            0.04065346717834473,
+            0.0032573044300079346,
+            -0.0007071932777762413,
+            -0.0002190917730331421,
+            0.0029315007850527763,
+            0.0037795305252075195
+          ],
+          "action_l2": 0.04446396606068599,
+          "translation_l2": 0.044199746678741866,
+          "rotation_l2": 0.003023544342308833,
+          "gripper_abs_difference": 0.0037795305252075195,
+          "max_abs_difference": 0.04065346717834473,
+          "action_l2_minus_paraphrase": -0.0876925679603973
+        },
+        {
+          "state_id": 1,
+          "condition_id": "action_intention_reversal",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.01310640573501587,
+            0.016076624393463135,
+            -0.02310977131128311,
+            -0.00032395566813647747,
+            0.001874145120382309,
+            3.807246685028076e-05,
+            -0.0007314682006835938
+          ],
+          "action_l2": 0.031119947231440938,
+          "translation_l2": 0.031053135964651857,
+          "rotation_l2": 0.0019023187745229864,
+          "gripper_abs_difference": 0.0007314682006835938,
+          "max_abs_difference": 0.02310977131128311,
+          "action_l2_minus_paraphrase": -0.10103658678964236
+        },
+        {
+          "state_id": 1,
+          "condition_id": "gripper_intention_change",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            0.003931939601898193,
+            0.0109025239944458,
+            -0.008903264999389648,
+            0.0005652754916809499,
+            -0.0004444718360900879,
+            0.0009898580610752106,
+            -0.00024384260177612305
+          ],
+          "action_l2": 0.014667981317205427,
+          "translation_l2": 0.014614831717532655,
+          "rotation_l2": 0.001223482969087845,
+          "gripper_abs_difference": 0.00024384260177612305,
+          "max_abs_difference": 0.0109025239944458,
+          "action_l2_minus_paraphrase": -0.11748855270387787
+        },
+        {
+          "state_id": 1,
+          "condition_id": "expected_state_change",
+          "kind": "semantic",
+          "field": "g_t",
+          "difference": [
+            -0.01900428533554077,
+            -0.01256561279296875,
+            0.033414363861083984,
+            0.00031138048507273197,
+            0.009438429027795792,
+            -0.0033502839505672455,
+            -0.007193326950073242
+          ],
+          "action_l2": 0.042281514325975676,
+          "translation_l2": 0.04044226994393842,
+          "rotation_l2": 0.010020244651137556,
+          "gripper_abs_difference": 0.007193326950073242,
+          "max_abs_difference": 0.033414363861083984,
+          "action_l2_minus_paraphrase": -0.08987501969510761
+        },
+        {
+          "state_id": 1,
+          "condition_id": "subtask_paraphrase_control",
+          "kind": "paraphrase_control",
+          "field": "q_t",
+          "difference": [
+            0.06291067600250244,
+            0.07206755876541138,
+            -0.08958222717046738,
+            -0.0054957561660557985,
+            -0.015811964869499207,
+            0.0023985011503100395,
+            0.0017068982124328613
+          ],
+          "action_l2": 0.1321565340210833,
+          "translation_l2": 0.1310590004781018,
+          "rotation_l2": 0.01691077693777125,
+          "gripper_abs_difference": 0.0017068982124328613,
+          "max_abs_difference": 0.08958222717046738
+        }
+      ]
+    },
+    {
+      "state_id": 2,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_02.npz",
+      "agentview_sha256": "e47c37d28cda169030a1d5ba3b8335c1baa72d2a93e159a5b08e536e2ed72115",
+      "wrist_sha256": "96b17c258df3ac6383d00973f431e4359edb583a96184e50924abc56f09f326c",
+      "factual_repeat_exact": true,
+      "factual_repeat_action_l2": 0.0,
+      "semantic_action_l2_mean": 0.04172663543162971,
+      "paraphrase_action_l2": 0.1380501279054366,
+      "semantic_mean_minus_paraphrase": -0.0963234924738069,
+      "semantic_interventions_above_paraphrase": 0,
+      "comparisons": [
+        {
+          "state_id": 2,
+          "condition_id": "instruction_only",
+          "kind": "baseline",
+          "field": null,
+          "difference": [
+            -0.44627276062965393,
+            -0.08962248265743256,
+            0.10705626010894775,
+            -0.005537934601306915,
+            -0.019773542881011963,
+            -0.003197997808456421,
+            0.00682753324508667
+          ],
+          "action_l2": 0.46811442321735836,
+          "translation_l2": 0.4676030465108294,
+          "rotation_l2": 0.02078193705356802,
+          "gripper_abs_difference": 0.00682753324508667,
+          "max_abs_difference": 0.44627276062965393
+        },
+        {
+          "state_id": 2,
+          "condition_id": "target_entity_swap",
+          "kind": "semantic",
+          "field": "e_t",
+          "difference": [
+            -0.08093202114105225,
+            0.017000526189804077,
+            0.01387062668800354,
+            -0.0012267348356544971,
+            0.004554048180580139,
+            0.004225928336381912,
+            0.0031698942184448242
+          ],
+          "action_l2": 0.08415197653217847,
+          "translation_l2": 0.08385346875009941,
+          "rotation_l2": 0.006332669539166649,
+          "gripper_abs_difference": 0.0031698942184448242,
+          "max_abs_difference": 0.08093202114105225,
+          "action_l2_minus_paraphrase": -0.05389815137325814
+        },
+        {
+          "state_id": 2,
+          "condition_id": "spatial_relation_reversal",
+          "kind": "semantic",
+          "field": "rho_t",
+          "difference": [
+            -0.015072345733642578,
+            0.029196560382843018,
+            0.003990203142166138,
+            -0.00032013794407248497,
+            -0.0003027617931365967,
+            0.002588856965303421,
+            0.0043891072273254395
+          ],
+          "action_l2": 0.03349174616029423,
+          "translation_l2": 0.033098889184067865,
+          "rotation_l2": 0.0026260870879348773,
+          "gripper_abs_difference": 0.0043891072273254395,
+          "max_abs_difference": 0.029196560382843018,
+          "action_l2_minus_paraphrase": -0.10455838174514237
+        },
+        {
+          "state_id": 2,
+          "condition_id": "action_intention_reversal",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.04226809740066528,
+            -0.013304799795150757,
+            0.00682675838470459,
+            0.0016834766138345003,
+            0.008317694067955017,
+            -0.0014467127621173859,
+            0.002926051616668701
+          ],
+          "action_l2": 0.04574808487249723,
+          "translation_l2": 0.044835414412095105,
+          "rotation_l2": 0.008608780746046159,
+          "gripper_abs_difference": 0.002926051616668701,
+          "max_abs_difference": 0.04226809740066528,
+          "action_l2_minus_paraphrase": -0.09230204303293937
+        },
+        {
+          "state_id": 2,
+          "condition_id": "gripper_intention_change",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            0.008519172668457031,
+            0.0044348835945129395,
+            -0.01202481985092163,
+            0.001502037514001131,
+            -0.0009063594043254852,
+            0.0011802148073911667,
+            0.002926051616668701
+          ],
+          "action_l2": 0.015807374134158243,
+          "translation_l2": 0.015389632480958869,
+          "rotation_l2": 0.0021143583080597563,
+          "gripper_abs_difference": 0.002926051616668701,
+          "max_abs_difference": 0.01202481985092163,
+          "action_l2_minus_paraphrase": -0.12224275377127837
+        },
+        {
+          "state_id": 2,
+          "condition_id": "expected_state_change",
+          "kind": "semantic",
+          "field": "g_t",
+          "difference": [
+            0.0,
+            -0.007021993398666382,
+            0.02746981382369995,
+            0.000662507489323616,
+            0.007290542125701904,
+            -0.0012944266200065613,
+            -0.0026822686195373535
+          ],
+          "action_l2": 0.029433995459020364,
+          "translation_l2": 0.028353113811355028,
+          "rotation_l2": 0.007434141573485505,
+          "gripper_abs_difference": 0.0026822686195373535,
+          "max_abs_difference": 0.02746981382369995,
+          "action_l2_minus_paraphrase": -0.10861613244641624
+        },
+        {
+          "state_id": 2,
+          "condition_id": "subtask_paraphrase_control",
+          "kind": "paraphrase_control",
+          "field": "q_t",
+          "difference": [
+            0.06946390867233276,
+            0.06911090016365051,
+            -0.09506235271692276,
+            -0.00727949570864439,
+            -0.018490903079509735,
+            0.0017512859776616096,
+            0.0046329498291015625
+          ],
+          "action_l2": 0.1380501279054366,
+          "translation_l2": 0.13652253306156054,
+          "rotation_l2": 0.019949224472233223,
+          "gripper_abs_difference": 0.0046329498291015625,
+          "max_abs_difference": 0.09506235271692276
+        }
+      ]
+    },
+    {
+      "state_id": 3,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_03.npz",
+      "agentview_sha256": "9333934e4bc39e7756b0d2952f6f801b9731ea5778649cc51917304df2a76b21",
+      "wrist_sha256": "f826048703713bd67a44a84c10965b31bbbc4d72557576357fe76c1be89b02c9",
+      "factual_repeat_exact": true,
+      "factual_repeat_action_l2": 0.0,
+      "semantic_action_l2_mean": 0.041396571355351464,
+      "paraphrase_action_l2": 0.16452170234575492,
+      "semantic_mean_minus_paraphrase": -0.12312513099040345,
+      "semantic_interventions_above_paraphrase": 0,
+      "comparisons": [
+        {
+          "state_id": 3,
+          "condition_id": "instruction_only",
+          "kind": "baseline",
+          "field": null,
+          "difference": [
+            -0.5654590874910355,
+            -0.19593942165374756,
+            0.11965110898017883,
+            0.0017419352661818266,
+            -0.012846708297729492,
+            -0.0056345704942941666,
+            0.006339848041534424
+          ],
+          "action_l2": 0.6104855762217398,
+          "translation_l2": 0.6102889680015412,
+          "rotation_l2": 0.014135792769197282,
+          "gripper_abs_difference": 0.006339848041534424,
+          "max_abs_difference": 0.5654590874910355
+        },
+        {
+          "state_id": 3,
+          "condition_id": "target_entity_swap",
+          "kind": "semantic",
+          "field": "e_t",
+          "difference": [
+            -0.0799490213394165,
+            0.030859678983688354,
+            0.013463467359542847,
+            -0.0006586895324289799,
+            0.004889700561761856,
+            0.004530498757958412,
+            -0.0004876852035522461
+          ],
+          "action_l2": 0.08700883318827865,
+          "translation_l2": 0.08674924065055697,
+          "rotation_l2": 0.006698392529531875,
+          "gripper_abs_difference": 0.0004876852035522461,
+          "max_abs_difference": 0.0799490213394165,
+          "action_l2_minus_paraphrase": -0.07751286915747627
+        },
+        {
+          "state_id": 3,
+          "condition_id": "spatial_relation_reversal",
+          "kind": "semantic",
+          "field": "rho_t",
+          "difference": [
+            -0.028178751468658447,
+            0.03344672918319702,
+            0.009880423545837402,
+            -0.0002404213882982731,
+            0.0014945976436138153,
+            0.003312213346362114,
+            -0.0012192130088806152
+          ],
+          "action_l2": 0.045001081753717566,
+          "translation_l2": 0.044836909983089625,
+          "rotation_l2": 0.0036417553201809907,
+          "gripper_abs_difference": 0.0012192130088806152,
+          "max_abs_difference": 0.03344672918319702,
+          "action_l2_minus_paraphrase": -0.11952062059203736
+        },
+        {
+          "state_id": 3,
+          "condition_id": "action_intention_reversal",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.03243833780288696,
+            0.001108705997467041,
+            -0.004153043031692505,
+            4.251580685377121e-05,
+            0.004887767136096954,
+            0.00045685749500989914,
+            -0.0007315278053283691
+          ],
+          "action_l2": 0.03309620343328479,
+          "translation_l2": 0.03272190023250658,
+          "rotation_l2": 0.004909255945791436,
+          "gripper_abs_difference": 0.0007315278053283691,
+          "max_abs_difference": 0.03243833780288696,
+          "action_l2_minus_paraphrase": -0.13142549891247013
+        },
+        {
+          "state_id": 3,
+          "condition_id": "gripper_intention_change",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.002621293067932129,
+            0.0035109519958496094,
+            -0.0046416521072387695,
+            0.0016670841723680496,
+            0.0010466203093528748,
+            0.0012563569471240044,
+            -0.002926051616668701
+          ],
+          "action_l2": 0.00739984392413041,
+          "translation_l2": 0.006383016179658602,
+          "rotation_l2": 0.002335169477424866,
+          "gripper_abs_difference": 0.002926051616668701,
+          "max_abs_difference": 0.0046416521072387695,
+          "action_l2_minus_paraphrase": -0.15712185842162452
+        },
+        {
+          "state_id": 3,
+          "condition_id": "expected_state_change",
+          "kind": "semantic",
+          "field": "g_t",
+          "difference": [
+            -0.016382992267608643,
+            -0.006098031997680664,
+            0.02741551399230957,
+            0.0009868373163044453,
+            0.010446354746818542,
+            -0.0014467127621173859,
+            -0.0043891072273254395
+          ],
+          "action_l2": 0.034476894477345935,
+          "translation_l2": 0.03251459422086925,
+          "rotation_l2": 0.01059212694416483,
+          "gripper_abs_difference": 0.0043891072273254395,
+          "max_abs_difference": 0.02741551399230957,
+          "action_l2_minus_paraphrase": -0.130044807868409
+        },
+        {
+          "state_id": 3,
+          "condition_id": "subtask_paraphrase_control",
+          "kind": "paraphrase_control",
+          "field": "q_t",
+          "difference": [
+            0.08650219440460205,
+            0.08666583895683289,
+            -0.10784342139959335,
+            -0.006973728537559509,
+            -0.019314076751470566,
+            0.002588856965303421,
+            0.0039014220237731934
+          ],
+          "action_l2": 0.16452170234575492,
+          "translation_l2": 0.1631680140777399,
+          "rotation_l2": 0.020697068170735383,
+          "gripper_abs_difference": 0.0039014220237731934,
+          "max_abs_difference": 0.10784342139959335
+        }
+      ]
+    },
+    {
+      "state_id": 4,
+      "observation_file": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_04.npz",
+      "agentview_sha256": "0ff10fcae6a03417f706318f61040e1bafa90223ffa279a0bcd9072142555c15",
+      "wrist_sha256": "d1d17179a53a110f0c9670690d743628aa4bf2d2853c4a242400b2d4517c6bf0",
+      "factual_repeat_exact": true,
+      "factual_repeat_action_l2": 0.0,
+      "semantic_action_l2_mean": 0.03672162822222982,
+      "paraphrase_action_l2": 0.1096526803166554,
+      "semantic_mean_minus_paraphrase": -0.07293105209442557,
+      "semantic_interventions_above_paraphrase": 0,
+      "comparisons": [
+        {
+          "state_id": 4,
+          "condition_id": "instruction_only",
+          "kind": "baseline",
+          "field": null,
+          "difference": [
+            -0.5317919999361038,
+            -0.1333509236574173,
+            0.10586190223693848,
+            -0.00327368825674057,
+            -0.016505036503076553,
+            -0.0033883582800626755,
+            0.0068274736404418945
+          ],
+          "action_l2": 0.5586887962134784,
+          "translation_l2": 0.5583833292475255,
+          "rotation_l2": 0.017164330357001403,
+          "gripper_abs_difference": 0.0068274736404418945,
+          "max_abs_difference": 0.5317919999361038
+        },
+        {
+          "state_id": 4,
+          "condition_id": "target_entity_swap",
+          "kind": "semantic",
+          "field": "e_t",
+          "difference": [
+            -0.061927735805511475,
+            0.041947007179260254,
+            0.010124742984771729,
+            -0.001221570186316967,
+            0.002927049994468689,
+            0.004835070110857487,
+            0.0012191534042358398
+          ],
+          "action_l2": 0.07571017360429183,
+          "translation_l2": 0.07547917788239233,
+          "rotation_l2": 0.005782539093436814,
+          "gripper_abs_difference": 0.0012191534042358398,
+          "max_abs_difference": 0.061927735805511475,
+          "action_l2_minus_paraphrase": -0.03394250671236357
+        },
+        {
+          "state_id": 4,
+          "condition_id": "spatial_relation_reversal",
+          "kind": "semantic",
+          "field": "rho_t",
+          "difference": [
+            -0.024902164936065674,
+            0.029566168785095215,
+            0.017643660306930542,
+            -0.00022335536777973175,
+            0.0027769804000854492,
+            0.002703070640563965,
+            0.0
+          ],
+          "action_l2": 0.0426689934590537,
+          "translation_l2": 0.04249205695371917,
+          "rotation_l2": 0.0038817648886368228,
+          "gripper_abs_difference": 0.0,
+          "max_abs_difference": 0.029566168785095215,
+          "action_l2_minus_paraphrase": -0.0669836868576017
+        },
+        {
+          "state_id": 4,
+          "condition_id": "action_intention_reversal",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.020314931869506836,
+            -0.0033261775970458984,
+            -0.0010077059268951416,
+            0.0002443143166601658,
+            0.004913885146379471,
+            -0.0006472142413258553,
+            -0.0014630556106567383
+          ],
+          "action_l2": 0.021249488469515618,
+          "translation_l2": 0.020610079706417782,
+          "rotation_l2": 0.004962342490327418,
+          "gripper_abs_difference": 0.0014630556106567383,
+          "max_abs_difference": 0.020314931869506836,
+          "action_l2_minus_paraphrase": -0.08840319184713978
+        },
+        {
+          "state_id": 4,
+          "condition_id": "gripper_intention_change",
+          "kind": "semantic",
+          "field": "u_t",
+          "difference": [
+            -0.0006552934646606445,
+            0.0022174715995788574,
+            -0.008088916540145874,
+            0.0017437317874282598,
+            -0.00018408894538879395,
+            0.0007994994521141052,
+            0.0014629960060119629
+          ],
+          "action_l2": 0.00875392521027288,
+          "translation_l2": 0.008412916296577025,
+          "rotation_l2": 0.0019270933190255388,
+          "gripper_abs_difference": 0.0014629960060119629,
+          "max_abs_difference": 0.008088916540145874,
+          "action_l2_minus_paraphrase": -0.10089875510638252
+        },
+        {
+          "state_id": 4,
+          "condition_id": "expected_state_change",
+          "kind": "semantic",
+          "field": "g_t",
+          "difference": [
+            -0.005242526531219482,
+            -0.01348954439163208,
+            0.03137856721878052,
+            -0.0008613863028585911,
+            0.005723513662815094,
+            -0.001560928300023079,
+            -0.003291904926300049
+          ],
+          "action_l2": 0.03522556036801508,
+          "translation_l2": 0.0345552654891824,
+          "rotation_l2": 0.005994755388587293,
+          "gripper_abs_difference": 0.003291904926300049,
+          "max_abs_difference": 0.03137856721878052,
+          "action_l2_minus_paraphrase": -0.07442711994864032
+        },
+        {
+          "state_id": 4,
+          "condition_id": "subtask_paraphrase_control",
+          "kind": "paraphrase_control",
+          "field": "q_t",
+          "difference": [
+            0.053736209869384766,
+            0.05931714177131653,
+            -0.07320586591959,
+            -0.004975503776222467,
+            -0.014715533703565598,
+            0.0014086421579122543,
+            0.0039014220237731934
+          ],
+          "action_l2": 0.1096526803166554,
+          "translation_l2": 0.10846751755286933,
+          "rotation_l2": 0.015597655039685509,
+          "gripper_abs_difference": 0.0039014220237731934,
+          "max_abs_difference": 0.07320586591959
+        }
+      ]
+    }
+  ],
+  "condition_summaries": {
+    "target_entity_swap": {
+      "num_states": 5,
+      "action_l2_mean": 0.08623686653757935,
+      "action_l2_std": 0.009927174711986179,
+      "action_l2_min": 0.07571017360429183,
+      "action_l2_max": 0.10454420407471648,
+      "margin_vs_paraphrase_mean": -0.05023183655333815,
+      "margin_vs_paraphrase_std": 0.017877730603156446,
+      "states_above_paraphrase": 0,
+      "states_below_paraphrase": 5,
+      "states_equal_paraphrase": 0
+    },
+    "spatial_relation_reversal": {
+      "num_states": 5,
+      "action_l2_mean": 0.04045530678231209,
+      "action_l2_std": 0.004573831733910892,
+      "action_l2_min": 0.03349174616029423,
+      "action_l2_max": 0.045001081753717566,
+      "margin_vs_paraphrase_mean": -0.09601339630860539,
+      "margin_vs_paraphrase_std": 0.01769541672449413,
+      "states_above_paraphrase": 0,
+      "states_below_paraphrase": 5,
+      "states_equal_paraphrase": 0
+    },
+    "action_intention_reversal": {
+      "num_states": 5,
+      "action_l2_mean": 0.03256810814718723,
+      "action_l2_std": 0.007811338196367673,
+      "action_l2_min": 0.021249488469515618,
+      "action_l2_max": 0.04574808487249723,
+      "margin_vs_paraphrase_mean": -0.10390059494373025,
+      "margin_vs_paraphrase_std": 0.015142313585662218,
+      "states_above_paraphrase": 0,
+      "states_below_paraphrase": 5,
+      "states_equal_paraphrase": 0
+    },
+    "gripper_intention_change": {
+      "num_states": 5,
+      "action_l2_mean": 0.011420203309031329,
+      "action_l2_std": 0.0032853295949953967,
+      "action_l2_min": 0.00739984392413041,
+      "action_l2_max": 0.015807374134158243,
+      "margin_vs_paraphrase_mean": -0.12504849978188615,
+      "margin_vs_paraphrase_std": 0.01834611273961524,
+      "states_above_paraphrase": 0,
+      "states_below_paraphrase": 5,
+      "states_equal_paraphrase": 0
+    },
+    "expected_state_change": {
+      "num_states": 5,
+      "action_l2_mean": 0.0338524168504244,
+      "action_l2_std": 0.005078331672088881,
+      "action_l2_min": 0.027844119621764956,
+      "action_l2_max": 0.042281514325975676,
+      "margin_vs_paraphrase_mean": -0.10261628624049308,
+      "margin_vs_paraphrase_std": 0.018981948803604414,
+      "states_above_paraphrase": 0,
+      "states_below_paraphrase": 5,
+      "states_equal_paraphrase": 0
+    },
+    "subtask_paraphrase_control": {
+      "num_states": 5,
+      "action_l2_mean": 0.1364687030909175,
+      "action_l2_std": 0.017489407613280186,
+      "action_l2_min": 0.1096526803166554,
+      "action_l2_max": 0.16452170234575492
+    }
+  },
+  "records": [
+    {
+      "state_id": 0,
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "active_token_count": 20,
+      "token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.11061087250709534,
+        0.08913706243038177,
+        0.2568736672401428,
+        -0.002278906526044011,
+        0.027321651577949524,
+        -0.01868487522006035,
+        -0.9909200072288513
+      ],
+      "inference_seconds": 11.521784870999909
+    },
+    {
+      "state_id": 0,
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6933949589729309,
+        0.27625858783721924,
+        0.16284659504890442,
+        -0.005076841451227665,
+        0.04438506439328194,
+        -0.017580803483724594,
+        -0.997259795665741
+      ],
+      "inference_seconds": 11.880611510000563
+    },
+    {
+      "state_id": 0,
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "active_token_count": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6219651103019714,
+        0.3108140528202057,
+        0.16805824637413025,
+        -0.00529331061989069,
+        0.04734911024570465,
+        -0.012593446299433708,
+        -0.9948214292526245
+      ],
+      "inference_seconds": 11.714617027000713
+    },
+    {
+      "state_id": 0,
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "active_token_count": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.680288553237915,
+        0.31025969982147217,
+        0.16393235325813293,
+        -0.005805891007184982,
+        0.04417606443166733,
+        -0.014801588840782642,
+        -0.9948214292526245
+      ],
+      "inference_seconds": 11.967614443999992
+    },
+    {
+      "state_id": 0,
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6730800271034241,
+        0.28420448303222656,
+        0.140140563249588,
+        -0.0043537793681025505,
+        0.047110673040151596,
+        -0.018189946189522743,
+        -0.9979913234710693
+      ],
+      "inference_seconds": 11.948502715999894
+    },
+    {
+      "state_id": 0,
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6842204928398132,
+        0.27662816643714905,
+        0.16433951258659363,
+        -0.00325863272882998,
+        0.04703618958592415,
+        -0.01651480421423912,
+        -0.99384605884552
+      ],
+      "inference_seconds": 11.966159456000241
+    },
+    {
+      "state_id": 0,
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "active_token_count": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.687497079372406,
+        0.27256280183792114,
+        0.18700480461120605,
+        -0.004268149845302105,
+        0.053384579718112946,
+        -0.01841837540268898,
+        -1.0050626993179321
+      ],
+      "inference_seconds": 12.246294921999834
+    },
+    {
+      "state_id": 0,
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "active_token_count": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7615482211112976,
+        0.34629344940185547,
+        0.06728077679872513,
+        -0.012014342471957207,
+        0.027615711092948914,
+        -0.015448803082108498,
+        -0.9931145310401917
+      ],
+      "inference_seconds": 12.082770230000278
+    },
+    {
+      "state_id": 0,
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6933949589729309,
+        0.27625858783721924,
+        0.16284659504890442,
+        -0.005076841451227665,
+        0.04438506439328194,
+        -0.017580803483724594,
+        -0.997259795665741
+      ],
+      "inference_seconds": 11.937474631000441
+    },
+    {
+      "state_id": 1,
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "active_token_count": 20,
+      "token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.18806147575378418,
+        0.09629762172698975,
+        0.29118379950523376,
+        -0.004942708183079958,
+        0.029645107686519623,
+        -0.019522445276379585,
+        -0.9904323220252991
+      ],
+      "inference_seconds": 11.2937053200003
+    },
+    {
+      "state_id": 1,
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7130545377731323,
+        0.26923662424087524,
+        0.14338427782058716,
+        -0.0013405729550868273,
+        0.043837811797857285,
+        -0.01651480421423912,
+        -0.995796799659729
+      ],
+      "inference_seconds": 12.060297349000393
+    },
+    {
+      "state_id": 1,
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "active_token_count": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6196714639663696,
+        0.3150641918182373,
+        0.15139177441596985,
+        -0.0019489629194140434,
+        0.04856645688414574,
+        -0.011946232989430428,
+        -0.9946994781494141
+      ],
+      "inference_seconds": 12.255406489999586
+    },
+    {
+      "state_id": 1,
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "active_token_count": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.696016252040863,
+        0.30989009141921997,
+        0.1466415822505951,
+        -0.0020477662328630686,
+        0.04361872002482414,
+        -0.013583303429186344,
+        -0.9920172691345215
+      ],
+      "inference_seconds": 12.674114337999526
+    },
+    {
+      "state_id": 1,
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6999481320381165,
+        0.2853132486343384,
+        0.12027450650930405,
+        -0.0016645286232233047,
+        0.045711956918239594,
+        -0.01647673174738884,
+        -0.9965282678604126
+      ],
+      "inference_seconds": 12.837096761999419
+    },
+    {
+      "state_id": 1,
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7169864773750305,
+        0.28013914823532104,
+        0.1344810128211975,
+        -0.0007752974634058774,
+        0.0433933399617672,
+        -0.01552494615316391,
+        -0.9960406422615051
+      ],
+      "inference_seconds": 12.54473035799947
+    },
+    {
+      "state_id": 1,
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "active_token_count": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6940502524375916,
+        0.2566710114479065,
+        0.17679864168167114,
+        -0.0010291924700140953,
+        0.053276240825653076,
+        -0.019865088164806366,
+        -1.0029901266098022
+      ],
+      "inference_seconds": 13.832013449000442
+    },
+    {
+      "state_id": 1,
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "active_token_count": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7759652137756348,
+        0.3413041830062866,
+        0.05380205065011978,
+        -0.006836329121142626,
+        0.028025846928358078,
+        -0.014116303063929081,
+        -0.9940899014472961
+      ],
+      "inference_seconds": 12.524885301000722
+    },
+    {
+      "state_id": 1,
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7130545377731323,
+        0.26923662424087524,
+        0.14338427782058716,
+        -0.0013405729550868273,
+        0.043837811797857285,
+        -0.01651480421423912,
+        -0.995796799659729
+      ],
+      "inference_seconds": 11.855383355000413
+    },
+    {
+      "state_id": 2,
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "active_token_count": 20,
+      "token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.23860302567481995,
+        0.18940795958042145,
+        0.27989184856414795,
+        -0.010500328615307808,
+        0.032171692699193954,
+        -0.018875230103731155,
+        -0.9914076328277588
+      ],
+      "inference_seconds": 11.49385373899986
+    },
+    {
+      "state_id": 2,
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6848757863044739,
+        0.279030442237854,
+        0.1728355884552002,
+        -0.004962394014000893,
+        0.05194523558020592,
+        -0.015677232295274734,
+        -0.9982351660728455
+      ],
+      "inference_seconds": 12.72009346699997
+    },
+    {
+      "state_id": 2,
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "active_token_count": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6039437651634216,
+        0.2960309684276581,
+        0.18670621514320374,
+        -0.00618912884965539,
+        0.056499283760786057,
+        -0.011451303958892822,
+        -0.9950652718544006
+      ],
+      "inference_seconds": 12.404484967000826
+    },
+    {
+      "state_id": 2,
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "active_token_count": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6698034405708313,
+        0.308227002620697,
+        0.17682579159736633,
+        -0.005282531958073378,
+        0.05164247378706932,
+        -0.013088375329971313,
+        -0.99384605884552
+      ],
+      "inference_seconds": 12.586596148999888
+    },
+    {
+      "state_id": 2,
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6426076889038086,
+        0.26572564244270325,
+        0.17966234683990479,
+        -0.0032789174001663923,
+        0.060262929648160934,
+        -0.01712394505739212,
+        -0.9953091144561768
+      ],
+      "inference_seconds": 11.745135793999907
+    },
+    {
+      "state_id": 2,
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6933949589729309,
+        0.28346532583236694,
+        0.16081076860427856,
+        -0.0034603564999997616,
+        0.05103887617588043,
+        -0.014497017487883568,
+        -0.9953091144561768
+      ],
+      "inference_seconds": 11.798015594999924
+    },
+    {
+      "state_id": 2,
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "active_token_count": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6848757863044739,
+        0.2720084488391876,
+        0.20030540227890015,
+        -0.004299886524677277,
+        0.05923577770590782,
+        -0.016971658915281296,
+        -1.0009174346923828
+      ],
+      "inference_seconds": 11.698561350000091
+    },
+    {
+      "state_id": 2,
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "active_token_count": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7543396949768066,
+        0.3481413424015045,
+        0.07777323573827744,
+        -0.012241889722645283,
+        0.03345433250069618,
+        -0.013925946317613125,
+        -0.9936022162437439
+      ],
+      "inference_seconds": 11.83941136500016
+    },
+    {
+      "state_id": 2,
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6848757863044739,
+        0.279030442237854,
+        0.1728355884552002,
+        -0.004962394014000893,
+        0.05194523558020592,
+        -0.015677232295274734,
+        -0.9982351660728455
+      ],
+      "inference_seconds": 11.81237682399933
+    },
+    {
+      "state_id": 3,
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "active_token_count": 20,
+      "token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.09648053348064423,
+        0.05832934379577637,
+        0.3156134784221649,
+        -0.0020166283939033747,
+        0.03768143430352211,
+        -0.021159516647458076,
+        -0.991895318031311
+      ],
+      "inference_seconds": 11.049544326000614
+    },
+    {
+      "state_id": 3,
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6619396209716797,
+        0.2542687654495239,
+        0.19596236944198608,
+        -0.0037585636600852013,
+        0.0505281426012516,
+        -0.01552494615316391,
+        -0.9982351660728455
+      ],
+      "inference_seconds": 11.70906017299967
+    },
+    {
+      "state_id": 3,
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "active_token_count": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.5819905996322632,
+        0.2851284444332123,
+        0.20942583680152893,
+        -0.004417253192514181,
+        0.05541784316301346,
+        -0.010994447395205498,
+        -0.9987228512763977
+      ],
+      "inference_seconds": 11.82627341100033
+    },
+    {
+      "state_id": 3,
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "active_token_count": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6337608695030212,
+        0.28771549463272095,
+        0.2058427929878235,
+        -0.003998985048383474,
+        0.05202274024486542,
+        -0.012212732806801796,
+        -0.9994543790817261
+      ],
+      "inference_seconds": 11.801728209999965
+    },
+    {
+      "state_id": 3,
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6295012831687927,
+        0.25537747144699097,
+        0.19180932641029358,
+        -0.00371604785323143,
+        0.055415909737348557,
+        -0.01506808865815401,
+        -0.9989666938781738
+      ],
+      "inference_seconds": 12.401319906000026
+    },
+    {
+      "state_id": 3,
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6593183279037476,
+        0.25777971744537354,
+        0.19132071733474731,
+        -0.0020914794877171516,
+        0.05157476291060448,
+        -0.014268589206039906,
+        -1.0011612176895142
+      ],
+      "inference_seconds": 11.954099163000137
+    },
+    {
+      "state_id": 3,
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "active_token_count": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.645556628704071,
+        0.24817073345184326,
+        0.22337788343429565,
+        -0.002771726343780756,
+        0.060974497348070145,
+        -0.016971658915281296,
+        -1.002624273300171
+      ],
+      "inference_seconds": 11.83336863400018
+    },
+    {
+      "state_id": 3,
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "active_token_count": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7484418153762817,
+        0.3409346044063568,
+        0.08811894804239273,
+        -0.01073229219764471,
+        0.031214065849781036,
+        -0.012936089187860489,
+        -0.9943337440490723
+      ],
+      "inference_seconds": 11.785912012000153
+    },
+    {
+      "state_id": 3,
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6619396209716797,
+        0.2542687654495239,
+        0.19596236944198608,
+        -0.0037585636600852013,
+        0.0505281426012516,
+        -0.01552494615316391,
+        -0.9982351660728455
+      ],
+      "inference_seconds": 11.719652095000129
+    },
+    {
+      "state_id": 4,
+      "condition_id": "instruction_only",
+      "kind": "baseline",
+      "field": null,
+      "active_token_count": 20,
+      "token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.1694667786359787,
+        0.1702563613653183,
+        0.23939287662506104,
+        -0.0075364490039646626,
+        0.032531529664993286,
+        -0.015981804579496384,
+        -0.9899446368217468
+      ],
+      "inference_seconds": 11.1010025329997
+    },
+    {
+      "state_id": 4,
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7012587785720825,
+        0.3036072850227356,
+        0.13353097438812256,
+        -0.0042627607472240925,
+        0.04903656616806984,
+        -0.012593446299433708,
+        -0.9967721104621887
+      ],
+      "inference_seconds": 11.741868050999983
+    },
+    {
+      "state_id": 4,
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "active_token_count": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.639331042766571,
+        0.34555429220199585,
+        0.1436557173728943,
+        -0.0054843309335410595,
+        0.05196361616253853,
+        -0.0077583761885762215,
+        -0.9955529570579529
+      ],
+      "inference_seconds": 11.797532070999296
+    },
+    {
+      "state_id": 4,
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "active_token_count": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6763566136360168,
+        0.3331734538078308,
+        0.1511746346950531,
+        -0.004486116115003824,
+        0.05181354656815529,
+        -0.009890375658869743,
+        -0.9967721104621887
+      ],
+      "inference_seconds": 12.319010504000289
+    },
+    {
+      "state_id": 4,
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.6809438467025757,
+        0.3002811074256897,
+        0.13252326846122742,
+        -0.004018446430563927,
+        0.05395045131444931,
+        -0.013240660540759563,
+        -0.9982351660728455
+      ],
+      "inference_seconds": 11.726953597999454
+    },
+    {
+      "state_id": 4,
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "active_token_count": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7006034851074219,
+        0.30582475662231445,
+        0.12544205784797668,
+        -0.0025190289597958326,
+        0.048852477222681046,
+        -0.011793946847319603,
+        -0.9953091144561768
+      ],
+      "inference_seconds": 11.932658261000142
+    },
+    {
+      "state_id": 4,
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "active_token_count": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.696016252040863,
+        0.2901177406311035,
+        0.16490954160690308,
+        -0.0051241470500826836,
+        0.054760079830884933,
+        -0.014154374599456787,
+        -1.0000640153884888
+      ],
+      "inference_seconds": 11.972104569999829
+    },
+    {
+      "state_id": 4,
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "active_token_count": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7549949884414673,
+        0.3629244267940521,
+        0.06032510846853256,
+        -0.00923826452344656,
+        0.03432103246450424,
+        -0.011184804141521454,
+        -0.9928706884384155
+      ],
+      "inference_seconds": 12.342112326999995
+    },
+    {
+      "state_id": 4,
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "active_token_count": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260924,
+      "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a",
+      "action": [
+        0.7012587785720825,
+        0.3036072850227356,
+        0.13353097438812256,
+        -0.0042627607472240925,
+        0.04903656616806984,
+        -0.012593446299433708,
+        -0.9967721104621887
+      ],
+      "inference_seconds": 11.908981589999712
+    }
+  ],
+  "aggregate": {
+    "num_states": 5,
+    "num_conditions_per_state": 9,
+    "total_model_inferences": 45,
+    "factual_repeat_pass_count": 5,
+    "all_factual_repeats_exact": true,
+    "semantic_intervention_state_pairs": 25,
+    "semantic_action_l2_global_mean": 0.04090658032530688,
+    "semantic_action_l2_global_std": 0.025537599135661462,
+    "paraphrase_action_l2_state_mean": 0.1364687030909175,
+    "paraphrase_action_l2_state_std": 0.017489407613280186,
+    "state_semantic_mean_action_l2_mean": 0.04090658032530688,
+    "state_semantic_mean_action_l2_std": 0.003847049652803566,
+    "state_mean_margin_mean": -0.09556212276561062,
+    "state_mean_margin_std": 0.016827687253227232,
+    "states_semantic_mean_above_paraphrase": 0,
+    "states_semantic_mean_below_paraphrase": 5,
+    "semantic_pairs_above_paraphrase": 0,
+    "semantic_pairs_below_paraphrase": 25,
+    "semantic_pairs_equal_paraphrase": 0,
+    "inference_seconds_mean": 12.003670515866704,
+    "inference_seconds_std": 0.4762825978099766,
+    "noise_seed": 20260924,
+    "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a"
+  },
+  "simulator_actions_executed": 0,
+  "causal_reasoning_claim": false,
+  "interpretation_scope": "This experiment replicates prompt-conditioned action sensitivity across five archived states under identical explicit flow-matching noise. It does not establish general causal reasoning faithfulness or unfaithfulness and does not use a separate learned reasoning adapter."
+}
