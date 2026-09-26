@@ -1,0 +1,140 @@
+{
+  "calendar_date": "2026-09-27",
+  "block": 1,
+  "stage": "independent_archived_evidence_audit",
+  "checks": [
+    {
+      "name": "Compact reasoning preflight",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Compact tokenization visibility",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Six intervention token sequences archived",
+      "passed": true,
+      "detail": "Includes instruction-only comparison."
+    },
+    {
+      "name": "Extended candidate-audit coverage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 2\u20134 noise hashes agree",
+      "passed": true,
+      "detail": [
+        "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a"
+      ]
+    },
+    {
+      "name": "Block 2\u20134 noise seeds agree",
+      "passed": true,
+      "detail": [
+        20260924
+      ]
+    },
+    {
+      "name": "Block 3 complete 5 x 9 condition coverage",
+      "passed": true,
+      "detail": "45 unique records"
+    },
+    {
+      "name": "Every Block 3 record uses fixed noise",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 3 token hashes/counts match v2 tokenizer audit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Archived observation image hashes",
+      "passed": true,
+      "detail": "5/5 states"
+    },
+    {
+      "name": "Block 2 vs Block 3 state-0 exact actions",
+      "passed": true,
+      "detail": "9/9 conditions"
+    },
+    {
+      "name": "Block 3 factual action repeats independently verified",
+      "passed": true,
+      "detail": "5/5 states"
+    },
+    {
+      "name": "Block 3 state summaries independently verified",
+      "passed": true,
+      "detail": "5/5 states"
+    },
+    {
+      "name": "Block 3 semantic global mean and population std",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 3 paraphrase global mean and population std",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 3 semantic-minus-paraphrase margins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 4 surface action metrics independently recomputed",
+      "passed": true,
+      "detail": "25 action comparisons"
+    },
+    {
+      "name": "Block 4 surface global mean and population std",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "All five Block 4 candidate summaries independently verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 4 repeat-control reports internally consistent",
+      "passed": true,
+      "detail": "Reported flags; repeat action vectors were not separately archived."
+    },
+    {
+      "name": "Block 4 overall semantic-minus-surface mean",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Block 4 state-level direction counts",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "num_checks": 22,
+  "num_passed": 22,
+  "num_failed": 0,
+  "failures": [],
+  "recomputed": {
+    "block3_semantic_mean": 0.04090658032530688,
+    "block3_semantic_population_std": 0.025537599135661462,
+    "block3_paraphrase_mean": 0.1364687030909175,
+    "block3_negative_semantic_paraphrase_pairs": 25,
+    "block4_matched_surface_mean": 0.05046103049332017,
+    "block4_matched_surface_population_std": 0.034707748544255235,
+    "semantic_minus_matched_surface_mean": -0.009554450168013297
+  },
+  "limitations": [
+    "Block 4 does not separately archive its newly generated factual and factual-repeat action vectors. Its repeat flags can be checked for internal consistency, but those two vectors cannot be compared independently from the Block 4 JSON alone.",
+    "The archived JSON records fixed-noise hashes, not the complete underlying noise tensor. Noise identity is supported by the experiment implementation and recorded hashes.",
+    "Semantic equivalence of surface phrases requires linguistic validation; matching concept IDs alone is insufficient."
+  ],
+  "audit_passed": true
+}

@@ -117,3 +117,32 @@ localized same-length lexical changes can produce action perturbations
 comparable to or larger than structured semantic interventions. This
 demonstrates non-trivial surface-form sensitivity that cannot be
 explained solely by token-count or downstream token-position shifts.
+
+## September 27 — Independent Evidence Integrity Audit
+
+An independent audit of the archived September 26 experiments
+completed 22 checks with zero failures.
+
+The audit independently reproduced:
+
+- Block 3 aggregate semantic-intervention measurements.
+- Block 3 aggregate paraphrase measurements.
+- The 25 archived Block 4 surface-control action comparisons.
+- The matched-control group-level measurements.
+- Block 3 factual repeats across five initial states.
+- Block 2-to-Block 3 state-0 action agreement across nine conditions.
+
+Audit result:
+
+22/22 PASS.
+
+Archival qualification:
+
+Block 4 factual-repeat action vectors were not separately saved, so
+their reported repeat flags could not be independently reconstructed
+from the Block 4 JSON alone.
+
+Recorded noise fingerprints were consistent, but the complete noise
+tensor was not archived.
+
+Subsequent experiments will explicitly save these controls.

@@ -1,0 +1,40 @@
+==============================================================================
+SEPTEMBER 27 — INDEPENDENT ARCHIVED-EVIDENCE AUDIT
+==============================================================================
+PASS | Compact reasoning preflight | 
+PASS | Compact tokenization visibility | 
+PASS | Six intervention token sequences archived | Includes instruction-only comparison.
+PASS | Extended candidate-audit coverage | 
+PASS | Block 2–4 noise hashes agree | ['1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a']
+PASS | Block 2–4 noise seeds agree | [20260924]
+PASS | Block 3 complete 5 x 9 condition coverage | 45 unique records
+PASS | Every Block 3 record uses fixed noise | 
+PASS | Block 3 token hashes/counts match v2 tokenizer audit | 
+PASS | Archived observation image hashes | 5/5 states
+PASS | Block 2 vs Block 3 state-0 exact actions | 9/9 conditions
+PASS | Block 3 factual action repeats independently verified | 5/5 states
+PASS | Block 3 state summaries independently verified | 5/5 states
+PASS | Block 3 semantic global mean and population std | 
+PASS | Block 3 paraphrase global mean and population std | 
+PASS | Block 3 semantic-minus-paraphrase margins | 
+PASS | Block 4 surface action metrics independently recomputed | 25 action comparisons
+PASS | Block 4 surface global mean and population std | 
+PASS | All five Block 4 candidate summaries independently verified | 
+PASS | Block 4 repeat-control reports internally consistent | Reported flags; repeat action vectors were not separately archived.
+PASS | Block 4 overall semantic-minus-surface mean | 
+PASS | Block 4 state-level direction counts | 
+
+==============================================================================
+FINAL AUDIT SUMMARY
+==============================================================================
+Checks: 22
+Passed: 22
+Failed: 0
+Recomputed semantic mean: 0.04090658032530688
+Recomputed paraphrase mean: 0.1364687030909175
+Recomputed matched surface mean: 0.05046103049332017
+Semantic - matched surface: -0.009554450168013297
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day12/01_archived_evidence_audit.json
+
+ARCHIVED EVIDENCE AUDIT: PASS
