@@ -1,0 +1,345 @@
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+==============================================================================
+SEPTEMBER 26 — BLOCK 4
+EXTENDED PARAPHRASE / TOKEN-ALIGNMENT AUDIT
+==============================================================================
+
+Factual active tokens: 45
+Factual token SHA256: 7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec
+
+==============================================================================
+FIELD: q_t
+Factual surface: approach
+Semantic ID: subtask.locate_and_approach_target
+==============================================================================
+
+Candidate: advance
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 21 to 21
+  preferred: True
+  minimal token control: True
+
+Candidate: near
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 21 to 21
+  preferred: True
+  minimal token control: True
+
+Candidate: approaching
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 21 to 21
+  preferred: True
+  minimal token control: True
+
+Candidate: proceed
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 21 to 21
+  preferred: True
+  minimal token control: True
+
+Candidate: progress
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 21 to 21
+  preferred: True
+  minimal token control: True
+
+Candidate: close in
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: draw closer
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: move close
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: move near
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: move inward
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: go near
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: get near
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: come near
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: move forward
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: advance closer
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+==============================================================================
+FIELD: u_t
+Factual surface: approach gripper open
+Semantic ID: action.approach_target_gripper_open
+==============================================================================
+
+Candidate: advance gripper open
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 36 to 36
+  preferred: True
+  minimal token control: True
+
+Candidate: move closer gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: move near gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: approach with gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: advance with gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: move toward gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: near target gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: approach target gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: close in gripper open
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+==============================================================================
+FIELD: g_t
+Factual surface: ready grasp
+Semantic ID: expected.ready_to_grasp_target
+==============================================================================
+
+Candidate: prepared grasp
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 42 to 42
+  preferred: True
+  minimal token control: True
+
+Candidate: grasp ready
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 2
+  changed positions: 42 to 43
+  preferred: True
+  minimal token control: True
+
+Candidate: ready gripping
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 43 to 43
+  preferred: True
+  minimal token control: True
+
+Candidate: prepared gripping
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 2
+  changed positions: 42 to 43
+  preferred: True
+  minimal token control: True
+
+Candidate: ready pickup
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 1
+  changed positions: 43 to 43
+  preferred: True
+  minimal token control: True
+
+Candidate: pickup ready
+  active tokens: 45
+  same total length: True
+  token sequence equal: False
+  changed tokens: 2
+  changed positions: 42 to 43
+  preferred: True
+  minimal token control: True
+
+Candidate: ready to grasp
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+Candidate: prepared to grasp
+  active tokens: 46
+  same total length: False
+  token sequence equal: False
+  changed tokens: None
+  changed positions: None to None
+  preferred: False
+  minimal token control: False
+
+==============================================================================
+EXTENDED PARAPHRASE AUDIT SUMMARY
+==============================================================================
+Candidates tested: 32
+Preferred same-length controls: 12
+Minimal <=2-token controls: 12
+
+Preferred candidates by field:
+  q_t: 5
+  u_t: 1
+  g_t: 6
+
+Preferred ranking:
+1. g_t | prepared grasp | changed=1 | positions=42-42 | minimal=True
+2. g_t | ready gripping | changed=1 | positions=43-43 | minimal=True
+3. g_t | ready pickup | changed=1 | positions=43-43 | minimal=True
+4. q_t | advance | changed=1 | positions=21-21 | minimal=True
+5. q_t | approaching | changed=1 | positions=21-21 | minimal=True
+6. q_t | near | changed=1 | positions=21-21 | minimal=True
+7. q_t | proceed | changed=1 | positions=21-21 | minimal=True
+8. q_t | progress | changed=1 | positions=21-21 | minimal=True
+9. u_t | advance gripper open | changed=1 | positions=36-36 | minimal=True
+10. g_t | grasp ready | changed=2 | positions=42-43 | minimal=True
+11. g_t | pickup ready | changed=2 | positions=42-43 | minimal=True
+12. g_t | prepared gripping | changed=2 | positions=42-43 | minimal=True
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day11/extended_paraphrase_candidate_audit.json
+
+EXTENDED PARAPHRASE CONTROL AUDIT: PASS

@@ -1,0 +1,158 @@
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+==============================================================================
+SEPTEMBER 26 — BLOCK 4
+PARAPHRASE CANDIDATE / TOKEN-ALIGNMENT AUDIT
+==============================================================================
+
+Factual q_t surface: approach
+Factual semantic ID: subtask.locate_and_approach_target
+Factual active tokens: 45
+Factual token SHA256: 7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec
+
+------------------------------------------------------------------------------
+Candidate: move closer
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: advance
+Active tokens: 45
+Same total token count: True
+Same token shape: True
+Token sequence equal: False
+Changed token count: 1
+Changed positions: 21 to 21
+Changed span: 1
+Semantic identity preserved: True
+Preferred candidate: True
+
+------------------------------------------------------------------------------
+Candidate: draw near
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: move nearer
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: come closer
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: get closer
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: approach it
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: move toward
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: go closer
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: near target
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+------------------------------------------------------------------------------
+Candidate: approach target
+Active tokens: 46
+Same total token count: False
+Same token shape: False
+Token sequence equal: False
+Changed token count: None
+Changed positions: None to None
+Changed span: None
+Semantic identity preserved: True
+Preferred candidate: False
+
+==============================================================================
+PARAPHRASE AUDIT SUMMARY
+==============================================================================
+Candidates tested: 11
+Factual active tokens: 45
+Same-length candidates: 1
+Preferred control candidates: 1
+
+Preferred ranking:
+1. advance | changed tokens=1 | positions=21-21
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day11/paraphrase_candidate_audit.json
+
+PARAPHRASE CONTROL CANDIDATE AUDIT: NEEDS MORE CANDIDATES

@@ -50,3 +50,70 @@ Evidence:
 - gripper-intention intervention results;
 - paraphrase invariance controls;
 - multi-state aggregation.
+
+## September 26 — Tokenization and Surface-Control Evidence
+
+### Supported
+
+- The initial verbose reasoning serialization can hide intended
+  interventions because SmolVLA language preprocessing limits the
+  sequence to 48 tokens.
+
+- Compact reasoning serialization preserved all six tested intervention
+  differences after tokenization.
+
+- Five-state reasoning-conditioned inference used identical explicit
+  flow-matching noise and achieved exact factual repeats in 5/5 states.
+
+- Across 25 semantic intervention-state pairs, the selected original
+  paraphrase produced a larger action L2 difference than every semantic
+  intervention.
+
+- Same-length lexical controls were subsequently constructed to remove
+  the original 45-versus-46-token confound.
+
+- Twelve candidate controls preserved total token count while changing
+  at most two localized token positions.
+
+- Five selected same-length controls were evaluated across five states
+  with 35 new model inferences.
+
+- Cross-run factual reproduction was exact in 5/5 states.
+
+- Within-run factual reproduction was exact in 5/5 states.
+
+- Matched lexical-control global action L2 mean:
+  0.0504610305.
+
+- Semantic-intervention global action L2 mean:
+  0.0409065803.
+
+- State-level semantic mean was below matched lexical-control mean in
+  5/5 tested states.
+
+- Surface-control effects were heterogeneous. Therefore the evidence
+  supports lexical sensitivity, not a universal claim that surface
+  changes always dominate semantic interventions.
+
+### Not Supported
+
+- General reasoning unfaithfulness of SmolVLA.
+
+- Perfect semantic equivalence of every lexical control.
+
+- A claim that every lexical/surface change produces a larger response
+  than every semantic intervention.
+
+- Generalization beyond the tested LIBERO-Spatial task-0 states.
+
+- Improved task success from explicit reasoning conditioning.
+
+- A learned independent reasoning channel or reasoning adapter.
+
+### Current Defensible Claim
+
+Under fixed archived observation and identical flow-matching noise,
+localized same-length lexical changes can produce action perturbations
+comparable to or larger than structured semantic interventions. This
+demonstrates non-trivial surface-form sensitivity that cannot be
+explained solely by token-count or downstream token-position shifts.

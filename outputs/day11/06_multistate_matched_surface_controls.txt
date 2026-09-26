@@ -1,0 +1,244 @@
+==============================================================================
+SEPTEMBER 26 — BLOCK 4
+MULTI-STATE TOKEN-MATCHED SURFACE CONTROLS
+==============================================================================
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+
+Loading pretrained SmolVLA...
+Loading weights from local directory
+Model loading seconds: 10.384966555000574
+
+Selected-control token audit: PASS
+Factual active tokens: 45
+Noise SHA256: 1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a
+
+==============================================================================
+STATE 0
+==============================================================================
+Cross-run factual exact: True
+Cross-run factual L2: 0.0
+
+Control: surface_q_advance
+  action L2: 0.04998758338562049
+  translation L2: 0.04892296910301968
+  gripper diff: 0.004145264625549316
+
+Control: surface_u_advance_gripper_open
+  action L2: 0.043215188361352616
+  translation L2: 0.04276521058543135
+  gripper diff: 0.0017068982124328613
+
+Control: surface_g_prepared_grasp
+  action L2: 0.019842316355403594
+  translation L2: 0.019717355329423918
+  gripper diff: 0.0004876852035522461
+
+Control: surface_g_ready_gripping
+  action L2: 0.0956330633917243
+  translation L2: 0.09461423365762374
+  gripper diff: 0.0009753704071044922
+
+Control: surface_g_grasp_ready
+  action L2: 0.018300719742396613
+  translation L2: 0.018014877816378835
+  gripper diff: 0.0009753704071044922
+
+STATE SUMMARY
+Surface-control mean L2: 0.04539577424729953
+Block-3 semantic mean L2: 0.0372725440153185
+Semantic mean - surface mean: -0.008123230231981027
+Factual repeat exact: True
+
+==============================================================================
+STATE 1
+==============================================================================
+Cross-run factual exact: True
+Cross-run factual L2: 0.0
+
+Control: surface_q_advance
+  action L2: 0.056113246950086446
+  translation L2: 0.05566660541610392
+  gripper diff: 0.0017068982124328613
+
+Control: surface_u_advance_gripper_open
+  action L2: 0.03341018370340149
+  translation L2: 0.033192477241861286
+  gripper diff: 0.0007314682006835938
+
+Control: surface_g_prepared_grasp
+  action L2: 0.0299492416230079
+  translation L2: 0.029114536684339547
+  gripper diff: 0.006705641746520996
+
+Control: surface_g_ready_gripping
+  action L2: 0.1113047147903252
+  translation L2: 0.11068063480174802
+  gripper diff: 0.001950681209564209
+
+Control: surface_g_grasp_ready
+  action L2: 0.027519517744969378
+  translation L2: 0.02729508988488014
+  gripper diff: 0.0004876852035522461
+
+STATE SUMMARY
+Surface-control mean L2: 0.05165938096235808
+Block-3 semantic mean L2: 0.0474155226020049
+Semantic mean - surface mean: -0.004243858360353181
+Factual repeat exact: True
+
+==============================================================================
+STATE 2
+==============================================================================
+Cross-run factual exact: True
+Cross-run factual L2: 0.0
+
+Control: surface_q_advance
+  action L2: 0.04826804299233719
+  translation L2: 0.047105421084568555
+  gripper diff: 0.007071375846862793
+
+Control: surface_u_advance_gripper_open
+  action L2: 0.03017993744269233
+  translation L2: 0.02962014677756866
+  gripper diff: 0.0036575794219970703
+
+Control: surface_g_prepared_grasp
+  action L2: 0.040829853597637814
+  translation L2: 0.04068864280802526
+  gripper diff: 0.002438485622406006
+
+Control: surface_g_ready_gripping
+  action L2: 0.12198782839407227
+  translation L2: 0.12075063834824117
+  gripper diff: 0.0007315278053283691
+
+Control: surface_g_grasp_ready
+  action L2: 0.02466774691131872
+  translation L2: 0.023918754243681877
+  gripper diff: 0.0012192130088806152
+
+STATE SUMMARY
+Surface-control mean L2: 0.05318668186761166
+Block-3 semantic mean L2: 0.04172663543162971
+Semantic mean - surface mean: -0.011460046435981953
+Factual repeat exact: True
+
+==============================================================================
+STATE 3
+==============================================================================
+Cross-run factual exact: True
+Cross-run factual L2: 0.0
+
+Control: surface_q_advance
+  action L2: 0.06070109367732299
+  translation L2: 0.05995582641156404
+  gripper diff: 0.0026822686195373535
+
+Control: surface_u_advance_gripper_open
+  action L2: 0.0431027310970212
+  translation L2: 0.042651236730580355
+  gripper diff: 0.0014630556106567383
+
+Control: surface_g_prepared_grasp
+  action L2: 0.03148408559645756
+  translation L2: 0.0313765506162604
+  gripper diff: 0.00024384260177612305
+
+Control: surface_g_ready_gripping
+  action L2: 0.15547778623542544
+  translation L2: 0.15435471640095036
+  gripper diff: 0.00024384260177612305
+
+Control: surface_g_grasp_ready
+  action L2: 0.02902751603453364
+  translation L2: 0.028464938809306263
+  gripper diff: 0.0021945834159851074
+
+STATE SUMMARY
+Surface-control mean L2: 0.06395864252815217
+Block-3 semantic mean L2: 0.041396571355351464
+Semantic mean - surface mean: -0.022562071172800707
+Factual repeat exact: True
+
+==============================================================================
+STATE 4
+==============================================================================
+Cross-run factual exact: True
+Cross-run factual L2: 0.0
+
+Control: surface_q_advance
+  action L2: 0.04037744608159309
+  translation L2: 0.03977253898523842
+  gripper diff: 0.0019507408142089844
+
+Control: surface_u_advance_gripper_open
+  action L2: 0.03322185081884381
+  translation L2: 0.03292536023761017
+  gripper diff: 0.00012189149856567383
+
+Control: surface_g_prepared_grasp
+  action L2: 0.025845389639923513
+  translation L2: 0.025509437381790855
+  gripper diff: 0.0026822686195373535
+
+Control: surface_g_ready_gripping
+  action L2: 0.07493688660476339
+  translation L2: 0.07415199629887527
+  gripper diff: 0.002438366413116455
+
+Control: surface_g_grasp_ready
+  action L2: 0.016141791160773335
+  translation L2: 0.015710862726358805
+  gripper diff: 0.0014629960060119629
+
+STATE SUMMARY
+Surface-control mean L2: 0.038104672861179426
+Block-3 semantic mean L2: 0.03672162822222982
+Semantic mean - surface mean: -0.0013830446389496084
+Factual repeat exact: True
+
+==============================================================================
+TOKEN-MATCHED SURFACE CONTROL SUMMARY
+==============================================================================
+New model inferences: 35
+Cross-run factual exact: 5 / 5
+Within-run factual repeats exact: 5 / 5
+
+Matched surface-control global action L2 mean: 0.05046103049332017
+Matched surface-control global action L2 std: 0.034707748544255235
+Block-3 semantic intervention global action L2 mean: 0.04090658032530688
+Semantic mean - matched surface mean: -0.00955445016801329
+States semantic mean > matched surface mean: 0
+States semantic mean < matched surface mean: 5
+
+CANDIDATE SUMMARIES
+
+ surface_q_advance
+  field: q_t
+  mean action L2: 0.051089482617392046
+  std: 0.006950448984877729
+
+ surface_u_advance_gripper_open
+  field: u_t
+  mean action L2: 0.0366259782846623
+  std: 0.005456131918418162
+
+ surface_g_prepared_grasp
+  field: g_t
+  mean action L2: 0.029590177362486075
+  std: 0.0069150613404853935
+
+ surface_g_ready_gripping
+  field: g_t
+  mean action L2: 0.11186805588326212
+  std: 0.026951890381653576
+
+ surface_g_grasp_ready
+  field: g_t
+  mean action L2: 0.023131458318798336
+  std: 0.005070901831585929
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day11/multistate_matched_surface_controls.json
+
+TOKEN-MATCHED SURFACE CONTROL EXPERIMENT: PASS

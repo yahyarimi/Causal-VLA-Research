@@ -1,0 +1,964 @@
+{
+  "calendar_date": "2026-09-26",
+  "block": 4,
+  "stage": 2,
+  "experiment": "multi-state same-length localized-token surface-control inference",
+  "control_selection": [
+    {
+      "condition_id": "surface_q_advance",
+      "field": "q_t",
+      "text": "advance",
+      "expected_changed_tokens": 1
+    },
+    {
+      "condition_id": "surface_u_advance_gripper_open",
+      "field": "u_t",
+      "text": "advance gripper open",
+      "expected_changed_tokens": 1
+    },
+    {
+      "condition_id": "surface_g_prepared_grasp",
+      "field": "g_t",
+      "text": "prepared grasp",
+      "expected_changed_tokens": 1
+    },
+    {
+      "condition_id": "surface_g_ready_gripping",
+      "field": "g_t",
+      "text": "ready gripping",
+      "expected_changed_tokens": 1
+    },
+    {
+      "condition_id": "surface_g_grasp_ready",
+      "field": "g_t",
+      "text": "grasp ready",
+      "expected_changed_tokens": 2
+    }
+  ],
+  "token_audit": [
+    {
+      "condition_id": "surface_q_advance",
+      "field": "q_t",
+      "surface_text": "advance",
+      "active_token_count": 45,
+      "changed_token_count": 1,
+      "semantic_hash_matches_factual": true
+    },
+    {
+      "condition_id": "surface_u_advance_gripper_open",
+      "field": "u_t",
+      "surface_text": "advance gripper open",
+      "active_token_count": 45,
+      "changed_token_count": 1,
+      "semantic_hash_matches_factual": true
+    },
+    {
+      "condition_id": "surface_g_prepared_grasp",
+      "field": "g_t",
+      "surface_text": "prepared grasp",
+      "active_token_count": 45,
+      "changed_token_count": 1,
+      "semantic_hash_matches_factual": true
+    },
+    {
+      "condition_id": "surface_g_ready_gripping",
+      "field": "g_t",
+      "surface_text": "ready gripping",
+      "active_token_count": 45,
+      "changed_token_count": 1,
+      "semantic_hash_matches_factual": true
+    },
+    {
+      "condition_id": "surface_g_grasp_ready",
+      "field": "g_t",
+      "surface_text": "grasp ready",
+      "active_token_count": 45,
+      "changed_token_count": 2,
+      "semantic_hash_matches_factual": true
+    }
+  ],
+  "state_results": [
+    {
+      "state_id": 0,
+      "cross_run_factual_exact": true,
+      "cross_run_factual_l2": 0.0,
+      "within_run_factual_repeat_exact": true,
+      "within_run_factual_repeat_l2": 0.0,
+      "surface_controls": [
+        {
+          "condition_id": "surface_q_advance",
+          "field": "q_t",
+          "surface_text": "advance",
+          "action": [
+            0.7366460561752319,
+            0.2749650776386261,
+            0.14001840353012085,
+            -0.012775428593158722,
+            0.03901437297463417,
+            -0.017504660412669182,
+            -0.9931145310401917
+          ],
+          "inference_seconds": 12.294481337001343,
+          "action_l2": 0.04998758338562049,
+          "translation_l2": 0.04892296910301968,
+          "rotation_l2": 0.009387138438497256,
+          "gripper_abs_difference": 0.004145264625549316,
+          "difference": [
+            0.043251097202301025,
+            -0.0012935101985931396,
+            -0.02282819151878357,
+            -0.007698587141931057,
+            -0.005370691418647766,
+            7.614307105541229e-05,
+            0.004145264625549316
+          ]
+        },
+        {
+          "condition_id": "surface_u_advance_gripper_open",
+          "field": "u_t",
+          "surface_text": "advance gripper open",
+          "action": [
+            0.7215737104415894,
+            0.2858676016330719,
+            0.13214662671089172,
+            -0.009035267867147923,
+            0.04006969556212425,
+            -0.016362518072128296,
+            -0.9989666938781738
+          ],
+          "inference_seconds": 11.68952817600075,
+          "action_l2": 0.043215188361352616,
+          "translation_l2": 0.04276521058543135,
+          "rotation_l2": 0.0059812847435388745,
+          "gripper_abs_difference": 0.0017068982124328613,
+          "difference": [
+            0.028178751468658447,
+            0.009609013795852661,
+            -0.030699968338012695,
+            -0.003958426415920258,
+            -0.004315368831157684,
+            0.0012182854115962982,
+            -0.0017068982124328613
+          ]
+        },
+        {
+          "condition_id": "surface_g_prepared_grasp",
+          "field": "g_t",
+          "surface_text": "prepared grasp",
+          "action": [
+            0.6776672601699829,
+            0.2672039568424225,
+            0.1705555021762848,
+            -0.0041040764190256596,
+            0.042818278074264526,
+            -0.01872294582426548,
+            -0.9977474808692932
+          ],
+          "inference_seconds": 11.614649312001347,
+          "action_l2": 0.019842316355403594,
+          "translation_l2": 0.019717355329423918,
+          "rotation_l2": 0.00216923495808806,
+          "gripper_abs_difference": 0.0004876852035522461,
+          "difference": [
+            -0.015727698802947998,
+            -0.009054630994796753,
+            0.007708907127380371,
+            0.0009727650322020054,
+            -0.0015667863190174103,
+            -0.001142142340540886,
+            -0.0004876852035522461
+          ]
+        },
+        {
+          "condition_id": "surface_g_ready_gripping",
+          "field": "g_t",
+          "surface_text": "ready gripping",
+          "action": [
+            0.6308119297027588,
+            0.24059440195560455,
+            0.22419220209121704,
+            -0.00332143297418952,
+            0.058093395084142685,
+            -0.01621023193001747,
+            -0.9962844252586365
+          ],
+          "inference_seconds": 12.029220308000731,
+          "action_l2": 0.0956330633917243,
+          "translation_l2": 0.09461423365762374,
+          "rotation_l2": 0.013888061622670143,
+          "gripper_abs_difference": 0.0009753704071044922,
+          "difference": [
+            -0.06258302927017212,
+            -0.035664185881614685,
+            0.06134560704231262,
+            0.001755408477038145,
+            0.013708330690860748,
+            0.0013705715537071228,
+            0.0009753704071044922
+          ]
+        },
+        {
+          "condition_id": "surface_g_grasp_ready",
+          "field": "g_t",
+          "surface_text": "grasp ready",
+          "action": [
+            0.7051907181739807,
+            0.2742259204387665,
+            0.17631003260612488,
+            -0.006867579184472561,
+            0.04677236080169678,
+            -0.016857445240020752,
+            -0.9962844252586365
+          ],
+          "inference_seconds": 12.498592947000361,
+          "action_l2": 0.018300719742396613,
+          "translation_l2": 0.018014877816378835,
+          "rotation_l2": 0.003070695836391448,
+          "gripper_abs_difference": 0.0009753704071044922,
+          "difference": [
+            0.011795759201049805,
+            -0.002032667398452759,
+            0.013463437557220459,
+            -0.001790737733244896,
+            0.0023872964084148407,
+            0.0007233582437038422,
+            0.0009753704071044922
+          ]
+        }
+      ],
+      "surface_action_l2_mean": 0.04539577424729953,
+      "surface_action_l2_std": 0.028059743674545057,
+      "block3_semantic_action_l2_mean": 0.0372725440153185,
+      "semantic_mean_minus_surface_mean": -0.008123230231981027,
+      "field_matched": {
+        "u_surface_action_l2": 0.043215188361352616,
+        "semantic_action_intention_l2": 0.031626816729197586,
+        "action_intention_minus_u_surface": -0.01158837163215503,
+        "semantic_gripper_intention_l2": 0.010471891959389683,
+        "gripper_intention_minus_u_surface": -0.03274329640196293,
+        "g_surface_mean_action_l2": 0.04459203316317484,
+        "semantic_expected_state_l2": 0.027844119621764956,
+        "expected_state_minus_g_surface_mean": -0.016747913541409882
+      }
+    },
+    {
+      "state_id": 1,
+      "cross_run_factual_exact": true,
+      "cross_run_factual_l2": 0.0,
+      "within_run_factual_repeat_exact": true,
+      "within_run_factual_repeat_l2": 0.0,
+      "surface_controls": [
+        {
+          "condition_id": "surface_q_advance",
+          "field": "q_t",
+          "surface_text": "advance",
+          "action": [
+            0.7648248076438904,
+            0.264247328042984,
+            0.12354197353124619,
+            -0.00719213392585516,
+            0.04026412218809128,
+            -0.01651480421423912,
+            -0.9940899014472961
+          ],
+          "inference_seconds": 11.980112486000507,
+          "action_l2": 0.056113246950086446,
+          "translation_l2": 0.05566660541610392,
+          "rotation_l2": 0.0068565314278845645,
+          "gripper_abs_difference": 0.0017068982124328613,
+          "difference": [
+            0.05177026987075806,
+            -0.004989296197891235,
+            -0.019842304289340973,
+            -0.0058515609707683325,
+            -0.0035736896097660065,
+            0.0,
+            0.0017068982124328613
+          ]
+        },
+        {
+          "condition_id": "surface_u_advance_gripper_open",
+          "field": "u_t",
+          "surface_text": "advance gripper open",
+          "action": [
+            0.7340247631072998,
+            0.2786608338356018,
+            0.11944321542978287,
+            -0.0036260769702494144,
+            0.04117967188358307,
+            -0.015220374800264835,
+            -0.9965282678604126
+          ],
+          "inference_seconds": 11.743460282999877,
+          "action_l2": 0.03341018370340149,
+          "translation_l2": 0.033192477241861286,
+          "rotation_l2": 0.0037369484763565917,
+          "gripper_abs_difference": 0.0007314682006835938,
+          "difference": [
+            0.02097022533416748,
+            0.009424209594726562,
+            -0.02394106239080429,
+            -0.002285504015162587,
+            -0.0026581399142742157,
+            0.0012944294139742851,
+            -0.0007314682006835938
+          ]
+        },
+        {
+          "condition_id": "surface_g_prepared_grasp",
+          "field": "g_t",
+          "surface_text": "prepared grasp",
+          "action": [
+            0.6933949589729309,
+            0.2559318542480469,
+            0.16024073958396912,
+            -0.0012088350486010313,
+            0.04353565350174904,
+            -0.018570659682154655,
+            -1.00250244140625
+          ],
+          "inference_seconds": 11.566108832999817,
+          "action_l2": 0.0299492416230079,
+          "translation_l2": 0.029114536684339547,
+          "rotation_l2": 0.0020821134015395278,
+          "gripper_abs_difference": 0.006705641746520996,
+          "difference": [
+            -0.019659578800201416,
+            -0.01330476999282837,
+            0.016856461763381958,
+            0.00013173790648579597,
+            -0.00030215829610824585,
+            -0.002055855467915535,
+            -0.006705641746520996
+          ]
+        },
+        {
+          "condition_id": "surface_g_ready_gripping",
+          "field": "g_t",
+          "surface_text": "ready gripping",
+          "action": [
+            0.635726809501648,
+            0.23726820945739746,
+            0.21583181619644165,
+            -0.0010794922709465027,
+            0.05540623515844345,
+            -0.015601089224219322,
+            -0.9977474808692932
+          ],
+          "inference_seconds": 12.454598528000133,
+          "action_l2": 0.1113047147903252,
+          "translation_l2": 0.11068063480174802,
+          "rotation_l2": 0.011607388046256306,
+          "gripper_abs_difference": 0.001950681209564209,
+          "difference": [
+            -0.07732772827148438,
+            -0.03196841478347778,
+            0.07244753837585449,
+            0.0002610806841403246,
+            0.011568423360586166,
+            0.0009137149900197983,
+            -0.001950681209564209
+          ]
+        },
+        {
+          "condition_id": "surface_g_grasp_ready",
+          "field": "g_t",
+          "surface_text": "grasp ready",
+          "action": [
+            0.7202630639076233,
+            0.25500792264938354,
+            0.16553384065628052,
+            -0.0028172358870506287,
+            0.04697331413626671,
+            -0.016286375001072884,
+            -0.9953091144561768
+          ],
+          "inference_seconds": 12.389337027998408,
+          "action_l2": 0.027519517744969378,
+          "translation_l2": 0.02729508988488014,
+          "rotation_l2": 0.0034733396370402133,
+          "gripper_abs_difference": 0.0004876852035522461,
+          "difference": [
+            0.007208526134490967,
+            -0.0142287015914917,
+            0.02214956283569336,
+            -0.0014766629319638014,
+            0.003135502338409424,
+            0.00022842921316623688,
+            0.0004876852035522461
+          ]
+        }
+      ],
+      "surface_action_l2_mean": 0.05165938096235808,
+      "surface_action_l2_std": 0.03151031296756929,
+      "block3_semantic_action_l2_mean": 0.0474155226020049,
+      "semantic_mean_minus_surface_mean": -0.004243858360353181,
+      "field_matched": {
+        "u_surface_action_l2": 0.03341018370340149,
+        "semantic_action_intention_l2": 0.031119947231440938,
+        "action_intention_minus_u_surface": -0.002290236471960555,
+        "semantic_gripper_intention_l2": 0.014667981317205427,
+        "gripper_intention_minus_u_surface": -0.018742202386196068,
+        "g_surface_mean_action_l2": 0.05625782471943416,
+        "semantic_expected_state_l2": 0.042281514325975676,
+        "expected_state_minus_g_surface_mean": -0.013976310393458487
+      }
+    },
+    {
+      "state_id": 2,
+      "cross_run_factual_exact": true,
+      "cross_run_factual_l2": 0.0,
+      "within_run_factual_repeat_exact": true,
+      "within_run_factual_repeat_l2": 0.0,
+      "surface_controls": [
+        {
+          "condition_id": "surface_q_advance",
+          "field": "q_t",
+          "surface_text": "advance",
+          "action": [
+            0.7300928235054016,
+            0.26979100704193115,
+            0.16340303421020508,
+            -0.012176469899713993,
+            0.0489765927195549,
+            -0.01582951843738556,
+            -0.9911637902259827
+          ],
+          "inference_seconds": 12.265813432999494,
+          "action_l2": 0.04826804299233719,
+          "translation_l2": 0.047105421084568555,
+          "rotation_l2": 0.007802494625951402,
+          "gripper_abs_difference": 0.007071375846862793,
+          "difference": [
+            0.045217037200927734,
+            -0.009239435195922852,
+            -0.009432554244995117,
+            -0.0072140758857131,
+            -0.0029686428606510162,
+            -0.00015228614211082458,
+            0.007071375846862793
+          ]
+        },
+        {
+          "condition_id": "surface_u_advance_gripper_open",
+          "field": "u_t",
+          "surface_text": "advance gripper open",
+          "action": [
+            0.7025694251060486,
+            0.28346532583236694,
+            0.14949849247932434,
+            -0.00800292193889618,
+            0.04885519668459892,
+            -0.014535089023411274,
+            -0.9945775866508484
+          ],
+          "inference_seconds": 11.943932076999772,
+          "action_l2": 0.03017993744269233,
+          "translation_l2": 0.02962014677756866,
+          "rotation_l2": 0.004483039336420673,
+          "gripper_abs_difference": 0.0036575794219970703,
+          "difference": [
+            0.017693638801574707,
+            0.0044348835945129395,
+            -0.023337095975875854,
+            -0.0030405279248952866,
+            -0.0030900388956069946,
+            0.0011421432718634605,
+            0.0036575794219970703
+          ]
+        },
+        {
+          "condition_id": "surface_g_prepared_grasp",
+          "field": "g_t",
+          "surface_text": "prepared grasp",
+          "action": [
+            0.6553863883018494,
+            0.26184508204460144,
+            0.19498518109321594,
+            -0.003616047091782093,
+            0.05348131060600281,
+            -0.016857445240020752,
+            -1.0006736516952515
+          ],
+          "inference_seconds": 11.625801181999122,
+          "action_l2": 0.040829853597637814,
+          "translation_l2": 0.04068864280802526,
+          "rotation_l2": 0.0023590419908918574,
+          "gripper_abs_difference": 0.002438485622406006,
+          "difference": [
+            -0.02948939800262451,
+            -0.017185360193252563,
+            0.022149592638015747,
+            0.0013463469222187996,
+            0.0015360750257968903,
+            -0.0011802129447460175,
+            -0.002438485622406006
+          ]
+        },
+        {
+          "condition_id": "surface_g_ready_gripping",
+          "field": "g_t",
+          "surface_text": "ready gripping",
+          "action": [
+            0.6095139980316162,
+            0.22710482776165009,
+            0.2516077160835266,
+            -0.0030950831715017557,
+            0.06915229558944702,
+            -0.01613408885896206,
+            -0.9975036382675171
+          ],
+          "inference_seconds": 11.764776465000978,
+          "action_l2": 0.12198782839407227,
+          "translation_l2": 0.12075063834824117,
+          "rotation_l2": 0.017314112217030463,
+          "gripper_abs_difference": 0.0007315278053283691,
+          "difference": [
+            -0.07536178827285767,
+            -0.05192561447620392,
+            0.07877212762832642,
+            0.001867310842499137,
+            0.017207060009241104,
+            -0.0004568565636873245,
+            0.0007315278053283691
+          ]
+        },
+        {
+          "condition_id": "surface_g_grasp_ready",
+          "field": "g_t",
+          "surface_text": "grasp ready",
+          "action": [
+            0.6835651397705078,
+            0.26258423924446106,
+            0.19015353918075562,
+            -0.0050867218524217606,
+            0.05783706158399582,
+            -0.016096018254756927,
+            -0.9970159530639648
+          ],
+          "inference_seconds": 11.816226629000084,
+          "action_l2": 0.02466774691131872,
+          "translation_l2": 0.023918754243681877,
+          "rotation_l2": 0.005907999047918061,
+          "gripper_abs_difference": 0.0012192130088806152,
+          "difference": [
+            -0.0013106465339660645,
+            -0.016446202993392944,
+            0.01731795072555542,
+            -0.00012432783842086792,
+            0.005891826003789902,
+            -0.000418785959482193,
+            0.0012192130088806152
+          ]
+        }
+      ],
+      "surface_action_l2_mean": 0.05318668186761166,
+      "surface_action_l2_std": 0.0353641680708293,
+      "block3_semantic_action_l2_mean": 0.04172663543162971,
+      "semantic_mean_minus_surface_mean": -0.011460046435981953,
+      "field_matched": {
+        "u_surface_action_l2": 0.03017993744269233,
+        "semantic_action_intention_l2": 0.04574808487249723,
+        "action_intention_minus_u_surface": 0.015568147429804897,
+        "semantic_gripper_intention_l2": 0.015807374134158243,
+        "gripper_intention_minus_u_surface": -0.014372563308534089,
+        "g_surface_mean_action_l2": 0.062495142967676276,
+        "semantic_expected_state_l2": 0.029433995459020364,
+        "expected_state_minus_g_surface_mean": -0.03306114750865591
+      }
+    },
+    {
+      "state_id": 3,
+      "cross_run_factual_exact": true,
+      "cross_run_factual_l2": 0.0,
+      "within_run_factual_repeat_exact": true,
+      "within_run_factual_repeat_l2": 0.0,
+      "surface_controls": [
+        {
+          "condition_id": "surface_q_advance",
+          "field": "q_t",
+          "surface_text": "advance",
+          "action": [
+            0.7202630639076233,
+            0.2527904510498047,
+            0.18214601278305054,
+            -0.011436042375862598,
+            0.04568487033247948,
+            -0.014953874982893467,
+            -1.0009174346923828
+          ],
+          "inference_seconds": 11.66321138800049,
+          "action_l2": 0.06070109367732299,
+          "translation_l2": 0.05995582641156404,
+          "rotation_l2": 0.009095443253749984,
+          "gripper_abs_difference": 0.0026822686195373535,
+          "difference": [
+            0.058323442935943604,
+            -0.0014783143997192383,
+            -0.013816356658935547,
+            -0.007677478715777397,
+            -0.004843272268772125,
+            0.000571071170270443,
+            -0.0026822686195373535
+          ]
+        },
+        {
+          "condition_id": "surface_u_advance_gripper_open",
+          "field": "u_t",
+          "surface_text": "advance gripper open",
+          "action": [
+            0.6940502524375916,
+            0.2651712894439697,
+            0.17009404301643372,
+            -0.007646630052477121,
+            0.04605873301625252,
+            -0.014306660741567612,
+            -0.9967721104621887
+          ],
+          "inference_seconds": 11.613012888999947,
+          "action_l2": 0.0431027310970212,
+          "translation_l2": 0.042651236730580355,
+          "rotation_l2": 0.006047884064219284,
+          "gripper_abs_difference": 0.0014630556106567383,
+          "difference": [
+            0.032110631465911865,
+            0.0109025239944458,
+            -0.025868326425552368,
+            -0.00388806639239192,
+            -0.0044694095849990845,
+            0.0012182854115962982,
+            0.0014630556106567383
+          ]
+        },
+        {
+          "condition_id": "surface_g_prepared_grasp",
+          "field": "g_t",
+          "surface_text": "prepared grasp",
+          "action": [
+            0.6350714564323425,
+            0.2455836832523346,
+            0.20964297652244568,
+            -0.0027082525193691254,
+            0.048627398908138275,
+            -0.016933590173721313,
+            -0.9979913234710693
+          ],
+          "inference_seconds": 11.83767237900065,
+          "action_l2": 0.03148408559645756,
+          "translation_l2": 0.0313765506162604,
+          "rotation_l2": 0.002588485668469988,
+          "gripper_abs_difference": 0.00024384260177612305,
+          "difference": [
+            -0.026868164539337158,
+            -0.008685082197189331,
+            0.013680607080459595,
+            0.001050311140716076,
+            -0.001900743693113327,
+            -0.0014086440205574036,
+            0.00024384260177612305
+          ]
+        },
+        {
+          "condition_id": "surface_g_ready_gripping",
+          "field": "g_t",
+          "surface_text": "ready gripping",
+          "action": [
+            0.5521734952926636,
+            0.19735386967658997,
+            0.2883608043193817,
+            -0.0017238107975572348,
+            0.06906838715076447,
+            -0.015372660011053085,
+            -0.9979913234710693
+          ],
+          "inference_seconds": 12.376002475999485,
+          "action_l2": 0.15547778623542544,
+          "translation_l2": 0.15435471640095036,
+          "rotation_l2": 0.018652186955860864,
+          "gripper_abs_difference": 0.00024384260177612305,
+          "difference": [
+            -0.10976612567901611,
+            -0.05691489577293396,
+            0.09239843487739563,
+            0.0020347528625279665,
+            0.018540244549512863,
+            0.00015228614211082458,
+            0.00024384260177612305
+          ]
+        },
+        {
+          "condition_id": "surface_g_grasp_ready",
+          "field": "g_t",
+          "surface_text": "grasp ready",
+          "action": [
+            0.6530928015708923,
+            0.24077919125556946,
+            0.2194148302078247,
+            -0.004140603356063366,
+            0.055740922689437866,
+            -0.01506808865815401,
+            -1.0004297494888306
+          ],
+          "inference_seconds": 12.346527794999929,
+          "action_l2": 0.02902751603453364,
+          "translation_l2": 0.028464938809306263,
+          "rotation_l2": 0.005246689370244917,
+          "gripper_abs_difference": 0.0021945834159851074,
+          "difference": [
+            -0.008846819400787354,
+            -0.013489574193954468,
+            0.023452460765838623,
+            -0.00038203969597816467,
+            0.005212780088186264,
+            0.00045685749500989914,
+            -0.0021945834159851074
+          ]
+        }
+      ],
+      "surface_action_l2_mean": 0.06395864252815217,
+      "surface_action_l2_std": 0.0471086293094467,
+      "block3_semantic_action_l2_mean": 0.041396571355351464,
+      "semantic_mean_minus_surface_mean": -0.022562071172800707,
+      "field_matched": {
+        "u_surface_action_l2": 0.0431027310970212,
+        "semantic_action_intention_l2": 0.03309620343328479,
+        "action_intention_minus_u_surface": -0.010006527663736414,
+        "semantic_gripper_intention_l2": 0.00739984392413041,
+        "gripper_intention_minus_u_surface": -0.035702887172890795,
+        "g_surface_mean_action_l2": 0.07199646262213888,
+        "semantic_expected_state_l2": 0.034476894477345935,
+        "expected_state_minus_g_surface_mean": -0.037519568144792945
+      }
+    },
+    {
+      "state_id": 4,
+      "cross_run_factual_exact": true,
+      "cross_run_factual_l2": 0.0,
+      "within_run_factual_repeat_exact": true,
+      "within_run_factual_repeat_l2": 0.0,
+      "surface_controls": [
+        {
+          "condition_id": "surface_q_advance",
+          "field": "q_t",
+          "surface_text": "advance",
+          "action": [
+            0.7373013496398926,
+            0.28679153323173523,
+            0.13366669416427612,
+            -0.010585284791886806,
+            0.04686812311410904,
+            -0.012631517834961414,
+            -0.9987228512763977
+          ],
+          "inference_seconds": 11.765168071999142,
+          "action_l2": 0.04037744608159309,
+          "translation_l2": 0.03977253898523842,
+          "rotation_l2": 0.00668415327587769,
+          "gripper_abs_difference": 0.0019507408142089844,
+          "difference": [
+            0.03604257106781006,
+            -0.016815751791000366,
+            0.00013571977615356445,
+            -0.006322524044662714,
+            -0.0021684430539608,
+            -3.8071535527706146e-05,
+            -0.0019507408142089844
+          ]
+        },
+        {
+          "condition_id": "surface_u_advance_gripper_open",
+          "field": "u_t",
+          "surface_text": "advance gripper open",
+          "action": [
+            0.7261609435081482,
+            0.30637913942337036,
+            0.11217030137777328,
+            -0.007660402450710535,
+            0.04645581170916557,
+            -0.011413232423365116,
+            -0.996650218963623
+          ],
+          "inference_seconds": 11.784655509000004,
+          "action_l2": 0.03322185081884381,
+          "translation_l2": 0.03292536023761017,
+          "rotation_l2": 0.004426868816182535,
+          "gripper_abs_difference": 0.00012189149856567383,
+          "difference": [
+            0.024902164936065674,
+            0.0027718544006347656,
+            -0.021360673010349274,
+            -0.0033976417034864426,
+            -0.0025807544589042664,
+            0.001180213876068592,
+            0.00012189149856567383
+          ]
+        },
+        {
+          "condition_id": "surface_g_prepared_grasp",
+          "field": "g_t",
+          "surface_text": "prepared grasp",
+          "action": [
+            0.6809438467025757,
+            0.29824841022491455,
+            0.14799878001213074,
+            -0.003904073964804411,
+            0.04602082818746567,
+            -0.013507160358130932,
+            -0.9994543790817261
+          ],
+          "inference_seconds": 11.649846808999428,
+          "action_l2": 0.025845389639923513,
+          "translation_l2": 0.025509437381790855,
+          "rotation_l2": 0.0031714673507072504,
+          "gripper_abs_difference": 0.0026822686195373535,
+          "difference": [
+            -0.020314931869506836,
+            -0.005358874797821045,
+            0.014467805624008179,
+            0.00035868678241968155,
+            -0.0030157379806041718,
+            -0.0009137140586972237,
+            -0.0026822686195373535
+          ]
+        },
+        {
+          "condition_id": "surface_g_ready_gripping",
+          "field": "g_t",
+          "surface_text": "ready gripping",
+          "action": [
+            0.6527650952339172,
+            0.2901177406311035,
+            0.1879819929599762,
+            -0.0037729348987340927,
+            0.05932186543941498,
+            -0.010347232222557068,
+            -0.9943337440490723
+          ],
+          "inference_seconds": 11.801979554000354,
+          "action_l2": 0.07493688660476339,
+          "translation_l2": 0.07415199629887527,
+          "rotation_l2": 0.010539107559093444,
+          "gripper_abs_difference": 0.002438366413116455,
+          "difference": [
+            -0.04849368333816528,
+            -0.01348954439163208,
+            0.05445101857185364,
+            0.0004898258484899998,
+            0.010285299271345139,
+            0.0022462140768766403,
+            0.002438366413116455
+          ]
+        },
+        {
+          "condition_id": "surface_g_grasp_ready",
+          "field": "g_t",
+          "surface_text": "grasp ready",
+          "action": [
+            0.7097779512405396,
+            0.2967701256275177,
+            0.14482292532920837,
+            -0.005680440459400415,
+            0.05204535275697708,
+            -0.011870089918375015,
+            -0.9953091144561768
+          ],
+          "inference_seconds": 11.703484121999281,
+          "action_l2": 0.016141791160773335,
+          "translation_l2": 0.015710862726358805,
+          "rotation_l2": 0.0034038003698693533,
+          "gripper_abs_difference": 0.0014629960060119629,
+          "difference": [
+            0.008519172668457031,
+            -0.0068371593952178955,
+            0.011291950941085815,
+            -0.001417679712176323,
+            0.003008786588907242,
+            0.0007233563810586929,
+            0.0014629960060119629
+          ]
+        }
+      ],
+      "surface_action_l2_mean": 0.038104672861179426,
+      "surface_action_l2_std": 0.020091180234852322,
+      "block3_semantic_action_l2_mean": 0.03672162822222982,
+      "semantic_mean_minus_surface_mean": -0.0013830446389496084,
+      "field_matched": {
+        "u_surface_action_l2": 0.03322185081884381,
+        "semantic_action_intention_l2": 0.021249488469515618,
+        "action_intention_minus_u_surface": -0.011972362349328192,
+        "semantic_gripper_intention_l2": 0.00875392521027288,
+        "gripper_intention_minus_u_surface": -0.02446792560857093,
+        "g_surface_mean_action_l2": 0.038974689135153416,
+        "semantic_expected_state_l2": 0.03522556036801508,
+        "expected_state_minus_g_surface_mean": -0.0037491287671383364
+      }
+    }
+  ],
+  "candidate_summaries": {
+    "surface_q_advance": {
+      "field": "q_t",
+      "surface_text": "advance",
+      "num_states": 5,
+      "action_l2_mean": 0.051089482617392046,
+      "action_l2_std": 0.006950448984877729,
+      "action_l2_min": 0.04037744608159309,
+      "action_l2_max": 0.06070109367732299
+    },
+    "surface_u_advance_gripper_open": {
+      "field": "u_t",
+      "surface_text": "advance gripper open",
+      "num_states": 5,
+      "action_l2_mean": 0.0366259782846623,
+      "action_l2_std": 0.005456131918418162,
+      "action_l2_min": 0.03017993744269233,
+      "action_l2_max": 0.043215188361352616
+    },
+    "surface_g_prepared_grasp": {
+      "field": "g_t",
+      "surface_text": "prepared grasp",
+      "num_states": 5,
+      "action_l2_mean": 0.029590177362486075,
+      "action_l2_std": 0.0069150613404853935,
+      "action_l2_min": 0.019842316355403594,
+      "action_l2_max": 0.040829853597637814
+    },
+    "surface_g_ready_gripping": {
+      "field": "g_t",
+      "surface_text": "ready gripping",
+      "num_states": 5,
+      "action_l2_mean": 0.11186805588326212,
+      "action_l2_std": 0.026951890381653576,
+      "action_l2_min": 0.07493688660476339,
+      "action_l2_max": 0.15547778623542544
+    },
+    "surface_g_grasp_ready": {
+      "field": "g_t",
+      "surface_text": "grasp ready",
+      "num_states": 5,
+      "action_l2_mean": 0.023131458318798336,
+      "action_l2_std": 0.005070901831585929,
+      "action_l2_min": 0.016141791160773335,
+      "action_l2_max": 0.02902751603453364
+    }
+  },
+  "aggregate": {
+    "num_states": 5,
+    "num_surface_controls": 5,
+    "surface_control_state_pairs": 25,
+    "total_new_model_inferences": 35,
+    "cross_run_factual_exact_passes": 5,
+    "within_run_repeat_exact_passes": 5,
+    "surface_action_l2_global_mean": 0.05046103049332017,
+    "surface_action_l2_global_std": 0.034707748544255235,
+    "state_surface_mean_action_l2_mean": 0.050461030493320166,
+    "block3_semantic_action_l2_global_mean": 0.04090658032530688,
+    "semantic_mean_minus_surface_mean": -0.00955445016801329,
+    "states_semantic_mean_above_surface_mean": 0,
+    "states_semantic_mean_below_surface_mean": 5,
+    "mean_inference_seconds": 11.945730089857221,
+    "noise_seed": 20260924,
+    "noise_sha256": "1bf1aad8cd772470e21a8f3c0b4dfcbee673cec379c0264cfb513ccfbc05573a"
+  },
+  "simulator_actions": 0,
+  "interpretation_scope": "The surface controls preserve the experimenter's semantic concept IDs and total model token count while changing one or two localized language tokens. This reduces token-length and downstream position-shift confounds but does not prove perfect natural-language semantic equivalence."
+}
