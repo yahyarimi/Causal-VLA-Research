@@ -200,3 +200,48 @@ prompt's 45 and remains a separate, token-length-unmatched control.
 
 This three-seed evidence supersedes broader interpretations based
 only on the September 26 single-seed comparison.
+
+## September 27 — Field-Aware Diagnostics and Control Validity
+
+SUPPORTED:
+
+Across 15 paired state/seed groups, changing individual reasoning
+fields produces intervention-dependent action-component responses.
+
+The gripper-intention intervention produced a mean absolute
+seventh-component difference of 0.0020518064, with signed
+responses of 10 positive, 4 negative, and 1 zero.
+
+Several translation-difference patterns exhibit cross-seed
+directional consistency. This represents response reproducibility,
+not independently verified task correctness.
+
+The g_t lexical-control comparison is sensitive to candidate
+selection. The semantic-minus-control mean changes from
+-0.0126433839 with all three controls to +0.0053330208 after
+excluding the potentially meaning-changing "ready gripping".
+
+Consequently, the all-three-control aggregate must not be used
+as an unquestioned semantic-equivalence baseline.
+
+NOT SUPPORTED:
+
+- Total action L2 alone proves reasoning-action alignment.
+- Same-length lexical controls are necessarily semantically equivalent.
+- Signed seventh-component differences establish physical opening
+  or closing without verifying the controller convention.
+- Cross-seed directional consistency proves target-relative correctness.
+- Results establish general reasoning faithfulness or unfaithfulness.
+- The offline experiment measures closed-loop task success.
+
+The checkpoint-loaded postprocessor performs device conversion
+and action unnormalization. The LIBERO environment postprocessor
+is empty, and its configured control mode is relative.
+
+The physical gripper sign convention remains an open verification item.
+
+Evidence:
+notes/day12_block3_field_component_analysis.md
+outputs/day12/04_field_component_diagnostics.json
+outputs/day12/06_field_control_sensitivity.json
+outputs/day12/05_action_path_audit.txt

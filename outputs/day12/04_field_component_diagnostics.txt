@@ -1,0 +1,139 @@
+==============================================================================
+SEPTEMBER 27 — BLOCK 3
+FIELD-AWARE ACTION-COMPONENT DIAGNOSTICS
+==============================================================================
+
+target_entity_swap
+  Action L2 mean: 0.0936729569
+  Translation L2 mean: 0.0932873657
+  Rotation L2 mean: 0.0046650021
+  Absolute gripper difference mean: 0.0042113662
+  Signed gripper mean: +0.0023256660
+  Gripper signs (+/-/zero): 10 5 0
+  Cross-seed translation cosine mean: 0.792926
+  Cross-seed opposing-direction pairs: 0 / 15
+
+spatial_relation_reversal
+  Action L2 mean: 0.0447140666
+  Translation L2 mean: 0.0445587266
+  Rotation L2 mean: 0.0024041282
+  Absolute gripper difference mean: 0.0021710594
+  Signed gripper mean: +0.0004479369
+  Gripper signs (+/-/zero): 9 5 1
+  Cross-seed translation cosine mean: 0.945347
+  Cross-seed opposing-direction pairs: 0 / 15
+
+action_intention_reversal
+  Action L2 mean: 0.0535965366
+  Translation L2 mean: 0.0533194387
+  Rotation L2 mean: 0.0034394199
+  Absolute gripper difference mean: 0.0027283231
+  Signed gripper mean: -0.0011405905
+  Gripper signs (+/-/zero): 6 9 0
+  Cross-seed translation cosine mean: 0.625958
+  Cross-seed opposing-direction pairs: 1 / 15
+
+gripper_intention_change
+  Action L2 mean: 0.0086420630
+  Translation L2 mean: 0.0080148858
+  Rotation L2 mean: 0.0013548532
+  Absolute gripper difference mean: 0.0020518064
+  Signed gripper mean: +0.0011089722
+  Gripper signs (+/-/zero): 10 4 1
+  Cross-seed translation cosine mean: 0.412951
+  Cross-seed opposing-direction pairs: 3 / 15
+
+expected_state_change
+  Action L2 mean: 0.0293541129
+  Translation L2 mean: 0.0285572278
+  Rotation L2 mean: 0.0046715989
+  Absolute gripper difference mean: 0.0031981150
+  Signed gripper mean: -0.0027935108
+  Gripper signs (+/-/zero): 2 12 1
+  Cross-seed translation cosine mean: 0.929258
+  Cross-seed opposing-direction pairs: 0 / 15
+
+subtask_paraphrase_control
+  Action L2 mean: 0.1201834280
+  Translation L2 mean: 0.1195578956
+  Rotation L2 mean: 0.0111319905
+  Absolute gripper difference mean: 0.0026163658
+  Signed gripper mean: +0.0026163658
+  Gripper signs (+/-/zero): 13 0 2
+  Cross-seed translation cosine mean: 0.948636
+  Cross-seed opposing-direction pairs: 0 / 15
+
+surface_q_advance
+  Action L2 mean: 0.0364865741
+  Translation L2 mean: 0.0361028312
+  Rotation L2 mean: 0.0035208404
+  Absolute gripper difference mean: 0.0026038210
+  Signed gripper mean: +0.0019860864
+  Gripper signs (+/-/zero): 12 2 1
+  Cross-seed translation cosine mean: 0.783853
+  Cross-seed opposing-direction pairs: 0 / 15
+
+surface_u_advance_gripper_open
+  Action L2 mean: 0.0476732822
+  Translation L2 mean: 0.0474707476
+  Rotation L2 mean: 0.0033760086
+  Absolute gripper difference mean: 0.0015833457
+  Signed gripper mean: +0.0001309872
+  Gripper signs (+/-/zero): 8 6 1
+  Cross-seed translation cosine mean: 0.752728
+  Cross-seed opposing-direction pairs: 0 / 15
+
+surface_g_prepared_grasp
+  Action L2 mean: 0.0255455004
+  Translation L2 mean: 0.0252963607
+  Rotation L2 mean: 0.0014907012
+  Absolute gripper difference mean: 0.0024297039
+  Signed gripper mean: -0.0020588835
+  Gripper signs (+/-/zero): 3 12 0
+  Cross-seed translation cosine mean: 0.962238
+  Cross-seed opposing-direction pairs: 0 / 15
+
+surface_g_ready_gripping
+  Action L2 mean: 0.0778858281
+  Translation L2 mean: 0.0771534213
+  Rotation L2 mean: 0.0076923622
+  Absolute gripper difference mean: 0.0046142181
+  Signed gripper mean: +0.0043541272
+  Gripper signs (+/-/zero): 14 1 0
+  Cross-seed translation cosine mean: 0.926231
+  Cross-seed opposing-direction pairs: 0 / 15
+
+surface_g_grasp_ready
+  Action L2 mean: 0.0214609821
+  Translation L2 mean: 0.0211520533
+  Rotation L2 mean: 0.0025513702
+  Absolute gripper difference mean: 0.0016443213
+  Signed gripper mean: -0.0000233134
+  Gripper signs (+/-/zero): 8 6 1
+  Cross-seed translation cosine mean: 0.923029
+  Cross-seed opposing-direction pairs: 0 / 15
+
+==============================================================================
+EXPLORATORY FIELD-LEVEL COMPARISONS
+==============================================================================
+
+action_intention_minus_u_surface
+  Mean difference: 0.005848691133685229
+  Paired signs (+/-/zero): 9 6 0
+
+expected_state_minus_g_surface_mean
+  Mean difference: -0.012643383927817954
+  Paired signs (+/-/zero): 0 15 0
+
+==============================================================================
+FINAL DIAGNOSTIC VALIDATION
+==============================================================================
+State/seed groups: 15
+Verified comparison rows: 165
+Conditions analyzed: 11
+
+JSON: /home/abbayahayya/msc_thesis/project/outputs/day12/04_field_component_diagnostics.json
+Component CSV: /home/abbayahayya/msc_thesis/project/outputs/day12/04_field_component_summary.csv
+Field-comparison CSV: /home/abbayahayya/msc_thesis/project/outputs/day12/04_field_paired_comparisons.csv
+
+FIELD-COMPONENT ANALYSIS: PASS

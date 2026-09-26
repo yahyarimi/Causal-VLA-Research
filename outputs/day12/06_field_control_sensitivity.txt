@@ -1,0 +1,50 @@
+============================================================================
+BLOCK 3 — FINAL CONTROL-EXCLUSION SENSITIVITY
+============================================================================
+
+Three-control comparison:
+{
+  "count": 15,
+  "mean": -0.012643383927817954,
+  "population_std": 0.010828274828274061,
+  "min": -0.03888414105463643,
+  "max": -0.002418890984640841,
+  "positive_count": 0,
+  "negative_count": 15,
+  "zero_count": 0
+}
+
+Two-control comparison:
+{
+  "count": 15,
+  "mean": 0.0053330208294755915,
+  "population_std": 0.005335339259480233,
+  "min": -0.00395058471449854,
+  "max": 0.015812077836624326,
+  "positive_count": 14,
+  "negative_count": 1,
+  "zero_count": 0
+}
+
+Per-seed comparisons:
+
+Seed 20260924
+  All three controls: -0.02208966343298911
+  Excluding 'ready gripping': 0.0062201163241586
+
+Seed 20260925
+  All three controls: -0.010474282312525791
+  Excluding 'ready gripping': 0.0070503585124304605
+
+Seed 20260926
+  All three controls: -0.005366206037938965
+  Excluding 'ready gripping': 0.0027285876518377194
+
+Outputs:
+/home/abbayahayya/msc_thesis/project/outputs/day12/06_field_control_sensitivity.json
+/home/abbayahayya/msc_thesis/project/outputs/day12/06_field_control_sensitivity.csv
+/home/abbayahayya/msc_thesis/project/outputs/day12/figures/06_semantic_translation_components.png
+/home/abbayahayya/msc_thesis/project/outputs/day12/figures/06_semantic_gripper_components.png
+/home/abbayahayya/msc_thesis/project/outputs/day12/figures/06_g_control_exclusion_paired.png
+
+FIELD-CONTROL SENSITIVITY AUDIT: PASS

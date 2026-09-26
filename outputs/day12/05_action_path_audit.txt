@@ -1,0 +1,27 @@
+========== ACTUAL CHECKPOINT PROCESSOR STEPS ==========
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+
+Policy preprocessor:
+  0: lerobot.processor.rename_processor.RenameObservationsProcessorStep
+  1: lerobot.processor.batch_processor.AddBatchDimensionProcessorStep
+  2: lerobot.processor.newline_task_processor.NewLineTaskProcessorStep
+  3: lerobot.processor.tokenizer_processor.TokenizerProcessorStep
+  4: lerobot.processor.device_processor.DeviceProcessorStep
+  5: lerobot.processor.normalize_processor.NormalizerProcessorStep
+
+Policy postprocessor:
+  0: lerobot.processor.device_processor.DeviceProcessorStep
+  1: lerobot.processor.normalize_processor.UnnormalizerProcessorStep
+
+Environment preprocessor:
+  0: lerobot.processor.env_processor.LiberoProcessorStep
+
+Environment postprocessor:
+  EMPTY PIPELINE
+
+========== SEPARATE SIMULATOR ENVIRONMENT ==========
+libero : None
+directories: ['/home/abbayahayya/msc_thesis/third_party/LIBERO/libero']
+robosuite : /home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/__init__.py
+directories: ['/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite']

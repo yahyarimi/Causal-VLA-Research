@@ -1,0 +1,266 @@
+{
+  "calendar_date": "2026-09-27",
+  "block": 3,
+  "analysis": "ambiguous_g_control_exclusion",
+  "source_sha256": "0af860c8f93ddbaf958cbd708b4d2afd3cde1bdb3452c2bed63e617e29279f58",
+  "num_paired_state_seed_groups": 15,
+  "all_three_controls": [
+    "surface_g_prepared_grasp",
+    "surface_g_ready_gripping",
+    "surface_g_grasp_ready"
+  ],
+  "filtered_two_controls": [
+    "surface_g_prepared_grasp",
+    "surface_g_grasp_ready"
+  ],
+  "excluded_control": "surface_g_ready_gripping",
+  "exclusion_reason": "The phrase 'ready gripping' may express an ongoing gripping state rather than semantic equivalence to 'ready grasp'. This is a sensitivity analysis, not proof that the remaining controls are equivalent.",
+  "three_control_comparison": {
+    "count": 15,
+    "mean": -0.012643383927817954,
+    "population_std": 0.010828274828274061,
+    "min": -0.03888414105463643,
+    "max": -0.002418890984640841,
+    "positive_count": 0,
+    "negative_count": 15,
+    "zero_count": 0
+  },
+  "two_control_comparison": {
+    "count": 15,
+    "mean": 0.0053330208294755915,
+    "population_std": 0.005335339259480233,
+    "min": -0.00395058471449854,
+    "max": 0.015812077836624326,
+    "positive_count": 14,
+    "negative_count": 1,
+    "zero_count": 0
+  },
+  "per_seed": {
+    "20260924": {
+      "three_control_difference": {
+        "count": 5,
+        "mean": -0.02208966343298911,
+        "population_std": 0.01263274804759092,
+        "min": -0.03888414105463643,
+        "max": -0.0039021666464925803,
+        "positive_count": 0,
+        "negative_count": 5,
+        "zero_count": 0
+      },
+      "two_control_difference": {
+        "count": 5,
+        "mean": 0.0062201163241586,
+        "population_std": 0.006518894858418022,
+        "min": -0.00395058471449854,
+        "max": 0.013945115435107569,
+        "positive_count": 4,
+        "negative_count": 1,
+        "zero_count": 0
+      }
+    },
+    "20260925": {
+      "three_control_difference": {
+        "count": 5,
+        "mean": -0.010474282312525791,
+        "population_std": 0.0065665060116096114,
+        "min": -0.021690149094048712,
+        "max": -0.002418890984640841,
+        "positive_count": 0,
+        "negative_count": 5,
+        "zero_count": 0
+      },
+      "two_control_difference": {
+        "count": 5,
+        "mean": 0.0070503585124304605,
+        "population_std": 0.005464141779793889,
+        "min": 0.000743090129496006,
+        "max": 0.015812077836624326,
+        "positive_count": 5,
+        "negative_count": 0,
+        "zero_count": 0
+      }
+    },
+    "20260926": {
+      "three_control_difference": {
+        "count": 5,
+        "mean": -0.005366206037938965,
+        "population_std": 0.0014679122886808776,
+        "min": -0.0078232219909692,
+        "max": -0.003809473518173987,
+        "positive_count": 0,
+        "negative_count": 5,
+        "zero_count": 0
+      },
+      "two_control_difference": {
+        "count": 5,
+        "mean": 0.0027285876518377194,
+        "population_std": 0.0015891633539981333,
+        "min": 0.0010895502230336192,
+        "max": 0.0050890370195972486,
+        "positive_count": 5,
+        "negative_count": 0,
+        "zero_count": 0
+      }
+    }
+  },
+  "paired_rows": [
+    {
+      "seed": 20260924,
+      "state_id": 0,
+      "expected_state_translation_l2": 0.02514086130567085,
+      "three_g_controls_mean": 0.0441154889344755,
+      "two_g_controls_mean": 0.018866116572901374,
+      "semantic_minus_three_controls": -0.018974627628804648,
+      "semantic_minus_two_controls": 0.006274744732769476,
+      "excluded_control_translation_l2": 0.09461423365762374
+    },
+    {
+      "seed": 20260924,
+      "state_id": 1,
+      "expected_state_translation_l2": 0.04044226994393842,
+      "three_g_controls_mean": 0.055696753790322566,
+      "two_g_controls_mean": 0.028204813284609845,
+      "semantic_minus_three_controls": -0.015254483846384143,
+      "semantic_minus_two_controls": 0.012237456659328579,
+      "excluded_control_translation_l2": 0.11068063480174802
+    },
+    {
+      "seed": 20260924,
+      "state_id": 2,
+      "expected_state_translation_l2": 0.028353113811355028,
+      "three_g_controls_mean": 0.06178601179998277,
+      "two_g_controls_mean": 0.03230369852585357,
+      "semantic_minus_three_controls": -0.03343289798862774,
+      "semantic_minus_two_controls": -0.00395058471449854,
+      "excluded_control_translation_l2": 0.12075063834824117
+    },
+    {
+      "seed": 20260924,
+      "state_id": 3,
+      "expected_state_translation_l2": 0.03251459422086925,
+      "three_g_controls_mean": 0.07139873527550568,
+      "two_g_controls_mean": 0.02992074471278333,
+      "semantic_minus_three_controls": -0.03888414105463643,
+      "semantic_minus_two_controls": 0.002593849508085916,
+      "excluded_control_translation_l2": 0.15435471640095036
+    },
+    {
+      "seed": 20260924,
+      "state_id": 4,
+      "expected_state_translation_l2": 0.0345552654891824,
+      "three_g_controls_mean": 0.03845743213567498,
+      "two_g_controls_mean": 0.02061015005407483,
+      "semantic_minus_three_controls": -0.0039021666464925803,
+      "semantic_minus_two_controls": 0.013945115435107569,
+      "excluded_control_translation_l2": 0.07415199629887527
+    },
+    {
+      "seed": 20260925,
+      "state_id": 0,
+      "expected_state_translation_l2": 0.027734790796954803,
+      "three_g_controls_mean": 0.039654073179502015,
+      "two_g_controls_mean": 0.026991700667458797,
+      "semantic_minus_three_controls": -0.011919282382547212,
+      "semantic_minus_two_controls": 0.000743090129496006,
+      "excluded_control_translation_l2": 0.06497881820358847
+    },
+    {
+      "seed": 20260925,
+      "state_id": 1,
+      "expected_state_translation_l2": 0.04211975318436574,
+      "three_g_controls_mean": 0.047819781874864124,
+      "two_g_controls_mean": 0.026307675347741415,
+      "semantic_minus_three_controls": -0.0057000286904983835,
+      "semantic_minus_two_controls": 0.015812077836624326,
+      "excluded_control_translation_l2": 0.09084399492910954
+    },
+    {
+      "seed": 20260925,
+      "state_id": 2,
+      "expected_state_translation_l2": 0.03544410719182889,
+      "three_g_controls_mean": 0.046087167602722696,
+      "two_g_controls_mean": 0.030019228775008563,
+      "semantic_minus_three_controls": -0.010643060410893808,
+      "semantic_minus_two_controls": 0.005424878416820326,
+      "excluded_control_translation_l2": 0.07822304525815096
+    },
+    {
+      "seed": 20260925,
+      "state_id": 3,
+      "expected_state_translation_l2": 0.041806898725554285,
+      "three_g_controls_mean": 0.063497047819603,
+      "two_g_controls_mean": 0.03902777848682158,
+      "semantic_minus_three_controls": -0.021690149094048712,
+      "semantic_minus_two_controls": 0.0027791202387327033,
+      "excluded_control_translation_l2": 0.11243558648516583
+    },
+    {
+      "seed": 20260925,
+      "state_id": 4,
+      "expected_state_translation_l2": 0.04061260478219476,
+      "three_g_controls_mean": 0.0430314957668356,
+      "two_g_controls_mean": 0.03011997884171582,
+      "semantic_minus_three_controls": -0.002418890984640841,
+      "semantic_minus_two_controls": 0.010492625940478936,
+      "excluded_control_translation_l2": 0.06885452961707515
+    },
+    {
+      "seed": 20260926,
+      "state_id": 0,
+      "expected_state_translation_l2": 0.010557924990568386,
+      "three_g_controls_mean": 0.01604528103500198,
+      "two_g_controls_mean": 0.009468374767534767,
+      "semantic_minus_three_controls": -0.005487356044433593,
+      "semantic_minus_two_controls": 0.0010895502230336192,
+      "excluded_control_translation_l2": 0.029199093569936403
+    },
+    {
+      "seed": 20260926,
+      "state_id": 1,
+      "expected_state_translation_l2": 0.01721493237234918,
+      "three_g_controls_mean": 0.02102440589052317,
+      "two_g_controls_mean": 0.012125895352751933,
+      "semantic_minus_three_controls": -0.003809473518173987,
+      "semantic_minus_two_controls": 0.0050890370195972486,
+      "excluded_control_translation_l2": 0.03882142696606565
+    },
+    {
+      "seed": 20260926,
+      "state_id": 2,
+      "expected_state_translation_l2": 0.017253070682900898,
+      "three_g_controls_mean": 0.023051202150653868,
+      "two_g_controls_mean": 0.015266226041977398,
+      "semantic_minus_three_controls": -0.00579813146775297,
+      "semantic_minus_two_controls": 0.0019868446409235,
+      "excluded_control_translation_l2": 0.0386211543680068
+    },
+    {
+      "seed": 20260926,
+      "state_id": 3,
+      "expected_state_translation_l2": 0.016981059545685254,
+      "three_g_controls_mean": 0.024804281536654454,
+      "two_g_controls_mean": 0.015624089001266201,
+      "semantic_minus_three_controls": -0.0078232219909692,
+      "semantic_minus_two_controls": 0.0013569705444190523,
+      "excluded_control_translation_l2": 0.043164666607430964
+    },
+    {
+      "seed": 20260926,
+      "state_id": 4,
+      "expected_state_translation_l2": 0.017627170135569824,
+      "three_g_controls_mean": 0.021540017303934896,
+      "two_g_controls_mean": 0.013506634304354646,
+      "semantic_minus_three_controls": -0.003912847168365072,
+      "semantic_minus_two_controls": 0.004120535831215178,
+      "excluded_control_translation_l2": 0.037606783303095394
+    }
+  ],
+  "interpretation_limits": [
+    "This is a descriptive sensitivity analysis.",
+    "No statistical independence is assumed for the 15 pairs.",
+    "Semantic equivalence has not been independently rated.",
+    "The expected-state intervention conflicts with other unchanged parts of the factual instruction.",
+    "Translation action differences do not establish physically correct target-relative motion.",
+    "No simulator actions or additional model inferences were performed."
+  ]
+}

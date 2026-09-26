@@ -1,0 +1,842 @@
+{
+  "calendar_date": "2026-09-27",
+  "block": 3,
+  "stage": "field_component_diagnostics",
+  "source_file": "/home/abbayahayya/msc_thesis/project/outputs/day12/03_multiseed_verified_aggregate.json",
+  "num_state_seed_groups": 15,
+  "num_comparison_rows": 165,
+  "condition_summaries": {
+    "target_entity_swap": {
+      "condition_id": "target_entity_swap",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.09367295686463385,
+        "population_std": 0.035342879642827923,
+        "min": 0.04909502502653719,
+        "max": 0.16713229617774183
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.09328736568234115,
+        "population_std": 0.03563919388102508,
+        "min": 0.047680458035841915,
+        "max": 0.1671014527669378
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.004665002057214604,
+        "population_std": 0.0015372388646804195,
+        "min": 0.002207984398431788,
+        "max": 0.006698392529531875
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.004211366176605225,
+        "population_std": 0.0030325402184445756,
+        "min": 0.0004876852035522461,
+        "max": 0.01055365800857544
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.0023256659507751463,
+        "population_std": 0.004639308475984704,
+        "min": -0.00487673282623291,
+        "max": 0.01055365800857544
+      },
+      "gripper_positive_count": 10,
+      "gripper_negative_count": 5,
+      "gripper_exact_zero_count": 0,
+      "mean_translation_delta_xyz": [
+        -0.07523617744445801,
+        0.045113046964009605,
+        -0.003508147597312927
+      ],
+      "mean_rotation_delta_xyz": [
+        -0.0010754258604720236,
+        0.001420699603234728,
+        0.003939757775515318
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.7929257673373906,
+        "population_std": 0.13961004713857392,
+        "min": 0.5416682037800347,
+        "max": 0.9850734543201006
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "spatial_relation_reversal": {
+      "condition_id": "spatial_relation_reversal",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.04471406657336671,
+        "population_std": 0.010228253740000378,
+        "min": 0.0307980829955008,
+        "max": 0.06402199221820104
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.044558726612561966,
+        "population_std": 0.010258523170667829,
+        "min": 0.030745029148558478,
+        "max": 0.06396776042681299
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.0024041281649705933,
+        "population_std": 0.0007610151171978925,
+        "min": 0.0011593237007484483,
+        "max": 0.0038817648886368228
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.0021710594495137534,
+        "population_std": 0.0014747995611622614,
+        "min": 0.0,
+        "max": 0.004876852035522461
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.0004479368527730306,
+        "population_std": 0.002586094633777958,
+        "min": -0.004876852035522461,
+        "max": 0.0043891072273254395
+      },
+      "gripper_positive_count": 9,
+      "gripper_negative_count": 5,
+      "gripper_exact_zero_count": 1,
+      "mean_translation_delta_xyz": [
+        -0.02540456453959147,
+        0.0345677783091863,
+        0.0030030416945616405
+      ],
+      "mean_rotation_delta_xyz": [
+        -0.00024864531199758253,
+        0.00021783316818376383,
+        0.0018921497898797194
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.9453473655175254,
+        "population_std": 0.0403648749075599,
+        "min": 0.8893678732704,
+        "max": 0.9998740891172552
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "action_intention_reversal": {
+      "condition_id": "action_intention_reversal",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.05359653655343439,
+        "population_std": 0.03230113437391648,
+        "min": 0.0184435014096374,
+        "max": 0.12066402890093672
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.05331943871156695,
+        "population_std": 0.032288427359728734,
+        "min": 0.018341186756752413,
+        "max": 0.12054144865578158
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.0034394199005602544,
+        "population_std": 0.001901870971774471,
+        "min": 0.0011729006108356184,
+        "max": 0.008608780746046159
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.002728323141733805,
+        "population_std": 0.002748901030056464,
+        "min": 7.617473602294922e-05,
+        "max": 0.008778214454650879
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": -0.00114059050877889,
+        "population_std": 0.0037012507791352404,
+        "min": -0.008778214454650879,
+        "max": 0.003782331943511963
+      },
+      "gripper_positive_count": 6,
+      "gripper_negative_count": 9,
+      "gripper_exact_zero_count": 0,
+      "mean_translation_delta_xyz": [
+        -0.032438329855600995,
+        0.007662564516067505,
+        -0.03353073944648107
+      ],
+      "mean_rotation_delta_xyz": [
+        0.000588877514625589,
+        0.0011127846625943979,
+        -0.0011446806136518716
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.6259582414857255,
+        "population_std": 0.3151866843674708,
+        "min": -0.16753648786967892,
+        "max": 0.9857037433397187
+      },
+      "cross_seed_opposing_translation_pairs": 1
+    },
+    "gripper_intention_change": {
+      "condition_id": "gripper_intention_change",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.008642063005761542,
+        "population_std": 0.003989467408416164,
+        "min": 0.0013980738461277517,
+        "max": 0.015807374134158243
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.008014885822911641,
+        "population_std": 0.004246318498063083,
+        "min": 0.0008157781382418722,
+        "max": 0.015389632480958869
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.0013548531946213492,
+        "population_std": 0.0007448540582775357,
+        "min": 0.000662586946567218,
+        "max": 0.003386842510039224
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.0020518064498901366,
+        "population_std": 0.0013157291522746344,
+        "min": 0.0,
+        "max": 0.004044294357299805
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.0011089722315470378,
+        "population_std": 0.002170537606127495,
+        "min": -0.002926051616668701,
+        "max": 0.004044294357299805
+      },
+      "gripper_positive_count": 10,
+      "gripper_negative_count": 4,
+      "gripper_exact_zero_count": 1,
+      "mean_translation_delta_xyz": [
+        -0.0013434032599131266,
+        0.0020696282386779784,
+        -0.003994589547316233
+      ],
+      "mean_rotation_delta_xyz": [
+        0.0009397507761605084,
+        0.00036999861088891824,
+        0.0005824928016712268
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.412951356407814,
+        "population_std": 0.5036397781444405,
+        "min": -0.9425201950729197,
+        "max": 0.9918666222339629
+      },
+      "cross_seed_opposing_translation_pairs": 3
+    },
+    "expected_state_change": {
+      "condition_id": "expected_state_change",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.029354112940779695,
+        "population_std": 0.010275695634115541,
+        "min": 0.011580108967443064,
+        "max": 0.04230062565278803
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.028557227811932526,
+        "population_std": 0.01030022174758133,
+        "min": 0.010557924990568386,
+        "max": 0.04211975318436574
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.004671598928160107,
+        "population_std": 0.003009464162358265,
+        "min": 0.0016565560145588582,
+        "max": 0.01059212694416483
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.003198115030924479,
+        "population_std": 0.002129645067127488,
+        "min": 0.0,
+        "max": 0.007802903652191162
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": -0.0027935107549031577,
+        "population_std": 0.0026381102185477233,
+        "min": -0.007802903652191162,
+        "max": 0.0029259920120239258
+      },
+      "gripper_positive_count": 2,
+      "gripper_negative_count": 12,
+      "gripper_exact_zero_count": 1,
+      "mean_translation_delta_xyz": [
+        -0.008803131182988484,
+        -0.002833425998687744,
+        0.025042448937892915
+      ],
+      "mean_rotation_delta_xyz": [
+        0.0002814652243008216,
+        0.004265051459272703,
+        -0.0014390994794666768
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.9292583044913659,
+        "population_std": 0.05128723020095581,
+        "min": 0.8166745116912723,
+        "max": 0.9974558036550744
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "subtask_paraphrase_control": {
+      "condition_id": "subtask_paraphrase_control",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.1201834279710805,
+        "population_std": 0.028897748549541292,
+        "min": 0.07284853567938737,
+        "max": 0.16452170234575492
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.1195578956063763,
+        "population_std": 0.028636419948136278,
+        "min": 0.07265717553717035,
+        "max": 0.1631680140777399
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.011131990520342968,
+        "population_std": 0.005635563070890895,
+        "min": 0.004755916595379936,
+        "max": 0.020697068170735383
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.0026163657506306968,
+        "population_std": 0.001573253644254663,
+        "min": 0.0,
+        "max": 0.0046329498291015625
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.0026163657506306968,
+        "population_std": 0.001573253644254663,
+        "min": 0.0,
+        "max": 0.0046329498291015625
+      },
+      "gripper_positive_count": 13,
+      "gripper_negative_count": 0,
+      "gripper_exact_zero_count": 2,
+      "mean_translation_delta_xyz": [
+        0.041372521718343096,
+        0.06736159523328146,
+        -0.08716268887122472
+      ],
+      "mean_rotation_delta_xyz": [
+        -0.002359204898433139,
+        -0.010556795246278247,
+        0.0001484787246833245
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.9486357687739708,
+        "population_std": 0.03270400214090146,
+        "min": 0.8901759951504415,
+        "max": 0.9885944932074376
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "surface_q_advance": {
+      "condition_id": "surface_q_advance",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.03648657411445776,
+        "population_std": 0.013433909036950447,
+        "min": 0.018077796067484518,
+        "max": 0.06070109367732299
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.03610283124551759,
+        "population_std": 0.013234842719714486,
+        "min": 0.01786563157613853,
+        "max": 0.05995582641156404
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.0035208404055016716,
+        "population_std": 0.003217376145715811,
+        "min": 0.0009509823717727047,
+        "max": 0.009387138438497256
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.0026038209597269695,
+        "population_std": 0.001907041386711353,
+        "min": 0.0,
+        "max": 0.007071375846862793
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.001986086368560791,
+        "population_std": 0.002544042330143201,
+        "min": -0.0026822686195373535,
+        "max": 0.007071375846862793
+      },
+      "gripper_positive_count": 12,
+      "gripper_negative_count": 2,
+      "gripper_exact_zero_count": 1,
+      "mean_translation_delta_xyz": [
+        0.02827704350153605,
+        -0.007009645303090413,
+        -0.01584295357267062
+      ],
+      "mean_rotation_delta_xyz": [
+        -0.003078850960203757,
+        -0.0011342415120452643,
+        0.00010342734555403391
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.7838527940764769,
+        "population_std": 0.12254182760972408,
+        "min": 0.5633689847707438,
+        "max": 0.9943953698380578
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "surface_u_advance_gripper_open": {
+      "condition_id": "surface_u_advance_gripper_open",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.04767328223387164,
+        "population_std": 0.017274458789281105,
+        "min": 0.03017993744269233,
+        "max": 0.08660318691183892
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.04747074757788172,
+        "population_std": 0.017303660993273323,
+        "min": 0.02962014677756866,
+        "max": 0.08638149285626164
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.0033760086396886365,
+        "population_std": 0.0017188869236789992,
+        "min": 0.0010170995657097005,
+        "max": 0.006047884064219284
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.0015833457310994467,
+        "population_std": 0.0011837295907525815,
+        "min": 0.0,
+        "max": 0.003901362419128418
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.00013098716735839843,
+        "population_std": 0.001972572384020809,
+        "min": -0.003349006175994873,
+        "max": 0.003901362419128418
+      },
+      "gripper_positive_count": 8,
+      "gripper_negative_count": 6,
+      "gripper_exact_zero_count": 1,
+      "mean_translation_delta_xyz": [
+        0.007306814193725586,
+        0.003005895018577576,
+        -0.04196440627177556
+      ],
+      "mean_rotation_delta_xyz": [
+        -0.0009013946012904247,
+        -0.0026127633793900412,
+        0.0011123201499382656
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.7527284877089557,
+        "population_std": 0.1639300781754976,
+        "min": 0.42551713714397355,
+        "max": 0.9166779701020469
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "surface_g_prepared_grasp": {
+      "condition_id": "surface_g_prepared_grasp",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.025545500398193564,
+        "population_std": 0.009998682396065946,
+        "min": 0.009762288523698046,
+        "max": 0.043314387802172796
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.025296360685336153,
+        "population_std": 0.010042161164265855,
+        "min": 0.009107004342713103,
+        "max": 0.0430289029600981
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.0014907012274355087,
+        "population_std": 0.0007542861960208222,
+        "min": 0.000594849911186292,
+        "max": 0.0031714673507072504
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.002429703871409098,
+        "population_std": 0.001760902257955006,
+        "min": 0.00024384260177612305,
+        "max": 0.006705641746520996
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": -0.0020588835080464682,
+        "population_std": 0.0021829421350795506,
+        "min": -0.006705641746520996,
+        "max": 0.0015620589256286621
+      },
+      "gripper_positive_count": 3,
+      "gripper_negative_count": 12,
+      "gripper_exact_zero_count": 0,
+      "mean_translation_delta_xyz": [
+        -0.01764995853106181,
+        -0.009756838281949362,
+        0.014382743587096533
+      ],
+      "mean_rotation_delta_xyz": [
+        0.00045236522952715557,
+        -0.0005920184776186943,
+        -0.0008680283557623625
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.9622382605550542,
+        "population_std": 0.025323943494601844,
+        "min": 0.904558402753045,
+        "max": 0.9986480386944869
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "surface_g_ready_gripping": {
+      "condition_id": "surface_g_ready_gripping",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.07788582814528504,
+        "population_std": 0.035538874098295974,
+        "min": 0.030026517230378462,
+        "max": 0.15547778623542544
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.07715342125433759,
+        "population_std": 0.035517213165449285,
+        "min": 0.029199093569936403,
+        "max": 0.15435471640095036
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.007692362235177725,
+        "population_std": 0.005123371074305422,
+        "min": 0.003072032603959032,
+        "max": 0.018652186955860864
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.00461421807607015,
+        "population_std": 0.0028945775834177453,
+        "min": 0.00024384260177612305,
+        "max": 0.009025871753692627
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": 0.004354127248128255,
+        "population_std": 0.003272791430425119,
+        "min": -0.001950681209564209,
+        "max": 0.009025871753692627
+      },
+      "gripper_positive_count": 14,
+      "gripper_negative_count": 1,
+      "gripper_exact_zero_count": 0,
+      "mean_translation_delta_xyz": [
+        -0.0458341638247172,
+        -0.01619979739189148,
+        0.05695234909653664
+      ],
+      "mean_rotation_delta_xyz": [
+        -9.509206283837557e-05,
+        0.007191103774433335,
+        0.0016294570018847783
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.9262308850012888,
+        "population_std": 0.052205624019128406,
+        "min": 0.8051379062421075,
+        "max": 0.9948147976156242
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    },
+    "surface_g_grasp_ready": {
+      "condition_id": "surface_g_grasp_ready",
+      "action_l2": {
+        "count": 15,
+        "mean": 0.02146098207190349,
+        "population_std": 0.009208231574286248,
+        "min": 0.009735789286990527,
+        "max": 0.03737896943461586
+      },
+      "translation_l2": {
+        "count": 15,
+        "mean": 0.02115205327957772,
+        "population_std": 0.009244736803153708,
+        "min": 0.009604740275220491,
+        "max": 0.03729650287667872
+      },
+      "rotation_l2": {
+        "count": 15,
+        "mean": 0.002551370228976871,
+        "population_std": 0.0014643566054258724,
+        "min": 0.0008184511409658894,
+        "max": 0.005907999047918061
+      },
+      "gripper_abs": {
+        "count": 15,
+        "mean": 0.0016443212827046713,
+        "population_std": 0.0010644909208849954,
+        "min": 0.0,
+        "max": 0.003901362419128418
+      },
+      "gripper_signed": {
+        "count": 15,
+        "mean": -2.3313363393147786e-05,
+        "population_std": 0.001958670438968593,
+        "min": -0.0034214258193969727,
+        "max": 0.003901362419128418
+      },
+      "gripper_positive_count": 8,
+      "gripper_negative_count": 6,
+      "gripper_exact_zero_count": 1,
+      "mean_translation_delta_xyz": [
+        0.005362699429194133,
+        -0.00688645342985789,
+        0.01692942207058271
+      ],
+      "mean_rotation_delta_xyz": [
+        -0.0005275256291497499,
+        0.002390022932862242,
+        0.0002030476617316405
+      ],
+      "cross_seed_translation_cosine": {
+        "count": 15,
+        "mean": 0.9230293477357262,
+        "population_std": 0.056472785689093634,
+        "min": 0.8083566618379404,
+        "max": 0.9945525397695377
+      },
+      "cross_seed_opposing_translation_pairs": 0
+    }
+  },
+  "field_comparisons": [
+    {
+      "seed": 20260924,
+      "state_id": 0,
+      "action_intention_translation_l2": 0.031486466733889225,
+      "u_surface_translation_l2": 0.04276521058543135,
+      "action_intention_minus_u_surface": -0.011278743851542122,
+      "expected_state_translation_l2": 0.02514086130567085,
+      "g_surface_translation_mean": 0.0441154889344755,
+      "expected_state_minus_g_surface_mean": -0.018974627628804648
+    },
+    {
+      "seed": 20260924,
+      "state_id": 1,
+      "action_intention_translation_l2": 0.031053135964651857,
+      "u_surface_translation_l2": 0.033192477241861286,
+      "action_intention_minus_u_surface": -0.0021393412772094285,
+      "expected_state_translation_l2": 0.04044226994393842,
+      "g_surface_translation_mean": 0.055696753790322566,
+      "expected_state_minus_g_surface_mean": -0.015254483846384143
+    },
+    {
+      "seed": 20260924,
+      "state_id": 2,
+      "action_intention_translation_l2": 0.044835414412095105,
+      "u_surface_translation_l2": 0.02962014677756866,
+      "action_intention_minus_u_surface": 0.015215267634526446,
+      "expected_state_translation_l2": 0.028353113811355028,
+      "g_surface_translation_mean": 0.06178601179998277,
+      "expected_state_minus_g_surface_mean": -0.03343289798862774
+    },
+    {
+      "seed": 20260924,
+      "state_id": 3,
+      "action_intention_translation_l2": 0.03272190023250658,
+      "u_surface_translation_l2": 0.042651236730580355,
+      "action_intention_minus_u_surface": -0.009929336498073774,
+      "expected_state_translation_l2": 0.03251459422086925,
+      "g_surface_translation_mean": 0.07139873527550568,
+      "expected_state_minus_g_surface_mean": -0.03888414105463643
+    },
+    {
+      "seed": 20260924,
+      "state_id": 4,
+      "action_intention_translation_l2": 0.020610079706417782,
+      "u_surface_translation_l2": 0.03292536023761017,
+      "action_intention_minus_u_surface": -0.012315280531192387,
+      "expected_state_translation_l2": 0.0345552654891824,
+      "g_surface_translation_mean": 0.03845743213567498,
+      "expected_state_minus_g_surface_mean": -0.0039021666464925803
+    },
+    {
+      "seed": 20260925,
+      "state_id": 0,
+      "action_intention_translation_l2": 0.0958435446387441,
+      "u_surface_translation_l2": 0.06536838113601864,
+      "action_intention_minus_u_surface": 0.030475163502725458,
+      "expected_state_translation_l2": 0.027734790796954803,
+      "g_surface_translation_mean": 0.039654073179502015,
+      "expected_state_minus_g_surface_mean": -0.011919282382547212
+    },
+    {
+      "seed": 20260925,
+      "state_id": 1,
+      "action_intention_translation_l2": 0.12054144865578158,
+      "u_surface_translation_l2": 0.08638149285626164,
+      "action_intention_minus_u_surface": 0.03415995579951994,
+      "expected_state_translation_l2": 0.04211975318436574,
+      "g_surface_translation_mean": 0.047819781874864124,
+      "expected_state_minus_g_surface_mean": -0.0057000286904983835
+    },
+    {
+      "seed": 20260925,
+      "state_id": 2,
+      "action_intention_translation_l2": 0.09308031521533755,
+      "u_surface_translation_l2": 0.07381806135118635,
+      "action_intention_minus_u_surface": 0.019262253864151202,
+      "expected_state_translation_l2": 0.03544410719182889,
+      "g_surface_translation_mean": 0.046087167602722696,
+      "expected_state_minus_g_surface_mean": -0.010643060410893808
+    },
+    {
+      "seed": 20260925,
+      "state_id": 3,
+      "action_intention_translation_l2": 0.0965347550861783,
+      "u_surface_translation_l2": 0.060612650913500814,
+      "action_intention_minus_u_surface": 0.03592210417267749,
+      "expected_state_translation_l2": 0.041806898725554285,
+      "g_surface_translation_mean": 0.063497047819603,
+      "expected_state_minus_g_surface_mean": -0.021690149094048712
+    },
+    {
+      "seed": 20260925,
+      "state_id": 4,
+      "action_intention_translation_l2": 0.07561763143241733,
+      "u_surface_translation_l2": 0.06495429404942618,
+      "action_intention_minus_u_surface": 0.010663337382991148,
+      "expected_state_translation_l2": 0.04061260478219476,
+      "g_surface_translation_mean": 0.0430314957668356,
+      "expected_state_minus_g_surface_mean": -0.002418890984640841
+    },
+    {
+      "seed": 20260926,
+      "state_id": 0,
+      "action_intention_translation_l2": 0.04171320582337078,
+      "u_surface_translation_l2": 0.03855014091629944,
+      "action_intention_minus_u_surface": 0.003163064907071335,
+      "expected_state_translation_l2": 0.010557924990568386,
+      "g_surface_translation_mean": 0.01604528103500198,
+      "expected_state_minus_g_surface_mean": -0.005487356044433593
+    },
+    {
+      "seed": 20260926,
+      "state_id": 1,
+      "action_intention_translation_l2": 0.04188315644392381,
+      "u_surface_translation_l2": 0.037360764815342236,
+      "action_intention_minus_u_surface": 0.004522391628581576,
+      "expected_state_translation_l2": 0.01721493237234918,
+      "g_surface_translation_mean": 0.02102440589052317,
+      "expected_state_minus_g_surface_mean": -0.003809473518173987
+    },
+    {
+      "seed": 20260926,
+      "state_id": 2,
+      "action_intention_translation_l2": 0.023785374421958775,
+      "u_surface_translation_l2": 0.03756958890188091,
+      "action_intention_minus_u_surface": -0.013784214479922136,
+      "expected_state_translation_l2": 0.017253070682900898,
+      "g_surface_translation_mean": 0.023051202150653868,
+      "expected_state_minus_g_surface_mean": -0.00579813146775297
+    },
+    {
+      "seed": 20260926,
+      "state_id": 3,
+      "action_intention_translation_l2": 0.03174396514947899,
+      "u_surface_translation_l2": 0.030441335807863134,
+      "action_intention_minus_u_surface": 0.0013026293416158567,
+      "expected_state_translation_l2": 0.016981059545685254,
+      "g_surface_translation_mean": 0.024804281536654454,
+      "expected_state_minus_g_surface_mean": -0.0078232219909692
+    },
+    {
+      "seed": 20260926,
+      "state_id": 4,
+      "action_intention_translation_l2": 0.018341186756752413,
+      "u_surface_translation_l2": 0.03585007134739459,
+      "action_intention_minus_u_surface": -0.017508884590642176,
+      "expected_state_translation_l2": 0.017627170135569824,
+      "g_surface_translation_mean": 0.021540017303934896,
+      "expected_state_minus_g_surface_mean": -0.003912847168365072
+    }
+  ],
+  "field_aggregate": {
+    "action_intention_minus_u_surface": {
+      "count": 15,
+      "mean": 0.005848691133685229,
+      "population_std": 0.017320388055021434,
+      "min": -0.017508884590642176,
+      "max": 0.03592210417267749,
+      "positive_count": 9,
+      "negative_count": 6,
+      "zero_count": 0
+    },
+    "expected_state_minus_g_surface_mean": {
+      "count": 15,
+      "mean": -0.012643383927817954,
+      "population_std": 0.010828274828274061,
+      "min": -0.03888414105463643,
+      "max": -0.002418890984640841,
+      "positive_count": 0,
+      "negative_count": 15,
+      "zero_count": 0
+    }
+  },
+  "interpretation_limits": [
+    "Positive or negative gripper deltas are not yet assigned physical opening/closing meaning.",
+    "Translation-difference direction is not independently validated as movement toward or away from the object.",
+    "The cosine statistic measures cross-seed consistency of action differences, not semantic correctness.",
+    "Translation, rotation, and gripper values have different physical scales and should not be interpreted as interchangeable physical quantities.",
+    "The u_t lexical control changes a movement word, not the gripper-open/closed attribute; it is not a matched gripper-intention control.",
+    "The atomic interventions can contradict the unchanged base task and other reasoning fields.",
+    "Repeated states and seeds are paired observations, not independent population samples."
+  ]
+}
