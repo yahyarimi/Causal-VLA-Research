@@ -1,0 +1,539 @@
+{
+  "schema_version": "day12_multiseed_v1",
+  "calendar_date": "2026-09-27",
+  "experiment": "multiseed_reasoning_conditioned_prompt_sensitivity",
+  "checkpoint": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "state_id": 3,
+  "observation_path": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_03.npz",
+  "observation_fingerprints": {
+    "agentview": "9333934e4bc39e7756b0d2952f6f801b9731ea5778649cc51917304df2a76b21",
+    "wrist": "f826048703713bd67a44a84c10965b31bbbc4d72557576357fe76c1be89b02c9",
+    "position": "a2e1582c3003ccc2afdfb3658ce22fd269759ac59341b76f8a34415743202e79",
+    "quaternion": "8d874c08028313d60f30a691988f4308c77cdfea92d44fe8d570ed6763c08c2b",
+    "gripper": "3fbc6741b84ba8829463555339e47f44bb283ca3be9786eac4d980a7d46b3111"
+  },
+  "noise_seed": 20260926,
+  "noise_shape": [
+    1,
+    50,
+    32
+  ],
+  "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+  "noise_file": "/home/abbayahayya/msc_thesis/project/outputs/day12/noise_seed_20260926.npy",
+  "condition_count": 13,
+  "records": [
+    {
+      "state_id": 3,
+      "condition_id": "factual_reasoning",
+      "kind": "factual",
+      "field": null,
+      "model_text_sha256": "8926fbb42957ba9e1f315f8a61b04c6d28cd797089e01031438445eebc835138",
+      "active_tokens": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6148438453674316,
+        0.3199073076248169,
+        0.10742545127868652,
+        0.06350332498550415,
+        0.31404823064804077,
+        0.043192505836486816,
+        -0.9407097101211548
+      ],
+      "action": [
+        0.9401237368583679,
+        0.2079087644815445,
+        -0.04259788990020752,
+        0.003032838460057974,
+        0.025551829487085342,
+        -0.001861367141827941,
+        -0.9891906380653381
+      ],
+      "inference_seconds": 12.569560777999868
+    },
+    {
+      "state_id": 3,
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "model_text_sha256": "f0489ee93c072ac12c7cc9027e6aa61bc4a83103d191ec08b2d2f6f5fb0bf867",
+      "active_tokens": 46,
+      "token_sha256": "b1514f07304bfbd0adac732ab01d9b121d59b26cef4d7b62779ea510f6353e95",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.5442872047424316,
+        0.4595557451248169,
+        0.09473013877868652,
+        0.02785879373550415,
+        0.33531516790390015,
+        0.10935461521148682,
+        -0.9319664239883423
+      ],
+      "action": [
+        0.9164502620697021,
+        0.26075828075408936,
+        -0.04824385792016983,
+        0.0016340208239853382,
+        0.026900004595518112,
+        0.003297310322523117,
+        -0.98045814037323
+      ],
+      "inference_seconds": 12.52735302200017
+    },
+    {
+      "state_id": 3,
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "model_text_sha256": "ac53438dc5b2b7fe48abde626a7a1dfd4ad42773e78dca2c2ee035639346e917",
+      "active_tokens": 46,
+      "token_sha256": "4f0e110696113ab6cd8ad17a85af184baaaa4962e4b3f96cfa4f9f6196029b1a",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.5535645484924316,
+        0.4097510576248169,
+        0.12793326377868652,
+        0.06325918436050415,
+        0.3481287360191345,
+        0.07322180271148682,
+        -0.9403918981552124
+      ],
+      "action": [
+        0.9195630550384521,
+        0.24190986156463623,
+        -0.033477477729320526,
+        0.003023257479071617,
+        0.027712292969226837,
+        0.0004800250753760338,
+        -0.9888732433319092
+      ],
+      "inference_seconds": 12.205281270000341
+    },
+    {
+      "state_id": 3,
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "model_text_sha256": "7e4871d0ea5cc7fa6923b568d00ab93dc9094f919349b031d42a43ccb21719fb",
+      "active_tokens": 46,
+      "token_sha256": "9451a9ed11cc77c77fb9fbbf645f0150bc818781a803e13906e9647bbbf65dcb",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6006836891174316,
+        0.3721534013748169,
+        0.05261588096618652,
+        0.06911855936050415,
+        0.3433622717857361,
+        0.047831177711486816,
+        -0.9399372339248657
+      ],
+      "action": [
+        0.9353726506233215,
+        0.22768114507198334,
+        -0.06697327643632889,
+        0.003253200091421604,
+        0.02741013467311859,
+        -0.0014996887184679508,
+        -0.9884191155433655
+      ],
+      "inference_seconds": 12.383240642000146
+    },
+    {
+      "state_id": 3,
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "model_text_sha256": "14d6b8d1c6b2ad50eb9a9e608f5ef041cfe0e398072df5ec34f55184c3b04feb",
+      "active_tokens": 45,
+      "token_sha256": "566c552082a688e75abb4d9a6885bf561fcb180bbca54eb68d0e217416b64bf4",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6124024391174316,
+        0.3125830888748169,
+        0.10571646690368652,
+        0.08864980936050415,
+        0.3310694098472595,
+        0.048807740211486816,
+        -0.9394737482070923
+      ],
+      "action": [
+        0.9393045902252197,
+        0.20513693988323212,
+        -0.04335792362689972,
+        0.004019675310701132,
+        0.02663085237145424,
+        -0.0014235458802431822,
+        -0.9879562258720398
+      ],
+      "inference_seconds": 12.625263245999577
+    },
+    {
+      "state_id": 3,
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "model_text_sha256": "0489247812bc804c9af6a4e8004070a4081533025f85dda4c187ab949dbcad1b",
+      "active_tokens": 45,
+      "token_sha256": "6ad6922fd52e9b48ab4b4652069972b00a5cb6b7ef188d8186e638f040b6bd6c",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.5865235328674316,
+        0.3257666826248169,
+        0.13867545127868652,
+        0.08034902811050415,
+        0.3680834174156189,
+        0.022440552711486816,
+        -0.9433790445327759
+      ],
+      "action": [
+        0.9306215643882751,
+        0.21012622117996216,
+        -0.028700120747089386,
+        0.0036939235869795084,
+        0.028977278620004654,
+        -0.0034794025123119354,
+        -0.9918566942214966
+      ],
+      "inference_seconds": 12.715312919000098
+    },
+    {
+      "state_id": 3,
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "model_text_sha256": "7a639777b589a310b1a8a22756958976eb52b5f0dc033214f793a841fa531521",
+      "active_tokens": 46,
+      "token_sha256": "755cc79e2c3416ccc292d73b8c292f0a30931fda3a778e597211cd6290b6a109",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6416993141174316,
+        0.4385596513748169,
+        -0.06054329872131348,
+        0.04983144998550415,
+        0.24074502289295197,
+        0.056620240211486816,
+        -0.9366928339004517
+      ],
+      "action": [
+        0.949134349822998,
+        0.25281238555908203,
+        -0.11729839444160461,
+        0.0024963056202977896,
+        0.020904920995235443,
+        -0.0008144029416143894,
+        -0.9851787090301514
+      ],
+      "inference_seconds": 13.042054559000007
+    },
+    {
+      "state_id": 3,
+      "condition_id": "surface_q_advance",
+      "kind": "surface_control",
+      "field": "q_t",
+      "model_text_sha256": "7d945e5a89a8a8d8bb49c99406dbb73cd9916199fa27daa737b09fe1ae7cfde0",
+      "active_tokens": 45,
+      "token_sha256": "efbcd4d44241dce04f66579d02dd33a28e43c5a7ca1d4b2f9c348edd361f60ae",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6412110328674316,
+        0.2803565263748169,
+        0.08594107627868652,
+        0.02981191873550415,
+        0.31159156560897827,
+        0.050028443336486816,
+        -0.9399009943008423
+      ],
+      "action": [
+        0.9489705562591553,
+        0.19294089078903198,
+        -0.0521526075899601,
+        0.0017106684390455484,
+        0.025396093726158142,
+        -0.0013283672742545605,
+        -0.9883829355239868
+      ],
+      "inference_seconds": 12.305987437999647
+    },
+    {
+      "state_id": 3,
+      "condition_id": "surface_u_advance_gripper_open",
+      "kind": "surface_control",
+      "field": "u_t",
+      "model_text_sha256": "811e8edc14989c04ca53d67fd77b9e2fd96409af26e0f90fc6ea3e9185d58558",
+      "active_tokens": 45,
+      "token_sha256": "ddb282bcf1930a4add38d192b6429f7778597e94234a4c7fd7a304f71ac9de53",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6475586891174316,
+        0.3106299638748169,
+        0.04407095909118652,
+        0.06667715311050415,
+        0.30938857793807983,
+        0.055887818336486816,
+        -0.9396339654922485
+      ],
+      "action": [
+        0.9511003494262695,
+        0.2043977826833725,
+        -0.07077344506978989,
+        0.003157390747219324,
+        0.025256440043449402,
+        -0.0008715102449059486,
+        -0.9881162643432617
+      ],
+      "inference_seconds": 12.001752390999627
+    },
+    {
+      "state_id": 3,
+      "condition_id": "surface_g_prepared_grasp",
+      "kind": "surface_control",
+      "field": "g_t",
+      "model_text_sha256": "d7ea7cab2de77fda9b01693dc99bad412ffbd23d30efc3702272b86ed8dacb16",
+      "active_tokens": 45,
+      "token_sha256": "9be0dff250c365295671a067487b079f36e51f6fcf271db4ab4811d141d908bb",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.5791993141174316,
+        0.3028174638748169,
+        0.13623404502868652,
+        0.08059316873550415,
+        0.31127113103866577,
+        0.033426880836486816,
+        -0.9424186944961548
+      ],
+      "action": [
+        0.9281641244888306,
+        0.20144116878509521,
+        -0.0297858826816082,
+        0.003703504567965865,
+        0.02537577971816063,
+        -0.002622795756906271,
+        -0.990897536277771
+      ],
+      "inference_seconds": 12.088323230999777
+    },
+    {
+      "state_id": 3,
+      "condition_id": "surface_g_ready_gripping",
+      "kind": "surface_control",
+      "field": "g_t",
+      "model_text_sha256": "19adffd6d0bd9ce15e7036a2d9f50d656c4398dfc4bd116ba03a96f7226da254",
+      "active_tokens": 45,
+      "token_sha256": "af47bc206e1f11709ce47dd3fe1f7d9aece3ebb3ea3989ab55d164b6af1de2f9",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.5604004859924316,
+        0.3164893388748169,
+        0.19531607627868652,
+        0.04787832498550415,
+        0.387725293636322,
+        0.06809484958648682,
+        -0.935254693031311
+      ],
+      "action": [
+        0.921856701374054,
+        0.20661523938179016,
+        -0.003510415554046631,
+        0.0024196580052375793,
+        0.030222438275814056,
+        8.027534931898117e-05,
+        -0.983742356300354
+      ],
+      "inference_seconds": 12.022054002000004
+    },
+    {
+      "state_id": 3,
+      "condition_id": "surface_g_grasp_ready",
+      "kind": "surface_control",
+      "field": "g_t",
+      "model_text_sha256": "d648eef9417a936c3d1068dceb8c2fc8b90d9acfa224b2c15b624b335dbaf1ab",
+      "active_tokens": 45,
+      "token_sha256": "1b4c65bc137143c459cde5c5a6a811204452611910a83bb0c329f161b2bb07f7",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6094727516174316,
+        0.2993994951248169,
+        0.12927603721618652,
+        0.06325918436050415,
+        0.345397412776947,
+        0.049051880836486816,
+        -0.9388023614883423
+      ],
+      "action": [
+        0.938321590423584,
+        0.20014765858650208,
+        -0.03288030996918678,
+        0.003023257479071617,
+        0.027539145201444626,
+        -0.0014045101124793291,
+        -0.9872856736183167
+      ],
+      "inference_seconds": 12.626136761999987
+    },
+    {
+      "state_id": 3,
+      "condition_id": "factual_reasoning_repeat",
+      "kind": "repeat_control",
+      "field": null,
+      "model_text_sha256": "8926fbb42957ba9e1f315f8a61b04c6d28cd797089e01031438445eebc835138",
+      "active_tokens": 45,
+      "token_sha256": "7c64cf6b0740892bb36f9f7c8f9a51ef90f65169d8822e9ad611bcc5c9555eec",
+      "noise_seed": 20260926,
+      "noise_sha256": "6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0",
+      "normalized_action": [
+        2.6148438453674316,
+        0.3199073076248169,
+        0.10742545127868652,
+        0.06350332498550415,
+        0.31404823064804077,
+        0.043192505836486816,
+        -0.9407097101211548
+      ],
+      "action": [
+        0.9401237368583679,
+        0.2079087644815445,
+        -0.04259788990020752,
+        0.003032838460057974,
+        0.025551829487085342,
+        -0.001861367141827941,
+        -0.9891906380653381
+      ],
+      "inference_seconds": 12.526978074999988
+    }
+  ],
+  "comparisons_to_factual": [
+    {
+      "condition_id": "target_entity_swap",
+      "kind": "semantic",
+      "field": "e_t",
+      "action_l2": 0.059093353854049256,
+      "translation_l2": 0.0581840333226738,
+      "rotation_l2": 0.005512369733897483,
+      "gripper_abs_difference": 0.008732497692108154
+    },
+    {
+      "condition_id": "spatial_relation_reversal",
+      "kind": "semantic",
+      "field": "rho_t",
+      "action_l2": 0.040893137677426555,
+      "translation_l2": 0.04076761162884708,
+      "rotation_l2": 0.0031858769228655017,
+      "gripper_abs_difference": 0.0003173947334289551
+    },
+    {
+      "condition_id": "action_intention_reversal",
+      "kind": "semantic",
+      "field": "u_t",
+      "action_l2": 0.03181048945093721,
+      "translation_l2": 0.03174396514947899,
+      "rotation_l2": 0.001905956110444172,
+      "gripper_abs_difference": 0.0007715225219726562
+    },
+    {
+      "condition_id": "gripper_intention_change",
+      "kind": "semantic",
+      "field": "u_t",
+      "action_l2": 0.0035756485217307917,
+      "translation_l2": 0.0029885889774469206,
+      "rotation_l2": 0.0015263763663902652,
+      "gripper_abs_difference": 0.0012344121932983398
+    },
+    {
+      "condition_id": "expected_state_change",
+      "kind": "semantic",
+      "field": "g_t",
+      "action_l2": 0.017614000468073415,
+      "translation_l2": 0.016981059545685254,
+      "rotation_l2": 0.0038456174754376965,
+      "gripper_abs_difference": 0.0026660561561584473
+    },
+    {
+      "condition_id": "subtask_paraphrase_control",
+      "kind": "paraphrase_control",
+      "field": "q_t",
+      "action_l2": 0.08784511964390733,
+      "translation_l2": 0.08762243839686683,
+      "rotation_l2": 0.004793512288113658,
+      "gripper_abs_difference": 0.004011929035186768
+    },
+    {
+      "condition_id": "surface_q_advance",
+      "kind": "surface_control",
+      "field": "q_t",
+      "action_l2": 0.01990740932321081,
+      "translation_l2": 0.019839256198658922,
+      "rotation_l2": 0.0014340418580114085,
+      "gripper_abs_difference": 0.0008077025413513184
+    },
+    {
+      "condition_id": "surface_u_advance_gripper_open",
+      "kind": "surface_control",
+      "field": "u_t",
+      "action_l2": 0.030478054228146048,
+      "translation_l2": 0.030441335807863134,
+      "rotation_l2": 0.0010404733884308189,
+      "gripper_abs_difference": 0.001074373722076416
+    },
+    {
+      "condition_id": "surface_g_prepared_grasp",
+      "kind": "surface_control",
+      "field": "g_t",
+      "action_l2": 0.018787860779893556,
+      "translation_l2": 0.018681799996032533,
+      "rotation_l2": 0.0010298349796423055,
+      "gripper_abs_difference": 0.0017068982124328613
+    },
+    {
+      "condition_id": "surface_g_ready_gripping",
+      "kind": "surface_control",
+      "field": "g_t",
+      "action_l2": 0.04380448344418954,
+      "translation_l2": 0.043164666607430964,
+      "rotation_l2": 0.0050951498791449576,
+      "gripper_abs_difference": 0.005448281764984131
+    },
+    {
+      "condition_id": "surface_g_grasp_ready",
+      "kind": "surface_control",
+      "field": "g_t",
+      "action_l2": 0.01287248925560479,
+      "translation_l2": 0.01256637800649987,
+      "rotation_l2": 0.0020391748058960634,
+      "gripper_abs_difference": 0.0019049644470214844
+    }
+  ],
+  "factual_action": [
+    0.9401237368583679,
+    0.2079087644815445,
+    -0.04259788990020752,
+    0.003032838460057974,
+    0.025551829487085342,
+    -0.001861367141827941,
+    -0.9891906380653381
+  ],
+  "factual_repeat_action": [
+    0.9401237368583679,
+    0.2079087644815445,
+    -0.04259788990020752,
+    0.003032838460057974,
+    0.025551829487085342,
+    -0.001861367141827941,
+    -0.9891906380653381
+  ],
+  "factual_repeat_exact": true,
+  "factual_repeat_action_l2": 0.0,
+  "simulator_actions": 0,
+  "interpretation_scope": "Paired reasoning-conditioned prompt sensitivity under identical archived observation and explicit flow-matching noise. No independent learned reasoning adapter is involved."
+}

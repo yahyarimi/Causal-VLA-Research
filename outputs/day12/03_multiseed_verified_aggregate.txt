@@ -1,0 +1,72 @@
+============================================================================
+SEPTEMBER 27 — INDEPENDENT MULTI-SEED VERIFICATION
+============================================================================
+
+Seed 20260925
+Noise SHA256: e79d607fd829d99b2e308088cd3260b4fcef71f34c2e9b5b9db0c8c386f4079c
+  State 0: PASS (13 records, 11 comparisons, exact repeat)
+  State 1: PASS (13 records, 11 comparisons, exact repeat)
+  State 2: PASS (13 records, 11 comparisons, exact repeat)
+  State 3: PASS (13 records, 11 comparisons, exact repeat)
+  State 4: PASS (13 records, 11 comparisons, exact repeat)
+
+Seed 20260926
+Noise SHA256: 6c15e0ca28e1a86b6573fbf8e710a1f811b26879065722559cdcc1467d307ad0
+  State 0: PASS (13 records, 11 comparisons, exact repeat)
+  State 1: PASS (13 records, 11 comparisons, exact repeat)
+  State 2: PASS (13 records, 11 comparisons, exact repeat)
+  State 3: PASS (13 records, 11 comparisons, exact repeat)
+  State 4: PASS (13 records, 11 comparisons, exact repeat)
+
+============================================================================
+INDEPENDENT VERIFICATION SUMMARY
+============================================================================
+New groups verified: 10
+New action records verified: 130
+New action comparisons verified: 110
+New exact repeats verified: 10
+Combined comparison rows: 165
+
+Seed 20260924:
+  Semantic mean: 0.04090658032530688
+  Matched surface mean: 0.05046103049332017
+  Original paraphrase mean: 0.1364687030909175
+  Semantic - matched surface: -0.009554450168013297
+  States semantic below surface: 5 /5
+
+Seed 20260925:
+  Semantic mean: 0.06795460248966598
+  Matched surface mean: 0.05051039239372601
+  Original paraphrase mean: 0.14076657473573942
+  Semantic - matched surface: 0.017444210095939966
+  States semantic below surface: 0 /5
+
+Seed 20260926:
+  Semantic mean: 0.029126658747812856
+  Matched surface mean: 0.02445987729118072
+  Original paraphrase mean: 0.08331500608658464
+  Semantic - matched surface: 0.004666781456632137
+  States semantic below surface: 1 /5
+
+Combined three-seed means:
+  Semantic: 0.04599594718759523
+  Matched surface: 0.041810433392742305
+  Original paraphrase: 0.1201834279710805
+  Semantic - surface: 0.004185513794852928
+
+Per-condition three-seed means:
+  target_entity_swap: 0.0936729569
+  spatial_relation_reversal: 0.0447140666
+  action_intention_reversal: 0.0535965366
+  gripper_intention_change: 0.0086420630
+  expected_state_change: 0.0293541129
+  subtask_paraphrase_control: 0.1201834280
+  surface_q_advance: 0.0364865741
+  surface_u_advance_gripper_open: 0.0476732822
+  surface_g_prepared_grasp: 0.0255455004
+  surface_g_ready_gripping: 0.0778858281
+  surface_g_grasp_ready: 0.0214609821
+
+Report: /home/abbayahayya/msc_thesis/project/outputs/day12/03_multiseed_verified_aggregate.json
+
+THREE-SEED INDEPENDENT VERIFICATION: PASS

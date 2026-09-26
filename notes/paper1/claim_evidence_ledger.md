@@ -146,3 +146,57 @@ Recorded noise fingerprints were consistent, but the complete noise
 tensor was not archived.
 
 Subsequent experiments will explicitly save these controls.
+
+## September 27 — Three-Seed Replication and Claim Revision
+
+This evidence extends and qualifies the September 26 single-seed
+matched lexical-control finding.
+
+Ten additional state/seed groups were completed and independently
+verified:
+
+- 130 action records
+- 110 recomputed action comparisons
+- 10 exact factual repeats
+- complete archived noise tensors for the two new seeds
+
+Combining the original seed and two new seeds produced 165 paired
+comparison rows.
+
+Combined mean action L2:
+
+- semantic interventions: 0.0459959472
+- matched lexical controls: 0.0418104334
+- original paraphrase: 0.1201834280
+
+The semantic-minus-matched-lexical difference by seed was:
+
+- 20260924: -0.0095544502
+- 20260925: +0.0174442101
+- 20260926: +0.0046667815
+
+Therefore the previous five-state ordering does not generalize
+across these three sampling-noise realizations.
+
+REVISED SUPPORTED CLAIM:
+
+Under fixed archived observation and identical explicit sampling
+noise within each pair, localized same-length lexical changes produce
+non-trivial action perturbations across multiple noise realizations.
+Their relative magnitude compared with structured semantic
+interventions depends on sampling noise and the intervention used.
+
+NOT SUPPORTED:
+
+- A universal semantic-versus-lexical sensitivity ordering.
+- A statistically established population-level difference.
+- General reasoning unfaithfulness.
+- Generalization across LIBERO tasks or robot embodiments.
+- Improved task success.
+- An independently learned reasoning-conditioned policy.
+
+The original paraphrase uses 46 active tokens instead of the factual
+prompt's 45 and remains a separate, token-length-unmatched control.
+
+This three-seed evidence supersedes broader interpretations based
+only on the September 26 single-seed comparison.
