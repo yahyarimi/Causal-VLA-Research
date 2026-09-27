@@ -1,0 +1,26 @@
+========================================================================
+SEPTEMBER 28 — BLOCK 2 HISTORICAL REGISTRY
+========================================================================
+factual_reasoning                       factual                          tokens=45
+factual_exact_repeat                    reproducibility_control          tokens=45
+target_entity_swap                      atomic_semantic                  tokens=46
+spatial_relation_reversal               atomic_semantic                  tokens=46
+action_intention_reversal               atomic_semantic                  tokens=46
+gripper_intention_change                atomic_semantic                  tokens=45
+expected_state_change                   atomic_semantic                  tokens=45
+subtask_paraphrase_control              historical_unmatched_paraphrase  tokens=46
+surface_q_advance                       provisional_lexical_candidate    tokens=45
+surface_u_advance_gripper_open          provisional_lexical_candidate    tokens=45
+surface_g_prepared_grasp                provisional_lexical_candidate    tokens=45
+surface_g_ready_gripping                ambiguous_lexical_probe          tokens=45
+surface_g_grasp_ready                   provisional_lexical_candidate    tokens=45
+
+Historical conditions: 13
+Atomic semantic interventions: 5
+Provisional lexical candidates: 4
+Ambiguous lexical probes: 1
+Approved meaning-preserving controls: 0
+Approved coherent coupled interventions: 0
+New model inferences: 0
+Report: outputs/day13/02_protocol_v2_historical_registry.json
+HISTORICAL PROTOCOL REGISTRY: PASS

@@ -307,3 +307,29 @@ Evidence:
 notes/day13_block1_evidence_and_control_review.md
 outputs/day13/01_quality_gate_correction_audit.txt
 outputs/day12/08_final_paper_quality_gate.txt
+
+
+## September 28 — Revised Protocol Registry
+
+A revised historical-condition registry passed structural validation
+and independent negative-input testing.
+
+Thirteen existing conditions were registered. Five are atomic
+semantic interventions. Four lexical candidates remain provisional,
+and "ready gripping" remains an ambiguous lexical probe.
+
+Three atomic semantic edits contain 46 active tokens, versus 45
+for the factual text. This token-length difference is retained as
+an experimental qualification.
+
+No lexical candidate has independently verified meaning
+preservation. No coherent coupled intervention has independent
+scene-validity approval.
+
+The current evidence establishes protocol integrity, not improved
+reasoning-action faithfulness.
+
+Evidence:
+notes/day13_block2_protocol_v2.md
+outputs/day13/02_protocol_v2_historical_registry.json
+outputs/day13/03_protocol_v2_independent_verification.txt

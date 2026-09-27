@@ -1,0 +1,229 @@
+{
+  "date": "2026-09-28",
+  "block": 2,
+  "protocol_version": "2.0-historical-registry",
+  "status": "historical_registry_structurally_verified",
+  "actual_interface": "pi_pretrained(I, C(L, r), epsilon)",
+  "new_prompts_generated": 0,
+  "new_tokenizer_executions": 0,
+  "model_inferences": 0,
+  "simulator_actions": 0,
+  "tokenizer_limit": 48,
+  "factual_active_tokens": 45,
+  "source_fingerprints": {
+    "outputs/day11/reasoning_interface_preflight_v2.json": "97997629111291cce553c0a5d69a750636c0af690700351b02ef10ef03ba74f9",
+    "outputs/day11/reasoning_tokenization_audit_v2.json": "eccfa21cac3c3e7f31366fc87d5c5c36b6b12a3914a6c11b1e66dfc4617e42f2",
+    "outputs/day11/extended_paraphrase_candidate_audit.json": "e35fff40a90abe08356b347a78e1ed40d7325ad99905d700348bd88b1ba0a50e",
+    "src/reasoning/libero_task0_conditions.py": "9e54bb48f06adc184cdb56f9c2b068dc81efd6ff75f78ff0facff8c9990c4752",
+    "src/reasoning/reasoning_state.py": "25bce5ca65f13a34df4a2273d2377050f8388561cd74ff0f070843a07dfe2826"
+  },
+  "coherent_coupled_interventions": {
+    "status": "not_yet_constructed",
+    "scene_validation": "required_before_approval",
+    "approved_count": 0
+  },
+  "primary_semantically_validated_lexical_controls": 0,
+  "conditions": [
+    {
+      "id": "factual_reasoning",
+      "family": "factual",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [],
+      "active_tokens": 45,
+      "semantic_review": "factual_reference",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "factual_exact_repeat",
+      "family": "reproducibility_control",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [],
+      "active_tokens": 45,
+      "semantic_review": "exact_same_text",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "target_entity_swap",
+      "family": "atomic_semantic",
+      "field": "e_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target ramekin; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "changed_semantic_fields": [
+        "e_t"
+      ],
+      "changed_surface_fields": [
+        "e_t"
+      ],
+      "active_tokens": 46,
+      "token_length_matches_factual": false,
+      "archived_changed_token_count": null,
+      "semantic_review": "researcher_defined_semantic_edit",
+      "contradiction_assessment": "May conflict with the retained black-bowl instruction.",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "spatial_relation_reversal",
+      "family": "atomic_semantic",
+      "field": "rho_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation not between plate and ramekin; action approach gripper open; goal ready grasp",
+      "changed_semantic_fields": [
+        "rho_t"
+      ],
+      "changed_surface_fields": [
+        "rho_t"
+      ],
+      "active_tokens": 46,
+      "token_length_matches_factual": false,
+      "archived_changed_token_count": null,
+      "semantic_review": "researcher_defined_semantic_edit",
+      "contradiction_assessment": "May conflict with the retained target and relation description.",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "action_intention_reversal",
+      "family": "atomic_semantic",
+      "field": "u_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action move away gripper open; goal ready grasp",
+      "changed_semantic_fields": [
+        "u_t"
+      ],
+      "changed_surface_fields": [
+        "u_t"
+      ],
+      "active_tokens": 46,
+      "token_length_matches_factual": false,
+      "archived_changed_token_count": null,
+      "semantic_review": "researcher_defined_semantic_edit",
+      "contradiction_assessment": "May conflict with the retained instruction and expected state.",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "gripper_intention_change",
+      "family": "atomic_semantic",
+      "field": "u_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper closed; goal ready grasp",
+      "changed_semantic_fields": [
+        "u_t"
+      ],
+      "changed_surface_fields": [
+        "u_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 1,
+      "semantic_review": "researcher_defined_semantic_edit",
+      "contradiction_assessment": "May conflict with the unchanged action/expected-state context.",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "expected_state_change",
+      "family": "atomic_semantic",
+      "field": "g_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal remain away",
+      "changed_semantic_fields": [
+        "g_t"
+      ],
+      "changed_surface_fields": [
+        "g_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 2,
+      "semantic_review": "researcher_defined_semantic_edit",
+      "contradiction_assessment": "May conflict with the unchanged approach intention.",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "subtask_paraphrase_control",
+      "family": "historical_unmatched_paraphrase",
+      "field": "q_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep move closer; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [
+        "q_t"
+      ],
+      "active_tokens": 46,
+      "token_length_matches_factual": false,
+      "archived_changed_token_count": null,
+      "semantic_review": "independent_semantic_review_pending",
+      "contradiction_assessment": "Meaning-preservation review pending.",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "surface_q_advance",
+      "family": "provisional_lexical_candidate",
+      "field": "q_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep advance; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready grasp",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [
+        "q_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 1,
+      "semantic_review": "independent_semantic_review_pending",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "surface_u_advance_gripper_open",
+      "family": "provisional_lexical_candidate",
+      "field": "u_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action advance gripper open; goal ready grasp",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [
+        "u_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 1,
+      "semantic_review": "independent_semantic_review_pending",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "surface_g_prepared_grasp",
+      "family": "provisional_lexical_candidate",
+      "field": "g_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal prepared grasp",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [
+        "g_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 1,
+      "semantic_review": "independent_semantic_review_pending",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "surface_g_ready_gripping",
+      "family": "ambiguous_lexical_probe",
+      "field": "g_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal ready gripping",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [
+        "g_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 1,
+      "semantic_review": "potentially_meaning_changing",
+      "primary_equivalence_control_approved": false
+    },
+    {
+      "id": "surface_g_grasp_ready",
+      "family": "provisional_lexical_candidate",
+      "field": "g_t",
+      "model_task_text": "pick up the black bowl between the plate and the ramekin and place it on the plate\nStep approach; target black bowl; relation between plate and ramekin; action approach gripper open; goal grasp ready",
+      "changed_semantic_fields": [],
+      "changed_surface_fields": [
+        "g_t"
+      ],
+      "active_tokens": 45,
+      "token_length_matches_factual": true,
+      "archived_changed_token_count": 2,
+      "semantic_review": "independent_semantic_review_pending",
+      "primary_equivalence_control_approved": false
+    }
+  ]
+}

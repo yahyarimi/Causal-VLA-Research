@@ -1,0 +1,18 @@
+========================================================================
+SEPTEMBER 28 — INDEPENDENT PROTOCOL VERIFICATION
+========================================================================
+PASS: original 13-condition historical registry
+PASS rejected duplicate condition ID: Duplicate condition identifiers
+PASS rejected multi-field edit mislabeled atomic: target_entity_swap: atomic edit must change one declared field
+PASS rejected unreviewed lexical control approved: surface_g_prepared_grasp: unreviewed lexical approval
+PASS rejected ambiguous lexical probe approved: surface_g_ready_gripping: ambiguous control approved
+PASS rejected token count exceeds model limit: factual_reasoning: invalid or truncated token count
+PASS rejected source fingerprint mismatch: Source fingerprint mismatch: outputs/day11/reasoning_interface_preflight_v2.json
+PASS rejected coherent candidate without independent review: Missing independent language-coherence review
+
+Historical registry: PASS
+Negative/rejection tests: 7/7 PASS
+Independent semantic approvals: 0
+Coherent intervention approvals: 0
+No inference or simulator execution performed
+INDEPENDENT PROTOCOL VERIFICATION: PASS

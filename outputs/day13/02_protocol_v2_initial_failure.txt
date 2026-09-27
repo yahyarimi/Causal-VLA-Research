@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day13/01_build_protocol_v2_registry.py", line 160, in <module>
+    assert int(comparison["changed_token_count"]) > 0
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
