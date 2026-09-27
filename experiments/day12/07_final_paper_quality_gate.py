@@ -86,15 +86,18 @@ assert math.isclose(
 
 required_paper_terms = [
     "pi_pretrained(I, C(L, r), epsilon)",
-    "not a separately",
+    "has not acquired a separately trained",
     "three sampling-noise seeds",
     "ready gripping",
     "No such learned-model improvement is claimed here.",
     "## 8. Limitations",
 ]
 
+normalized_paper = " ".join(paper.casefold().split())
 for term in required_paper_terms:
-    assert term in paper, f"Missing manuscript qualification: {term}"
+    assert " ".join(term.casefold().split()) in normalized_paper, (
+        f"Missing manuscript qualification: {term}"
+    )
 
 required_midterm_terms = [
     "130 genuine new",
@@ -104,8 +107,11 @@ required_midterm_terms = [
     "not a completed full-task",
 ]
 
+normalized_midterm = " ".join(midterm.casefold().split())
 for term in required_midterm_terms:
-    assert term in midterm, f"Missing midterm qualification: {term}"
+    assert " ".join(term.casefold().split()) in normalized_midterm, (
+        f"Missing midterm qualification: {term}"
+    )
 
 print("PASS: manuscript and midterm scientific qualifications")
 

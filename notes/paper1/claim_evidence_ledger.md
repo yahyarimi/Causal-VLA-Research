@@ -278,3 +278,32 @@ notes/day12_midterm_evidence_package.md
 Validation:
 outputs/day12/07_manuscript_evidence_validation.txt
 outputs/day12/08_final_paper_quality_gate.txt
+
+## September 28 — Quality-Gate Correction and Control Review
+
+The September 27 final quality-gate output was originally committed
+with a failed manuscript exact-phrase check.
+
+The assertion was corrected on September 28. The quantitative
+manuscript validator and final quality gate were rerun successfully.
+
+This corrected result supersedes the failed validation status,
+without modifying the underlying experimental measurements.
+
+The historical failure remains traceable in Git history.
+
+The existing surface-control concept IDs are researcher-assigned
+metadata, not independent proof of semantic equivalence.
+
+"Ready gripping" remains an ambiguous historical control.
+Other proposed surface controls also require independent
+meaning-preservation review before stronger causal comparisons.
+
+Current interventions operate through serialized task text.
+A separately learned reasoning-conditioning pathway remains
+future implementation work.
+
+Evidence:
+notes/day13_block1_evidence_and_control_review.md
+outputs/day13/01_quality_gate_correction_audit.txt
+outputs/day12/08_final_paper_quality_gate.txt

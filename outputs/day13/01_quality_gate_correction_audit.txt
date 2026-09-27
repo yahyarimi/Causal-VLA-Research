@@ -1,0 +1,6 @@
+Archived September 27 quality gate: FAILED
+Cause: brittle exact-phrase manuscript assertion
+September 28 corrected quality gate: PASS
+Quantitative manuscript validation: PASS
+Original experimental measurements: unchanged
+QUALITY-GATE CORRECTION AUDIT: PASS
