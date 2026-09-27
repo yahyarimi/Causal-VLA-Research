@@ -333,3 +333,29 @@ Evidence:
 notes/day13_block2_protocol_v2.md
 outputs/day13/02_protocol_v2_historical_registry.json
 outputs/day13/03_protocol_v2_independent_verification.txt
+
+
+## September 28 — Initial Trainable Adapter Prototype
+
+Implemented an independent five-field categorical reasoning
+encoder and verified synthetic state-projection conditioning.
+
+Two synthetic tests established baseline preservation,
+finite gradients, trainability, conditional output variation,
+and unchanged frozen stand-in model parameters.
+
+The real pretrained checkpoint has not yet been integrated
+with this prototype.
+
+Supported claim:
+A separately trainable reasoning-conditioning component has
+been implemented and validated on synthetic tensors.
+
+Not yet supported:
+Successful full-checkpoint integration, improved causal
+reasoning-action faithfulness, or robotics task performance.
+
+Evidence:
+notes/day13_block3_learned_adapter_prototype.md
+outputs/day13/04_learned_adapter_synthetic_test.json
+outputs/day13/05_independent_adapter_audit.json

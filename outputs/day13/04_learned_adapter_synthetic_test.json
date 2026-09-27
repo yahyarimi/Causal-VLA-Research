@@ -1,0 +1,20 @@
+{
+  "date": "2026-09-28",
+  "block": 3,
+  "test_type": "synthetic_adapter_interface",
+  "actual_smolvla_checkpoint_loaded": false,
+  "actual_smolvla_inferences": 0,
+  "simulator_actions": 0,
+  "synthetic_training_steps": 30,
+  "input_fields": 5,
+  "hidden_size": 64,
+  "output_size": 7,
+  "initial_identity_verified": true,
+  "first_adapter_gradient_norm": 0.3866502046585083,
+  "initial_loss": 0.1283424347639084,
+  "final_loss": 0.0013488286640495062,
+  "reasoning_conditioned_output_difference": 0.24576590955257416,
+  "frozen_base_gradients_absent": true,
+  "exact_repetition_verified": true,
+  "hook_cleanup_verified": true
+}

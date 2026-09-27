@@ -1,0 +1,13 @@
+PASS: zero-initialized adapter preserves the baseline
+PASS: adapter parameters receive finite, nonzero gradients
+PASS: frozen base-model parameters receive no gradients
+PASS: different reasoning IDs can influence downstream output
+PASS: fixed inputs produce exactly repeated outputs
+PASS: hook removal restores the original baseline
+
+First adapter gradient norm: 0.3866502046585083
+Initial synthetic loss: 0.1283424347639084
+Final synthetic loss: 0.0013488286640495062
+Reasoning-conditioned output L2: 0.24576590955257416
+Saved: outputs/day13/04_learned_adapter_synthetic_test.json
+LEARNED ADAPTER SYNTHETIC TEST: PASS

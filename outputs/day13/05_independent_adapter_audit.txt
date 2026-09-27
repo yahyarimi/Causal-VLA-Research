@@ -1,0 +1,25 @@
+PASS rejected: incorrect field count
+PASS rejected: non-integer categorical IDs
+PASS rejected: negative category ID
+PASS rejected: out-of-range category ID
+PASS: all four invalid reasoning inputs rejected
+PASS: zero-initialized adapter preserves exact baseline
+PASS: hook removed after exception
+PASS rejected: reasoning/state batch mismatch
+PASS: hook removed after forward failure
+PASS: final projection receives gradients
+PASS: field embeddings receive gradients after initialization
+PASS: frozen downstream parameters receive no gradients
+PASS: reasoning ID produces nonzero downstream difference
+PASS: repeated conditioned outputs are identical
+PASS: original frozen parameter values are unchanged
+PASS: unhooked baseline is restored exactly
+PASS: synthetic optimization reduced loss
+PASS: inspected SmolVLA source contains the proposed hook site
+
+First final-projection gradient: 0.1839955747127533
+Later embedding gradient: 0.0014895565836923197
+Initial synthetic loss: 0.09902660548686981
+Final synthetic loss: 0.001710298820398748
+Reasoning response L2: 0.18610809743404388
+INDEPENDENT ADAPTER AUDIT: PASS

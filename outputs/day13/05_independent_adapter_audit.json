@@ -1,0 +1,18 @@
+{
+  "date": "2026-09-28",
+  "test_type": "independent_synthetic_gradient_audit",
+  "actual_smolvla_checkpoint_loaded": false,
+  "actual_smolvla_inferences": 0,
+  "simulator_actions": 0,
+  "synthetic_training_steps": 40,
+  "input_rejections": 4,
+  "hook_cleanup_checks": 3,
+  "first_last_projection_gradient_norm": 0.1839955747127533,
+  "later_embedding_gradient_norm": 0.0014895565836923197,
+  "first_synthetic_loss": 0.09902660548686981,
+  "last_synthetic_loss": 0.001710298820398748,
+  "reasoning_response_l2": 0.18610809743404388,
+  "base_parameters_unchanged": true,
+  "actual_model_source_sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+  "adapter_source_sha256": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135"
+}
