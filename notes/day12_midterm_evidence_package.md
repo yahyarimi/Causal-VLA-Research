@@ -163,3 +163,18 @@ implementation milestones in the midterm review materials.
 
 This plan describes research targets, not confirmed administrative
 approvals or completed future results.
+
+## September 28 — Subsequent Research Progress
+
+The intervention protocol has been revised and a historical
+13-condition registry independently verified.
+
+The first five-field trainable reasoning adapter has also
+passed synthetic gradient and integration-hook tests.
+
+Actual pretrained-checkpoint integration and real demonstration
+training remain outstanding.
+
+Evidence:
+notes/day13_block4_research_consolidation.md
+papers/paper1/adapter_methods_addendum_2026-09-28.md

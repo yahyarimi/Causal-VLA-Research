@@ -359,3 +359,20 @@ Evidence:
 notes/day13_block3_learned_adapter_prototype.md
 outputs/day13/04_learned_adapter_synthetic_test.json
 outputs/day13/05_independent_adapter_audit.json
+
+## September 28 — Daily Scientific Consolidation
+
+Supported: A separately trainable five-field categorical
+adapter has passed two synthetic engineering tests.
+
+Not supported: Successful full-checkpoint adapter integration,
+real robotics training, improved causal reasoning-action
+faithfulness, or improved benchmark task success.
+
+The next evidence requirement is an exact-baseline-preserving
+real-checkpoint integration test under a fixed archived
+observation, unchanged instruction, and explicit fixed noise.
+
+Evidence:
+notes/day13_block4_research_consolidation.md
+papers/paper1/adapter_methods_addendum_2026-09-28.md

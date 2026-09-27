@@ -332,3 +332,15 @@ Original methodology:
 papers/paper1/methodology_foundation.md
 
 All paths above are relative to the project root.
+
+## September 28 — Implementation Status Addendum
+
+A first separately trainable five-field reasoning adapter has
+been implemented and validated on synthetic tensors.
+
+The actual pretrained checkpoint has not yet been tested with
+this adapter. The September 27 diagnostic results remain
+unchanged and must not be reinterpreted as learned-adapter results.
+
+See:
+papers/paper1/adapter_methods_addendum_2026-09-28.md
