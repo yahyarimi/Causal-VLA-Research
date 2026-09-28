@@ -376,3 +376,26 @@ observation, unchanged instruction, and explicit fixed noise.
 Evidence:
 notes/day13_block4_research_consolidation.md
 papers/paper1/adapter_methods_addendum_2026-09-28.md
+
+
+## September 29 — Original-Instruction Real-Checkpoint Baseline
+
+Supported claim:
+An actual pretrained SmolVLA first-action baseline was generated
+under an archived observation, original instruction, and explicit
+fixed noise. Two separately reset predictions were exactly equal.
+
+Independent verification passed, including four negative tests.
+
+Not supported:
+Learned reasoning conditioning, adapter integration, improvement
+over the historical compiled-prompt experiment, robotic task
+success, or improved causal reasoning-action faithfulness.
+
+This baseline must remain separate from the September 27
+reasoning-compiled prompt-sensitivity measurements.
+
+Evidence:
+notes/day14_block1_original_instruction_baseline.md
+outputs/day14/01_real_checkpoint_baseline.json
+outputs/day14/02_real_checkpoint_baseline_verification.txt

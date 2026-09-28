@@ -1,0 +1,18 @@
+==========================================================================
+SEPTEMBER 29 — INDEPENDENT BASELINE VERIFICATION
+==========================================================================
+PASS: original report and independently recomputed file hashes
+PASS: archived observation and noise provenance
+PASS: checkpoint weight fingerprint
+PASS: original-instruction baseline configuration
+PASS: two exactly repeated first-action vectors
+PASS rejected modified noise fingerprint: Independent fingerprint mismatch: noise_array_sha256
+PASS rejected modified action without matching hash: Action fingerprint mismatch: normalized_first_action
+PASS rejected adapter-contaminated baseline: Contaminated original-instruction baseline
+PASS rejected incorrect action-output scope: Incorrect inference/output scope
+
+Independent source/hash checks: PASS
+Negative/rejection tests: 4/4 PASS
+Additional model inference: 0
+Additional adapter training: 0
+INDEPENDENT REAL-CHECKPOINT BASELINE VERIFICATION: PASS

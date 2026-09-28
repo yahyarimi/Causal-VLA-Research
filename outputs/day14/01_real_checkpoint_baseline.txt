@@ -1,0 +1,39 @@
+==========================================================================
+SEPTEMBER 29 — REAL SMOLVLA BASELINE
+==========================================================================
+Observation fingerprint verification: PASS
+Archived noise-array fingerprint verification: PASS
+Noise-array SHA-256: e79d607fd829d99b2e308088cd3260b4fcef71f34c2e9b5b9db0c8c386f4079c
+Original instruction: pick up the black bowl between the plate and the ramekin and place it on the plate
+Compiled reasoning appended: NO
+Execution device: CPU
+
+Loading pretrained checkpoint...
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+Loading weights from local directory
+Checkpoint loading seconds: 11.613
+
+Run 1:
+Active instruction tokens: 20
+Language-token SHA-256: d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55
+Normalized first action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed first action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 23.251
+
+Run 2:
+Active instruction tokens: 20
+Language-token SHA-256: d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55
+Normalized first action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed first action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 22.908
+
+==========================================================================
+REPRODUCIBILITY RESULTS
+==========================================================================
+Instruction-token fingerprints equal: True
+Normalized first actions exactly equal: True
+Postprocessed first actions exactly equal: True
+Checkpoint weights unchanged: True
+Report: outputs/day14/01_real_checkpoint_baseline.json
+REAL-CHECKPOINT BASELINE: PASS

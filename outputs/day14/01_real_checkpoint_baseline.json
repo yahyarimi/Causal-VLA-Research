@@ -1,0 +1,100 @@
+{
+  "schema_version": "day14_original_instruction_baseline_v1",
+  "date": "2026-09-29",
+  "block": 1,
+  "experiment": "real_pretrained_original_instruction_baseline",
+  "observation_path": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz",
+  "observation_file_sha256": "6a65505cc66f2236ccd1b7d1d0f5f93a72438c06df8bcc9c4d64719270d1b72b",
+  "observation_fingerprints": {
+    "agentview": "3ab3c3708bda5e74fc6b2febdeb2c30c053f57f2c1562b6ec75ba6ec9188d48a",
+    "wrist": "0b661778097044d3304a18f5bb8c5366dac126ec0010e3376fa52b171fc9cebd",
+    "position": "b5104911ad22abe3f7dcb839efa04fc9407ebb29dd85e443f30d11d25e4d541f",
+    "quaternion": "894c84207650c4f28bea59b2eb1977ea24bb04ff1f3eb24affacdb2d403f09f6",
+    "gripper": "b05b0b503492be51caa4e519c40851b565b9c1f9413e5bc3da3cf651e51c2002"
+  },
+  "original_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+  "reasoning_compiled_into_task_text": false,
+  "reasoning_adapter_attached": false,
+  "checkpoint_path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "checkpoint_weights_sha256": "71d9563c8295284acba8fc2d5c19de000d6fe9ba58a406832af7ef3d221ed52f",
+  "checkpoint_weights_unchanged": true,
+  "noise_path": "/home/abbayahayya/msc_thesis/project/outputs/day12/noise_seed_20260925.npy",
+  "noise_file_sha256": "efdd4ae51e8a594ab940a014757f937398a9308cfcb09ce428d76b6c0cb12e8a",
+  "noise_array_sha256": "e79d607fd829d99b2e308088cd3260b4fcef71f34c2e9b5b9db0c8c386f4079c",
+  "noise_shape": [
+    1,
+    50,
+    32
+  ],
+  "noise_seed": 20260925,
+  "device": "cpu",
+  "autocast_dtype": "bfloat16",
+  "torch_version": "2.11.0+cu130",
+  "inference_api": "SmolVLAPolicy.select_action",
+  "reported_output_scope": "first_action_only",
+  "checkpoint_loading_seconds": 11.613349185999937,
+  "records": [
+    {
+      "run_id": 1,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "normalized_first_action": [
+        -0.2154557704925537,
+        0.10705256462097168,
+        0.44999903440475464,
+        -0.06020498275756836,
+        -0.3439573049545288,
+        0.04145050048828125,
+        -0.9463021755218506
+      ],
+      "normalized_action_sha256": "217fae46f3eb9b200439a6ad4743de46d034fce553657f9e348f319fc8660396",
+      "postprocessed_first_action": [
+        -0.009508959949016571,
+        0.12735453248023987,
+        0.10975439101457596,
+        -0.0018219135235995054,
+        -0.01616109535098076,
+        -0.0019971919246017933,
+        -0.9947762489318848
+      ],
+      "postprocessed_action_sha256": "5666cdc8d0989651a6bb08f513b0d40a66dfbb37b63edf90ed298c397f546510",
+      "inference_seconds": 23.25058454100008
+    },
+    {
+      "run_id": 2,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "normalized_first_action": [
+        -0.2154557704925537,
+        0.10705256462097168,
+        0.44999903440475464,
+        -0.06020498275756836,
+        -0.3439573049545288,
+        0.04145050048828125,
+        -0.9463021755218506
+      ],
+      "normalized_action_sha256": "217fae46f3eb9b200439a6ad4743de46d034fce553657f9e348f319fc8660396",
+      "postprocessed_first_action": [
+        -0.009508959949016571,
+        0.12735453248023987,
+        0.10975439101457596,
+        -0.0018219135235995054,
+        -0.01616109535098076,
+        -0.0019971919246017933,
+        -0.9947762489318848
+      ],
+      "postprocessed_action_sha256": "5666cdc8d0989651a6bb08f513b0d40a66dfbb37b63edf90ed298c397f546510",
+      "inference_seconds": 22.907952120000004
+    }
+  ],
+  "token_hashes_match": true,
+  "normalized_first_action_exact_repeat": true,
+  "postprocessed_first_action_exact_repeat": true,
+  "normalized_first_action_repeat_l2": 0.0,
+  "postprocessed_first_action_repeat_l2": 0.0,
+  "model_inferences": 2,
+  "adapter_training_steps": 0,
+  "simulator_actions": 0,
+  "comparison_to_old_compiled_prompt_performed": false
+}
