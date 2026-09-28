@@ -399,3 +399,28 @@ Evidence:
 notes/day14_block1_original_instruction_baseline.md
 outputs/day14/01_real_checkpoint_baseline.json
 outputs/day14/02_real_checkpoint_baseline_verification.txt
+
+
+## September 29 — Real-Checkpoint Zero-Adapter Integration
+
+Supported claim:
+A zero-initialized, separately specified reasoning adapter
+was attached to the actual pretrained SmolVLA state-conditioning
+pathway. Its prediction exactly preserved the previously
+verified original-instruction baseline.
+
+The hook was invoked once during the conditioned forward pass.
+The original prediction was restored after removing the hook.
+
+Nine integration acceptance checks passed, followed by five
+independent negative/rejection tests.
+
+Not yet supported:
+Nonzero reasoning-dependent prediction sensitivity, adapter
+training on real demonstrations, improved causal reasoning-action
+faithfulness, or improved robotics task performance.
+
+Evidence:
+notes/day14_block2_zero_adapter_integration.md
+outputs/day14/03_zero_adapter_real_integration.json
+outputs/day14/04_zero_adapter_integration_verification.txt

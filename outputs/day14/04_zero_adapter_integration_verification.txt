@@ -1,0 +1,21 @@
+============================================================================
+SEPTEMBER 29 — INDEPENDENT ZERO-ADAPTER INTEGRATION AUDIT
+============================================================================
+PASS: original integration report independently verified
+PASS: observation, noise and checkpoint fingerprints
+PASS: A/B/C first actions match Block 1 exactly
+PASS: identical recorded preprocessed input fingerprints
+PASS: zero-adapter hook invoked exactly once
+PASS: recorded restoration and state-projection integrity
+PASS: independently reconstructed adapter outputs exact zero
+PASS rejected modified noise fingerprint: Source fingerprint mismatch: noise_array_sha256
+PASS rejected modified conditioned action: Saved action fingerprint mismatch: normalized_first_action
+PASS rejected missing adapter-hook invocation: Incorrect adapter-hook invocation count
+PASS rejected changed conditioned-model input: Preprocessed inputs differ between conditions
+PASS rejected falsified acceptance status: Saved acceptance flags contain a failure
+
+Independent artifact verification: PASS
+Negative/rejection tests: 5/5 PASS
+Additional full-checkpoint inferences: 0
+Adapter training steps: 0
+INDEPENDENT ZERO-ADAPTER INTEGRATION VERIFICATION: PASS

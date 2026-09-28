@@ -1,0 +1,44 @@
+============================================================================
+SEPTEMBER 29 — BLOCK 2 REAL-CHECKPOINT ZERO-ADAPTER TEST
+============================================================================
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+Loading actual pretrained policy...
+Loading weights from local directory
+Checkpoint loaded.
+State-projection hidden dimension: 960
+Loading seconds: 11.525
+Zero-initialized adapter output: verified
+
+Condition: A_unmodified
+Hook calls: 0
+Normalized first action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed first action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 22.919
+
+Condition: B_zero_initialized_adapter
+Hook calls: 1
+Normalized first action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed first action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 22.942
+
+Condition: C_restored_unmodified
+Hook calls: 0
+Normalized first action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed first action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 22.715
+
+============================================================================
+REAL-CHECKPOINT INTEGRATION ACCEPTANCE CHECKS
+============================================================================
+normalized_actions_exactly_match_archived_baseline: PASS
+postprocessed_actions_exactly_match_archived_baseline: PASS
+all_preprocessed_tensor_fingerprints_equal: PASS
+all_language_token_fingerprints_equal: PASS
+zero_adapter_hook_invoked_exactly_once: PASS
+unmodified_runs_have_no_adapter_hook_calls: PASS
+hook_count_restored: PASS
+checkpoint_weight_file_unchanged: PASS
+in_memory_state_projection_unchanged: PASS
+Report: outputs/day14/03_zero_adapter_real_integration.json
+REAL-CHECKPOINT ZERO-ADAPTER INTEGRATION: PASS
