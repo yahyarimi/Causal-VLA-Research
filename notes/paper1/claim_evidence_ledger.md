@@ -457,3 +457,29 @@ notes/day14_block3_fixed_probe_sensitivity.md
 outputs/day14/05_fixed_probe_adapter_preflight.json
 outputs/day14/06_real_fixed_probe_inference.json
 outputs/day14/07_real_fixed_probe_verification.txt
+
+## September 29 — Consolidated Real-Checkpoint Evidence
+
+Supported claim:
+The original-instruction pretrained baseline is repeatable;
+zero-adapter integration preserves the first action exactly;
+and a fixed untrained nonzero adapter produces measurable
+action sensitivity under an isolated categorical-ID change.
+
+The consolidated audit independently rechecked source hashes
+and saved action metrics across the September 29 experiments.
+
+Scope:
+Eleven real-checkpoint first-action predictions; one archived
+observation; one fixed noise array; no adapter training; no
+simulator execution.
+
+Not supported:
+Independently validated semantics of synthetic reasoning IDs,
+learned causal reasoning-action faithfulness, improved robotic
+task success, or generalization.
+
+Evidence:
+papers/paper1/real_checkpoint_adapter_addendum_2026-09-29.md
+reports/midterm/2026-10-01_evidence_snapshot.md
+outputs/day14/08_crossblock_evidence_audit.json

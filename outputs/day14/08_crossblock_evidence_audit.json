@@ -1,0 +1,52 @@
+{
+  "schema_version": "day14_crossblock_evidence_audit_v1",
+  "date": "2026-09-29",
+  "block": 4,
+  "source_observation_file_sha256": "6a65505cc66f2236ccd1b7d1d0f5f93a72438c06df8bcc9c4d64719270d1b72b",
+  "source_noise_array_sha256": "e79d607fd829d99b2e308088cd3260b4fcef71f34c2e9b5b9db0c8c386f4079c",
+  "source_checkpoint_weights_sha256": "71d9563c8295284acba8fc2d5c19de000d6fe9ba58a406832af7ef3d221ed52f",
+  "original_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "full_checkpoint_first_action_inferences_recorded": 11,
+  "adapter_training_steps_recorded": 0,
+  "simulator_actions_recorded": 0,
+  "baseline_repeats_exact": true,
+  "zero_adapter_identity_preserved": true,
+  "fixed_probe_repeat_exact": true,
+  "restored_baseline_exact": true,
+  "preprocessed_input_fingerprints_agree_across_blocks_2_and_3": true,
+  "probe_parameter_sha256": "7f14caeacecc9ae8d2a569a434d45f5618ad36077672b06b43f48ce3c146e3dd",
+  "adapter_trained_on_demonstrations": false,
+  "reasoning_id_semantics_independently_validated": false,
+  "robotic_task_success_evaluated_today": false,
+  "reported_action_scope": "first_action_only",
+  "sensitivity_measurements": {
+    "normalized_probe_activation_l2": 0.5344548462125691,
+    "normalized_reasoning_id_change_l2": 0.5423389970838115,
+    "postprocessed_probe_activation_l2": 0.14636621476912923,
+    "postprocessed_reasoning_id_change_l2": 0.1615839140400819
+  },
+  "original_runtime_acceptance_checks": {
+    "block_2": 9,
+    "block_3": 11
+  },
+  "prior_independent_negative_tests_recorded": {
+    "block_1": 4,
+    "block_2": 5,
+    "block_3": 7
+  },
+  "evidence_file_sha256": {
+    "outputs/day14/01_real_checkpoint_baseline.json": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869",
+    "outputs/day14/01_real_checkpoint_baseline.txt": "8438f31c09307162cacdee6fd39cf35f1714cb704fec35532f58d8e313d4bc6c",
+    "outputs/day14/02_real_checkpoint_baseline_verification.txt": "56bb710bfd0426bd4af113faa644912638bab710d57c384667ae912712c9cf35",
+    "outputs/day14/03_zero_adapter_real_integration.json": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818",
+    "outputs/day14/03_zero_adapter_real_integration.txt": "0cd61b41621daa9dd9a6f600bc5be31a9c7e32bfbb518d80b431c288322e1a69",
+    "outputs/day14/04_zero_adapter_integration_verification.txt": "6b80b4c8c17ee4936a8f40aae9bd38483f53e8cabb3a81572024032ce6c3e0d0",
+    "outputs/day14/05_fixed_probe_adapter_preflight.json": "dcaab5547e189a9d9b8107db1b83ce775f8c64ac252d263e48383d7c0acc181a",
+    "outputs/day14/05_fixed_probe_adapter_preflight.txt": "daef2ad794a2c1750f622fae6851d3db7713b5b014d2db52b94add26751c7961",
+    "outputs/day14/06_real_fixed_probe_inference.json": "be8354cab7bf579d60ed19a89221290889ad5f03b24edb9157a78c1ce9542bc4",
+    "outputs/day14/06_real_fixed_probe_inference.txt": "f2b8143c1338a471ac20c9118b26342988b52cf221c0cf3c56eaad1894c782c0",
+    "outputs/day14/07_real_fixed_probe_verification.txt": "1896cfa29aa86a75feb7879ee6b5747336d114febe0e8625654640da65798a7d"
+  },
+  "additional_model_inferences_by_this_audit": 0,
+  "additional_training_steps_by_this_audit": 0
+}

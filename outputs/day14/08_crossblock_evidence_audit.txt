@@ -1,0 +1,29 @@
+============================================================================
+SEPTEMBER 29 — CROSS-BLOCK EVIDENCE AUDIT
+============================================================================
+PASS: archived observation, noise and checkpoint provenance
+PASS: original instruction and execution settings
+PASS: both original-instruction baseline predictions agree
+PASS: zero-adapter identity and baseline restoration
+PASS: fixed-probe repeat and restored original baseline
+PASS: cross-block model-input fingerprints
+PASS: frozen adapter and single-field intervention
+PASS: four independently recomputed sensitivity measurements
+PASS: prior verification and negative-test log markers
+
+============================================================================
+CROSS-BLOCK EVIDENCE SUMMARY
+============================================================================
+Recorded full-checkpoint inferences: 11
+Recorded adapter training steps: 0
+Recorded simulator actions: 0
+Original acceptance checks: Block 2 = 9, Block 3 = 11
+Prior independent rejection tests: 4 + 5 + 7 = 16
+Archived evidence files fingerprinted: 11
+normalized_probe_activation_l2: 0.5344548462125691
+normalized_reasoning_id_change_l2: 0.5423389970838115
+postprocessed_probe_activation_l2: 0.14636621476912923
+postprocessed_reasoning_id_change_l2: 0.1615839140400819
+
+Report: outputs/day14/08_crossblock_evidence_audit.json
+CROSS-BLOCK EVIDENCE AUDIT: PASS

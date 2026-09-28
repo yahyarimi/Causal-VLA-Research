@@ -1,0 +1,11 @@
+============================================================================
+SEPTEMBER 29 — FINAL INDEPENDENT DOCUMENT VERIFICATION
+============================================================================
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day14/10_verify_research_documents.py", line 535, in <module>
+    verify(paper, midterm, audit, verification_logs)
+  File "/home/abbayahayya/msc_thesis/project/experiments/day14/10_verify_research_documents.py", line 496, in verify
+    require(
+  File "/home/abbayahayya/msc_thesis/project/experiments/day14/10_verify_research_documents.py", line 58, in require
+    raise ValueError(message)
+ValueError: Paper 1 inference count missing
