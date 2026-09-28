@@ -424,3 +424,36 @@ Evidence:
 notes/day14_block2_zero_adapter_integration.md
 outputs/day14/03_zero_adapter_real_integration.json
 outputs/day14/04_zero_adapter_integration_verification.txt
+
+
+## September 29 — Real-Checkpoint Conditioning Sensitivity
+
+Supported claim:
+A deterministic, separately supplied nonzero reasoning
+adapter altered actual pretrained SmolVLA first-action
+predictions under fixed archived inputs.
+
+Changing only the e_t categorical ID while retaining the
+same adapter parameters also changed the prediction.
+
+The experiment retained exact fixed-probe reproducibility
+and baseline restoration.
+
+An independent verifier recomputed the reported sensitivity
+metrics and passed seven invalid-report rejection tests.
+
+Not supported:
+The categorical ID change has independently validated
+semantic meaning; the adapter has learned from real
+demonstrations; causal reasoning-action faithfulness has
+improved; robotic task success or generalization has improved.
+
+Scope:
+One archived observation, one noise tensor, six inference
+conditions, and first-action predictions only.
+
+Evidence:
+notes/day14_block3_fixed_probe_sensitivity.md
+outputs/day14/05_fixed_probe_adapter_preflight.json
+outputs/day14/06_real_fixed_probe_inference.json
+outputs/day14/07_real_fixed_probe_verification.txt

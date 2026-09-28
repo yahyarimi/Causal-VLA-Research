@@ -1,0 +1,27 @@
+============================================================================
+SEPTEMBER 29 — INDEPENDENT REAL FIXED-PROBE VERIFICATION
+============================================================================
+PASS: original six-condition report
+PASS: observation, noise, checkpoint and baseline fingerprints
+PASS: independently reconstructed untrained adapter
+PASS: condition IDs, input fingerprints and hook records
+PASS: baseline restoration and exact fixed-probe repeat
+PASS: independently recomputed action metrics
+PASS rejected altered conditioned action: Saved action fingerprint mismatch: normalized_first_action
+PASS rejected altered sensitivity measurement: Recomputed action metric mismatch: normalized_reasoning_id_change_l2
+PASS rejected incorrect one-field intervention: Condition reasoning IDs are inconsistent
+PASS rejected changed input fingerprint: Preprocessed model inputs differ between conditions
+PASS rejected changed probe parameter fingerprint: Frozen probe parameter fingerprint mismatch
+PASS rejected untrained probe mislabeled trained: Untrained experiment incorrectly reported as trained
+PASS rejected incorrect sensitivity status: Incorrect reasoning-ID sensitivity flag
+
+normalized_probe_activation_l2: 0.5344548462125691
+normalized_reasoning_id_change_l2: 0.5423389970838115
+postprocessed_probe_activation_l2: 0.14636621476912923
+postprocessed_reasoning_id_change_l2: 0.1615839140400819
+
+Independent saved-artifact verification: PASS
+Negative/rejection tests: 7/7 PASS
+Additional pretrained-model inferences: 0
+Additional adapter-training steps: 0
+INDEPENDENT REAL FIXED-PROBE VERIFICATION: PASS

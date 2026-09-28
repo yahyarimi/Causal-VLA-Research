@@ -1,0 +1,45 @@
+{
+  "schema_version": "day14_fixed_probe_preflight_v1",
+  "date": "2026-09-29",
+  "block": 3,
+  "scope": "untrained_synthetic_categorical_conditioning_probe",
+  "checkpoint_loaded": false,
+  "model_inferences": 0,
+  "adapter_training_steps": 0,
+  "simulator_actions": 0,
+  "hidden_size": 960,
+  "vocab_sizes": [
+    2,
+    3,
+    2,
+    3,
+    2
+  ],
+  "initialization_seed": 20260929,
+  "projection_seed": 20260930,
+  "projection_weight_std": 0.01,
+  "projection_bias_zero": true,
+  "reasoning_ids_a": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reasoning_ids_b": [
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "changed_field": "e_t",
+  "independent_semantic_validity_established": false,
+  "adapter_parameter_sha256": "7f14caeacecc9ae8d2a569a434d45f5618ad36077672b06b43f48ce3c146e3dd",
+  "delta_a_sha256": "9683b5e8b7617f903a073c7b57513991ca180c709fa9b5ca3c8c1373b1848b53",
+  "delta_b_sha256": "a64e8e42716aac1b995735cdfa5dfe715c390a6152dc46cf0cbbd5fff7a2113e",
+  "delta_a_l2": 3.0366432666778564,
+  "delta_difference_l2": 1.4207096099853516,
+  "exact_repeat_verified": true,
+  "independent_construction_verified": true
+}

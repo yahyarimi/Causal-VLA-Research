@@ -1,0 +1,564 @@
+{
+  "schema_version": "day14_real_fixed_probe_v1",
+  "date": "2026-09-29",
+  "block": 3,
+  "experiment": "untrained_real_policy_conditioning_probe",
+  "prior_baseline_report": "/home/abbayahayya/msc_thesis/project/outputs/day14/01_real_checkpoint_baseline.json",
+  "prior_probe_preflight": "/home/abbayahayya/msc_thesis/project/outputs/day14/05_fixed_probe_adapter_preflight.json",
+  "observation_path": "/home/abbayahayya/msc_thesis/project/outputs/day10/multistate_observations/task_00_state_00.npz",
+  "observation_file_sha256": "6a65505cc66f2236ccd1b7d1d0f5f93a72438c06df8bcc9c4d64719270d1b72b",
+  "observation_fingerprints": {
+    "agentview": "3ab3c3708bda5e74fc6b2febdeb2c30c053f57f2c1562b6ec75ba6ec9188d48a",
+    "wrist": "0b661778097044d3304a18f5bb8c5366dac126ec0010e3376fa52b171fc9cebd",
+    "position": "b5104911ad22abe3f7dcb839efa04fc9407ebb29dd85e443f30d11d25e4d541f",
+    "quaternion": "894c84207650c4f28bea59b2eb1977ea24bb04ff1f3eb24affacdb2d403f09f6",
+    "gripper": "b05b0b503492be51caa4e519c40851b565b9c1f9413e5bc3da3cf651e51c2002"
+  },
+  "original_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "reasoning_compiled_into_task_text": false,
+  "noise_path": "/home/abbayahayya/msc_thesis/project/outputs/day12/noise_seed_20260925.npy",
+  "noise_seed": 20260925,
+  "noise_array_sha256": "e79d607fd829d99b2e308088cd3260b4fcef71f34c2e9b5b9db0c8c386f4079c",
+  "noise_shape": [
+    1,
+    50,
+    32
+  ],
+  "checkpoint_path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "checkpoint_weights_sha256": "71d9563c8295284acba8fc2d5c19de000d6fe9ba58a406832af7ef3d221ed52f",
+  "state_projection_sha256_before": "970ba0a04e84115be7a15f3537cc98ad635c0c89000b120fb8b4bd9deb229772",
+  "state_projection_sha256_after": "970ba0a04e84115be7a15f3537cc98ad635c0c89000b120fb8b4bd9deb229772",
+  "device": "cpu",
+  "autocast_dtype": "bfloat16",
+  "adapter_parameter_sha256_before": "7f14caeacecc9ae8d2a569a434d45f5618ad36077672b06b43f48ce3c146e3dd",
+  "adapter_parameter_sha256_after": "7f14caeacecc9ae8d2a569a434d45f5618ad36077672b06b43f48ce3c146e3dd",
+  "adapter_hidden_size": 960,
+  "adapter_is_trained": false,
+  "reasoning_ids_a": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reasoning_ids_b": [
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "changed_categorical_field": "e_t",
+  "semantic_equivalence_independently_validated": false,
+  "model_loading_seconds": 11.75249312699998,
+  "records": [
+    {
+      "condition_id": "A_unmodified",
+      "adapter_attached": false,
+      "reasoning_ids": null,
+      "hook_invocations": 0,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "input_fingerprints": {
+        "observation.images.image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6e3afdc6d3b3cff74a599cb5e0788ffee35de02ebf03b503518d0bf095c7b958"
+        },
+        "observation.images.image2": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4e9e15721578d521edc403be4eb35f3964fca8240ac7ea7a2c9a22d6e3f7a94a"
+        },
+        "observation.state": {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cb938a7023895ccb99e851f2c046e5f99eaea8a39b6dfdc6afe19d9e95fe2a5d"
+        },
+        "observation.language.tokens": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.int64",
+          "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+        },
+        "observation.language.attention_mask": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.bool",
+          "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+        }
+      },
+      "normalized_first_action": [
+        -0.2154557704925537,
+        0.10705256462097168,
+        0.44999903440475464,
+        -0.06020498275756836,
+        -0.3439573049545288,
+        0.04145050048828125,
+        -0.9463021755218506
+      ],
+      "normalized_action_sha256": "217fae46f3eb9b200439a6ad4743de46d034fce553657f9e348f319fc8660396",
+      "postprocessed_first_action": [
+        -0.009508959949016571,
+        0.12735453248023987,
+        0.10975439101457596,
+        -0.0018219135235995054,
+        -0.01616109535098076,
+        -0.0019971919246017933,
+        -0.9947762489318848
+      ],
+      "postprocessed_action_sha256": "5666cdc8d0989651a6bb08f513b0d40a66dfbb37b63edf90ed298c397f546510",
+      "inference_seconds": 23.162517722999837
+    },
+    {
+      "condition_id": "Z_zero_adapter",
+      "adapter_attached": true,
+      "reasoning_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hook_invocations": 1,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "input_fingerprints": {
+        "observation.images.image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6e3afdc6d3b3cff74a599cb5e0788ffee35de02ebf03b503518d0bf095c7b958"
+        },
+        "observation.images.image2": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4e9e15721578d521edc403be4eb35f3964fca8240ac7ea7a2c9a22d6e3f7a94a"
+        },
+        "observation.state": {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cb938a7023895ccb99e851f2c046e5f99eaea8a39b6dfdc6afe19d9e95fe2a5d"
+        },
+        "observation.language.tokens": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.int64",
+          "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+        },
+        "observation.language.attention_mask": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.bool",
+          "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+        }
+      },
+      "normalized_first_action": [
+        -0.2154557704925537,
+        0.10705256462097168,
+        0.44999903440475464,
+        -0.06020498275756836,
+        -0.3439573049545288,
+        0.04145050048828125,
+        -0.9463021755218506
+      ],
+      "normalized_action_sha256": "217fae46f3eb9b200439a6ad4743de46d034fce553657f9e348f319fc8660396",
+      "postprocessed_first_action": [
+        -0.009508959949016571,
+        0.12735453248023987,
+        0.10975439101457596,
+        -0.0018219135235995054,
+        -0.01616109535098076,
+        -0.0019971919246017933,
+        -0.9947762489318848
+      ],
+      "postprocessed_action_sha256": "5666cdc8d0989651a6bb08f513b0d40a66dfbb37b63edf90ed298c397f546510",
+      "inference_seconds": 23.037998831000095
+    },
+    {
+      "condition_id": "P_fixed_probe_A",
+      "adapter_attached": true,
+      "reasoning_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hook_invocations": 1,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "input_fingerprints": {
+        "observation.images.image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6e3afdc6d3b3cff74a599cb5e0788ffee35de02ebf03b503518d0bf095c7b958"
+        },
+        "observation.images.image2": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4e9e15721578d521edc403be4eb35f3964fca8240ac7ea7a2c9a22d6e3f7a94a"
+        },
+        "observation.state": {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cb938a7023895ccb99e851f2c046e5f99eaea8a39b6dfdc6afe19d9e95fe2a5d"
+        },
+        "observation.language.tokens": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.int64",
+          "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+        },
+        "observation.language.attention_mask": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.bool",
+          "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+        }
+      },
+      "normalized_first_action": [
+        -0.1889665126800537,
+        -0.2608368396759033,
+        0.39506739377975464,
+        0.03414202481508255,
+        -0.010751128196716309,
+        -0.11949920654296875,
+        -0.9736459255218506
+      ],
+      "normalized_action_sha256": "a364523ae56e61a67c0cbc9bc6b6daaa7e85ed355b3b846a2cd7a4d0808b32b2",
+      "postprocessed_first_action": [
+        -0.0006211847066879272,
+        -0.01187211275100708,
+        0.0853247120976448,
+        0.0018805970903486013,
+        0.004961833823472261,
+        -0.014546484686434269,
+        -1.022086262702942
+      ],
+      "postprocessed_action_sha256": "bec13cded7daf10eef5b2cae649f806af046da475b499daa0d3f7b9a66e03da2",
+      "inference_seconds": 23.06036898800039
+    },
+    {
+      "condition_id": "Q_fixed_probe_B",
+      "adapter_attached": true,
+      "reasoning_ids": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hook_invocations": 1,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "input_fingerprints": {
+        "observation.images.image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6e3afdc6d3b3cff74a599cb5e0788ffee35de02ebf03b503518d0bf095c7b958"
+        },
+        "observation.images.image2": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4e9e15721578d521edc403be4eb35f3964fca8240ac7ea7a2c9a22d6e3f7a94a"
+        },
+        "observation.state": {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cb938a7023895ccb99e851f2c046e5f99eaea8a39b6dfdc6afe19d9e95fe2a5d"
+        },
+        "observation.language.tokens": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.int64",
+          "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+        },
+        "observation.language.attention_mask": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.bool",
+          "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+        }
+      },
+      "normalized_first_action": [
+        -0.6147477626800537,
+        -0.0702812671661377,
+        0.37578028440475464,
+        0.07118845731019974,
+        0.2171846628189087,
+        -0.2703437805175781,
+        -0.9648568630218506
+      ],
+      "normalized_action_sha256": "fc8a92c7a68241f3ad81134506ea9b50554373df90884791d72b34fbbe29359e",
+      "postprocessed_first_action": [
+        -0.14348089694976807,
+        0.06024307385087013,
+        0.07674718648195267,
+        0.00333443027921021,
+        0.0194113589823246,
+        -0.026307877153158188,
+        -1.013308048248291
+      ],
+      "postprocessed_action_sha256": "888146ccca72ff07eca6a5cfddcb814954cf3a16c4db36c944deeaf068b13836",
+      "inference_seconds": 22.843351383000027
+    },
+    {
+      "condition_id": "R_fixed_probe_A_repeat",
+      "adapter_attached": true,
+      "reasoning_ids": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "hook_invocations": 1,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "input_fingerprints": {
+        "observation.images.image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6e3afdc6d3b3cff74a599cb5e0788ffee35de02ebf03b503518d0bf095c7b958"
+        },
+        "observation.images.image2": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4e9e15721578d521edc403be4eb35f3964fca8240ac7ea7a2c9a22d6e3f7a94a"
+        },
+        "observation.state": {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cb938a7023895ccb99e851f2c046e5f99eaea8a39b6dfdc6afe19d9e95fe2a5d"
+        },
+        "observation.language.tokens": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.int64",
+          "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+        },
+        "observation.language.attention_mask": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.bool",
+          "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+        }
+      },
+      "normalized_first_action": [
+        -0.1889665126800537,
+        -0.2608368396759033,
+        0.39506739377975464,
+        0.03414202481508255,
+        -0.010751128196716309,
+        -0.11949920654296875,
+        -0.9736459255218506
+      ],
+      "normalized_action_sha256": "a364523ae56e61a67c0cbc9bc6b6daaa7e85ed355b3b846a2cd7a4d0808b32b2",
+      "postprocessed_first_action": [
+        -0.0006211847066879272,
+        -0.01187211275100708,
+        0.0853247120976448,
+        0.0018805970903486013,
+        0.004961833823472261,
+        -0.014546484686434269,
+        -1.022086262702942
+      ],
+      "postprocessed_action_sha256": "bec13cded7daf10eef5b2cae649f806af046da475b499daa0d3f7b9a66e03da2",
+      "inference_seconds": 22.431710289999955
+    },
+    {
+      "condition_id": "C_restored_unmodified",
+      "adapter_attached": false,
+      "reasoning_ids": null,
+      "hook_invocations": 0,
+      "active_instruction_tokens": 20,
+      "language_token_sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55",
+      "input_fingerprints": {
+        "observation.images.image": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "6e3afdc6d3b3cff74a599cb5e0788ffee35de02ebf03b503518d0bf095c7b958"
+        },
+        "observation.images.image2": {
+          "shape": [
+            1,
+            3,
+            256,
+            256
+          ],
+          "dtype": "torch.float32",
+          "sha256": "4e9e15721578d521edc403be4eb35f3964fca8240ac7ea7a2c9a22d6e3f7a94a"
+        },
+        "observation.state": {
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.float32",
+          "sha256": "cb938a7023895ccb99e851f2c046e5f99eaea8a39b6dfdc6afe19d9e95fe2a5d"
+        },
+        "observation.language.tokens": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.int64",
+          "sha256": "d795e3ac126ed87b786bb5327020b046a8a43086b77dbee645410ba742163b55"
+        },
+        "observation.language.attention_mask": {
+          "shape": [
+            1,
+            20
+          ],
+          "dtype": "torch.bool",
+          "sha256": "9b8f65607d891ebc9ee18add4f866748456ebce2d8f0bd9c9a8e508871617f27"
+        }
+      },
+      "normalized_first_action": [
+        -0.2154557704925537,
+        0.10705256462097168,
+        0.44999903440475464,
+        -0.06020498275756836,
+        -0.3439573049545288,
+        0.04145050048828125,
+        -0.9463021755218506
+      ],
+      "normalized_action_sha256": "217fae46f3eb9b200439a6ad4743de46d034fce553657f9e348f319fc8660396",
+      "postprocessed_first_action": [
+        -0.009508959949016571,
+        0.12735453248023987,
+        0.10975439101457596,
+        -0.0018219135235995054,
+        -0.01616109535098076,
+        -0.0019971919246017933,
+        -0.9947762489318848
+      ],
+      "postprocessed_action_sha256": "5666cdc8d0989651a6bb08f513b0d40a66dfbb37b63edf90ed298c397f546510",
+      "inference_seconds": 23.504456567000034
+    }
+  ],
+  "checks": {
+    "baseline_zero_and_restored_exact_match": true,
+    "fixed_probe_A_exact_repeat": true,
+    "all_preprocessed_input_fingerprints_equal": true,
+    "all_instruction_token_fingerprints_equal": true,
+    "hook_invocations_correct": true,
+    "noise_tensor_unchanged": true,
+    "frozen_probe_parameters_unchanged": true,
+    "in_memory_state_projection_unchanged": true,
+    "checkpoint_weight_file_unchanged": true,
+    "hook_count_restored": true,
+    "probe_parameter_gradients_absent": true
+  },
+  "diagnostics": {
+    "normalized_probe_activation_l2": 0.5344548462125691,
+    "normalized_reasoning_id_change_l2": 0.5423389970838115,
+    "postprocessed_probe_activation_l2": 0.14636621476912923,
+    "postprocessed_reasoning_id_change_l2": 0.1615839140400819,
+    "probe_activation_sensitivity_observed": true,
+    "reasoning_id_sensitivity_observed": true
+  },
+  "all_experimental_validity_checks_passed": true,
+  "model_inferences": 6,
+  "adapter_training_steps": 0,
+  "simulator_actions": 0,
+  "reported_output_scope": "first_action_only"
+}

@@ -1,0 +1,17 @@
+========================================================================
+SEPTEMBER 29 — FIXED NONZERO ADAPTER PREFLIGHT
+========================================================================
+Adapter parameters SHA-256: 7f14caeacecc9ae8d2a569a434d45f5618ad36077672b06b43f48ce3c146e3dd
+Reasoning IDs A: [0, 0, 0, 0, 0]
+Reasoning IDs B: [0, 1, 0, 0, 0]
+Changed categorical field: e_t
+Adapter output A L2: 3.0366432666778564
+Adapter output A/B difference L2: 1.4207096099853516
+
+PASS: nonzero adapter output
+PASS: single-field categorical intervention
+PASS: different reasoning IDs produce different adapter vectors
+PASS: repeated outputs are exactly equal
+PASS: independently reconstructed weights and outputs are equal
+PASS: no checkpoint loaded or model training performed
+FIXED PROBE ADAPTER PREFLIGHT: PASS

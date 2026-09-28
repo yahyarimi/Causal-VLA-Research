@@ -1,0 +1,83 @@
+============================================================================
+SEPTEMBER 29 — REAL FIXED-PROBE CONDITIONING EXPERIMENT
+============================================================================
+Archived observation and noise fingerprints: PASS
+Frozen probe parameter fingerprint: PASS
+Independent adapter-output fingerprints: PASS
+Original instruction only: pick up the black bowl between the plate and the ramekin and place it on the plate
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+
+Loading actual pretrained policy...
+Loading weights from local directory
+Checkpoint loading seconds: 11.752
+State-projection dimension: 960
+
+Condition: A_unmodified
+Hook calls: 0
+Normalized action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 23.163
+
+Condition: Z_zero_adapter
+Hook calls: 1
+Normalized action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 23.038
+
+Condition: P_fixed_probe_A
+Hook calls: 1
+Normalized action: [-0.1889665126800537, -0.2608368396759033, 0.39506739377975464, 0.03414202481508255, -0.010751128196716309, -0.11949920654296875, -0.9736459255218506]
+Postprocessed action: [-0.0006211847066879272, -0.01187211275100708, 0.0853247120976448, 0.0018805970903486013, 0.004961833823472261, -0.014546484686434269, -1.022086262702942]
+Inference seconds: 23.06
+
+Condition: Q_fixed_probe_B
+Hook calls: 1
+Normalized action: [-0.6147477626800537, -0.0702812671661377, 0.37578028440475464, 0.07118845731019974, 0.2171846628189087, -0.2703437805175781, -0.9648568630218506]
+Postprocessed action: [-0.14348089694976807, 0.06024307385087013, 0.07674718648195267, 0.00333443027921021, 0.0194113589823246, -0.026307877153158188, -1.013308048248291]
+Inference seconds: 22.843
+
+Condition: R_fixed_probe_A_repeat
+Hook calls: 1
+Normalized action: [-0.1889665126800537, -0.2608368396759033, 0.39506739377975464, 0.03414202481508255, -0.010751128196716309, -0.11949920654296875, -0.9736459255218506]
+Postprocessed action: [-0.0006211847066879272, -0.01187211275100708, 0.0853247120976448, 0.0018805970903486013, 0.004961833823472261, -0.014546484686434269, -1.022086262702942]
+Inference seconds: 22.432
+
+Condition: C_restored_unmodified
+Hook calls: 0
+Normalized action: [-0.2154557704925537, 0.10705256462097168, 0.44999903440475464, -0.06020498275756836, -0.3439573049545288, 0.04145050048828125, -0.9463021755218506]
+Postprocessed action: [-0.009508959949016571, 0.12735453248023987, 0.10975439101457596, -0.0018219135235995054, -0.01616109535098076, -0.0019971919246017933, -0.9947762489318848]
+Inference seconds: 23.504
+
+============================================================================
+EXPERIMENTAL VALIDITY CHECKS
+============================================================================
+baseline_zero_and_restored_exact_match: PASS
+fixed_probe_A_exact_repeat: PASS
+all_preprocessed_input_fingerprints_equal: PASS
+all_instruction_token_fingerprints_equal: PASS
+hook_invocations_correct: PASS
+noise_tensor_unchanged: PASS
+frozen_probe_parameters_unchanged: PASS
+in_memory_state_projection_unchanged: PASS
+checkpoint_weight_file_unchanged: PASS
+hook_count_restored: PASS
+probe_parameter_gradients_absent: PASS
+
+============================================================================
+PRESPECIFIED TECHNICAL SENSITIVITY MEASUREMENTS
+============================================================================
+normalized_probe_activation_l2: 0.5344548462125691
+normalized_reasoning_id_change_l2: 0.5423389970838115
+postprocessed_probe_activation_l2: 0.14636621476912923
+postprocessed_reasoning_id_change_l2: 0.1615839140400819
+probe_activation_sensitivity_observed: True
+reasoning_id_sensitivity_observed: True
+
+Report: outputs/day14/06_real_fixed_probe_inference.json
+Adapter trained on demonstrations: NO
+Simulator actions: 0
+REAL FIXED-PROBE EXPERIMENTAL VALIDITY: PASS
+NONZERO ADAPTER ACTION SENSITIVITY: OBSERVED
+ONE-FIELD REASONING-ID ACTION SENSITIVITY: OBSERVED
+REAL FIXED-PROBE EXPERIMENT: COMPLETE
