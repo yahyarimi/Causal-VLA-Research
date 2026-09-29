@@ -512,3 +512,34 @@ benchmark success or improved reasoning-action faithfulness.
 The relationship between the historical gripper-intention
 intervention and the five-field representation must be documented
 explicitly in the methodology draft.
+
+## September 30 — Verified Paper 1 Methodology Draft
+
+**Status:** Preliminary, independently verified methodology draft;
+not a submitted publication or demonstrated trained-model improvement.
+
+Evidence:
+
+- `papers/paper1/methodology_draft_2026-09-30.md`
+- `outputs/day15/04_methodology_source_manifest.json`
+- `outputs/day15/05_methodology_verification.txt`
+
+The methodology preserves the distinction between historical
+reasoning-compiled prompt diagnostics and separately supplied
+adapter-conditioning experiments.
+
+The historical `gripper_intention_change` condition edits `u_t`;
+it is not a sixth reasoning field.
+
+The adapter's technical integration, zero-output identity, and
+frozen nonzero categorical-input sensitivity are supported by
+archived real-checkpoint experiments.
+
+The fixed probe remains untrained and its categorical IDs are
+not independently semantically validated. No improvement in
+causal reasoning-action faithfulness, generalization, or full
+benchmark task success is claimed.
+
+The methodology manifest records the 17 supporting source-file
+fingerprints at the Block 2 writing checkpoint. The earlier
+Block 1 evidence-map fingerprint remains a historical snapshot.

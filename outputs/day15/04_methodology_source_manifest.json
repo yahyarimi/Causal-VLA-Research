@@ -1,0 +1,69 @@
+{
+  "schema_version": "day15_block2_methodology_sources_v1",
+  "date": "2026-09-30",
+  "block": 2,
+  "starting_commit": "8fb050c",
+  "draft_path": "papers/paper1/methodology_draft_2026-09-30.md",
+  "source_file_sha256": {
+    "src/reasoning/reasoning_state.py": "25bce5ca65f13a34df4a2273d2377050f8388561cd74ff0f070843a07dfe2826",
+    "src/reasoning/libero_task0_conditions.py": "9e54bb48f06adc184cdb56f9c2b068dc81efd6ff75f78ff0facff8c9990c4752",
+    "src/reasoning/learned_state_adapter.py": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "src/reasoning/fixed_probe_adapter.py": "836496ba16303b0d5e9ac7ff25b66eb52e8e905bf5fba4f6e447a37410f836f2",
+    "experiments/day13/01_build_protocol_v2_registry.py": "1de3d385a41244db7d6fa2111a7c3062087fb3165b3dfbaa2250dd11eaac79bd",
+    "outputs/day12/03_multiseed_verified_aggregate.json": "0af860c8f93ddbaf958cbd708b4d2afd3cde1bdb3452c2bed63e617e29279f58",
+    "outputs/day12/04_field_component_diagnostics.json": "da652c26adeb88960ea2e7a9443e222a3e8c94962c792a1db5515df6f3ed180a",
+    "outputs/day12/06_field_control_sensitivity.json": "c1bb216b88a675c8c9683ff48d55b8477ca264ac2be311a0553894fbc312e05b",
+    "outputs/day14/01_real_checkpoint_baseline.json": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869",
+    "outputs/day14/03_zero_adapter_real_integration.json": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818",
+    "outputs/day14/05_fixed_probe_adapter_preflight.json": "dcaab5547e189a9d9b8107db1b83ce775f8c64ac252d263e48383d7c0acc181a",
+    "outputs/day14/06_real_fixed_probe_inference.json": "be8354cab7bf579d60ed19a89221290889ad5f03b24edb9157a78c1ce9542bc4",
+    "outputs/day14/08_crossblock_evidence_audit.json": "bbed914432ea7199056d64abf5f107dbe6458fd29522b46119b16adf6641b293",
+    "papers/paper1/preliminary_methods_results_2026-09-27.md": "abdbc6c8c003202d7548dd2f13343961053f34faea86ef233d1e003de0ca430e",
+    "papers/paper1/real_checkpoint_adapter_addendum_2026-09-29.md": "13b91fda8f55b3a81828c719060f8d6e74d3151b2f042d4ce0340ac5a0543985",
+    "papers/paper1/manuscript_blueprint_2026-09-30.md": "b0a9b1a73364978f20a931b5b49b75747472bb59f1e6db7d8106a0e66333839b",
+    "outputs/day15/01_manuscript_evidence_map.json": "c4ab6042f2edba53b2d8b5c107580fb34838e6a959e78b19cfb4d68658af921b"
+  },
+  "verified_historical_scope": {
+    "states": 5,
+    "noise_seeds": 3,
+    "state_seed_groups": 15,
+    "comparison_rows": 165,
+    "comparison_conditions_per_group": 11
+  },
+  "reasoning_fields": [
+    "q_t",
+    "e_t",
+    "rho_t",
+    "u_t",
+    "g_t"
+  ],
+  "gripper_intention_field": "u_t",
+  "adapter": {
+    "embedding_dim": 16,
+    "concatenated_dim": 80,
+    "state_hidden_dim": 960,
+    "fixed_probe_vocab_sizes": [
+      2,
+      3,
+      2,
+      3,
+      2
+    ],
+    "fixed_probe_trained": false,
+    "categorical_semantics_validated": false
+  },
+  "september_29": {
+    "full_checkpoint_first_action_inferences": 11,
+    "adapter_training_steps": 0,
+    "simulator_actions": 0,
+    "action_measurements": {
+      "normalized_probe_activation_l2": 0.5344548462125691,
+      "normalized_reasoning_id_change_l2": 0.5423389970838115,
+      "postprocessed_probe_activation_l2": 0.14636621476912923,
+      "postprocessed_reasoning_id_change_l2": 0.1615839140400819
+    }
+  },
+  "additional_model_inferences": 0,
+  "additional_training_steps": 0,
+  "additional_simulator_actions": 0
+}

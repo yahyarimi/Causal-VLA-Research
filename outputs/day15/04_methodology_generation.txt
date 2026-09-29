@@ -1,0 +1,12 @@
+============================================================================
+SEPTEMBER 30 — BLOCK 2 METHODOLOGY GENERATION
+============================================================================
+Source files fingerprinted: 17
+Historical comparison rows verified: 165
+Five-field / gripper-intention relationship: CONFIRMED
+Adapter output dimension: 960
+Real-checkpoint recorded inferences: 11
+New inference/training/simulator actions: 0
+Draft: papers/paper1/methodology_draft_2026-09-30.md
+Manifest: outputs/day15/04_methodology_source_manifest.json
+SEPTEMBER 30 BLOCK 2 METHODOLOGY GENERATION: PASS

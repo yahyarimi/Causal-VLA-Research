@@ -1,0 +1,25 @@
+============================================================================
+SEPTEMBER 30 — INDEPENDENT BLOCK 2 METHODOLOGY VERIFICATION
+============================================================================
+PASS: all 17 source-file fingerprints
+PASS: five-field representation and gripper-intention mapping
+PASS: implemented adapter architecture and fixed-probe contract
+PASS: historical protocol and experiment counts
+PASS: September 29 real-checkpoint scope and controls
+PASS: independently recalculated action measurements
+PASS: manuscript wording and scientific claim boundaries
+PASS rejected corrupted source fingerprint: Source fingerprint mismatch: experiments/day13/01_build_protocol_v2_registry.py
+PASS rejected invented sixth gripper field: Gripper intention incorrectly mapped
+PASS rejected unsupported trained-probe claim: Untrained or semantic-validity boundary overstated
+PASS rejected incorrect historical comparison count: Incorrect historical comparison design
+PASS rejected fabricated adapter-training step: Fabricated September 29 adapter training
+PASS rejected altered saved action measurement: Manifest measurement mismatch: normalized_reasoning_id_change_l2
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day15/05_verify_methodology_draft.py", line 671, in <module>
+    wrong = replace_once(
+            ^^^^^^^^^^^^^
+  File "/home/abbayahayya/msc_thesis/project/experiments/day15/05_verify_methodology_draft.py", line 116, in replace_once
+    require(
+  File "/home/abbayahayya/msc_thesis/project/experiments/day15/05_verify_methodology_draft.py", line 54, in require
+    raise ValueError(message)
+ValueError: Negative-test target missing or duplicated: Gripper intention is represented within u_t; there is no sixth reasoning field.
