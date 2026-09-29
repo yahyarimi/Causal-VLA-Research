@@ -583,3 +583,36 @@ Earlier 25 simulator actions remain separate feasibility evidence.
 
 The Block 3 source manifest fingerprints twelve fixed research
 sources. Earlier checkpoint manifests are preserved unchanged.
+
+## September 30 — Integrated Preliminary Manuscript
+
+**Status:** Independently reviewed integrated preliminary
+manuscript, not a submitted publication or demonstrated
+trained-adapter performance improvement.
+
+Integrated document:
+`papers/paper1/integrated_preliminary_manuscript_2026-09-30.md`
+
+Evidence and provenance:
+`outputs/day15/10_consolidation_manifest.json`
+
+Independent cross-section review:
+`outputs/day15/11_integrated_manuscript_review.txt`
+
+Both previously verified manuscript sections were embedded
+completely. The consolidation review passed eight source-file
+fingerprints, the earlier 17-source and 12-source manifests,
+165 historical comparisons, 15 lexical-control pairs, four
+real-checkpoint action measurements, and 14 negative tests.
+
+The historical task-text diagnostics and original-instruction
+adapter tests remain distinct. Previous short-horizon simulator
+evidence is reported separately.
+
+A trained reasoning-conditioned policy has not yet been
+demonstrated to improve causal faithfulness, generalization,
+or full-task benchmark performance.
+
+The October 1 midterm snapshot has a dated September 30
+preparation addendum; no review or submission outcome
+is asserted.

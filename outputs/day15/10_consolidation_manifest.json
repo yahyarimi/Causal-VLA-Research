@@ -1,0 +1,26 @@
+{
+  "schema_version": "day15_block4_integrated_manuscript_v1",
+  "date": "2026-09-30",
+  "block": 4,
+  "starting_commit": "0500841",
+  "integrated_manuscript_path": "papers/paper1/integrated_preliminary_manuscript_2026-09-30.md",
+  "source_file_sha256": {
+    "papers/paper1/manuscript_blueprint_2026-09-30.md": "b0a9b1a73364978f20a931b5b49b75747472bb59f1e6db7d8106a0e66333839b",
+    "papers/paper1/methodology_draft_2026-09-30.md": "26a4a9ef84b0e3d0c5465ec77d222578c27c89d4d25bc47027ad222020513454",
+    "papers/paper1/results_discussion_draft_2026-09-30.md": "3133064aa749078515dd3421638350c4002850103ca20ff6bc09aab9a8c791ba",
+    "outputs/day15/04_methodology_source_manifest.json": "ebccea04bcba10e69a6bd59e50f2bae125b9b42258242a9ac366e4619a485c4f",
+    "outputs/day15/07_results_source_manifest.json": "45d6dd7a6c1e3c95ad74ac345e12f0cd0a34d5acd286d4317c9fe0d88cad4f7c",
+    "outputs/day15/07_results_recomputed_metrics.json": "1ed2d7284a1d98baf16da2ef43eed5f9b4d12dfd009467a5b64892242388a106",
+    "outputs/day15/05_methodology_verification.txt": "e5f3037e91950daadc6b50bec2cd71a6a4863c0d8313483edcef2900dbfcf176",
+    "outputs/day15/08_results_verification.txt": "0d2fa03cb30613121845ebbf6ffb544836f4f8380db963d98533c5be8cccd219"
+  },
+  "embedded_methodology_sha256": "a9471ccc55e00a2613b952bd4ff5cd58544ac098e960199546fa0c50504334f8",
+  "embedded_results_sha256": "d223f14189af757dd0da533f5e1ba5f4892c3cabc7bdcc257f493c2a64f2e900",
+  "integrated_manuscript_sha256": "edc017e44cac447c78d7a8db3718985d139742173f745f70985e566e119c2ee7",
+  "historical_comparison_rows": 165,
+  "historical_paired_state_seed_groups": 15,
+  "real_checkpoint_first_action_inferences": 11,
+  "additional_model_inferences": 0,
+  "additional_adapter_training_steps": 0,
+  "additional_simulator_actions": 0
+}

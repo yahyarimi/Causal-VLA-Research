@@ -111,3 +111,62 @@ Technical notes:
 The cross-block source fingerprints and saved-artifact
 verification results should accompany any numerical claims
 in the midterm presentation.
+
+## September 30 Addendum — Verified Manuscript Preparation
+
+**Update prepared:** September 30, 2026, before the planned
+October 1 review.
+
+This is an addendum to the original September 29 preparation
+snapshot. Statements above retain their September 29 date
+context; this addendum records subsequent research progress.
+
+### Newly completed manuscript preparation
+
+An integrated preliminary Paper 1 manuscript has been prepared:
+
+`papers/paper1/integrated_preliminary_manuscript_2026-09-30.md`
+
+It includes the research objective, five-field representation,
+historical diagnostic protocol, separate adapter-integration
+methodology, verified preliminary results, discussion,
+limitations, and next-stage requirements.
+
+The methodology and results were first independently verified
+as separate drafts and then embedded completely in the
+integrated manuscript.
+
+### Updated evidence status
+
+| Evidence item | September 30 status |
+|---|---|
+| Historical prompt comparisons | 165 verified rows from 15 paired state/seed groups |
+| Control-selection sensitivity | Verified descriptive reversal after excluding 'ready gripping' |
+| Original-instruction baseline and zero adapter | Exact first-action identity established for the tested checkpoint configuration |
+| Fixed untrained categorical probe | Four independently recomputed first-action sensitivity measurements |
+| Integrated manuscript source integrity | Eight consolidation fingerprints and prior 17-source and 12-source manifests passed |
+| Cross-section independent review | 14/14 negative/rejection tests passed |
+| Additional inference, adapter training, or simulator execution on September 30 | None |
+
+The earlier 25 simulator actions remain separate short-horizon
+feasibility evidence and are not a benchmark success-rate result.
+
+### Interpretation for supervisor review
+
+The current evidence supports a functioning VLA evaluation
+environment, controlled prompt-based action diagnostics,
+and technical feasibility of separately supplied conditioning.
+
+It does not yet demonstrate improved learned
+reasoning–action faithfulness, independently validated
+synthetic reasoning-ID semantics, held-out generalization,
+or improved closed-loop task success.
+
+Outstanding work includes semantic annotation review,
+prespecified adapter training and parameter-freezing
+protocols, held-out comparisons, and separate simulator
+evaluation.
+
+**Review status:** This is preparation material. The October 1
+review and any official submission are not recorded as
+completed in this addendum.

@@ -1,0 +1,37 @@
+============================================================================
+SEPTEMBER 30 — INDEPENDENT BLOCK 4 CROSS-SECTION REVIEW
+============================================================================
+PASS: eight consolidation source fingerprints
+PASS: prior 17-source and 12-source manifest integrity
+PASS: complete exact methodology and results embedding
+PASS: integrated section hierarchy and order
+PASS: independently recomputed 165 historical action vectors
+PASS: 15 lexical-control pairs and control-selection contrast
+PASS: all four real-checkpoint first-action measurements
+PASS: abstract, experimental boundaries, and midterm timing
+PASS rejected changed source fingerprint: Consolidation source fingerprint mismatch: outputs/day15/04_methodology_source_manifest.json
+PASS rejected omitted source record: Unexpected or missing consolidation source
+PASS rejected modified embedded methodology with recomputed outer hash: Embedded methodology differs from its verified source
+PASS rejected modified embedded results with recomputed outer hash: Embedded results differ from their verified source
+PASS rejected altered combined historical mean: Missing or altered independently checked abstract measurement: The combined semantic-intervention first-action L2 mean is 0.0459959472, compared with 0.0418104334 for same-length lexical controls.
+PASS rejected altered lexical-control sensitivity sign: Missing or altered independently checked abstract measurement: An expected-state translation comparison changes from -0.0126433839 using three lexical controls to +0.0053330208 after excluding the potentially meaning-changing phrase 'ready gripping'.
+PASS rejected invented independent sixth reasoning field: Missing integrated scientific or historical boundary: The historical gripper-intention diagnostic changes the existing `u_t` action-intention field. It does not introduce a sixth independently learned reasoning field.
+PASS rejected merged the separate experimental tracks: Missing integrated scientific or historical boundary: The historical prompt, original-instruction adapter, and earlier simulator evidence are distinct experiments. They must not be treated as one benchmark comparison.
+PASS rejected incorrectly described the probe as trained: Missing or altered independently checked abstract measurement: The fixed, untrained nonzero probe produces normalized first-action L2 differences of 0.534454846213 under adapter activation and 0.542338997084 under a single categorical-input change.
+PASS rejected invented benchmark-performance improvement: Missing integrated scientific or historical boundary: No trained-adapter improvement, held-out generalization, or benchmark task-success result is claimed.
+PASS rejected incorrectly declared the October 1 review completed: Missing integrated scientific or historical boundary: This manuscript does not imply that the October 1 review has already occurred.
+PASS rejected pooled historical simulator actions with offline measurements: Missing integrated scientific or historical boundary: Earlier records of 25 short-horizon simulator actions are separate engineering evidence and are not pooled with the offline comparisons.
+PASS rejected fabricated Block 4 pretrained inference: Unsupported Block 4 experimental execution
+PASS rejected incorrect integrated-document fingerprint: Integrated manuscript fingerprint mismatch
+
+Consolidation source fingerprints: 8/8 PASS
+Earlier source manifests: 17/17 and 12/12 PASS
+Embedded verified manuscript sections: 2/2 PASS
+Historical action comparisons: 165/165 PASS
+Lexical-control pairs: 15/15 PASS
+Real-checkpoint action measurements: 4/4 PASS
+Independent cross-section negative tests: 14/14 PASS
+Additional model inferences: 0
+Additional training steps: 0
+Additional simulator actions: 0
+SEPTEMBER 30 BLOCK 4 INDEPENDENT REVIEW: PASS
