@@ -483,3 +483,32 @@ Evidence:
 papers/paper1/real_checkpoint_adapter_addendum_2026-09-29.md
 reports/midterm/2026-10-01_evidence_snapshot.md
 outputs/day14/08_crossblock_evidence_audit.json
+
+## September 30 — Paper 1 Manuscript Architecture and Evidence Map
+
+**Evidence status:** Preliminary manuscript architecture and
+source-to-claim mapping; not a submitted publication.
+
+The seven mapped claims cover fixed-noise controls, historical
+three-seed prompt diagnostics, separate short-horizon simulator
+feasibility, synthetic adapter implementation, original-instruction
+real-checkpoint baseline, zero-adapter identity preservation,
+and fixed untrained probe sensitivity.
+
+Source files and their SHA-256 fingerprints are recorded in:
+
+`outputs/day15/01_manuscript_evidence_map.json`
+
+The independent verification record is:
+
+`outputs/day15/02_manuscript_map_verification.txt`
+
+Scientific boundaries: historical prompt interventions and
+separate adapter inputs are different experimental interfaces;
+the fixed probe is untrained and uses synthetic identifiers;
+short-horizon simulator execution does not establish full-task
+benchmark success or improved reasoning-action faithfulness.
+
+The relationship between the historical gripper-intention
+intervention and the five-field representation must be documented
+explicitly in the methodology draft.

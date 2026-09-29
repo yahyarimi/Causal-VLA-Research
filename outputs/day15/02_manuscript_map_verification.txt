@@ -1,0 +1,27 @@
+============================================================================
+SEPTEMBER 30 — INDEPENDENT MANUSCRIPT MAP VERIFICATION
+============================================================================
+PASS: all 18 historical source-file fingerprints
+PASS: all 7 claim-to-evidence mappings
+PASS: historical and real-checkpoint tracks remain separate
+PASS: historical manuscript values and experimental scope
+PASS: independently recomputed real-checkpoint action metrics
+PASS: manuscript numerical results and scientific boundaries
+PASS rejected corrupted source fingerprint: Historical source fingerprint mismatch: notes/day09_midterm_evidence.md
+PASS rejected missing adapter sensitivity claim: Incorrect number of mapped claims
+PASS rejected incorrect claim-to-source reference: Incorrect sources for claim C01
+PASS rejected merged experimental-track identities: Incorrect experimental-track identities
+PASS rejected fabricated adapter training: Unsupported adapter-training claim
+PASS rejected altered measured action difference: Independent action measurement mismatch: normalized_probe_activation_l2
+PASS rejected altered blueprint results table: Incorrect blueprint numerical result row
+PASS rejected removed experimental-track separation: Missing manuscript interpretation boundary: They must not be pooled with the original-instruction adapter results.
+PASS rejected removed fifth-versus-sixth-field protocol safeguard: Missing manuscript interpretation boundary: introducing a sixth independently learned field.
+
+Historical source fingerprints: 18/18 PASS
+Mapped claims: 7/7 PASS
+Separate experimental tracks: 2/2 PASS
+Independent negative tests: 9/9 PASS
+Additional pretrained-model inference: 0
+Additional adapter training: 0
+Additional simulator actions: 0
+SEPTEMBER 30 BLOCK 1 INDEPENDENT VERIFICATION: PASS

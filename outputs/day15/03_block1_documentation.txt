@@ -1,0 +1,10 @@
+Created: notes/day15_block1_manuscript_architecture.md
+Updated: reports/daily/2026-09-30.md
+Updated: notes/paper1/claim_evidence_ledger.md
+Refreshed the living ledger's SHA-256 in the evidence map.
+
+Fingerprint-preserved research sources: 18/18
+Mapped claims: 7
+Independent negative tests previously passed: 9/9
+Historical research documents modified: 0
+SEPTEMBER 30 BLOCK 1 DOCUMENTATION: PASS

@@ -1,0 +1,143 @@
+{
+  "schema_version": "day15_manuscript_evidence_map_v1",
+  "date": "2026-09-30",
+  "block": 1,
+  "starting_checkpoint": "f936f66",
+  "manuscript_status": "preliminary_not_submitted",
+  "manuscript_role": "measurement_and_controlled_diagnosis",
+  "tracks": [
+    {
+      "id": "historical_prompt_diagnostics",
+      "interface": "pi_pretrained(I, C(L,r), epsilon)",
+      "states": 5,
+      "noise_seeds": 3,
+      "state_seed_groups": 15,
+      "comparison_rows_reported_in_historical_draft": 165,
+      "values_reported_in_historical_draft": {
+        "semantic_intervention_mean_l2": 0.0459959472,
+        "surface_control_mean_l2": 0.0418104334,
+        "original_paraphrase_mean_l2": 0.120183428
+      }
+    },
+    {
+      "id": "separately_supplied_adapter_probe",
+      "interface": "h_state + Delta_phi(r)",
+      "full_checkpoint_first_action_inferences": 11,
+      "training_steps": 0,
+      "simulator_actions": 0,
+      "fixed_probe_trained": false,
+      "categorical_semantics_validated": false,
+      "sensitivity_measurements": {
+        "normalized_probe_activation_l2": 0.5344548462125691,
+        "normalized_reasoning_id_change_l2": 0.5423389970838115,
+        "postprocessed_probe_activation_l2": 0.14636621476912923,
+        "postprocessed_reasoning_id_change_l2": 0.1615839140400819
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "topic": "Fixed-noise experimental control",
+      "status": "historical verified diagnostic evidence",
+      "sources": [
+        "papers/paper1/methodology_foundation.md",
+        "outputs/day12/01_archived_evidence_audit.json"
+      ],
+      "boundary": "Five tested initial states; do not generalize to all tasks or checkpoints."
+    },
+    {
+      "id": "C02",
+      "topic": "Three-seed prompt-based intervention diagnostics",
+      "status": "historical preliminary descriptive finding",
+      "sources": [
+        "papers/paper1/preliminary_methods_results_2026-09-27.md",
+        "outputs/day12/03_multiseed_verified_aggregate.json",
+        "outputs/day12/06_field_control_sensitivity.json"
+      ],
+      "boundary": "Reasoning fields were compiled into task text. Lexical controls have semantic-validity limitations."
+    },
+    {
+      "id": "C03",
+      "topic": "Short-horizon learned-policy simulator feasibility",
+      "status": "separate earlier infrastructure evidence",
+      "sources": [
+        "notes/day09_midterm_evidence.md",
+        "notes/day12_midterm_evidence_package.md"
+      ],
+      "boundary": "Twenty-five recorded simulator actions are not a full benchmark success-rate measurement."
+    },
+    {
+      "id": "C04",
+      "topic": "Initial separately specified adapter implementation",
+      "status": "synthetic engineering validation",
+      "sources": [
+        "papers/paper1/adapter_methods_addendum_2026-09-28.md"
+      ],
+      "boundary": "September 28 addendum is a historical snapshot. Synthetic validation does not establish real-policy improvement."
+    },
+    {
+      "id": "C05",
+      "topic": "Actual pretrained original-instruction baseline",
+      "status": "real-checkpoint technical evidence",
+      "sources": [
+        "outputs/day14/01_real_checkpoint_baseline.json",
+        "outputs/day14/08_crossblock_evidence_audit.json"
+      ],
+      "boundary": "First action only, one observation and one archived noise."
+    },
+    {
+      "id": "C06",
+      "topic": "Zero-initialized adapter identity preservation",
+      "status": "real-checkpoint technical evidence",
+      "sources": [
+        "outputs/day14/03_zero_adapter_real_integration.json",
+        "outputs/day14/08_crossblock_evidence_audit.json"
+      ],
+      "boundary": "No learned reasoning-conditioning performance demonstrated."
+    },
+    {
+      "id": "C07",
+      "topic": "Nonzero probe activation and categorical-ID sensitivity",
+      "status": "real-checkpoint untrained sensitivity evidence",
+      "sources": [
+        "outputs/day14/05_fixed_probe_adapter_preflight.json",
+        "outputs/day14/06_real_fixed_probe_inference.json",
+        "outputs/day14/08_crossblock_evidence_audit.json"
+      ],
+      "boundary": "Fixed synthetic IDs and untrained weights. Not evidence of semantic or causal reasoning-action faithfulness."
+    }
+  ],
+  "open_protocol_issue": "Specify the relationship between the gripper-intention diagnostic intervention and the five-field reasoning representation; do not invent a sixth learned field.",
+  "unresolved_requirements": [
+    "Independent semantic review of categorical labels and controls",
+    "Supervised training protocol and objective",
+    "Frozen pretrained-parameter contract",
+    "Held-out multi-state and multi-seed evaluation",
+    "Action-direction and gripper-command validation",
+    "Separate closed-loop benchmark evaluation"
+  ],
+  "source_file_sha256": {
+    "papers/paper1/methodology_foundation.md": "a002cffe2b97341742f6f4b897e23568c3813db42a4f046eddb1b4fb723f0569",
+    "papers/paper1/preliminary_methods_results_2026-09-27.md": "abdbc6c8c003202d7548dd2f13343961053f34faea86ef233d1e003de0ca430e",
+    "papers/paper1/adapter_methods_addendum_2026-09-28.md": "421880571e1526493d98bbe5760a3da7960d3b7dfdf09e691db4fbfb9fc538ba",
+    "papers/paper1/real_checkpoint_adapter_addendum_2026-09-29.md": "13b91fda8f55b3a81828c719060f8d6e74d3151b2f042d4ce0340ac5a0543985",
+    "notes/paper1/claim_evidence_ledger.md": "c6c37b8433912d8a45dec7ef6488be27befaa4da269bc2b76285eb70d27e85a0",
+    "notes/day09_midterm_evidence.md": "7f3234bddf0d75a3f92eec1cd203b68be315b3b27c855573f22b48e7e81baa20",
+    "notes/day12_midterm_evidence_package.md": "880c112c6053181748c0148fa4494dc624a07a84a072ee187610a53e01e7545a",
+    "outputs/day12/01_archived_evidence_audit.json": "f84d2c3d816f7777d494dcbab70806d21e58bb72206aba0ddc5553f50ed381c3",
+    "outputs/day12/03_multiseed_verified_aggregate.json": "0af860c8f93ddbaf958cbd708b4d2afd3cde1bdb3452c2bed63e617e29279f58",
+    "outputs/day12/04_field_component_diagnostics.json": "da652c26adeb88960ea2e7a9443e222a3e8c94962c792a1db5515df6f3ed180a",
+    "outputs/day12/05_action_path_audit.txt": "de44b4bc3a19b5b6b3ac7bbf1093378b504bf9afcaef81023d7e37e9fd8b8ce5",
+    "outputs/day12/06_field_control_sensitivity.json": "c1bb216b88a675c8c9683ff48d55b8477ca264ac2be311a0553894fbc312e05b",
+    "outputs/day14/01_real_checkpoint_baseline.json": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869",
+    "outputs/day14/03_zero_adapter_real_integration.json": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818",
+    "outputs/day14/05_fixed_probe_adapter_preflight.json": "dcaab5547e189a9d9b8107db1b83ce775f8c64ac252d263e48383d7c0acc181a",
+    "outputs/day14/06_real_fixed_probe_inference.json": "be8354cab7bf579d60ed19a89221290889ad5f03b24edb9157a78c1ce9542bc4",
+    "outputs/day14/08_crossblock_evidence_audit.json": "bbed914432ea7199056d64abf5f107dbe6458fd29522b46119b16adf6641b293",
+    "reports/midterm/2026-10-01_evidence_snapshot.md": "6d7d9ecc7a940593dcd64ad12eb4a916fdcc16a3a565c45a4ac0cb25088a0bdb"
+  },
+  "additional_model_inferences": 0,
+  "additional_training_steps": 0,
+  "additional_simulator_actions": 0
+}

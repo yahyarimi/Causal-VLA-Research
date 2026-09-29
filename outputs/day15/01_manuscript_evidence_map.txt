@@ -1,0 +1,12 @@
+============================================================================
+SEPTEMBER 30 — PAPER 1 MANUSCRIPT EVIDENCE MAPPING
+============================================================================
+Source files fingerprinted: 18
+Mapped research claims: 7
+Distinct experimental tracks: 2
+Real-checkpoint inferences: 11
+Additional model inference: 0
+Additional adapter training: 0
+Blueprint: papers/paper1/manuscript_blueprint_2026-09-30.md
+Evidence map: outputs/day15/01_manuscript_evidence_map.json
+SEPTEMBER 30 MANUSCRIPT EVIDENCE MAP: PASS
