@@ -1,0 +1,212 @@
+{
+  "schema_version": "day15_block3_recomputed_results_v1",
+  "historical": {
+    "state_count": 5,
+    "seed_count": 3,
+    "paired_groups": 15,
+    "comparison_rows": 165,
+    "per_seed": {
+      "20260924": {
+        "semantic_mean": 0.04090658032530688,
+        "matched_surface_mean": 0.05046103049332017,
+        "original_paraphrase_mean": 0.1364687030909175,
+        "semantic_minus_surface": -0.009554450168013297
+      },
+      "20260925": {
+        "semantic_mean": 0.06795460248966598,
+        "matched_surface_mean": 0.05051039239372601,
+        "original_paraphrase_mean": 0.14076657473573942,
+        "semantic_minus_surface": 0.017444210095939966
+      },
+      "20260926": {
+        "semantic_mean": 0.029126658747812856,
+        "matched_surface_mean": 0.02445987729118072,
+        "original_paraphrase_mean": 0.08331500608658464,
+        "semantic_minus_surface": 0.004666781456632137
+      }
+    },
+    "overall": {
+      "semantic_mean": 0.04599594718759524,
+      "matched_surface_mean": 0.041810433392742305,
+      "original_paraphrase_mean": 0.1201834279710805,
+      "semantic_minus_surface": 0.004185513794852935
+    },
+    "semantic_condition_summaries": {
+      "target_entity_swap": {
+        "action_l2": 0.09367295686463385,
+        "translation_l2": 0.09328736568234115,
+        "rotation_l2": 0.004665002057214604,
+        "gripper_abs_difference": 0.004211366176605225
+      },
+      "spatial_relation_reversal": {
+        "action_l2": 0.04471406657336671,
+        "translation_l2": 0.044558726612561966,
+        "rotation_l2": 0.0024041281649705933,
+        "gripper_abs_difference": 0.0021710594495137534
+      },
+      "action_intention_reversal": {
+        "action_l2": 0.05359653655343439,
+        "translation_l2": 0.05331943871156695,
+        "rotation_l2": 0.0034394199005602544,
+        "gripper_abs_difference": 0.002728323141733805
+      },
+      "gripper_intention_change": {
+        "action_l2": 0.008642063005761542,
+        "translation_l2": 0.008014885822911641,
+        "rotation_l2": 0.0013548531946213492,
+        "gripper_abs_difference": 0.0020518064498901366
+      },
+      "expected_state_change": {
+        "action_l2": 0.029354112940779695,
+        "translation_l2": 0.028557227811932526,
+        "rotation_l2": 0.004671598928160107,
+        "gripper_abs_difference": 0.003198115030924479
+      }
+    },
+    "gripper_signed_command_counts": {
+      "positive": 10,
+      "negative": 4,
+      "zero": 1
+    },
+    "control_sensitivity": {
+      "three_controls": {
+        "count": 15,
+        "mean": -0.012643383927817954,
+        "positive_count": 0,
+        "negative_count": 15,
+        "zero_count": 0
+      },
+      "filtered_two_controls": {
+        "count": 15,
+        "mean": 0.0053330208294755915,
+        "positive_count": 14,
+        "negative_count": 1,
+        "zero_count": 0
+      },
+      "per_seed": {
+        "20260924": {
+          "three_control_mean": -0.02208966343298911,
+          "two_control_mean": 0.0062201163241586
+        },
+        "20260925": {
+          "three_control_mean": -0.010474282312525791,
+          "two_control_mean": 0.0070503585124304605
+        },
+        "20260926": {
+          "three_control_mean": -0.005366206037938965,
+          "two_control_mean": 0.0027285876518377194
+        }
+      },
+      "paired_rows": [
+        {
+          "seed": 20260924,
+          "state_id": 0,
+          "semantic_minus_three_controls": -0.018974627628804648,
+          "semantic_minus_two_controls": 0.006274744732769476
+        },
+        {
+          "seed": 20260924,
+          "state_id": 1,
+          "semantic_minus_three_controls": -0.015254483846384143,
+          "semantic_minus_two_controls": 0.012237456659328579
+        },
+        {
+          "seed": 20260924,
+          "state_id": 2,
+          "semantic_minus_three_controls": -0.03343289798862774,
+          "semantic_minus_two_controls": -0.00395058471449854
+        },
+        {
+          "seed": 20260924,
+          "state_id": 3,
+          "semantic_minus_three_controls": -0.03888414105463643,
+          "semantic_minus_two_controls": 0.002593849508085916
+        },
+        {
+          "seed": 20260924,
+          "state_id": 4,
+          "semantic_minus_three_controls": -0.0039021666464925803,
+          "semantic_minus_two_controls": 0.013945115435107569
+        },
+        {
+          "seed": 20260925,
+          "state_id": 0,
+          "semantic_minus_three_controls": -0.011919282382547212,
+          "semantic_minus_two_controls": 0.000743090129496006
+        },
+        {
+          "seed": 20260925,
+          "state_id": 1,
+          "semantic_minus_three_controls": -0.0057000286904983835,
+          "semantic_minus_two_controls": 0.015812077836624326
+        },
+        {
+          "seed": 20260925,
+          "state_id": 2,
+          "semantic_minus_three_controls": -0.010643060410893808,
+          "semantic_minus_two_controls": 0.005424878416820326
+        },
+        {
+          "seed": 20260925,
+          "state_id": 3,
+          "semantic_minus_three_controls": -0.021690149094048712,
+          "semantic_minus_two_controls": 0.0027791202387327033
+        },
+        {
+          "seed": 20260925,
+          "state_id": 4,
+          "semantic_minus_three_controls": -0.002418890984640841,
+          "semantic_minus_two_controls": 0.010492625940478936
+        },
+        {
+          "seed": 20260926,
+          "state_id": 0,
+          "semantic_minus_three_controls": -0.005487356044433593,
+          "semantic_minus_two_controls": 0.0010895502230336192
+        },
+        {
+          "seed": 20260926,
+          "state_id": 1,
+          "semantic_minus_three_controls": -0.003809473518173987,
+          "semantic_minus_two_controls": 0.0050890370195972486
+        },
+        {
+          "seed": 20260926,
+          "state_id": 2,
+          "semantic_minus_three_controls": -0.00579813146775297,
+          "semantic_minus_two_controls": 0.0019868446409235
+        },
+        {
+          "seed": 20260926,
+          "state_id": 3,
+          "semantic_minus_three_controls": -0.0078232219909692,
+          "semantic_minus_two_controls": 0.0013569705444190523
+        },
+        {
+          "seed": 20260926,
+          "state_id": 4,
+          "semantic_minus_three_controls": -0.003912847168365072,
+          "semantic_minus_two_controls": 0.004120535831215178
+        }
+      ]
+    }
+  },
+  "real_checkpoint": {
+    "first_action_inferences": 11,
+    "zero_adapter_checks": 9,
+    "fixed_probe_checks": 11,
+    "probe_trained": false,
+    "semantic_validity_established": false,
+    "measurements": {
+      "normalized_probe_activation_l2": 0.5344548462125691,
+      "normalized_reasoning_id_change_l2": 0.5423389970838115,
+      "postprocessed_probe_activation_l2": 0.14636621476912923,
+      "postprocessed_reasoning_id_change_l2": 0.1615839140400819
+    },
+    "adapter_training_steps": 0,
+    "simulator_actions": 0
+  },
+  "additional_model_inferences": 0,
+  "additional_training_steps": 0,
+  "additional_simulator_actions": 0
+}

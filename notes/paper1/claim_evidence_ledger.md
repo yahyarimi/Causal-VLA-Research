@@ -543,3 +543,43 @@ benchmark task success is claimed.
 The methodology manifest records the 17 supporting source-file
 fingerprints at the Block 2 writing checkpoint. The earlier
 Block 1 evidence-map fingerprint remains a historical snapshot.
+
+## September 30 — Independently Verified Paper 1 Results
+
+**Status:** Descriptive preliminary results; independently
+reconstructed from archived evidence. Not a submitted publication
+or a trained-adapter performance demonstration.
+
+Primary manuscript:
+`papers/paper1/results_discussion_draft_2026-09-30.md`
+
+Numerical evidence:
+`outputs/day15/07_results_recomputed_metrics.json`
+
+Source fingerprint manifest:
+`outputs/day15/07_results_source_manifest.json`
+
+Independent verification:
+`outputs/day15/08_results_verification.txt`
+
+Historical evidence: 165 first-action comparisons from
+15 paired state/seed groups. The combined semantic-minus-surface
+mean is +0.0041855138; its ordering changes across seeds.
+
+The expected-state comparison is -0.0126433839 using all
+three lexical controls and +0.0053330208 after excluding
+'ready gripping'. This is a control-selection sensitivity
+result, not proof of independently validated paraphrases.
+
+Separate frozen-adapter technical evidence supports exact
+zero-output baseline preservation and measured first-action
+sensitivity to a synthetic categorical input change.
+
+No supervised adapter learning, semantic causal faithfulness,
+held-out generalization, or benchmark success has been
+demonstrated by those tests.
+
+Earlier 25 simulator actions remain separate feasibility evidence.
+
+The Block 3 source manifest fingerprints twelve fixed research
+sources. Earlier checkpoint manifests are preserved unchanged.

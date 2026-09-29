@@ -1,0 +1,16 @@
+============================================================================
+SEPTEMBER 30 — BLOCK 3 RESULTS RECONSTRUCTION
+============================================================================
+Evidence source files fingerprinted: 12
+Historical action vectors checked: 165
+Historical state/seed groups checked: 15
+Lexical-control sensitivity pairs checked: 15
+Semantic-minus-surface combined: 0.0041855138
+Three-control expected-state contrast: -0.0126433839
+Filtered two-control contrast: 0.0053330208
+Real-checkpoint first-action measurements recalculated: 4/4
+Additional inference/training/simulator actions: 0
+Draft: papers/paper1/results_discussion_draft_2026-09-30.md
+Metrics: outputs/day15/07_results_recomputed_metrics.json
+Manifest: outputs/day15/07_results_source_manifest.json
+SEPTEMBER 30 BLOCK 3 RESULTS GENERATION: PASS

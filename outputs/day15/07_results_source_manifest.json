@@ -1,0 +1,26 @@
+{
+  "schema_version": "day15_block3_results_source_manifest_v1",
+  "date": "2026-09-30",
+  "block": 3,
+  "starting_commit": "91b2e4d",
+  "draft_path": "papers/paper1/results_discussion_draft_2026-09-30.md",
+  "metrics_path": "outputs/day15/07_results_recomputed_metrics.json",
+  "source_file_sha256": {
+    "outputs/day12/03_multiseed_verified_aggregate.json": "0af860c8f93ddbaf958cbd708b4d2afd3cde1bdb3452c2bed63e617e29279f58",
+    "outputs/day12/04_field_component_diagnostics.json": "da652c26adeb88960ea2e7a9443e222a3e8c94962c792a1db5515df6f3ed180a",
+    "outputs/day12/06_field_control_sensitivity.json": "c1bb216b88a675c8c9683ff48d55b8477ca264ac2be311a0553894fbc312e05b",
+    "outputs/day14/01_real_checkpoint_baseline.json": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869",
+    "outputs/day14/03_zero_adapter_real_integration.json": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818",
+    "outputs/day14/05_fixed_probe_adapter_preflight.json": "dcaab5547e189a9d9b8107db1b83ce775f8c64ac252d263e48383d7c0acc181a",
+    "outputs/day14/06_real_fixed_probe_inference.json": "be8354cab7bf579d60ed19a89221290889ad5f03b24edb9157a78c1ce9542bc4",
+    "outputs/day14/08_crossblock_evidence_audit.json": "bbed914432ea7199056d64abf5f107dbe6458fd29522b46119b16adf6641b293",
+    "papers/paper1/preliminary_methods_results_2026-09-27.md": "abdbc6c8c003202d7548dd2f13343961053f34faea86ef233d1e003de0ca430e",
+    "papers/paper1/real_checkpoint_adapter_addendum_2026-09-29.md": "13b91fda8f55b3a81828c719060f8d6e74d3151b2f042d4ce0340ac5a0543985",
+    "papers/paper1/methodology_draft_2026-09-30.md": "26a4a9ef84b0e3d0c5465ec77d222578c27c89d4d25bc47027ad222020513454",
+    "papers/paper1/manuscript_blueprint_2026-09-30.md": "b0a9b1a73364978f20a931b5b49b75747472bb59f1e6db7d8106a0e66333839b"
+  },
+  "metrics_sha256": "1ed2d7284a1d98baf16da2ef43eed5f9b4d12dfd009467a5b64892242388a106",
+  "additional_model_inferences": 0,
+  "additional_training_steps": 0,
+  "additional_simulator_actions": 0
+}

@@ -1,0 +1,14 @@
+============================================================================
+SEPTEMBER 30 — BLOCK 3 RESULTS RECONSTRUCTION
+============================================================================
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day15/07_generate_results_draft.py", line 255, in <module>
+    semantic_value = selected_action_mean(collection, SEMANTIC)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/abbayahayya/msc_thesis/project/experiments/day15/07_generate_results_draft.py", line 243, in selected_action_mean
+    return mean(
+           ^^^^^
+  File "/home/abbayahayya/msc_thesis/project/experiments/day15/07_generate_results_draft.py", line 94, in mean
+    check(len(values) > 0, "Cannot average an empty set")
+          ^^^^^^^^^^^
+TypeError: object of type 'generator' has no len()
