@@ -1,0 +1,60 @@
+{
+  "schema_version": "day16_block3_training_protocol_v1",
+  "scheduled_research_date": "2026-10-01",
+  "actual_preparation_date": "2026-10-02",
+  "starting_commit": "d11b139",
+  "protocol_path": "notes/day16_block3_adapter_training_protocol.md",
+  "protocol_sha256": "15ea6ff770198b46b156a3f89b6e0ec32cd129fcdec6dea7617d75bc32cecf1d",
+  "source_file_sha256": {
+    "src/reasoning/learned_state_adapter.py": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "src/reasoning/fixed_probe_adapter.py": "836496ba16303b0d5e9ac7ff25b66eb52e8e905bf5fba4f6e447a37410f836f2",
+    "experiments/day13/03_test_learned_reasoning_adapter.py": "deb64c7ad7213379e0ae6e5c1abcd37e6f592aed64ce9aabaa516860ac447ff0",
+    "experiments/day13/04_independent_adapter_audit.py": "5a48b19d22cc0a6c7b33a109cebb78b88c8421b6176cdf2f42a964cbee4c61b2",
+    "experiments/day14/03_zero_adapter_real_integration.py": "eade0b003ceda52a575b0b187e40f52241a03cc1ed4d5c88dfd5860944f46e03",
+    "experiments/day14/06_real_fixed_probe_inference.py": "c90e1deb3d2bd7b2feebce27708a63869be2774aedf8ed6966acca9063580c8e",
+    "outputs/day14/01_real_checkpoint_baseline.json": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869",
+    "outputs/day14/03_zero_adapter_real_integration.json": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818",
+    "outputs/day14/06_real_fixed_probe_inference.json": "be8354cab7bf579d60ed19a89221290889ad5f03b24edb9157a78c1ce9542bc4",
+    "outputs/day16/04_midterm_sections_manifest.json": "0a0d4fcf4b659164a86ef74718600aea280b5c012080498a0166bb520f0d0446",
+    "reports/midterm/2026-10-01_catchup_research_sections.md": "3d25e2c9bcef08633dd951ef022cc94ecb4fc271d0e27cdbcc8e4d9e4908ed00",
+    "papers/paper1/integrated_preliminary_manuscript_2026-09-30.md": "edc017e44cac447c78d7a8db3718985d139742173f745f70985e566e119c2ee7",
+    "outputs/day15/07_results_recomputed_metrics.json": "1ed2d7284a1d98baf16da2ef43eed5f9b4d12dfd009467a5b64892242388a106"
+  },
+  "historical_real_inferences_by_experiment": {
+    "original_baseline": 2,
+    "zero_adapter": 3,
+    "fixed_probe": 6
+  },
+  "historical_real_inferences_total": 11,
+  "field_names": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "gripper_intention_in_u": true,
+  "verified_code_symbols": {
+    "adapter_class": "ReasoningStateAdapter",
+    "injection_function": "inject_reasoning_at_state_projection",
+    "fixed_probe_factory": "make_fixed_probe_adapter"
+  },
+  "tracked_annotation_like_paths": [],
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "training_protocol_is_design_only": true,
+  "actual_pretrained_policy_training_completed": false,
+  "learned_faithfulness_improvement_demonstrated": false,
+  "heldout_generalization_demonstrated": false,
+  "benchmark_task_success_improvement_demonstrated": false,
+  "additional_model_inferences": 0,
+  "additional_adapter_training_steps": 0,
+  "additional_simulator_actions": 0
+}

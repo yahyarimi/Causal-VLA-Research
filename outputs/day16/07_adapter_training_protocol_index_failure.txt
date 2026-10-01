@@ -1,0 +1,14 @@
+==========================================================================
+DAY 16 BLOCK 3 — ADAPTER TRAINING PROTOCOL GENERATION
+==========================================================================
+PASS: prior source fingerprints 17/17
+PASS: prior source fingerprints 12/12
+PASS: prior source fingerprints 8/8
+PASS: prior source fingerprints 6/6
+PASS: archived inference counts: baseline=2, zero_adapter=3, fixed_probe=6; total=11
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day16/07_generate_adapter_training_protocol.py", line 686, in <module>
+    require(
+  File "/home/abbayahayya/msc_thesis/project/experiments/day16/07_generate_adapter_training_protocol.py", line 47, in require
+    raise RuntimeError(message)
+RuntimeError: Zero-adapter source changed during drafting

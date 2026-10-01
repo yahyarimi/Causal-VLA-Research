@@ -689,3 +689,47 @@ or official university submission verified.
 
 **Original university form:** Preserved locally, unchanged,
 and excluded from ordinary Git staging.
+
+## Day 16 Block 3 — Adapter Training Protocol
+
+**Scheduled research date:** October 1, 2026.
+
+**Actual preparation:** October 2, 2026.
+
+**Claim:** A reproducible adapter-training and evaluation
+protocol has been developed and independently checked.
+
+**Protocol:**
+`notes/day16_block3_adapter_training_protocol.md`
+
+**Manifest:**
+`outputs/day16/07_adapter_training_protocol_manifest.json`
+
+**Independent verification:**
+`outputs/day16/08_adapter_training_protocol_verification.txt`
+
+**Implementation foundation:** Existing learned adapter,
+fixed probe, toy-training test, and real-checkpoint
+baseline/identity/sensitivity records.
+
+**Experimental denominator:** Two baseline, three
+zero-adapter, and six fixed-probe historical inferences.
+
+**Integrity:** Thirteen source fingerprints verified
+and 29/29 deliberate negative tests passed.
+
+**Readiness:** Seven unverified gates covering
+field semantics, annotations, splits, native loss,
+parameter isolation, controls, and compute.
+
+**Unsupported conclusions:** Real pretrained-policy
+adapter training completed; improved learned causal
+faithfulness; held-out generalization; improved
+closed-loop task success.
+
+**New research execution:** Zero model inferences,
+zero adapter-training steps, and zero simulator actions.
+
+**Administrative boundary:** This protocol is separate
+from the original university midterm form and does
+not imply university review or approval.

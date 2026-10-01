@@ -1,0 +1,51 @@
+============================================================================
+DAY 16 BLOCK 3 — INDEPENDENT TRAINING PROTOCOL REVIEW
+============================================================================
+PASS: historical evidence fingerprints 17/17
+PASS: historical evidence fingerprints 12/12
+PASS: historical evidence fingerprints 8/8
+PASS: historical evidence fingerprints 6/6
+PASS: 13/13 research-source fingerprints
+PASS: Day 14 independent counts 2 + 3 + 6 = 11
+PASS: five reasoning fields and correct gripper placement
+PASS: seven unverified training-readiness gates
+PASS: native training-loss and backbone-freezing safeguards
+PASS: annotations, trajectory splits and evaluation controls
+PASS: no invented training or benchmark improvements
+PASS rejected: wrong Git checkpoint
+PASS rejected: incorrect catch-up date
+PASS rejected: invented sixth reasoning field
+PASS rejected: gripper removed from action intention
+PASS rejected: fabricated semantic readiness
+PASS rejected: fabricated native-loss readiness
+PASS rejected: removed leakage-prevention gate
+PASS rejected: fabricated real training completion
+PASS rejected: fabricated learned faithfulness improvement
+PASS rejected: fabricated generalization
+PASS rejected: fabricated success improvement
+PASS rejected: fabricated training steps
+PASS rejected: fabricated model inferences
+PASS rejected: fabricated simulator executions
+PASS rejected: incorrect fixed-probe inference count
+PASS rejected: incorrect cumulative inference count
+PASS rejected: missing evidence source
+PASS rejected: modified source fingerprint
+PASS rejected: invented sixth field in narrative
+PASS rejected: unreviewed synthetic annotations
+PASS rejected: future-observation leakage
+PASS rejected: random-frame split leakage
+PASS rejected: toy loss misrepresented as real training loss
+PASS rejected: allow backbone updates
+PASS rejected: remove baseline-preservation requirement
+PASS rejected: promote action L2 to causal evidence
+PASS rejected: incorrect independent sample interpretation
+PASS rejected: authorize training before readiness
+PASS rejected: fabricated result in protocol
+
+Archived inference counts: 2 + 3 + 6 = 11 PASS
+Protocol source fingerprints: 13/13 PASS
+Training readiness: 7/7 UNVERIFIED
+Independent negative tests: 29/29 PASS
+Additional inference/training/simulator actions: 0
+Original UESTC Word form: unchanged
+DAY 16 BLOCK 3 INDEPENDENT VERIFICATION: PASS
