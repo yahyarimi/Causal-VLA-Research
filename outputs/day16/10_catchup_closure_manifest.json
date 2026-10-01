@@ -1,0 +1,93 @@
+{
+  "schema_version": "day16_block4_closure_review_v1",
+  "scheduled_research_date": "2026-10-01",
+  "actual_preparation_date": "2026-10-02",
+  "starting_commit": "c573e77",
+  "completed_block_commits": {
+    "block1": "73ccffa",
+    "block2": "d11b139",
+    "block3": "c573e77"
+  },
+  "block4_status": "prepared_pending_independent_verification",
+  "report_path": "reports/midterm/2026-10-01_catchup_closure_evidence_review.md",
+  "report_sha256": "9f907ab8de1d5cf0130de7eae125af881e919a357007b9eea232d09054729e2f",
+  "source_file_sha256": {
+    "outputs/day15/04_methodology_source_manifest.json": "ebccea04bcba10e69a6bd59e50f2bae125b9b42258242a9ac366e4619a485c4f",
+    "outputs/day15/07_results_source_manifest.json": "45d6dd7a6c1e3c95ad74ac345e12f0cd0a34d5acd286d4317c9fe0d88cad4f7c",
+    "outputs/day15/10_consolidation_manifest.json": "d207640da47b9be17bbeaf2df1b7157f40ed23fc36530b440eba7dc14009d9dd",
+    "outputs/day12/03_multiseed_verified_aggregate.json": "0af860c8f93ddbaf958cbd708b4d2afd3cde1bdb3452c2bed63e617e29279f58",
+    "outputs/day14/01_real_checkpoint_baseline.json": "f5399702e1bf47f55eeb2a22d3eed19b1367bbc877c22e52835b470ffe6cd869",
+    "outputs/day14/03_zero_adapter_real_integration.json": "537cdda3eaf8c7d35eb0319f3fc9f32a483264393c998c65ea82cb3a27e8e818",
+    "outputs/day14/06_real_fixed_probe_inference.json": "be8354cab7bf579d60ed19a89221290889ad5f03b24edb9157a78c1ce9542bc4",
+    "outputs/day16/01_midterm_evidence_audit.json": "87b322abc71a48e05ae02e5fcc22e35559799a0cfaaf060e506408e63bf279ad",
+    "outputs/day16/02_midterm_evidence_verification.txt": "4ba89b837cf4d899a8434844709ac542ca5a3095426f8a540302ad18e76bff08",
+    "reports/midterm/2026-10-01_catchup_evidence_audit.md": "8e31789826207d52de605e75a1133d694f310e0fa6bddae5ad5b63d49bcf3699",
+    "outputs/day16/04_midterm_sections_manifest.json": "0a0d4fcf4b659164a86ef74718600aea280b5c012080498a0166bb520f0d0446",
+    "outputs/day16/05_midterm_sections_verification.txt": "3d097c2799b092b349f5173eb67ec4092c56a2a98c1343578053da90b704722a",
+    "reports/midterm/2026-10-01_catchup_research_sections.md": "3d25e2c9bcef08633dd951ef022cc94ecb4fc271d0e27cdbcc8e4d9e4908ed00",
+    "outputs/day16/07_adapter_training_protocol_manifest.json": "71d396c463d4363d74e8234763faec55f67b691f19d2d54a1958581fbcb94abf",
+    "outputs/day16/08_adapter_training_protocol_verification.txt": "3fb76b139bb3214e5059a52aeb54391887bd94f30addcc7f116c2131c2a5889e",
+    "notes/day16_block3_adapter_training_protocol.md": "15ea6ff770198b46b156a3f89b6e0ec32cd129fcdec6dea7617d75bc32cecf1d",
+    "papers/paper1/integrated_preliminary_manuscript_2026-09-30.md": "edc017e44cac447c78d7a8db3718985d139742173f745f70985e566e119c2ee7",
+    "outputs/day15/07_results_recomputed_metrics.json": "1ed2d7284a1d98baf16da2ef43eed5f9b4d12dfd009467a5b64892242388a106"
+  },
+  "original_form_path": "reports/midterm/Midterm_Report_Draft.docx",
+  "original_form_sha256": "23932d5a72e062705127d0bca42ed80cc787da99fa55b656061d0f284de013b3",
+  "historical_comparison_rows": 165,
+  "historical_paired_groups": 15,
+  "historical_state_count": 5,
+  "historical_noise_seed_count": 3,
+  "historical_conditions_per_group": 11,
+  "recomputed_historical_metrics": {
+    "semantic_mean_action_l2": 0.04599594718759524,
+    "surface_mean_action_l2": 0.041810433392742305,
+    "three_control_mean_translation_contrast": -0.012643383927817954,
+    "two_control_mean_translation_contrast": 0.005333020829475593,
+    "three_control_positive_groups": 0,
+    "two_control_positive_groups": 14
+  },
+  "real_checkpoint_inferences_by_experiment": {
+    "original_baseline": 2,
+    "zero_adapter": 3,
+    "fixed_probe": 6
+  },
+  "real_checkpoint_inferences_total": 11,
+  "recomputed_checkpoint_metrics": {
+    "normalized_probe_activation_l2": 0.5344548462125691,
+    "normalized_reasoning_id_change_l2": 0.5423389970838115,
+    "postprocessed_probe_activation_l2": 0.14636621476912925,
+    "postprocessed_reasoning_id_change_l2": 0.1615839140400819
+  },
+  "prior_negative_tests_by_block": {
+    "block1": 21,
+    "block2": 20,
+    "block3": 29
+  },
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "gripper_intention_in_u": true,
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "supervisor_review_confirmed": false,
+  "official_midterm_submission_confirmed": false,
+  "qualifying_publication_confirmed": false,
+  "real_adapter_training_completed": false,
+  "learned_faithfulness_improvement_demonstrated": false,
+  "heldout_generalization_demonstrated": false,
+  "benchmark_task_success_improvement_demonstrated": false,
+  "additional_model_inferences": 0,
+  "additional_adapter_training_steps": 0,
+  "additional_simulator_actions": 0
+}

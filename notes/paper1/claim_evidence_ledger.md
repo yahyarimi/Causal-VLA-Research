@@ -733,3 +733,46 @@ zero adapter-training steps, and zero simulator actions.
 **Administrative boundary:** This protocol is separate
 from the original university midterm form and does
 not imply university review or approval.
+
+## Day 16 Block 4 — Independent Closure Reconciliation
+
+**Scheduled research date:** October 1, 2026.
+
+**Actual catch-up execution:** October 2, 2026.
+
+**Claim:** The October 1 catch-up's four research
+blocks have been reconciled through a source-grounded
+closure audit and an independent review.
+
+**Closure report:**
+`reports/midterm/2026-10-01_catchup_closure_evidence_review.md`
+
+**Closure provenance:**
+`outputs/day16/10_catchup_closure_manifest.json`
+
+**Independent review:**
+`outputs/day16/11_catchup_closure_verification.txt`
+
+**Verified historical evidence:** 165 first-action
+comparison records in 15 paired groups; eleven
+archived model inferences across baseline (2),
+zero-adapter (3), and untrained fixed-probe (6)
+experiments.
+
+**Integrity checks:** Eighteen closure-source
+fingerprints and 41/41 Block 4 negative tests
+passed, with 70 previous tests confirmed.
+
+**Interpretation boundary:** First-action sensitivity
+is not proof of learned causal faithfulness or
+successful robotic task execution.
+
+**Training status:** Seven readiness gates remain
+unverified; no new training or simulator execution.
+
+**Administrative boundary:** No publication,
+supervisor review, university approval, or official
+midterm submission has been verified.
+
+**Chronology:** Scheduled October 1 work was
+prepared and reviewed October 2.
