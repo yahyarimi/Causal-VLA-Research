@@ -1,0 +1,51 @@
+{
+  "schema_version": "day16_midterm_evidence_audit_v1",
+  "scheduled_research_date": "2026-10-01",
+  "catchup_preparation_date": "2026-10-02",
+  "starting_commit": "60d5c3e",
+  "form_path": "reports/midterm/Midterm_Report_Draft.docx",
+  "form_sha256": "23932d5a72e062705127d0bca42ed80cc787da99fa55b656061d0f284de013b3",
+  "form_nonempty_paragraph_count": 57,
+  "detected_form_sections": {
+    "Institution and degree": true,
+    "Proposal approval": true,
+    "Credit requirements": true,
+    "Research progress": true,
+    "Research findings": true,
+    "Problems and solutions": true,
+    "Evaluation group": true,
+    "School approval": true
+  },
+  "source_file_sha256": {
+    "papers/paper1/integrated_preliminary_manuscript_2026-09-30.md": "edc017e44cac447c78d7a8db3718985d139742173f745f70985e566e119c2ee7",
+    "reports/midterm/2026-10-01_evidence_snapshot.md": "4f9385ad2e9546d5394cc612a261ba7f34d99e144b5c893a243c2a804fc154e4",
+    "notes/day12_midterm_evidence_package.md": "880c112c6053181748c0148fa4494dc624a07a84a072ee187610a53e01e7545a",
+    "outputs/day15/07_results_recomputed_metrics.json": "1ed2d7284a1d98baf16da2ef43eed5f9b4d12dfd009467a5b64892242388a106",
+    "outputs/day15/10_consolidation_manifest.json": "d207640da47b9be17bbeaf2df1b7157f40ed23fc36530b440eba7dc14009d9dd",
+    "outputs/day15/11_integrated_manuscript_review.txt": "9e55a909dd277790e3992e17be1eea50abea6f8202820eb896caed85db17a61f"
+  },
+  "historical_state_count": 5,
+  "historical_seed_count": 3,
+  "historical_paired_group_count": 15,
+  "historical_comparison_rows": 165,
+  "historical_semantic_mean": 0.04599594718759524,
+  "historical_surface_mean": 0.041810433392742305,
+  "three_control_contrast": -0.012643383927817954,
+  "filtered_two_control_contrast": 0.0053330208294755915,
+  "real_checkpoint_first_action_inferences": 11,
+  "real_checkpoint_measurements": {
+    "normalized_probe_activation_l2": 0.5344548462125691,
+    "normalized_reasoning_id_change_l2": 0.5423389970838115,
+    "postprocessed_probe_activation_l2": 0.14636621476912923,
+    "postprocessed_reasoning_id_change_l2": 0.1615839140400819
+  },
+  "trained_adapter_demonstrated": false,
+  "trained_adapter_improvement_demonstrated": false,
+  "heldout_generalization_demonstrated": false,
+  "full_benchmark_success_demonstrated": false,
+  "review_completed_by_this_audit": false,
+  "official_form_submitted_by_this_audit": false,
+  "additional_model_inferences": 0,
+  "additional_training_steps": 0,
+  "additional_simulator_actions": 0
+}

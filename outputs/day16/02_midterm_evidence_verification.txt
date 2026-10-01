@@ -1,0 +1,39 @@
+========================================================================
+DAY 16 — BLOCK 1 INDEPENDENT EVIDENCE REVIEW
+========================================================================
+PASS: original UESTC form and 8/8 section labels
+PASS: prior 17/17, 12/12 and 8/8 source manifests
+PASS: 165 raw historical action comparisons
+PASS: 15 control-selection group comparisons
+PASS: four real-checkpoint sensitivity measurements
+PASS: frozen zero-adapter/repetition/restoration checks
+PASS: scientific limits and official-form boundaries
+PASS rejected: incorrect schema
+PASS rejected: backdated preparation
+PASS rejected: incorrect Git checkpoint
+PASS rejected: falsified university-form fingerprint
+PASS rejected: incorrect Word paragraph count
+PASS rejected: unverified form section
+PASS rejected: missing research source
+PASS rejected: fabricated source hash
+PASS rejected: inflated historical comparison population
+PASS rejected: incorrect paired-group denominator
+PASS rejected: changed semantic action statistic
+PASS rejected: reversed three-control sign
+PASS rejected: changed real-checkpoint metric
+PASS rejected: falsely claimed trained adapter
+PASS rejected: falsely claimed completed evaluation
+PASS rejected: falsely claimed university submission
+PASS rejected: fabricated new simulator actions
+PASS rejected: falsely marked preliminary paper published
+PASS rejected: falsely marked reviewer evaluation complete
+PASS rejected: invented benchmark improvement
+PASS rejected: fabricated supervisor approval
+
+Original university form: unchanged
+Archived historical comparisons: 165/165 PASS
+Paired control groups: 15/15 PASS
+Checkpoint sensitivity measurements: 4/4 PASS
+Independent negative tests: 21/21 PASS
+New inference/training/simulator actions: 0
+DAY 16 BLOCK 1 INDEPENDENT VERIFICATION: PASS

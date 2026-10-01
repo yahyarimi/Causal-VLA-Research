@@ -66,3 +66,6 @@ runs/
 # ============================================================
 outputs/**/checkpoints/
 outputs/**/models/
+
+# Keep the original UESTC midterm form local.
+/reports/midterm/Midterm_Report_Draft.docx

@@ -1,0 +1,8 @@
+========================================================================
+DAY 16 — BLOCK 1: MIDTERM EVIDENCE AUDIT
+========================================================================
+Traceback (most recent call last):
+  File "/home/abbayahayya/msc_thesis/project/experiments/day16/01_generate_midterm_evidence_audit.py", line 228, in <module>
+    found = phrase.lower() in complete_text.lower()
+            ^^^^^^^^^^^^
+AttributeError: 'tuple' object has no attribute 'lower'

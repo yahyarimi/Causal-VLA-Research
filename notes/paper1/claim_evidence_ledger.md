@@ -616,3 +616,38 @@ or full-task benchmark performance.
 The October 1 midterm snapshot has a dated September 30
 preparation addendum; no review or submission outcome
 is asserted.
+
+## Day 16 Block 1 — October 1 Catch-up Midterm Evidence
+
+**Scheduled:** October 1, 2026.
+
+**Performed:** October 2, 2026.
+
+**Claim:** UESTC midterm preparation has an independently
+verified audit of the completed research and its limitations.
+
+**Evidence:**
+`reports/midterm/2026-10-01_catchup_evidence_audit.md`
+
+**Machine-readable audit:**
+`outputs/day16/01_midterm_evidence_audit.json`
+
+**Independent verification:**
+`outputs/day16/02_midterm_evidence_verification.txt`
+
+**Supported scope:** 165 historical first-action comparison
+records (15 paired state/seed groups), control-selection
+sensitivity, technical frozen-adapter conditioning evidence,
+four checkpoint sensitivity measurements, and 21/21
+negative/rejection tests.
+
+**Limitations:** No trained-adapter improvement, held-out
+generalization, validated synthetic reasoning semantics,
+or benchmark task-success improvement established.
+
+**Administrative boundary:** No proposal-approval date,
+credit approval, evaluator decision, signature, meeting
+completion, or official submission inferred from the
+research evidence.
+
+**Original form:** Preserved locally; not committed.
