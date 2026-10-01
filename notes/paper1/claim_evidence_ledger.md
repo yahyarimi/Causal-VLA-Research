@@ -651,3 +651,41 @@ completion, or official submission inferred from the
 research evidence.
 
 **Original form:** Preserved locally; not committed.
+
+## Day 16 Block 2 — Midterm Research Narrative
+
+**Scheduled date:** October 1, 2026.
+
+**Actual research preparation:** October 2, 2026.
+
+**Claim:** A source-grounded student-authored UESTC
+midterm research narrative has been drafted and independently
+verified, but is not an approved or submitted form.
+
+**Evidence draft:**
+`reports/midterm/2026-10-01_catchup_research_sections.md`
+
+**Source manifest:**
+`outputs/day16/04_midterm_sections_manifest.json`
+
+**Independent review:**
+`outputs/day16/05_midterm_sections_verification.txt`
+
+**Verified scope:** Research-progress descriptions, historical
+first-action diagnostics, lexical-control sensitivity,
+untrained conditioning-pathway evidence, technical limitations,
+and planned training/evaluation methodology.
+
+**Integrity:** Six source fingerprints and 20/20 deliberate
+negative tests passed.
+
+**Limitations:** No trained-adapter causal-faithfulness
+improvement, held-out generalization, or benchmark
+task-success improvement established.
+
+**Publication and administration:** No qualifying publication,
+supervisor approval, completed committee evaluation,
+or official university submission verified.
+
+**Original university form:** Preserved locally, unchanged,
+and excluded from ordinary Git staging.

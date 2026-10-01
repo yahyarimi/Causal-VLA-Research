@@ -1,0 +1,35 @@
+{
+  "schema_version": "day16_block2_midterm_sections_v1",
+  "scheduled_date": "2026-10-01",
+  "actual_drafting_date": "2026-10-02",
+  "starting_commit": "73ccffa",
+  "original_form_path": "reports/midterm/Midterm_Report_Draft.docx",
+  "original_form_sha256": "23932d5a72e062705127d0bca42ed80cc787da99fa55b656061d0f284de013b3",
+  "draft_path": "reports/midterm/2026-10-01_catchup_research_sections.md",
+  "draft_sha256": "3d25e2c9bcef08633dd951ef022cc94ecb4fc271d0e27cdbcc8e4d9e4908ed00",
+  "source_file_sha256": {
+    "reports/midterm/Midterm_Report_Draft.docx": "23932d5a72e062705127d0bca42ed80cc787da99fa55b656061d0f284de013b3",
+    "outputs/day16/01_midterm_evidence_audit.json": "87b322abc71a48e05ae02e5fcc22e35559799a0cfaaf060e506408e63bf279ad",
+    "reports/midterm/2026-10-01_catchup_evidence_audit.md": "8e31789826207d52de605e75a1133d694f310e0fa6bddae5ad5b63d49bcf3699",
+    "outputs/day16/02_midterm_evidence_verification.txt": "4ba89b837cf4d899a8434844709ac542ca5a3095426f8a540302ad18e76bff08",
+    "papers/paper1/integrated_preliminary_manuscript_2026-09-30.md": "edc017e44cac447c78d7a8db3718985d139742173f745f70985e566e119c2ee7",
+    "outputs/day15/07_results_recomputed_metrics.json": "1ed2d7284a1d98baf16da2ef43eed5f9b4d12dfd009467a5b64892242388a106"
+  },
+  "mapped_form_paragraphs": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "historical_comparison_rows": 165,
+  "historical_paired_groups": 15,
+  "real_checkpoint_first_action_inferences": 11,
+  "qualifying_publication_entry_confirmed": false,
+  "official_review_completed": false,
+  "official_submission_completed": false,
+  "additional_model_inferences": 0,
+  "additional_training_steps": 0,
+  "additional_simulator_actions": 0
+}

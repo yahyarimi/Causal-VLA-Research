@@ -1,0 +1,40 @@
+==========================================================================
+DAY 16 BLOCK 2 — INDEPENDENT NARRATIVE REVIEW
+==========================================================================
+PASS: original UESTC Word form and section mapping
+PASS: all six draft-source fingerprints
+PASS: 165 archived historical action comparisons
+PASS: 15 paired lexical-control groups
+PASS: all four checkpoint probe measurements
+PASS: zero-adapter and restored-baseline identity
+PASS: research and publication-status boundaries
+PASS: actual execution dates accurately recorded
+PASS rejected: wrong source checkpoint
+PASS rejected: backdated catch-up drafting
+PASS rejected: changed university form fingerprint
+PASS rejected: missing original evidence source
+PASS rejected: changed source fingerprint
+PASS rejected: inflated historical trial count
+PASS rejected: incorrect paired comparison count
+PASS rejected: fabricated published result confirmation
+PASS rejected: fabricated midterm approval
+PASS rejected: fabricated official submission
+PASS rejected: fabricated additional simulator execution
+PASS rejected: altered semantic action mean
+PASS rejected: reversed control-selection sign
+PASS rejected: altered checkpoint sensitivity result
+PASS rejected: misrepresented paired observations as independent trials
+PASS rejected: falsely described fixed probe as trained
+PASS rejected: invented publication evidence
+PASS rejected: invented benchmark improvement
+PASS rejected: fabricated institutional approval
+PASS rejected: removed pending status of research findings
+
+Draft-source fingerprints: 6/6 PASS
+Archived historical comparisons: 165/165 PASS
+Lexical-control groups: 15/15 PASS
+Real-checkpoint measurements: 4/4 PASS
+Deliberate negative tests: 20/20 PASS
+Original university Word form: unchanged
+Additional inference/training/simulator actions: 0
+DAY 16 BLOCK 2 INDEPENDENT VERIFICATION: PASS
