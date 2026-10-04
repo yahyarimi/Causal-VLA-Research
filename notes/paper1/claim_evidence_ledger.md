@@ -890,3 +890,40 @@ including G3.
 
 **Execution:** Zero additional model inference,
 adapter training steps, or simulator actions.
+
+## Day 17 Block 4 — Independently Verified Research Closure
+
+**Scheduled research date:** October 2, 2026.
+
+**Actual catch-up execution:** October 5, 2026.
+
+**Supported claim:** Day 17's annotation-contract,
+LIBERO-feasibility and synthetic-splitting work was
+consolidated into an independently checked research
+closure.
+
+**Supervisor-readable report:** `reports/daily/2026-10-02_closure_summary.md`
+
+**Closure manifest:** `outputs/day17/10_day17_closure_manifest.json`
+
+**Independent verification:** `outputs/day17/11_day17_closure_verification.txt`
+
+**Evidence:** Twelve historical source fingerprints;
+151/151 previous recorded negative-test rejections;
+56/56 additional closure negative-test rejections;
+207/207 cumulative Day 17 integrity checks.
+
+**Interpretation:** Research methods, provenance
+and documentation were checked. These are not
+robot trials or evidence of improved policy results.
+
+**Limitations:** No verified real expert episodes,
+accepted real reasoning labels, validated
+real-data splits, or task-success results.
+
+**Readiness:** G1–G7 remain unverified.
+
+**Experimental activity:** Zero additional model
+inference, training steps or simulator actions.
+
+**Original university form:** Unchanged.

@@ -1,0 +1,74 @@
+{
+  "accepted_real_reasoning_annotations": 0,
+  "actual_dataset_split_created": false,
+  "actual_preparation_date": "2026-10-05",
+  "additional_adapter_training_steps": 0,
+  "additional_model_inferences": 0,
+  "additional_simulator_actions": 0,
+  "archived_initial_observation_count": 5,
+  "block_commits": {
+    "block1": "0526459",
+    "block2": "f11cf88",
+    "block3": "9d2006e"
+  },
+  "closure_report_path": "reports/daily/2026-10-02_closure_summary.md",
+  "closure_report_sha256": "769e64b65cb3318bcc85f029822168e1c06700e636befdb9f692f3aa54290f74",
+  "git_closure_checkpoint": "pending",
+  "gripper_intention_in_u": true,
+  "independent_verification_completed": false,
+  "inspected_dataset_directory_file_count": 0,
+  "learned_faithfulness_improvement_established": false,
+  "libero_spatial_bddl_file_count": 10,
+  "libero_spatial_initialization_file_count": 20,
+  "negative_test_counts": {
+    "block1": 53,
+    "block2": 45,
+    "block3": 53,
+    "total": 151
+  },
+  "original_form_path": "reports/midterm/Midterm_Report_Draft.docx",
+  "original_form_sha256": "23932d5a72e062705127d0bca42ed80cc787da99fa55b656061d0f284de013b3",
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-02",
+  "schema_version": "day17_block4_closure_manifest_v1",
+  "source_file_sha256": {
+    "examples/day17/synthetic_annotation_fixture_v1.json": "101de89d2cc41b73c659e6b895b4d24ec8bfc68e2d2a2cfdca2c6cad23f58fcc",
+    "examples/day17/synthetic_episode_groups_v1.json": "7bec9435f4ab8dfedd9953e25d7e4c72ee2f61f948d8289d63d3794fbcae78b6",
+    "notes/day17_block3_trajectory_split_protocol.md": "256e757aad15b7c5d1c67b7e843924090435e0bd90db59e2456fb590bb9952ec",
+    "outputs/day16/10_catchup_closure_manifest.json": "1895fd042df3dc2b5ef0f0b92f44a7c37d091a6f3eac63183abe5120e91c7dc0",
+    "outputs/day17/01_annotation_contract_manifest.json": "1c0f246484dee64791204e2f3ce726696e5d7a1286326e64d4b39c20ed02a503",
+    "outputs/day17/02_annotation_contract_verification.txt": "3ae4408d6990e3bbaff027ad5ee84dea83951f62be94ac9874cb4527042dc487",
+    "outputs/day17/04_libero_feasibility_audit.json": "1a406dba2bbb643d785793d6dd8196b02005169cd0fe31dec77f163447ab3160",
+    "outputs/day17/05_libero_feasibility_verification.txt": "e8da1cc3c352e887b56997a93635c1c59ce9d98ab92d5589e6f8cf143d8afe8e",
+    "outputs/day17/07_split_design_manifest.json": "b524c37285ca5777865740b72f163fbc0fd35e20ebe49056528703398c39eca1",
+    "outputs/day17/08_split_design_verification.txt": "1f31659d580f17687bc57888dd71aad0f738d5114a178c9b1a80180b684df4b5",
+    "reports/datasets/day17_libero_annotation_feasibility.md": "c93bfcb2607cf6bbc308176e0a5f44af1d8774802d67c25ea0b3ef18f71ee632",
+    "schemas/reasoning/day17_annotation_v1.schema.json": "240f43cf11a78a2fcf862e6222dd0549dc2008f4077e9e5a023152035a038051"
+  },
+  "starting_commit": "9d2006e",
+  "synthetic_episode_count": 22,
+  "synthetic_group_quotas": {
+    "test": 3,
+    "train": 11,
+    "validation": 2
+  },
+  "synthetic_linked_group_count": 16,
+  "synthetic_timestep_records": 66,
+  "task_success_established": false,
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "verified_expert_demonstration_episodes": 0
+}
