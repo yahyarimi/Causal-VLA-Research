@@ -1,0 +1,471 @@
+{
+  "activity_type": "static_read_only_inspection",
+  "actual_preparation_date": "2026-10-05",
+  "additional_adapter_training_steps": 0,
+  "additional_model_inferences": 0,
+  "additional_simulator_actions": 0,
+  "archived_observation_count": 5,
+  "archived_observation_records": [
+    {
+      "field_metadata": {
+        "agentview_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        },
+        "eef_position": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "eef_quaternion": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "gripper_qpos": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "seed": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "state_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_instruction": {
+          "dtype": "<U82",
+          "shape": []
+        },
+        "warmup_steps": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "wrist_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        }
+      },
+      "file": "outputs/day10/multistate_observations/task_00_state_00.npz",
+      "has_episode_trajectory": false,
+      "has_recorded_expert_actions": false,
+      "has_reviewed_reasoning_labels": false,
+      "seed": 7,
+      "sha256": "6a65505cc66f2236ccd1b7d1d0f5f93a72438c06df8bcc9c4d64719270d1b72b",
+      "state_id": 0,
+      "task_id": 0,
+      "task_instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9"
+    },
+    {
+      "field_metadata": {
+        "agentview_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        },
+        "eef_position": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "eef_quaternion": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "gripper_qpos": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "seed": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "state_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_instruction": {
+          "dtype": "<U82",
+          "shape": []
+        },
+        "warmup_steps": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "wrist_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        }
+      },
+      "file": "outputs/day10/multistate_observations/task_00_state_01.npz",
+      "has_episode_trajectory": false,
+      "has_recorded_expert_actions": false,
+      "has_reviewed_reasoning_labels": false,
+      "seed": 7,
+      "sha256": "9bff4af5b286f125ce1d4acf6fd6068a6c450af3c384aa57437a42e320c2e876",
+      "state_id": 1,
+      "task_id": 0,
+      "task_instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9"
+    },
+    {
+      "field_metadata": {
+        "agentview_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        },
+        "eef_position": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "eef_quaternion": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "gripper_qpos": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "seed": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "state_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_instruction": {
+          "dtype": "<U82",
+          "shape": []
+        },
+        "warmup_steps": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "wrist_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        }
+      },
+      "file": "outputs/day10/multistate_observations/task_00_state_02.npz",
+      "has_episode_trajectory": false,
+      "has_recorded_expert_actions": false,
+      "has_reviewed_reasoning_labels": false,
+      "seed": 7,
+      "sha256": "cad4b2621d19bfeab151df92dc59aa0a7f8e38a3390a5a7cc769ee7f488067ed",
+      "state_id": 2,
+      "task_id": 0,
+      "task_instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9"
+    },
+    {
+      "field_metadata": {
+        "agentview_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        },
+        "eef_position": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "eef_quaternion": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "gripper_qpos": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "seed": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "state_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_instruction": {
+          "dtype": "<U82",
+          "shape": []
+        },
+        "warmup_steps": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "wrist_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        }
+      },
+      "file": "outputs/day10/multistate_observations/task_00_state_03.npz",
+      "has_episode_trajectory": false,
+      "has_recorded_expert_actions": false,
+      "has_reviewed_reasoning_labels": false,
+      "seed": 7,
+      "sha256": "37622aa73b6d99fd79ce47f8a19db9d724f3184c98bfd895c6e5a0c1485d2f87",
+      "state_id": 3,
+      "task_id": 0,
+      "task_instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9"
+    },
+    {
+      "field_metadata": {
+        "agentview_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        },
+        "eef_position": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "eef_quaternion": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ]
+        },
+        "gripper_qpos": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "seed": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "state_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_id": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "task_instruction": {
+          "dtype": "<U82",
+          "shape": []
+        },
+        "warmup_steps": {
+          "dtype": "int64",
+          "shape": []
+        },
+        "wrist_image": {
+          "dtype": "uint8",
+          "shape": [
+            256,
+            256,
+            3
+          ]
+        }
+      },
+      "file": "outputs/day10/multistate_observations/task_00_state_04.npz",
+      "has_episode_trajectory": false,
+      "has_recorded_expert_actions": false,
+      "has_reviewed_reasoning_labels": false,
+      "seed": 7,
+      "sha256": "1e81ccd59dfa82d0953297c8ca8a6039a6d29b18a7efdfc59db2e97a5762a551",
+      "state_id": 4,
+      "task_id": 0,
+      "task_instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9"
+    }
+  ],
+  "dataset_scan": {
+    "demonstration_container_candidates": [],
+    "directories_scanned": 1,
+    "exists": true,
+    "files_scanned": 0,
+    "path": "/home/abbayahayya/msc_thesis/data/libero/datasets",
+    "possible_data_archives": [],
+    "scan_errors": [],
+    "truncated": false
+  },
+  "episode_safe_splits_verified": false,
+  "expert_demonstrations_verified": false,
+  "field_assessment": {
+    "e": {
+      "available_evidence": [
+        "task_instruction",
+        "rgb_observations",
+        "static_bddl_task_metadata"
+      ],
+      "limitation": "No validated alignment between entity identifiers and visible object instances.",
+      "meaning": "target_entity",
+      "status": "requires_object_grounding"
+    },
+    "g": {
+      "available_evidence": [
+        "task_instruction",
+        "static_bddl_goal_metadata"
+      ],
+      "limitation": "Intended results must be distinguished from future observed outcomes.",
+      "meaning": "expected_resulting_state",
+      "status": "requires_temporal_semantic_review"
+    },
+    "q": {
+      "available_evidence": [
+        "task_instruction",
+        "current_rgb_observations"
+      ],
+      "limitation": "No verified timestep-level subtask labels or expert trajectory stage boundaries.",
+      "meaning": "current_subtask",
+      "status": "requires_manual_semantic_review"
+    },
+    "rho": {
+      "available_evidence": [
+        "rgb_observations",
+        "static_bddl_task_metadata"
+      ],
+      "limitation": "No approved coordinate-frame semantics or independently verified object poses.",
+      "meaning": "spatial_relation",
+      "status": "requires_coordinate_frame_validation"
+    },
+    "u": {
+      "available_evidence": [
+        "task_instruction",
+        "robot_state"
+      ],
+      "limitation": "Observed gripper position is not expert gripper intention; expert action pairs have not been identified.",
+      "meaning": "intended_motion_and_gripper",
+      "status": "expert_action_ground_truth_unverified"
+    }
+  },
+  "gripper_intention_in_u": true,
+  "independent_verification_completed": false,
+  "real_annotations_accepted": 0,
+  "real_semantic_annotations_verified": false,
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "report_path": "reports/datasets/day17_libero_annotation_feasibility.md",
+  "report_sha256": "c93bfcb2607cf6bbc308176e0a5f44af1d8774802d67c25ea0b3ef18f71ee632",
+  "research_source_sha256": {
+    "outputs/day07/smolvla_observation_contract.json": "da260a23dc2fde096f95e174789ed8fa22a870c218cac936cadf1921bdf27214",
+    "outputs/day10/multistate_observation_export.json": "132e564ef4608dc59313750a62e52b3c6d4d23141516cb963b58ee3b2ebd5cde",
+    "outputs/day10/multistate_observations/task_00_state_00.npz": "6a65505cc66f2236ccd1b7d1d0f5f93a72438c06df8bcc9c4d64719270d1b72b",
+    "outputs/day10/multistate_observations/task_00_state_01.npz": "9bff4af5b286f125ce1d4acf6fd6068a6c450af3c384aa57437a42e320c2e876",
+    "outputs/day10/multistate_observations/task_00_state_02.npz": "cad4b2621d19bfeab151df92dc59aa0a7f8e38a3390a5a7cc769ee7f488067ed",
+    "outputs/day10/multistate_observations/task_00_state_03.npz": "37622aa73b6d99fd79ce47f8a19db9d724f3184c98bfd895c6e5a0c1485d2f87",
+    "outputs/day10/multistate_observations/task_00_state_04.npz": "1e81ccd59dfa82d0953297c8ca8a6039a6d29b18a7efdfc59db2e97a5762a551",
+    "outputs/day17/01_annotation_contract_manifest.json": "1c0f246484dee64791204e2f3ce726696e5d7a1286326e64d4b39c20ed02a503",
+    "schemas/reasoning/day17_annotation_v1.schema.json": "240f43cf11a78a2fcf862e6222dd0549dc2008f4077e9e5a023152035a038051"
+  },
+  "scheduled_research_date": "2026-10-02",
+  "schema_version": "day17_block2_libero_feasibility_v1",
+  "starting_commit": "0526459",
+  "static_task_assets": {
+    "bddl_count_truncated": false,
+    "bddl_directory_exists": true,
+    "bddl_examples": [
+      {
+        "goal_keyword_visible": true,
+        "objects_keyword_visible": true,
+        "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b"
+      },
+      {
+        "goal_keyword_visible": true,
+        "objects_keyword_visible": true,
+        "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl",
+        "sha256": "5e19880ebc844f86b89f63b172aab0b7a89f85b6e6955891f544f0ea7d0795d5"
+      },
+      {
+        "goal_keyword_visible": true,
+        "objects_keyword_visible": true,
+        "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+        "sha256": "4371189e11d9fd29bb548ab9a8adcd741bb0ce41bb66c612672d0e8cb29a52a9"
+      }
+    ],
+    "bddl_file_count_inspected": 10,
+    "initialization_count_truncated": false,
+    "initialization_directory_exists": true,
+    "initialization_file_count_inspected": 20,
+    "libero_python_package_exists": true,
+    "libero_repository_exists": true
+  },
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  }
+}

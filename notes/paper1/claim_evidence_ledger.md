@@ -817,3 +817,41 @@ training integration.
 
 **Experimental execution:** No additional model
 inferences, training steps, or simulator actions.
+
+## Day 17 Block 2 — Independently Verified LIBERO Feasibility
+
+**Scheduled research date:** October 2, 2026.
+
+**Actual catch-up execution:** October 5, 2026.
+
+**Supported claim:** Five archived LIBERO-Spatial
+initial states and static task assets were examined
+to assess annotation feasibility.
+
+**Evidence sources:**
+`outputs/day17/04_libero_feasibility_audit.json`
+
+**Supervisor-facing report:**
+`reports/datasets/day17_libero_annotation_feasibility.md`
+
+**Independent verification:**
+`outputs/day17/05_libero_feasibility_verification.txt`
+
+**Results:** 9/9 source fingerprints, five inspected
+observation archives, ten BDDL task files, twenty
+initialization files, and 45/45 rejected negative
+test cases.
+
+**Limitations:** The inspected demonstration
+directory contained zero files. The audit did not
+establish any verified expert trajectory dataset,
+real semantic annotation, or episode-safe split.
+
+**Fields:** The five proposed fields
+`q, e, rho, u, g` remain subject to semantic
+and provenance review.
+
+**Readiness:** All seven gates remain unverified.
+
+**Execution:** No new pretrained inference,
+adapter training, or simulator actions.

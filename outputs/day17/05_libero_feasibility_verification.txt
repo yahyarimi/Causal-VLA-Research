@@ -1,0 +1,71 @@
+========================================================================
+DAY 17 BLOCK 2 — INDEPENDENT FEASIBILITY VERIFICATION
+========================================================================
+PASS: clean, synchronized starting checkpoint
+PASS: research report located and ignore rule identified
+PASS: five archived observations reconstructed
+PASS: empty inspected demonstration directory
+PASS: 10 BDDL and 20 initialization files located
+PASS: 9/9 original research-source fingerprints
+PASS: archived field shapes, types and identifiers
+PASS: report fingerprint and scientific qualifications
+PASS: five-field feasibility classifications
+PASS: no expert demonstration or label claims
+PASS rejected: wrong schema
+PASS rejected: wrong schedule
+PASS rejected: backdated execution
+PASS rejected: wrong commit
+PASS rejected: simulator work claimed
+PASS rejected: wrong report path
+PASS rejected: corrupted report hash
+PASS rejected: missing source
+PASS rejected: changed source hash
+PASS rejected: wrong dataset root
+PASS rejected: dataset nonexistent
+PASS rejected: fake scanned files
+PASS rejected: fake scan completion
+PASS rejected: hidden scan errors
+PASS rejected: invented HDF5 file
+PASS rejected: invented archive
+PASS rejected: source tree absent
+PASS rejected: incorrect BDDL count
+PASS rejected: incorrect initialization count
+PASS rejected: truncated BDDL search
+PASS rejected: corrupted BDDL hash
+PASS rejected: wrong BDDL text metadata
+PASS rejected: fake sixth archive
+PASS rejected: removed archive
+PASS rejected: duplicate state identity
+PASS rejected: incorrect array shape
+PASS rejected: changed instruction identity
+PASS rejected: fabricated expert actions
+PASS rejected: fabricated trajectory
+PASS rejected: fabricated reviewed labels
+PASS rejected: sixth reasoning field
+PASS rejected: gripper field separation
+PASS rejected: promoted target grounding
+PASS rejected: removed task-stage limitation
+PASS rejected: missing spatial evidence
+PASS rejected: missing field assessment
+PASS rejected: expert data verified
+PASS rejected: semantic labels verified
+PASS rejected: accepted real labels claimed
+PASS rejected: episode split verified
+PASS rejected: training gate promoted
+PASS rejected: fake new inference
+PASS rejected: fake adapter training
+PASS rejected: fake simulator action
+PASS rejected: premature verifier completion
+
+Archived observation records: 5/5 PASS
+Research-source fingerprints: 9/9 PASS
+Static BDDL files: 10
+Static initialization files: 20
+Dataset-root file count: 0
+Independent negative tests: 45/45 PASS
+Verified expert demonstrations: 0
+Accepted real reasoning annotations: 0
+Training-readiness gates: 7/7 UNVERIFIED
+Additional inference/training/simulator actions: 0
+Original UESTC Word form: unchanged
+DAY 17 BLOCK 2 INDEPENDENT VERIFICATION: PASS
