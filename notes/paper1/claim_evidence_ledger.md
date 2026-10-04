@@ -776,3 +776,44 @@ midterm submission has been verified.
 
 **Chronology:** Scheduled October 1 work was
 prepared and reviewed October 2.
+
+## Day 17 Block 1 — Verified Annotation Contract
+
+**Scheduled research date:** October 2, 2026.
+
+**Actual work date:** October 5, 2026.
+
+**Claim:** A proposed five-field reasoning
+annotation contract was implemented and passed
+structural, standards-level, and research-integrity
+verification.
+
+**Schema:**
+`schemas/reasoning/day17_annotation_v1.schema.json`
+
+**Guidelines:**
+`notes/day17_block1_annotation_guidelines.md`
+
+**Manifest:**
+`outputs/day17/01_annotation_contract_manifest.json`
+
+**Independent verification:**
+`outputs/day17/02_annotation_contract_verification.txt`
+
+**Evidence:** Five valid synthetic examples,
+53/53 rejected negative cases, and 6/6 matching
+research-source fingerprints.
+
+**Interpretation:** These results verify the
+annotation format and selected consistency rules,
+not actual reasoning correctness for LIBERO.
+
+**Outstanding:** Expert-reviewed field semantics,
+real grounded annotations, agreement studies,
+trajectory-safe splits, and pretrained-model
+training integration.
+
+**Readiness:** All seven gates remain unverified.
+
+**Experimental execution:** No additional model
+inferences, training steps, or simulator actions.

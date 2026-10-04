@@ -1,0 +1,47 @@
+{
+  "schema_version": "day17_block1_contract_manifest_v1",
+  "scheduled_research_date": "2026-10-02",
+  "actual_preparation_date": "2026-10-05",
+  "starting_commit": "8fe37d0",
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "gripper_intention_in_u": true,
+  "vocabulary_status": "proposed_unreviewed",
+  "source_file_sha256": {
+    "src/reasoning/learned_state_adapter.py": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "src/reasoning/fixed_probe_adapter.py": "836496ba16303b0d5e9ac7ff25b66eb52e8e905bf5fba4f6e447a37410f836f2",
+    "notes/day16_block3_adapter_training_protocol.md": "15ea6ff770198b46b156a3f89b6e0ec32cd129fcdec6dea7617d75bc32cecf1d",
+    "papers/paper1/methodology_draft_2026-09-30.md": "26a4a9ef84b0e3d0c5465ec77d222578c27c89d4d25bc47027ad222020513454",
+    "reports/midterm/2026-10-01_catchup_research_sections.md": "3d25e2c9bcef08633dd951ef022cc94ecb4fc271d0e27cdbcc8e4d9e4908ed00",
+    "outputs/day16/10_catchup_closure_manifest.json": "1895fd042df3dc2b5ef0f0b92f44a7c37d091a6f3eac63183abe5120e91c7dc0"
+  },
+  "schema_path": "schemas/reasoning/day17_annotation_v1.schema.json",
+  "schema_sha256": "240f43cf11a78a2fcf862e6222dd0549dc2008f4077e9e5a023152035a038051",
+  "fixture_path": "examples/day17/synthetic_annotation_fixture_v1.json",
+  "fixture_sha256": "101de89d2cc41b73c659e6b895b4d24ec8bfc68e2d2a2cfdca2c6cad23f58fcc",
+  "guidelines_path": "notes/day17_block1_annotation_guidelines.md",
+  "guidelines_sha256": "c7cc5270eb333893f6b4bc71e7debf6449e42ff00e0201306fd85d44cba82c8f",
+  "fixture_is_synthetic": true,
+  "real_annotations_reviewed": 0,
+  "real_annotations_accepted": 0,
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "g1_verified": false,
+  "g2_verified": false,
+  "additional_model_inferences": 0,
+  "additional_adapter_training_steps": 0,
+  "additional_simulator_actions": 0,
+  "independent_verification_completed": false
+}

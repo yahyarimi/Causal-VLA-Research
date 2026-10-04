@@ -1,0 +1,75 @@
+{
+  "schema_version": "day17_five_field_v1",
+  "record_id": "synthetic_example_001",
+  "context": {
+    "dataset_id": "synthetic_fixture",
+    "episode_id": "artificial_episode_001",
+    "time_index": 2,
+    "entity_ids": [
+      "object_alpha",
+      "object_beta"
+    ],
+    "evidence": [
+      {
+        "id": "instruction_t0",
+        "kind": "instruction",
+        "time_index": 0
+      },
+      {
+        "id": "front_rgb_t2",
+        "kind": "rgb_observation",
+        "time_index": 2
+      },
+      {
+        "id": "robot_state_t2",
+        "kind": "robot_state",
+        "time_index": 2
+      }
+    ]
+  },
+  "reasoning": {
+    "q": {
+      "label": "approach",
+      "evidence_refs": [
+        "instruction_t0",
+        "front_rgb_t2"
+      ]
+    },
+    "e": {
+      "entity_id": "object_alpha",
+      "evidence_refs": [
+        "front_rgb_t2"
+      ]
+    },
+    "rho": {
+      "relation": "left_of",
+      "reference_entity_id": "object_beta",
+      "evidence_refs": [
+        "front_rgb_t2"
+      ]
+    },
+    "u": {
+      "motion": "approach",
+      "gripper_intention": "open",
+      "evidence_refs": [
+        "instruction_t0",
+        "robot_state_t2"
+      ]
+    },
+    "g": {
+      "expected_state": "closer_to_target",
+      "evidence_refs": [
+        "instruction_t0",
+        "front_rgb_t2"
+      ]
+    }
+  },
+  "provenance": {
+    "source_kind": "synthetic_fixture",
+    "review_status": "draft",
+    "reviewer_id": null,
+    "review_decision": null,
+    "vocabulary_version": "day17_v1",
+    "uses_future_information": false
+  }
+}

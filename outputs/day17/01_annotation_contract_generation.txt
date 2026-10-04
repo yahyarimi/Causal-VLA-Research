@@ -1,0 +1,19 @@
+========================================================================
+DAY 17 BLOCK 1 — ANNOTATION CONTRACT GENERATION
+========================================================================
+PASS: correct starting checkpoint
+PASS: 6/6 source fingerprints recorded
+PASS: five existing reasoning fields preserved
+NOTE: jsonschema unavailable; standards-level validation deferred
+Created: schemas/reasoning/day17_annotation_v1.schema.json
+Created: examples/day17/synthetic_annotation_fixture_v1.json
+Created: notes/day17_block1_annotation_guidelines.md
+Created: outputs/day17/01_annotation_contract_manifest.json
+
+PASS: five-field provisional annotation contract
+PASS: synthetic example separated from real data
+PASS: six source fingerprints preserved
+PASS: all seven readiness gates remain unverified
+PASS: original university form unchanged
+PASS: zero inference, training or simulation
+DAY 17 BLOCK 1 CONTRACT GENERATION: PASS

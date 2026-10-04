@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/causal-vla/day17_annotation_v1.schema.json",
+  "title": "Proposed Five-Field VLA Reasoning Annotation",
+  "description": "Research-stage annotation contract. Structural validity does not establish semantic correctness or model training readiness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "context",
+    "reasoning",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "day17_five_field_v1"
+    },
+    "record_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "reasoning": {
+      "$ref": "#/$defs/reasoning"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "time_index"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "kind": {
+          "enum": [
+            "instruction",
+            "rgb_observation",
+            "robot_state",
+            "history"
+          ]
+        },
+        "time_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset_id",
+        "episode_id",
+        "time_index",
+        "entity_ids",
+        "evidence"
+      ],
+      "properties": {
+        "dataset_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "episode_id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "time_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entity_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    },
+    "q": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "evidence_refs"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "approach",
+            "align",
+            "grasp",
+            "transport",
+            "place",
+            "verify",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidence_refs"
+        }
+      }
+    },
+    "e": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "evidence_refs"
+      ],
+      "properties": {
+        "entity_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidence_refs"
+        }
+      }
+    },
+    "rho": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "reference_entity_id",
+        "evidence_refs"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "left_of",
+            "right_of",
+            "above",
+            "below",
+            "on_top_of",
+            "inside",
+            "near",
+            "aligned_with",
+            "none",
+            "unknown"
+          ]
+        },
+        "reference_entity_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidence_refs"
+        }
+      }
+    },
+    "u": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "motion",
+        "gripper_intention",
+        "evidence_refs"
+      ],
+      "properties": {
+        "motion": {
+          "enum": [
+            "approach",
+            "retreat",
+            "align",
+            "grasp",
+            "lift",
+            "transport",
+            "place",
+            "release",
+            "hold",
+            "unknown"
+          ]
+        },
+        "gripper_intention": {
+          "enum": [
+            "open",
+            "close",
+            "maintain",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidence_refs"
+        }
+      }
+    },
+    "g": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_state",
+        "evidence_refs"
+      ],
+      "properties": {
+        "expected_state": {
+          "enum": [
+            "closer_to_target",
+            "aligned_with_target",
+            "object_held",
+            "object_moved",
+            "object_placed",
+            "object_released",
+            "unchanged",
+            "unknown"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/evidence_refs"
+        }
+      }
+    },
+    "reasoning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "q",
+        "e",
+        "rho",
+        "u",
+        "g"
+      ],
+      "properties": {
+        "q": {
+          "$ref": "#/$defs/q"
+        },
+        "e": {
+          "$ref": "#/$defs/e"
+        },
+        "rho": {
+          "$ref": "#/$defs/rho"
+        },
+        "u": {
+          "$ref": "#/$defs/u"
+        },
+        "g": {
+          "$ref": "#/$defs/g"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_kind",
+        "review_status",
+        "reviewer_id",
+        "review_decision",
+        "vocabulary_version",
+        "uses_future_information"
+      ],
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "synthetic_fixture",
+            "human",
+            "model_assisted",
+            "heuristic"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "draft",
+            "needs_review",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "reviewer_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "review_decision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "accepted",
+            "rejected",
+            null
+          ]
+        },
+        "vocabulary_version": {
+          "const": "day17_v1"
+        },
+        "uses_future_information": {
+          "const": false
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "provenance": {
+            "properties": {
+              "source_kind": {
+                "const": "synthetic_fixture"
+              }
+            },
+            "required": [
+              "source_kind"
+            ]
+          }
+        },
+        "required": [
+          "provenance"
+        ]
+      },
+      "then": {
+        "properties": {
+          "context": {
+            "properties": {
+              "dataset_id": {
+                "const": "synthetic_fixture"
+              }
+            }
+          },
+          "provenance": {
+            "properties": {
+              "review_status": {
+                "const": "draft"
+              },
+              "reviewer_id": {
+                "type": "null"
+              },
+              "review_decision": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

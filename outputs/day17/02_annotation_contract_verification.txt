@@ -1,0 +1,80 @@
+========================================================================
+DAY 17 BLOCK 1 — INDEPENDENT ANNOTATION VERIFICATION
+========================================================================
+PASS: clean committed research baseline
+PASS: Block 1 working files isolated
+PASS: six research-source fingerprints
+PASS: contract deliverable fingerprints
+PASS: original UESTC form unchanged
+PASS: valid JSON Schema Draft 2020-12
+PASS: synthetic fixture passes standards validation
+PASS: exactly five reasoning fields
+PASS allowable synthetic case: unknown spatial relation
+PASS allowable synthetic case: explicit uncertainty
+PASS allowable synthetic case: synthetic grasp intention
+PASS allowable synthetic case: synthetic release intention
+PASS: 1 original and 4 additional synthetic cases
+PASS rejected: missing version
+PASS rejected: incorrect schema version
+PASS rejected: unexpected top-level field
+PASS rejected: missing reasoning field
+PASS rejected: invented sixth gripper field
+PASS rejected: unsupported task-stage label
+PASS rejected: unsupported spatial relation
+PASS rejected: unsupported action intention
+PASS rejected: unsupported gripper intention
+PASS rejected: unsupported expected state
+PASS rejected: negative current timestep
+PASS rejected: boolean timestep
+PASS rejected: duplicate entity identifier
+PASS rejected: duplicate evidence identifier
+PASS rejected: future visual evidence
+PASS rejected: unknown evidence reference
+PASS rejected: duplicate field evidence reference
+PASS rejected: target absent from scene
+PASS rejected: spatial reference absent from scene
+PASS rejected: spatial target equals reference
+PASS rejected: directional relation lacks reference
+PASS rejected: unknown relation has reference
+PASS rejected: none relation has reference
+PASS rejected: spatial relation has no target
+PASS rejected: target without perception evidence
+PASS rejected: subtask without instruction/history
+PASS rejected: action intention without instruction/history
+PASS rejected: expected outcome without instruction/history
+PASS rejected: grasp intention with open gripper
+PASS rejected: release intention with closed gripper
+PASS rejected: synthetic fixture claimed as human-labelled
+PASS rejected: synthetic labels presented as real dataset
+PASS rejected: fabricated accepted review
+PASS rejected: fake reviewer on draft
+PASS rejected: fake decision on draft
+PASS rejected: future-information flag
+PASS rejected: unsupported vocabulary version
+PASS rejected: missing available instruction
+PASS rejected provenance: incorrect original commit
+PASS rejected provenance: backdated preparation
+PASS rejected provenance: incorrect schema fingerprint
+PASS rejected provenance: missing historical source
+PASS rejected provenance: fabricated accepted annotations
+PASS rejected provenance: fabricated reviewed annotations
+PASS rejected provenance: fabricated verified semantics
+PASS rejected provenance: fabricated verified ground truth
+PASS rejected provenance: invented sixth reasoning field
+PASS rejected provenance: wrong gripper placement
+PASS rejected provenance: premature training authorization
+PASS rejected provenance: fabricated model inferences
+PASS rejected provenance: fabricated training steps
+PASS rejected provenance: fabricated simulator actions
+PASS rejected provenance: premature independent verification claim
+
+Standards-level JSON Schema: PASS
+Original synthetic fixture: PASS
+Additional positive synthetic cases: 4/4 PASS
+Research-source fingerprints: 6/6 PASS
+Negative tests: 53/53 PASS
+Real accepted annotation records: 0
+Training-readiness gates: 7/7 UNVERIFIED
+Additional inference/training/simulator actions: 0
+Original UESTC Word form: unchanged
+DAY 17 BLOCK 1 INDEPENDENT VERIFICATION: PASS
