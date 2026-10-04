@@ -1,0 +1,24 @@
+========================================================================
+DAY 17 BLOCK 3 — RESEARCH DOCUMENTATION
+========================================================================
+PASS: correct Block 2 committed checkpoint
+PASS: only expected Block 3 working files
+PASS: 6/6 research-source fingerprints
+PASS: synthetic fixture and protocol fingerprints
+PASS: 66 records, 22 episodes, 16 linked groups
+PASS: independent negative tests 53/53
+PASS: all seven readiness gates unverified
+PASS: original UESTC form unchanged
+Created: notes/day17_block3_split_interpretation.md
+Updated: reports/daily/2026-10-02_catchup.md
+Updated: notes/paper1/claim_evidence_ledger.md
+
+PASS: Block 3 interpretation documented
+PASS: Block 2 committed status reconciled
+PASS: daily research report updated once
+PASS: claim-evidence ledger updated once
+PASS: synthetic fixture and protocol unchanged
+PASS: no real-dataset splitting claimed
+PASS: original UESTC Word form unchanged
+PASS: no model inference, training or simulation
+DAY 17 BLOCK 3 DOCUMENTATION: PASS

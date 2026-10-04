@@ -1,0 +1,43 @@
+{
+  "actual_dataset_split_created": false,
+  "actual_preparation_date": "2026-10-05",
+  "additional_adapter_training_steps": 0,
+  "additional_model_inferences": 0,
+  "additional_simulator_actions": 0,
+  "episode_safe_splits_verified": false,
+  "expert_demonstrations_verified": false,
+  "fixture_path": "examples/day17/synthetic_episode_groups_v1.json",
+  "fixture_sha256": "7bec9435f4ab8dfedd9953e25d7e4c72ee2f61f948d8289d63d3794fbcae78b6",
+  "independent_verification_completed": false,
+  "protocol_path": "notes/day17_block3_trajectory_split_protocol.md",
+  "protocol_sha256": "256e757aad15b7c5d1c67b7e843924090435e0bd90db59e2456fb590bb9952ec",
+  "real_reasoning_annotations_accepted": 0,
+  "scheduled_research_date": "2026-10-02",
+  "schema_version": "day17_block3_split_design_manifest_v1",
+  "source_file_sha256": {
+    "notes/day17_block2_libero_feasibility_interpretation.md": "e5e9da07afdda641f9e466f399f53228ff901ab06c5bc2e62c4fa54c80e34831",
+    "outputs/day16/10_catchup_closure_manifest.json": "1895fd042df3dc2b5ef0f0b92f44a7c37d091a6f3eac63183abe5120e91c7dc0",
+    "outputs/day17/04_libero_feasibility_audit.json": "1a406dba2bbb643d785793d6dd8196b02005169cd0fe31dec77f163447ab3160",
+    "outputs/day17/05_libero_feasibility_verification.txt": "e8da1cc3c352e887b56997a93635c1c59ce9d98ab92d5589e6f8cf143d8afe8e",
+    "reports/datasets/day17_libero_annotation_feasibility.md": "c93bfcb2607cf6bbc308176e0a5f44af1d8774802d67c25ea0b3ef18f71ee632",
+    "schemas/reasoning/day17_annotation_v1.schema.json": "240f43cf11a78a2fcf862e6222dd0549dc2008f4077e9e5a023152035a038051"
+  },
+  "starting_commit": "f11cf88",
+  "synthetic_episode_count": 22,
+  "synthetic_group_quotas": {
+    "test": 3,
+    "train": 11,
+    "validation": 2
+  },
+  "synthetic_linked_group_count": 16,
+  "synthetic_timestep_records": 66,
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  }
+}

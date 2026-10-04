@@ -855,3 +855,38 @@ and provenance review.
 
 **Execution:** No new pretrained inference,
 adapter training, or simulator actions.
+
+## Day 17 Block 3 — Verified Synthetic Grouped Splitting
+
+**Scheduled research date:** October 2, 2026.
+
+**Actual execution:** October 5, 2026.
+
+**Supported claim:** A synthetic, provenance-aware
+trajectory-grouping procedure was independently
+reconstructed and tested.
+
+**Fixture:** `examples/day17/synthetic_episode_groups_v1.json`
+
+**Protocol:** `notes/day17_block3_trajectory_split_protocol.md`
+
+**Manifest:** `outputs/day17/07_split_design_manifest.json`
+
+**Independent verification:** `outputs/day17/08_split_design_verification.txt`
+
+**Results:** 66 synthetic timestep records,
+22 artificial episodes, 16 transitive groups,
+deterministic illustrative group allocation
+of 11/2/3, row-order independence, and 53/53
+rejected deliberate corruptions.
+
+**Limitations:** No genuine LIBERO demonstration
+dataset was split; no real annotations were
+adjudicated; no actual episode-safe partitions
+have been validated.
+
+**Readiness:** G1–G7 remain unverified,
+including G3.
+
+**Execution:** Zero additional model inference,
+adapter training steps, or simulator actions.

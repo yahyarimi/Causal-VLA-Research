@@ -1,0 +1,81 @@
+==========================================================================
+DAY 17 BLOCK 3 — INDEPENDENT SPLIT VERIFICATION
+==========================================================================
+PASS: clean committed Block 2 baseline
+PASS: independent graph reconstructed 16 groups
+PASS: all 66 records and 22 episodes assigned
+PASS: duplicate and initialization relationships
+PASS: augmentation pairs stay together
+PASS: deterministic illustrative quotas 11/2/3
+PASS: reconstruction independent of row order
+PASS: six source fingerprints
+PASS: protocol and fixture fingerprints
+PASS: real-data claims remain unverified
+PASS: original university form unchanged
+PASS rejected: wrong synthetic schema
+PASS rejected: real LIBERO demonstrations falsely claimed
+PASS rejected: invented expert actions
+PASS rejected: invented image pixels
+PASS rejected: invented reviewed labels
+PASS rejected: incorrect provenance type
+PASS rejected: invented top-level field
+PASS rejected: missing synthetic record
+PASS rejected: duplicate record ID
+PASS rejected: duplicate episode timestep
+PASS rejected: negative timestep
+PASS rejected: boolean timestep
+PASS rejected: fake dataset provenance
+PASS rejected: missing source lineage
+PASS rejected: inconsistent episode lineage
+PASS rejected: inconsistent episode task
+PASS rejected: inconsistent initialization
+PASS rejected: inconsistent duplicate family
+PASS rejected: inconsistent episode seed
+PASS rejected: unresolved augmentation parent
+PASS rejected: self-referencing augmentation
+PASS rejected: invented action on metadata record
+PASS rejected: cross-group duplicate-family collision
+PASS rejected: missing linked group
+PASS rejected: duplicate linked group
+PASS rejected: modified connected group hash
+PASS rejected: removed group record
+PASS rejected: removed group episode
+PASS rejected: fake group task identity
+PASS rejected: missing group assignment
+PASS rejected: invented assignment group
+PASS rejected: invalid assignment label
+PASS rejected: non-deterministic reassignment with same quotas
+PASS rejected: fabricated split quotas
+PASS rejected: wrong manifest version
+PASS rejected: wrong source checkpoint
+PASS rejected: incorrect execution date
+PASS rejected: missing historical source
+PASS rejected: corrupted source fingerprint
+PASS rejected: changed fixture fingerprint
+PASS rejected: changed protocol fingerprint
+PASS rejected: invented synthetic records
+PASS rejected: invented extra episode
+PASS rejected: invented extra linked group
+PASS rejected: fabricated real split completion
+PASS rejected: fabricated expert dataset
+PASS rejected: fabricated real labels
+PASS rejected: premature G3 verification
+PASS rejected: readiness gate promoted
+PASS rejected: fabricated inference
+PASS rejected: fabricated training
+PASS rejected: fabricated simulator actions
+PASS rejected: premature independent verification status
+
+Synthetic timestep records: 66/66 PASS
+Synthetic episode identities: 22/22 PASS
+Independent connected groups: 16/16 PASS
+Deterministic group quotas: 11/2/3 PASS
+Row-order independence: PASS
+Independent negative tests: 53/53 PASS
+Protected source fingerprints: 6/6 PASS
+Actual LIBERO demonstration splits created: 0
+Accepted real annotations: 0
+Training-readiness gates: 7/7 UNVERIFIED
+Additional inference/training/simulator actions: 0
+Original UESTC Word form: unchanged
+DAY 17 BLOCK 3 INDEPENDENT VERIFICATION: PASS

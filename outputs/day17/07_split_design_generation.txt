@@ -1,0 +1,21 @@
+========================================================================
+DAY 17 BLOCK 3 — SYNTHETIC SPLIT PROTOCOL GENERATION
+========================================================================
+PASS: correct Block 2 checkpoint
+PASS: six protected source fingerprints
+PASS: real-data readiness remains unverified
+Created: notes/day17_block3_trajectory_split_protocol.md
+Created: examples/day17/synthetic_episode_groups_v1.json
+Created: outputs/day17/07_split_design_manifest.json
+
+PASS: 66 artificial timestep records
+PASS: 22 artificial episodes
+PASS: 16 transitive source-related groups
+PASS: synthetic group quotas 11/2/3
+PASS: linked episodes do not cross splits
+PASS: no real demonstration partition claimed
+PASS: six research-source fingerprints
+PASS: all seven readiness gates remain unverified
+PASS: original UESTC form unchanged
+PASS: zero inference, training or simulation
+DAY 17 BLOCK 3 SPLIT PROTOCOL GENERATION: PASS

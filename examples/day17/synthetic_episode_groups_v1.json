@@ -1,0 +1,1075 @@
+{
+  "contains_expert_actions": false,
+  "contains_observation_pixels": false,
+  "contains_reviewed_reasoning_labels": false,
+  "is_real_libero_demonstration": false,
+  "linked_groups": [
+    {
+      "episode_ids": [
+        "synthetic_episode_16_0"
+      ],
+      "group_id": "synthetic_group_43c138de2bf7",
+      "record_ids": [
+        "synthetic_record_16_0_0",
+        "synthetic_record_16_0_1",
+        "synthetic_record_16_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_01"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_11_0"
+      ],
+      "group_id": "synthetic_group_4fcc9cd53a96",
+      "record_ids": [
+        "synthetic_record_11_0_0",
+        "synthetic_record_11_0_1",
+        "synthetic_record_11_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_02"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_01_0",
+        "synthetic_episode_04_0"
+      ],
+      "group_id": "synthetic_group_5649b3dda74b",
+      "record_ids": [
+        "synthetic_record_01_0_0",
+        "synthetic_record_01_0_1",
+        "synthetic_record_01_0_2",
+        "synthetic_record_04_0_0",
+        "synthetic_record_04_0_1",
+        "synthetic_record_04_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_01"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_10_0",
+        "synthetic_episode_10_1"
+      ],
+      "group_id": "synthetic_group_74900a100780",
+      "record_ids": [
+        "synthetic_record_10_0_0",
+        "synthetic_record_10_0_1",
+        "synthetic_record_10_0_2",
+        "synthetic_record_10_1_0",
+        "synthetic_record_10_1_1",
+        "synthetic_record_10_1_2"
+      ],
+      "task_ids": [
+        "synthetic_task_01"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_09_0"
+      ],
+      "group_id": "synthetic_group_824518c31be3",
+      "record_ids": [
+        "synthetic_record_09_0_0",
+        "synthetic_record_09_0_1",
+        "synthetic_record_09_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_00"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_05_0",
+        "synthetic_episode_05_1"
+      ],
+      "group_id": "synthetic_group_8b790062eda4",
+      "record_ids": [
+        "synthetic_record_05_0_0",
+        "synthetic_record_05_0_1",
+        "synthetic_record_05_0_2",
+        "synthetic_record_05_1_0",
+        "synthetic_record_05_1_1",
+        "synthetic_record_05_1_2"
+      ],
+      "task_ids": [
+        "synthetic_task_02"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_00_0",
+        "synthetic_episode_00_1",
+        "synthetic_episode_03_0"
+      ],
+      "group_id": "synthetic_group_9b341976e327",
+      "record_ids": [
+        "synthetic_record_00_0_0",
+        "synthetic_record_00_0_1",
+        "synthetic_record_00_0_2",
+        "synthetic_record_00_1_0",
+        "synthetic_record_00_1_1",
+        "synthetic_record_00_1_2",
+        "synthetic_record_03_0_0",
+        "synthetic_record_03_0_1",
+        "synthetic_record_03_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_00"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_17_0"
+      ],
+      "group_id": "synthetic_group_afdfeb08bb4f",
+      "record_ids": [
+        "synthetic_record_17_0_0",
+        "synthetic_record_17_0_1",
+        "synthetic_record_17_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_02"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_02_0"
+      ],
+      "group_id": "synthetic_group_b78af5833762",
+      "record_ids": [
+        "synthetic_record_02_0_0",
+        "synthetic_record_02_0_1",
+        "synthetic_record_02_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_02"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_12_0"
+      ],
+      "group_id": "synthetic_group_c5c1888bd447",
+      "record_ids": [
+        "synthetic_record_12_0_0",
+        "synthetic_record_12_0_1",
+        "synthetic_record_12_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_00"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_07_0"
+      ],
+      "group_id": "synthetic_group_c69e7e0f03d2",
+      "record_ids": [
+        "synthetic_record_07_0_0",
+        "synthetic_record_07_0_1",
+        "synthetic_record_07_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_01"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_06_0"
+      ],
+      "group_id": "synthetic_group_e812d923c47e",
+      "record_ids": [
+        "synthetic_record_06_0_0",
+        "synthetic_record_06_0_1",
+        "synthetic_record_06_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_00"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_14_0"
+      ],
+      "group_id": "synthetic_group_e9a9222af37f",
+      "record_ids": [
+        "synthetic_record_14_0_0",
+        "synthetic_record_14_0_1",
+        "synthetic_record_14_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_02"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_08_0"
+      ],
+      "group_id": "synthetic_group_f08e285f7196",
+      "record_ids": [
+        "synthetic_record_08_0_0",
+        "synthetic_record_08_0_1",
+        "synthetic_record_08_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_02"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_15_0",
+        "synthetic_episode_15_1"
+      ],
+      "group_id": "synthetic_group_f183416c0671",
+      "record_ids": [
+        "synthetic_record_15_0_0",
+        "synthetic_record_15_0_1",
+        "synthetic_record_15_0_2",
+        "synthetic_record_15_1_0",
+        "synthetic_record_15_1_1",
+        "synthetic_record_15_1_2"
+      ],
+      "task_ids": [
+        "synthetic_task_00"
+      ]
+    },
+    {
+      "episode_ids": [
+        "synthetic_episode_13_0"
+      ],
+      "group_id": "synthetic_group_f471f2199c6e",
+      "record_ids": [
+        "synthetic_record_13_0_0",
+        "synthetic_record_13_0_1",
+        "synthetic_record_13_0_2"
+      ],
+      "task_ids": [
+        "synthetic_task_01"
+      ]
+    }
+  ],
+  "records": [
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_00_0",
+      "initial_state_key": "initial_state_00",
+      "record_id": "synthetic_record_00_0_0",
+      "seed": 1000,
+      "source_lineage_id": "source_lineage_00",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_00_0",
+      "initial_state_key": "initial_state_00",
+      "record_id": "synthetic_record_00_0_1",
+      "seed": 1000,
+      "source_lineage_id": "source_lineage_00",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_00_0",
+      "initial_state_key": "initial_state_00",
+      "record_id": "synthetic_record_00_0_2",
+      "seed": 1000,
+      "source_lineage_id": "source_lineage_00",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_00_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_00_1",
+      "initial_state_key": "initial_state_00",
+      "record_id": "synthetic_record_00_1_0",
+      "seed": 1000,
+      "source_lineage_id": "source_lineage_00",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_00_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_00_1",
+      "initial_state_key": "initial_state_00",
+      "record_id": "synthetic_record_00_1_1",
+      "seed": 1000,
+      "source_lineage_id": "source_lineage_00",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_00_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_00_1",
+      "initial_state_key": "initial_state_00",
+      "record_id": "synthetic_record_00_1_2",
+      "seed": 1000,
+      "source_lineage_id": "source_lineage_00",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_01",
+      "episode_id": "synthetic_episode_01_0",
+      "initial_state_key": "shared_task01_initial_state",
+      "record_id": "synthetic_record_01_0_0",
+      "seed": 1001,
+      "source_lineage_id": "source_lineage_01",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_01",
+      "episode_id": "synthetic_episode_01_0",
+      "initial_state_key": "shared_task01_initial_state",
+      "record_id": "synthetic_record_01_0_1",
+      "seed": 1001,
+      "source_lineage_id": "source_lineage_01",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_01",
+      "episode_id": "synthetic_episode_01_0",
+      "initial_state_key": "shared_task01_initial_state",
+      "record_id": "synthetic_record_01_0_2",
+      "seed": 1001,
+      "source_lineage_id": "source_lineage_01",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_02",
+      "episode_id": "synthetic_episode_02_0",
+      "initial_state_key": "initial_state_02",
+      "record_id": "synthetic_record_02_0_0",
+      "seed": 1002,
+      "source_lineage_id": "source_lineage_02",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_02",
+      "episode_id": "synthetic_episode_02_0",
+      "initial_state_key": "initial_state_02",
+      "record_id": "synthetic_record_02_0_1",
+      "seed": 1002,
+      "source_lineage_id": "source_lineage_02",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_02",
+      "episode_id": "synthetic_episode_02_0",
+      "initial_state_key": "initial_state_02",
+      "record_id": "synthetic_record_02_0_2",
+      "seed": 1002,
+      "source_lineage_id": "source_lineage_02",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_03_0",
+      "initial_state_key": "initial_state_03",
+      "record_id": "synthetic_record_03_0_0",
+      "seed": 1003,
+      "source_lineage_id": "source_lineage_03",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_03_0",
+      "initial_state_key": "initial_state_03",
+      "record_id": "synthetic_record_03_0_1",
+      "seed": 1003,
+      "source_lineage_id": "source_lineage_03",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_00_03",
+      "episode_id": "synthetic_episode_03_0",
+      "initial_state_key": "initial_state_03",
+      "record_id": "synthetic_record_03_0_2",
+      "seed": 1003,
+      "source_lineage_id": "source_lineage_03",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_04",
+      "episode_id": "synthetic_episode_04_0",
+      "initial_state_key": "shared_task01_initial_state",
+      "record_id": "synthetic_record_04_0_0",
+      "seed": 1004,
+      "source_lineage_id": "source_lineage_04",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_04",
+      "episode_id": "synthetic_episode_04_0",
+      "initial_state_key": "shared_task01_initial_state",
+      "record_id": "synthetic_record_04_0_1",
+      "seed": 1004,
+      "source_lineage_id": "source_lineage_04",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_04",
+      "episode_id": "synthetic_episode_04_0",
+      "initial_state_key": "shared_task01_initial_state",
+      "record_id": "synthetic_record_04_0_2",
+      "seed": 1004,
+      "source_lineage_id": "source_lineage_04",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_05",
+      "episode_id": "synthetic_episode_05_0",
+      "initial_state_key": "initial_state_05",
+      "record_id": "synthetic_record_05_0_0",
+      "seed": 1005,
+      "source_lineage_id": "source_lineage_05",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_05",
+      "episode_id": "synthetic_episode_05_0",
+      "initial_state_key": "initial_state_05",
+      "record_id": "synthetic_record_05_0_1",
+      "seed": 1005,
+      "source_lineage_id": "source_lineage_05",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_05",
+      "episode_id": "synthetic_episode_05_0",
+      "initial_state_key": "initial_state_05",
+      "record_id": "synthetic_record_05_0_2",
+      "seed": 1005,
+      "source_lineage_id": "source_lineage_05",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_05_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_05",
+      "episode_id": "synthetic_episode_05_1",
+      "initial_state_key": "initial_state_05",
+      "record_id": "synthetic_record_05_1_0",
+      "seed": 1005,
+      "source_lineage_id": "source_lineage_05",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_05_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_05",
+      "episode_id": "synthetic_episode_05_1",
+      "initial_state_key": "initial_state_05",
+      "record_id": "synthetic_record_05_1_1",
+      "seed": 1005,
+      "source_lineage_id": "source_lineage_05",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_05_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_05",
+      "episode_id": "synthetic_episode_05_1",
+      "initial_state_key": "initial_state_05",
+      "record_id": "synthetic_record_05_1_2",
+      "seed": 1005,
+      "source_lineage_id": "source_lineage_05",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_06",
+      "episode_id": "synthetic_episode_06_0",
+      "initial_state_key": "initial_state_06",
+      "record_id": "synthetic_record_06_0_0",
+      "seed": 1006,
+      "source_lineage_id": "source_lineage_06",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_06",
+      "episode_id": "synthetic_episode_06_0",
+      "initial_state_key": "initial_state_06",
+      "record_id": "synthetic_record_06_0_1",
+      "seed": 1006,
+      "source_lineage_id": "source_lineage_06",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_06",
+      "episode_id": "synthetic_episode_06_0",
+      "initial_state_key": "initial_state_06",
+      "record_id": "synthetic_record_06_0_2",
+      "seed": 1006,
+      "source_lineage_id": "source_lineage_06",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_07",
+      "episode_id": "synthetic_episode_07_0",
+      "initial_state_key": "initial_state_07",
+      "record_id": "synthetic_record_07_0_0",
+      "seed": 1007,
+      "source_lineage_id": "source_lineage_07",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_07",
+      "episode_id": "synthetic_episode_07_0",
+      "initial_state_key": "initial_state_07",
+      "record_id": "synthetic_record_07_0_1",
+      "seed": 1007,
+      "source_lineage_id": "source_lineage_07",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_07",
+      "episode_id": "synthetic_episode_07_0",
+      "initial_state_key": "initial_state_07",
+      "record_id": "synthetic_record_07_0_2",
+      "seed": 1007,
+      "source_lineage_id": "source_lineage_07",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_08",
+      "episode_id": "synthetic_episode_08_0",
+      "initial_state_key": "initial_state_08",
+      "record_id": "synthetic_record_08_0_0",
+      "seed": 1008,
+      "source_lineage_id": "source_lineage_08",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_08",
+      "episode_id": "synthetic_episode_08_0",
+      "initial_state_key": "initial_state_08",
+      "record_id": "synthetic_record_08_0_1",
+      "seed": 1008,
+      "source_lineage_id": "source_lineage_08",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_08",
+      "episode_id": "synthetic_episode_08_0",
+      "initial_state_key": "initial_state_08",
+      "record_id": "synthetic_record_08_0_2",
+      "seed": 1008,
+      "source_lineage_id": "source_lineage_08",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_09",
+      "episode_id": "synthetic_episode_09_0",
+      "initial_state_key": "initial_state_09",
+      "record_id": "synthetic_record_09_0_0",
+      "seed": 1009,
+      "source_lineage_id": "source_lineage_09",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_09",
+      "episode_id": "synthetic_episode_09_0",
+      "initial_state_key": "initial_state_09",
+      "record_id": "synthetic_record_09_0_1",
+      "seed": 1009,
+      "source_lineage_id": "source_lineage_09",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_09",
+      "episode_id": "synthetic_episode_09_0",
+      "initial_state_key": "initial_state_09",
+      "record_id": "synthetic_record_09_0_2",
+      "seed": 1009,
+      "source_lineage_id": "source_lineage_09",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_10",
+      "episode_id": "synthetic_episode_10_0",
+      "initial_state_key": "initial_state_10",
+      "record_id": "synthetic_record_10_0_0",
+      "seed": 1010,
+      "source_lineage_id": "source_lineage_10",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_10",
+      "episode_id": "synthetic_episode_10_0",
+      "initial_state_key": "initial_state_10",
+      "record_id": "synthetic_record_10_0_1",
+      "seed": 1010,
+      "source_lineage_id": "source_lineage_10",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_10",
+      "episode_id": "synthetic_episode_10_0",
+      "initial_state_key": "initial_state_10",
+      "record_id": "synthetic_record_10_0_2",
+      "seed": 1010,
+      "source_lineage_id": "source_lineage_10",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_10_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_10",
+      "episode_id": "synthetic_episode_10_1",
+      "initial_state_key": "initial_state_10",
+      "record_id": "synthetic_record_10_1_0",
+      "seed": 1010,
+      "source_lineage_id": "source_lineage_10",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_10_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_10",
+      "episode_id": "synthetic_episode_10_1",
+      "initial_state_key": "initial_state_10",
+      "record_id": "synthetic_record_10_1_1",
+      "seed": 1010,
+      "source_lineage_id": "source_lineage_10",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_10_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_10",
+      "episode_id": "synthetic_episode_10_1",
+      "initial_state_key": "initial_state_10",
+      "record_id": "synthetic_record_10_1_2",
+      "seed": 1010,
+      "source_lineage_id": "source_lineage_10",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_11",
+      "episode_id": "synthetic_episode_11_0",
+      "initial_state_key": "initial_state_11",
+      "record_id": "synthetic_record_11_0_0",
+      "seed": 1011,
+      "source_lineage_id": "source_lineage_11",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_11",
+      "episode_id": "synthetic_episode_11_0",
+      "initial_state_key": "initial_state_11",
+      "record_id": "synthetic_record_11_0_1",
+      "seed": 1011,
+      "source_lineage_id": "source_lineage_11",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_11",
+      "episode_id": "synthetic_episode_11_0",
+      "initial_state_key": "initial_state_11",
+      "record_id": "synthetic_record_11_0_2",
+      "seed": 1011,
+      "source_lineage_id": "source_lineage_11",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_12",
+      "episode_id": "synthetic_episode_12_0",
+      "initial_state_key": "initial_state_12",
+      "record_id": "synthetic_record_12_0_0",
+      "seed": 1012,
+      "source_lineage_id": "source_lineage_12",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_12",
+      "episode_id": "synthetic_episode_12_0",
+      "initial_state_key": "initial_state_12",
+      "record_id": "synthetic_record_12_0_1",
+      "seed": 1012,
+      "source_lineage_id": "source_lineage_12",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_12",
+      "episode_id": "synthetic_episode_12_0",
+      "initial_state_key": "initial_state_12",
+      "record_id": "synthetic_record_12_0_2",
+      "seed": 1012,
+      "source_lineage_id": "source_lineage_12",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_13",
+      "episode_id": "synthetic_episode_13_0",
+      "initial_state_key": "initial_state_13",
+      "record_id": "synthetic_record_13_0_0",
+      "seed": 1013,
+      "source_lineage_id": "source_lineage_13",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_13",
+      "episode_id": "synthetic_episode_13_0",
+      "initial_state_key": "initial_state_13",
+      "record_id": "synthetic_record_13_0_1",
+      "seed": 1013,
+      "source_lineage_id": "source_lineage_13",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_13",
+      "episode_id": "synthetic_episode_13_0",
+      "initial_state_key": "initial_state_13",
+      "record_id": "synthetic_record_13_0_2",
+      "seed": 1013,
+      "source_lineage_id": "source_lineage_13",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_14",
+      "episode_id": "synthetic_episode_14_0",
+      "initial_state_key": "initial_state_14",
+      "record_id": "synthetic_record_14_0_0",
+      "seed": 1014,
+      "source_lineage_id": "source_lineage_14",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_14",
+      "episode_id": "synthetic_episode_14_0",
+      "initial_state_key": "initial_state_14",
+      "record_id": "synthetic_record_14_0_1",
+      "seed": 1014,
+      "source_lineage_id": "source_lineage_14",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_14",
+      "episode_id": "synthetic_episode_14_0",
+      "initial_state_key": "initial_state_14",
+      "record_id": "synthetic_record_14_0_2",
+      "seed": 1014,
+      "source_lineage_id": "source_lineage_14",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_15",
+      "episode_id": "synthetic_episode_15_0",
+      "initial_state_key": "initial_state_15",
+      "record_id": "synthetic_record_15_0_0",
+      "seed": 1015,
+      "source_lineage_id": "source_lineage_15",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_15",
+      "episode_id": "synthetic_episode_15_0",
+      "initial_state_key": "initial_state_15",
+      "record_id": "synthetic_record_15_0_1",
+      "seed": 1015,
+      "source_lineage_id": "source_lineage_15",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_15",
+      "episode_id": "synthetic_episode_15_0",
+      "initial_state_key": "initial_state_15",
+      "record_id": "synthetic_record_15_0_2",
+      "seed": 1015,
+      "source_lineage_id": "source_lineage_15",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_15_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_15",
+      "episode_id": "synthetic_episode_15_1",
+      "initial_state_key": "initial_state_15",
+      "record_id": "synthetic_record_15_1_0",
+      "seed": 1015,
+      "source_lineage_id": "source_lineage_15",
+      "task_id": "synthetic_task_00",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_15_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_15",
+      "episode_id": "synthetic_episode_15_1",
+      "initial_state_key": "initial_state_15",
+      "record_id": "synthetic_record_15_1_1",
+      "seed": 1015,
+      "source_lineage_id": "source_lineage_15",
+      "task_id": "synthetic_task_00",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": "synthetic_episode_15_0",
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_15",
+      "episode_id": "synthetic_episode_15_1",
+      "initial_state_key": "initial_state_15",
+      "record_id": "synthetic_record_15_1_2",
+      "seed": 1015,
+      "source_lineage_id": "source_lineage_15",
+      "task_id": "synthetic_task_00",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_16",
+      "episode_id": "synthetic_episode_16_0",
+      "initial_state_key": "initial_state_16",
+      "record_id": "synthetic_record_16_0_0",
+      "seed": 1016,
+      "source_lineage_id": "source_lineage_16",
+      "task_id": "synthetic_task_01",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_16",
+      "episode_id": "synthetic_episode_16_0",
+      "initial_state_key": "initial_state_16",
+      "record_id": "synthetic_record_16_0_1",
+      "seed": 1016,
+      "source_lineage_id": "source_lineage_16",
+      "task_id": "synthetic_task_01",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_16",
+      "episode_id": "synthetic_episode_16_0",
+      "initial_state_key": "initial_state_16",
+      "record_id": "synthetic_record_16_0_2",
+      "seed": 1016,
+      "source_lineage_id": "source_lineage_16",
+      "task_id": "synthetic_task_01",
+      "time_index": 2
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_17",
+      "episode_id": "synthetic_episode_17_0",
+      "initial_state_key": "initial_state_17",
+      "record_id": "synthetic_record_17_0_0",
+      "seed": 1017,
+      "source_lineage_id": "source_lineage_17",
+      "task_id": "synthetic_task_02",
+      "time_index": 0
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_17",
+      "episode_id": "synthetic_episode_17_0",
+      "initial_state_key": "initial_state_17",
+      "record_id": "synthetic_record_17_0_1",
+      "seed": 1017,
+      "source_lineage_id": "source_lineage_17",
+      "task_id": "synthetic_task_02",
+      "time_index": 1
+    },
+    {
+      "augmentation_parent_episode_id": null,
+      "dataset_id": "synthetic_split_only",
+      "duplicate_family_id": "duplicate_family_17",
+      "episode_id": "synthetic_episode_17_0",
+      "initial_state_key": "initial_state_17",
+      "record_id": "synthetic_record_17_0_2",
+      "seed": 1017,
+      "source_lineage_id": "source_lineage_17",
+      "task_id": "synthetic_task_02",
+      "time_index": 2
+    }
+  ],
+  "schema_version": "day17_synthetic_episode_metadata_v1",
+  "source_kind": "synthetic_unit_test_metadata",
+  "synthetic_group_assignments": {
+    "synthetic_group_43c138de2bf7": "train",
+    "synthetic_group_4fcc9cd53a96": "test",
+    "synthetic_group_5649b3dda74b": "validation",
+    "synthetic_group_74900a100780": "train",
+    "synthetic_group_824518c31be3": "train",
+    "synthetic_group_8b790062eda4": "test",
+    "synthetic_group_9b341976e327": "test",
+    "synthetic_group_afdfeb08bb4f": "train",
+    "synthetic_group_b78af5833762": "train",
+    "synthetic_group_c5c1888bd447": "train",
+    "synthetic_group_c69e7e0f03d2": "train",
+    "synthetic_group_e812d923c47e": "train",
+    "synthetic_group_e9a9222af37f": "train",
+    "synthetic_group_f08e285f7196": "train",
+    "synthetic_group_f183416c0671": "validation",
+    "synthetic_group_f471f2199c6e": "train"
+  },
+  "synthetic_group_quotas": {
+    "test": 3,
+    "train": 11,
+    "validation": 2
+  }
+}
