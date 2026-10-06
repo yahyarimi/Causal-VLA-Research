@@ -1,0 +1,445 @@
+{
+  "activity_counts": {
+    "adapter_training_steps": 0,
+    "downloads": 0,
+    "model_inferences": 0,
+    "network_requests": 0,
+    "package_installs": 0,
+    "simulator_actions": 0
+  },
+  "actual_catchup_execution_date": "2026-10-06",
+  "libero_repository": {
+    "commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "origin": "https://github.com/Lifelong-Robot-Learning/LIBERO.git",
+    "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO"
+  },
+  "local_dataset_state": {
+    "configured_dataset_root": "/home/abbayahayya/msc_thesis/data/libero/datasets",
+    "demonstration_like_file_count": 0,
+    "file_count": 0
+  },
+  "local_source_evidence": {
+    "argparse_options": [
+      "--datasets",
+      "--download-dir",
+      "--use-huggingface"
+    ],
+    "dataset_license_text_found": true,
+    "downloader_matching_lines": [
+      {
+        "line": 6,
+        "matches": [
+          "download"
+        ],
+        "text": "import libero.libero.utils.download_utils as download_utils"
+      },
+      {
+        "line": 13,
+        "matches": [
+          "download"
+        ],
+        "text": "\"--download-dir\","
+      },
+      {
+        "line": 15,
+        "matches": [
+          "dataset"
+        ],
+        "text": "default=get_libero_path(\"datasets\"),"
+      },
+      {
+        "line": 18,
+        "matches": [
+          "dataset"
+        ],
+        "text": "\"--datasets\","
+      },
+      {
+        "line": 20,
+        "matches": [
+          "libero_spatial",
+          "libero_object",
+          "libero_goal",
+          "libero_100"
+        ],
+        "text": "choices=[\"all\", \"libero_goal\", \"libero_spatial\", \"libero_object\", \"libero_100\"],"
+      },
+      {
+        "line": 24,
+        "matches": [
+          "huggingface"
+        ],
+        "text": "\"--use-huggingface\","
+      },
+      {
+        "line": 26,
+        "matches": [
+          "huggingface",
+          "download"
+        ],
+        "text": "help=\"Use Hugging Face instead of original download links\""
+      },
+      {
+        "line": 35,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "# Ask users to specify the download directory of datasets"
+      },
+      {
+        "line": 36,
+        "matches": [
+          "download"
+        ],
+        "text": "os.makedirs(args.download_dir, exist_ok=True)"
+      },
+      {
+        "line": 37,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "print(f\"Datasets downloaded to {args.download_dir}\")"
+      },
+      {
+        "line": 38,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "print(f\"Downloading {args.datasets} datasets\")"
+      },
+      {
+        "line": 40,
+        "matches": [
+          "huggingface"
+        ],
+        "text": "if args.use_huggingface:"
+      },
+      {
+        "line": 41,
+        "matches": [
+          "huggingface",
+          "download"
+        ],
+        "text": "print(\"Using Hugging Face as the download source\")"
+      },
+      {
+        "line": 43,
+        "matches": [
+          "download"
+        ],
+        "text": "print(\"Using original download links (note: these may expire soon)\")"
+      },
+      {
+        "line": 44,
+        "matches": [
+          "download"
+        ],
+        "text": "input_str = input(\"Download from original links may lead to failures. Do you want to continue? (y/n): \")"
+      },
+      {
+        "line": 46,
+        "matches": [
+          "huggingface",
+          "download"
+        ],
+        "text": "print(\"Switching to Hugging Face as the download source...\")"
+      },
+      {
+        "line": 47,
+        "matches": [
+          "huggingface"
+        ],
+        "text": "args.use_huggingface = True"
+      },
+      {
+        "line": 49,
+        "matches": [
+          "download"
+        ],
+        "text": "# If not, download"
+      },
+      {
+        "line": 50,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "download_utils.libero_dataset_download("
+      },
+      {
+        "line": 51,
+        "matches": [
+          "download"
+        ],
+        "text": "download_dir=args.download_dir,"
+      },
+      {
+        "line": 52,
+        "matches": [
+          "dataset"
+        ],
+        "text": "datasets=args.datasets,"
+      },
+      {
+        "line": 53,
+        "matches": [
+          "huggingface"
+        ],
+        "text": "use_huggingface=args.use_huggingface"
+      },
+      {
+        "line": 61,
+        "matches": [
+          "dataset"
+        ],
+        "text": "# Check if datasets exist first"
+      },
+      {
+        "line": 62,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "download_utils.check_libero_dataset(download_dir=args.download_dir)"
+      }
+    ],
+    "hdf5_text_found": false,
+    "huggingface_text_found": true,
+    "human_teleoperation_text_found": true,
+    "readme_matching_lines": [
+      {
+        "line": 39,
+        "matches": [
+          "dataset"
+        ],
+        "text": "- [Datasets](#Dataset)"
+      },
+      {
+        "line": 45,
+        "matches": [
+          "license"
+        ],
+        "text": "- [License](#License)"
+      },
+      {
+        "line": 56,
+        "matches": [
+          "download"
+        ],
+        "text": "pip install torch==1.11.0+cu113 torchvision==0.12.0+cu113 torchaudio==0.11.0 --extra-index-url https://download.pytorch.org/whl/cu113"
+      },
+      {
+        "line": 64,
+        "matches": [
+          "dataset"
+        ],
+        "text": "# Datasets"
+      },
+      {
+        "line": 65,
+        "matches": [
+          "human_teleoperation",
+          "download",
+          "dataset"
+        ],
+        "text": "We provide high-quality human teleoperation demonstrations for the four task suites in **LIBERO**. To download the demonstration dataset, run:"
+      },
+      {
+        "line": 67,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py"
+      },
+      {
+        "line": 69,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "By default, the dataset will be stored under the ```LIBERO``` folder and all four datasets will be downloaded. To download a specific dataset, use"
+      },
+      {
+        "line": 71,
+        "matches": [
+          "download",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py --datasets DATASET"
+      },
+      {
+        "line": 73,
+        "matches": [
+          "dataset",
+          "libero_spatial",
+          "libero_object",
+          "libero_goal",
+          "libero_100"
+        ],
+        "text": "where ```DATASET``` is chosen from `[libero_spatial, libero_object, libero_100, libero_goal`."
+      },
+      {
+        "line": 77,
+        "matches": [
+          "huggingface",
+          "download",
+          "dataset"
+        ],
+        "text": "Alternatively, you can download the dataset from HuggingFace by using:"
+      },
+      {
+        "line": 79,
+        "matches": [
+          "huggingface",
+          "download",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py --use-huggingface"
+      },
+      {
+        "line": 82,
+        "matches": [
+          "dataset"
+        ],
+        "text": "This option can also be combined with the specific dataset selection:"
+      },
+      {
+        "line": 84,
+        "matches": [
+          "huggingface",
+          "download",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py --datasets DATASET --use-huggingface"
+      },
+      {
+        "line": 87,
+        "matches": [
+          "huggingface",
+          "dataset"
+        ],
+        "text": "The datasets hosted on HuggingFace are available at [here](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets)."
+      },
+      {
+        "line": 103,
+        "matches": [
+          "libero_spatial",
+          "libero_object"
+        ],
+        "text": "task_suite_name = \"libero_10\" # can also choose libero_spatial, libero_object, etc."
+      },
+      {
+        "line": 137,
+        "matches": [
+          "libero_spatial",
+          "libero_object",
+          "libero_goal"
+        ],
+        "text": "- `BENCHMARK` from `[LIBERO_SPATIAL, LIBERO_OBJECT, LIBERO_GOAL, LIBERO_90, LIBERO_10]`"
+      },
+      {
+        "line": 180,
+        "matches": [
+          "license"
+        ],
+        "text": "# License"
+      },
+      {
+        "line": 181,
+        "matches": [
+          "license"
+        ],
+        "text": "| Component        | License                                                                                                                             |"
+      },
+      {
+        "line": 183,
+        "matches": [
+          "license"
+        ],
+        "text": "| Codebase         | [MIT License](LICENSE)                                                                                                                      |"
+      },
+      {
+        "line": 184,
+        "matches": [
+          "dataset",
+          "license"
+        ],
+        "text": "| Datasets         | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode)                 |"
+      }
+    ],
+    "url_literals": [
+      "https://arxiv.org/pdf/2306.03310.pdf)",
+      "https://creativecommons.org/licenses/by/4.0/legalcode)",
+      "https://download.pytorch.org/whl/cu113",
+      "https://github.com/Lifelong-Robot-Learning/LIBERO.git",
+      "https://github.com/Lifelong-Robot-Learning/LIBERO/actions",
+      "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/images//fig1.png)",
+      "https://github.com/Lifelong-Robot-Learning/LIBERO/blob/master/images/libero_logo.png",
+      "https://github.com/Lifelong-Robot-Learning/LIBERO/graphs/contributors",
+      "https://github.com/Lifelong-Robot-Learning/LIBERO/issues",
+      "https://github.com/anuraghazra/github-readme-stats/workflows/Test/badge.svg",
+      "https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets).",
+      "https://img.shields.io/github/contributors/Lifelong-Robot-Learning/LIBERO",
+      "https://img.shields.io/github/issues/Lifelong-Robot-Learning/LIBERO?color=0088ff",
+      "https://libero-project.github.io)",
+      "https://lifelong-robot-learning.github.io/LIBERO/)"
+    ]
+  },
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_block1_libero_demo_source_audit_v1",
+  "scientific_status": {
+    "authoritative_local_libero_checkout_verified": true,
+    "dataset_download_mechanism_locally_identified": true,
+    "expert_action_semantics_verified": false,
+    "expert_demonstration_files_locally_verified": false,
+    "expert_episode_structure_verified": false,
+    "real_episode_safe_splits_verified": false,
+    "real_reasoning_annotations_accepted": 0
+  },
+  "source_files": {
+    "downloader": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/benchmark_scripts/download_libero_datasets.py",
+      "sha256": "7d1ed9ca616d9cb3182bd4c79fbb093aec153c4824b440e4ccaf530b0b8234d0"
+    },
+    "preflight": {
+      "path": "outputs/day18/01_libero_demo_source_preflight.json",
+      "sha256": "66a11739678158b586ebda8f01954e8a57170d13661f5c75c5f648b7ceb4d0af"
+    },
+    "readme": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/README.md",
+      "sha256": "e87d5b284da3d7c127e1bc8282ea80b5da02aad3e9272c13adc96c4eca0eaa41"
+    }
+  },
+  "starting_commit": "c4f546d",
+  "suite_presence": {
+    "libero_100": {
+      "in_downloader": true,
+      "in_readme": true
+    },
+    "libero_goal": {
+      "in_downloader": true,
+      "in_readme": true
+    },
+    "libero_object": {
+      "in_downloader": true,
+      "in_readme": true
+    },
+    "libero_spatial": {
+      "in_downloader": true,
+      "in_readme": true
+    }
+  },
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  }
+}

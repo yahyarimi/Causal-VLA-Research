@@ -1,0 +1,25 @@
+============================================================================
+DAY 18 BLOCK 1 — LIBERO DEMO SOURCE PROVENANCE AUDIT
+============================================================================
+PASS: correct Day 17 closure checkpoint
+PASS: Day 18 Block 1 files isolated
+PASS: preflight provenance verified
+PASS: local dataset root recorded empty
+PASS: LIBERO checkout provenance
+LIBERO commit: 8f1084e3132a39270c3a13ebe37270a43ece2a01
+PASS: four LIBERO suite names found in downloader
+Human-teleoperation text evidence: True
+Hugging Face text evidence: True
+Dataset-license text evidence: True
+HDF5 text evidence: False
+
+Created: outputs/day18/02_libero_demo_source_audit.json
+Created: reports/datasets/day18_libero_demo_source_audit.md
+
+PASS: authoritative local LIBERO checkout pinned
+PASS: official local downloader identified
+PASS: four suite identifiers verified in source
+PASS: no expert trajectories claimed
+PASS: zero downloads, installs, inference, training or simulation
+PASS: all seven readiness gates remain unverified
+DAY 18 BLOCK 1 SOURCE AUDIT: PASS

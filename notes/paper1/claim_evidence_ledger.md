@@ -927,3 +927,22 @@ real-data splits, or task-success results.
 inference, training steps or simulator actions.
 
 **Original university form:** Unchanged.
+
+## Day 18 Block 1 — Verified LIBERO Demonstration Source Audit
+
+**Scheduled research date:** October 3, 2026.
+
+**Catch-up execution:** October 6–7, 2026.
+
+**Evidence:** Local LIBERO checkout pinned at
+`8f1084e3132a39270c3a13ebe37270a43ece2a01`;
+official downloader identified; four suite identifiers verified;
+13/13 independent negative tests rejected.
+
+**Important limitation:** HDF5 format was not established.
+No local expert demonstration files were verified.
+
+**Readiness:** G1–G7 remain unverified.
+
+**Experimental activity:** Zero downloads, installs, inference,
+training, or simulator actions.

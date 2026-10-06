@@ -1,0 +1,47 @@
+============================================================================
+DAY 18 BLOCK 1 — LOCAL LIBERO DEMO-SOURCE PREFLIGHT
+============================================================================
+PASS: clean Day 17 closure checkpoint c4f546d
+PASS: Day 18 working files isolated
+Active conda environment: smolvla_local
+Package libero: NOT FOUND
+Package lerobot: AVAILABLE
+Package h5py: NOT FOUND
+Package datasets: NOT FOUND
+Package huggingface_hub: AVAILABLE
+Package zarr: NOT FOUND
+Package pyarrow: NOT FOUND
+
+LIBERO source root: /home/abbayahayya/msc_thesis/third_party/LIBERO
+LIBERO exists: True
+LIBERO Git repository: True
+LIBERO origin: https://github.com/Lifelong-Robot-Learning/LIBERO.git
+LIBERO HEAD: 8f1084e3132a39270c3a13ebe37270a43ece2a01
+
+LeRobot source root: /home/abbayahayya/msc_thesis/third_party/lerobot
+LeRobot exists: True
+LeRobot origin: https://github.com/huggingface/lerobot.git
+LeRobot HEAD: 7e241bd630a3719a56157a497ce5d08f244784f1
+
+Source file: /home/abbayahayya/msc_thesis/third_party/LIBERO/README.md FOUND
+Source file: /home/abbayahayya/msc_thesis/third_party/LIBERO/benchmark_scripts/download_libero_datasets.py FOUND
+Source file: /home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/__init__.py FOUND
+Source file: /home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/benchmark/__init__.py FOUND
+
+LIBERO text files examined: 108
+LIBERO relevant source matches: 250
+LIBERO source search truncated: True
+
+Configured local dataset root: /home/abbayahayya/msc_thesis/data/libero/datasets
+Dataset-root file count: 0
+Dataset-root demonstration-like files: 0
+Demonstration-like files under LIBERO tree: 0
+
+Created: outputs/day18/01_libero_demo_source_preflight.json
+
+PASS: no network requests
+PASS: no downloads or installs
+PASS: no simulation or model execution
+PASS: no expert-demo verification claimed
+PASS: all seven readiness gates remain unverified
+DAY 18 BLOCK 1 LOCAL PREFLIGHT: PASS

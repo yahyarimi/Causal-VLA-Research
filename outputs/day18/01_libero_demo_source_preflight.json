@@ -1,0 +1,2621 @@
+{
+  "actual_catchup_execution_date": "2026-10-06",
+  "configured_local_dataset_root": "/home/abbayahayya/msc_thesis/data/libero/datasets",
+  "environment": {
+    "conda_default_env": "smolvla_local",
+    "packages": {
+      "datasets": {
+        "available": false,
+        "error": null,
+        "origin": null
+      },
+      "h5py": {
+        "available": false,
+        "error": null,
+        "origin": null
+      },
+      "huggingface_hub": {
+        "available": true,
+        "error": null,
+        "origin": "/home/abbayahayya/miniconda3/envs/smolvla_local/lib/python3.12/site-packages/huggingface_hub/__init__.py"
+      },
+      "lerobot": {
+        "available": true,
+        "error": null,
+        "origin": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/__init__.py"
+      },
+      "libero": {
+        "available": false,
+        "error": null,
+        "origin": null
+      },
+      "pyarrow": {
+        "available": false,
+        "error": null,
+        "origin": null
+      },
+      "zarr": {
+        "available": false,
+        "error": null,
+        "origin": null
+      }
+    },
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+    "python_executable": "/home/abbayahayya/miniconda3/envs/smolvla_local/bin/python",
+    "python_version": "3.12.13"
+  },
+  "exact_source_files": [
+    {
+      "exists": true,
+      "matching_lines": [
+        {
+          "line": 39,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "- [Datasets](#Dataset)"
+        },
+        {
+          "line": 64,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "# Datasets"
+        },
+        {
+          "line": 65,
+          "patterns": [
+            "human teleoperation",
+            "dataset"
+          ],
+          "text": "We provide high-quality human teleoperation demonstrations for the four task suites in **LIBERO**. To download the demonstration dataset, run:"
+        },
+        {
+          "line": 67,
+          "patterns": [
+            "download_libero_datasets",
+            "dataset"
+          ],
+          "text": "python benchmark_scripts/download_libero_datasets.py"
+        },
+        {
+          "line": 69,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "By default, the dataset will be stored under the ```LIBERO``` folder and all four datasets will be downloaded. To download a specific dataset, use"
+        },
+        {
+          "line": 71,
+          "patterns": [
+            "download_libero_datasets",
+            "dataset"
+          ],
+          "text": "python benchmark_scripts/download_libero_datasets.py --datasets DATASET"
+        },
+        {
+          "line": 73,
+          "patterns": [
+            "libero_spatial",
+            "libero_object",
+            "libero_goal",
+            "libero_100",
+            "dataset"
+          ],
+          "text": "where ```DATASET``` is chosen from `[libero_spatial, libero_object, libero_100, libero_goal`."
+        },
+        {
+          "line": 77,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "Alternatively, you can download the dataset from HuggingFace by using:"
+        },
+        {
+          "line": 79,
+          "patterns": [
+            "download_libero_datasets",
+            "use[-_]huggingface",
+            "dataset"
+          ],
+          "text": "python benchmark_scripts/download_libero_datasets.py --use-huggingface"
+        },
+        {
+          "line": 82,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "This option can also be combined with the specific dataset selection:"
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "download_libero_datasets",
+            "use[-_]huggingface",
+            "dataset"
+          ],
+          "text": "python benchmark_scripts/download_libero_datasets.py --datasets DATASET --use-huggingface"
+        },
+        {
+          "line": 87,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "The datasets hosted on HuggingFace are available at [here](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets)."
+        },
+        {
+          "line": 103,
+          "patterns": [
+            "libero_spatial",
+            "libero_object"
+          ],
+          "text": "task_suite_name = \"libero_10\" # can also choose libero_spatial, libero_object, etc."
+        },
+        {
+          "line": 111,
+          "patterns": [
+            "get_libero_path"
+          ],
+          "text": "task_bddl_file = os.path.join(get_libero_path(\"bddl_files\"), task.problem_folder, task.bddl_file)"
+        },
+        {
+          "line": 137,
+          "patterns": [
+            "libero_spatial",
+            "libero_object",
+            "libero_goal"
+          ],
+          "text": "- `BENCHMARK` from `[LIBERO_SPATIAL, LIBERO_OBJECT, LIBERO_GOAL, LIBERO_90, LIBERO_10]`"
+        },
+        {
+          "line": 184,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "| Datasets         | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode)                 |"
+        }
+      ],
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/README.md",
+      "sha256": "e87d5b284da3d7c127e1bc8282ea80b5da02aad3e9272c13adc96c4eca0eaa41",
+      "size_bytes": 8128
+    },
+    {
+      "exists": true,
+      "matching_lines": [
+        {
+          "line": 7,
+          "patterns": [
+            "get_libero_path"
+          ],
+          "text": "from libero.libero import get_libero_path"
+        },
+        {
+          "line": 15,
+          "patterns": [
+            "get_libero_path",
+            "dataset"
+          ],
+          "text": "default=get_libero_path(\"datasets\"),"
+        },
+        {
+          "line": 18,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "\"--datasets\","
+        },
+        {
+          "line": 20,
+          "patterns": [
+            "libero_spatial",
+            "libero_object",
+            "libero_goal",
+            "libero_100"
+          ],
+          "text": "choices=[\"all\", \"libero_goal\", \"libero_spatial\", \"libero_object\", \"libero_100\"],"
+        },
+        {
+          "line": 24,
+          "patterns": [
+            "use[-_]huggingface"
+          ],
+          "text": "\"--use-huggingface\","
+        },
+        {
+          "line": 35,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "# Ask users to specify the download directory of datasets"
+        },
+        {
+          "line": 37,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "print(f\"Datasets downloaded to {args.download_dir}\")"
+        },
+        {
+          "line": 38,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "print(f\"Downloading {args.datasets} datasets\")"
+        },
+        {
+          "line": 40,
+          "patterns": [
+            "use[-_]huggingface"
+          ],
+          "text": "if args.use_huggingface:"
+        },
+        {
+          "line": 47,
+          "patterns": [
+            "use[-_]huggingface"
+          ],
+          "text": "args.use_huggingface = True"
+        },
+        {
+          "line": 50,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "download_utils.libero_dataset_download("
+        },
+        {
+          "line": 52,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "datasets=args.datasets,"
+        },
+        {
+          "line": 53,
+          "patterns": [
+            "use[-_]huggingface"
+          ],
+          "text": "use_huggingface=args.use_huggingface"
+        },
+        {
+          "line": 61,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "# Check if datasets exist first"
+        },
+        {
+          "line": 62,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "download_utils.check_libero_dataset(download_dir=args.download_dir)"
+        }
+      ],
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/benchmark_scripts/download_libero_datasets.py",
+      "sha256": "7d1ed9ca616d9cb3182bd4c79fbb093aec153c4824b440e4ccaf530b0b8234d0",
+      "size_bytes": 1811
+    },
+    {
+      "exists": true,
+      "matching_lines": [
+        {
+          "line": 23,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "# This is a default path for localizing all the default datasets"
+        },
+        {
+          "line": 24,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "dataset_default_path = os.path.join(benchmark_root_path, \"../datasets\")"
+        },
+        {
+          "line": 33,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "\"datasets\": dataset_default_path,"
+        },
+        {
+          "line": 38,
+          "patterns": [
+            "get_libero_path"
+          ],
+          "text": "def get_libero_path(query_key):"
+        },
+        {
+          "line": 70,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "\"Do you want to specify a custom path for the dataset folder? (Y/N): \""
+        },
+        {
+          "line": 74,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "custom_dataset_path = input("
+        },
+        {
+          "line": 75,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "\"Enter the path where you want to store the datasets: \""
+        },
+        {
+          "line": 77,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "full_custom_dataset_path = os.path.join("
+        },
+        {
+          "line": 78,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "os.path.abspath(os.path.expanduser(custom_dataset_path)), \"datasets\""
+        },
+        {
+          "line": 83,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "print(full_custom_dataset_path)"
+        },
+        {
+          "line": 87,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "if not os.path.exists(full_custom_dataset_path):"
+        },
+        {
+          "line": 88,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "os.makedirs(full_custom_dataset_path)"
+        },
+        {
+          "line": 89,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "default_path_dict[\"datasets\"] = full_custom_dataset_path"
+        }
+      ],
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/__init__.py",
+      "sha256": "0f3263e04e58acef0a2184a8b73639292fe9ded83e87ff5d786606ca75bcfb94",
+      "size_bytes": 3717
+    },
+    {
+      "exists": true,
+      "matching_lines": [
+        {
+          "line": 8,
+          "patterns": [
+            "get_libero_path"
+          ],
+          "text": "from libero.libero import get_libero_path"
+        },
+        {
+          "line": 57,
+          "patterns": [
+            "libero_spatial"
+          ],
+          "text": "\"libero_spatial\","
+        },
+        {
+          "line": 58,
+          "patterns": [
+            "libero_object"
+          ],
+          "text": "\"libero_object\","
+        },
+        {
+          "line": 59,
+          "patterns": [
+            "libero_goal"
+          ],
+          "text": "\"libero_goal\","
+        },
+        {
+          "line": 138,
+          "patterns": [
+            "get_libero_path"
+          ],
+          "text": "get_libero_path(\"bddl_files\"),"
+        },
+        {
+          "line": 148,
+          "patterns": [
+            "dataset"
+          ],
+          "text": "# this path is relative to the datasets folder"
+        },
+        {
+          "line": 149,
+          "patterns": [
+            "\\.hdf5\\b"
+          ],
+          "text": "demo_path = f\"{self.tasks[i].problem_folder}/{self.tasks[i].name}_demo.hdf5\""
+        },
+        {
+          "line": 160,
+          "patterns": [
+            "get_libero_path"
+          ],
+          "text": "get_libero_path(\"init_states\"),"
+        },
+        {
+          "line": 172,
+          "patterns": [
+            "libero_spatial"
+          ],
+          "text": "class LIBERO_SPATIAL(Benchmark):"
+        },
+        {
+          "line": 175,
+          "patterns": [
+            "libero_spatial"
+          ],
+          "text": "self.name = \"libero_spatial\""
+        },
+        {
+          "line": 180,
+          "patterns": [
+            "libero_object"
+          ],
+          "text": "class LIBERO_OBJECT(Benchmark):"
+        },
+        {
+          "line": 183,
+          "patterns": [
+            "libero_object"
+          ],
+          "text": "self.name = \"libero_object\""
+        },
+        {
+          "line": 188,
+          "patterns": [
+            "libero_goal"
+          ],
+          "text": "class LIBERO_GOAL(Benchmark):"
+        },
+        {
+          "line": 191,
+          "patterns": [
+            "libero_goal"
+          ],
+          "text": "self.name = \"libero_goal\""
+        },
+        {
+          "line": 215,
+          "patterns": [
+            "libero_100"
+          ],
+          "text": "class LIBERO_100(Benchmark):"
+        },
+        {
+          "line": 218,
+          "patterns": [
+            "libero_100"
+          ],
+          "text": "self.name = \"libero_100\""
+        }
+      ],
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/benchmark/__init__.py",
+      "sha256": "4ce6edbb00b3280692f2e2b2e8a14bf6e2d5878965b0484a386c0355a867ecc5",
+      "size_bytes": 6108
+    }
+  ],
+  "expert_demonstration_files_locally_verified": false,
+  "lerobot_repository": {
+    "branch": "",
+    "exists": true,
+    "head_commit": "7e241bd630a3719a56157a497ce5d08f244784f1",
+    "is_directory": true,
+    "is_git_repository": true,
+    "origin_url": "https://github.com/huggingface/lerobot.git",
+    "path": "/home/abbayahayya/msc_thesis/third_party/lerobot",
+    "working_tree_clean": true
+  },
+  "libero_bounded_source_search": {
+    "exists": true,
+    "files_examined": 108,
+    "matches": [
+      {
+        "file": "README.md",
+        "line": 39,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "- [Datasets](#Dataset)"
+      },
+      {
+        "file": "README.md",
+        "line": 64,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Datasets"
+      },
+      {
+        "file": "README.md",
+        "line": 65,
+        "patterns": [
+          "human teleoperation",
+          "dataset"
+        ],
+        "text": "We provide high-quality human teleoperation demonstrations for the four task suites in **LIBERO**. To download the demonstration dataset, run:"
+      },
+      {
+        "file": "README.md",
+        "line": 67,
+        "patterns": [
+          "download_libero_datasets",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py"
+      },
+      {
+        "file": "README.md",
+        "line": 69,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "By default, the dataset will be stored under the ```LIBERO``` folder and all four datasets will be downloaded. To download a specific dataset, use"
+      },
+      {
+        "file": "README.md",
+        "line": 71,
+        "patterns": [
+          "download_libero_datasets",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py --datasets DATASET"
+      },
+      {
+        "file": "README.md",
+        "line": 73,
+        "patterns": [
+          "libero_spatial",
+          "libero_object",
+          "libero_goal",
+          "libero_100",
+          "dataset"
+        ],
+        "text": "where ```DATASET``` is chosen from `[libero_spatial, libero_object, libero_100, libero_goal`."
+      },
+      {
+        "file": "README.md",
+        "line": 77,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "Alternatively, you can download the dataset from HuggingFace by using:"
+      },
+      {
+        "file": "README.md",
+        "line": 79,
+        "patterns": [
+          "download_libero_datasets",
+          "use[-_]huggingface",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py --use-huggingface"
+      },
+      {
+        "file": "README.md",
+        "line": 82,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "This option can also be combined with the specific dataset selection:"
+      },
+      {
+        "file": "README.md",
+        "line": 84,
+        "patterns": [
+          "download_libero_datasets",
+          "use[-_]huggingface",
+          "dataset"
+        ],
+        "text": "python benchmark_scripts/download_libero_datasets.py --datasets DATASET --use-huggingface"
+      },
+      {
+        "file": "README.md",
+        "line": 87,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "The datasets hosted on HuggingFace are available at [here](https://huggingface.co/datasets/yifengzhu-hf/LIBERO-datasets)."
+      },
+      {
+        "file": "README.md",
+        "line": 103,
+        "patterns": [
+          "libero_spatial",
+          "libero_object"
+        ],
+        "text": "task_suite_name = \"libero_10\" # can also choose libero_spatial, libero_object, etc."
+      },
+      {
+        "file": "README.md",
+        "line": 111,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "task_bddl_file = os.path.join(get_libero_path(\"bddl_files\"), task.problem_folder, task.bddl_file)"
+      },
+      {
+        "file": "README.md",
+        "line": 137,
+        "patterns": [
+          "libero_spatial",
+          "libero_object",
+          "libero_goal"
+        ],
+        "text": "- `BENCHMARK` from `[LIBERO_SPATIAL, LIBERO_OBJECT, LIBERO_GOAL, LIBERO_90, LIBERO_10]`"
+      },
+      {
+        "file": "README.md",
+        "line": 184,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "| Datasets         | [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode)                 |"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 15,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import benchmark, get_libero_path"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 44,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "benchmark_root_path = get_libero_path(\"benchmark_root\")"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 45,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "init_states_default_path = get_libero_path(\"init_states\")"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 46,
+        "patterns": [
+          "get_libero_path",
+          "dataset"
+        ],
+        "text": "datasets_default_path = get_libero_path(\"datasets\")"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 47,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "bddl_files_default_path = get_libero_path(\"bddl_files\")"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 53,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\","
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 54,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\","
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 55,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\","
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 81,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "datasets_default_path,"
+      },
+      {
+        "file": "benchmark_scripts/check_task_suites.py",
+        "line": 110,
+        "patterns": [
+          "\\.hdf5\\b"
+        ],
+        "text": "\"benchmark_tasks\", demo_file.split(\"/\")[-1].replace(\".hdf5\", \".png\")"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 7,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import get_libero_path"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 15,
+        "patterns": [
+          "get_libero_path",
+          "dataset"
+        ],
+        "text": "default=get_libero_path(\"datasets\"),"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 18,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"--datasets\","
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 20,
+        "patterns": [
+          "libero_spatial",
+          "libero_object",
+          "libero_goal",
+          "libero_100"
+        ],
+        "text": "choices=[\"all\", \"libero_goal\", \"libero_spatial\", \"libero_object\", \"libero_100\"],"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 24,
+        "patterns": [
+          "use[-_]huggingface"
+        ],
+        "text": "\"--use-huggingface\","
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 35,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Ask users to specify the download directory of datasets"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 37,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Datasets downloaded to {args.download_dir}\")"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 38,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Downloading {args.datasets} datasets\")"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 40,
+        "patterns": [
+          "use[-_]huggingface"
+        ],
+        "text": "if args.use_huggingface:"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 47,
+        "patterns": [
+          "use[-_]huggingface"
+        ],
+        "text": "args.use_huggingface = True"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 50,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "download_utils.libero_dataset_download("
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 52,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "datasets=args.datasets,"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 53,
+        "patterns": [
+          "use[-_]huggingface"
+        ],
+        "text": "use_huggingface=args.use_huggingface"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 61,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Check if datasets exist first"
+      },
+      {
+        "file": "benchmark_scripts/download_libero_datasets.py",
+        "line": 62,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "download_utils.check_libero_dataset(download_dir=args.download_dir)"
+      },
+      {
+        "file": "benchmark_scripts/render_single_task.py",
+        "line": 9,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import benchmark, get_libero_path"
+      },
+      {
+        "file": "benchmark_scripts/render_single_task.py",
+        "line": 76,
+        "patterns": [
+          "\\.hdf5\\b"
+        ],
+        "text": "image_name = demo_file.split(\"/\")[-1].replace(\".hdf5\", \".png\")"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 17,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def shasum_datasets(download_dir=\"datasets\"):"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 18,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_shasum = {}"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 19,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "for dataset_name in ["
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 20,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\","
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 21,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\","
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 22,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\","
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 26,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_dir = os.path.join(download_dir, dataset_name)"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 27,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "if os.path.exists(dataset_dir):"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 29,
+        "patterns": [
+          "\\.hdf5\\b",
+          "dataset"
+        ],
+        "text": "for path in Path(dataset_dir).glob(\"*.hdf5\"):"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 32,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "(count == 10 and dataset_name != \"libero_90\")"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 33,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "or (count == 90 and dataset_name == \"libero_90\")"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 37,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(\"dataset not found\")"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 38,
+        "patterns": [
+          "\\.hdf5\\b",
+          "dataset"
+        ],
+        "text": "for path in Path(dataset_dir).glob(\"*.hdf5\"):"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 39,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_shasum.update(shasum_file(str(path)))"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 40,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(dataset_shasum)"
+      },
+      {
+        "file": "benchmark_scripts/shasum_files.py",
+        "line": 49,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "shasum_datasets()"
+      },
+      {
+        "file": "libero/configs/config.yaml",
+        "line": 24,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "benchmark_name: \"LIBERO_SPATIAL\""
+      },
+      {
+        "file": "libero/configs/data/default.yaml",
+        "line": 39,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "train_dataset_ratio: 0.8"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 23,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# This is a default path for localizing all the default datasets"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 24,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_default_path = os.path.join(benchmark_root_path, \"../datasets\")"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 33,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"datasets\": dataset_default_path,"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 38,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "def get_libero_path(query_key):"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 70,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"Do you want to specify a custom path for the dataset folder? (Y/N): \""
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 74,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "custom_dataset_path = input("
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 75,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"Enter the path where you want to store the datasets: \""
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 77,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "full_custom_dataset_path = os.path.join("
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 78,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "os.path.abspath(os.path.expanduser(custom_dataset_path)), \"datasets\""
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 83,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(full_custom_dataset_path)"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 87,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "if not os.path.exists(full_custom_dataset_path):"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 88,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "os.makedirs(full_custom_dataset_path)"
+      },
+      {
+        "file": "libero/libero/__init__.py",
+        "line": 89,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "default_path_dict[\"datasets\"] = full_custom_dataset_path"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 1,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/put_the_wine_bottle_on_top_of_the_cabinet.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 2,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 3,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/turn_on_the_stove.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 4,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/put_the_bowl_on_top_of_the_cabinet.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 5,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/put_the_bowl_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 6,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/put_the_wine_bottle_on_the_rack.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 7,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/put_the_cream_cheese_in_the_bowl.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 8,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/open_the_middle_drawer_of_the_cabinet.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 9,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/push_the_plate_to_the_front_of_the_stove.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_goal/tasks_info.txt",
+        "line": 10,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "libero/bddl_files/libero_goal/put_the_bowl_on_the_stove.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 1,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 2,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 3,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 4,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 5,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_butter_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 6,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 7,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 8,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 9,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_ketchup_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_object/tasks_info.txt",
+        "line": 10,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "libero/bddl_files/libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 1,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 2,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 3,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 4,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 5,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 6,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 7,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 8,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 9,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/bddl_files/libero_spatial/tasks_info.txt",
+        "line": 10,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 8,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import get_libero_path"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 57,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\","
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 58,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\","
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 59,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\","
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 138,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "get_libero_path(\"bddl_files\"),"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 148,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# this path is relative to the datasets folder"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 149,
+        "patterns": [
+          "\\.hdf5\\b"
+        ],
+        "text": "demo_path = f\"{self.tasks[i].problem_folder}/{self.tasks[i].name}_demo.hdf5\""
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 160,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "get_libero_path(\"init_states\"),"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 172,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "class LIBERO_SPATIAL(Benchmark):"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 175,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "self.name = \"libero_spatial\""
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 180,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "class LIBERO_OBJECT(Benchmark):"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 183,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "self.name = \"libero_object\""
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 188,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "class LIBERO_GOAL(Benchmark):"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 191,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "self.name = \"libero_goal\""
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 215,
+        "patterns": [
+          "libero_100"
+        ],
+        "text": "class LIBERO_100(Benchmark):"
+      },
+      {
+        "file": "libero/libero/benchmark/__init__.py",
+        "line": 218,
+        "patterns": [
+          "libero_100"
+        ],
+        "text": "self.name = \"libero_100\""
+      },
+      {
+        "file": "libero/libero/benchmark/libero_suite_task_map.py",
+        "line": 2,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\": ["
+      },
+      {
+        "file": "libero/libero/benchmark/libero_suite_task_map.py",
+        "line": 14,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\": ["
+      },
+      {
+        "file": "libero/libero/benchmark/libero_suite_task_map.py",
+        "line": 26,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\": ["
+      },
+      {
+        "file": "libero/libero/envs/textures.py",
+        "line": 2,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import get_libero_path"
+      },
+      {
+        "file": "libero/libero/utils/__init__.py",
+        "line": 20,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# This is a default path for localizing all the default datasets"
+      },
+      {
+        "file": "libero/libero/utils/__init__.py",
+        "line": 21,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_default_path = os.path.join(benchmark_root_path, \"../datasets\")"
+      },
+      {
+        "file": "libero/libero/utils/__init__.py",
+        "line": 27,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"datasets\": dataset_default_path,"
+      },
+      {
+        "file": "libero/libero/utils/__init__.py",
+        "line": 31,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "def get_libero_path(key):"
+      },
+      {
+        "file": "libero/libero/utils/dataset_utils.py",
+        "line": 6,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def get_dataset_info(dataset_path, filter_key=None, verbose=True):"
+      },
+      {
+        "file": "libero/libero/utils/dataset_utils.py",
+        "line": 9,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "f = h5py.File(dataset_path, \"r\")"
+      },
+      {
+        "file": "libero/libero/utils/dataset_utils.py",
+        "line": 80,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(\"==== Dataset Structure ====\")"
+      },
+      {
+        "file": "libero/libero/utils/dataset_utils.py",
+        "line": 95,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "elif isinstance(f[\"data/{}/{}\".format(ep, k)], h5py.Dataset):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 14,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import get_libero_path"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 24,
+        "patterns": [
+          "get_libero_path"
+        ],
+        "text": "from libero.libero import get_libero_path"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 101,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "DATASET_LINKS = {"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 102,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\": \"https://utexas.box.com/shared/static/avkklgeq0e1dgzxz52x488whpu8mgspk.zip\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 103,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\": \"https://utexas.box.com/shared/static/iv5e4dos8yy2b212pkzkpxu9wbdgjfeg.zip\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 104,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\": \"https://utexas.box.com/shared/static/04k94hyizn4huhbv5sz4ev9p2h1p6s7f.zip\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 105,
+        "patterns": [
+          "libero_100"
+        ],
+        "text": "\"libero_100\": \"https://utexas.box.com/shared/static/cv73j8zschq8auh9npzt876fdc1akvmk.zip\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 108,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "HF_REPO_ID = \"yifengzhu-hf/LIBERO-datasets\""
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 111,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def download_from_huggingface(dataset_name, download_dir, check_overwrite=True):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 113,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "Download a specific LIBERO dataset from Hugging Face."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 116,
+        "patterns": [
+          "libero_spatial",
+          "dataset"
+        ],
+        "text": "dataset_name (str): Name of the dataset to download (e.g., 'libero_spatial')"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 117,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "download_dir (str): Directory where the dataset should be downloaded"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 118,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "check_overwrite (bool): If True, will check if dataset already exists"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 128,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Check if dataset already exists"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 129,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_dir = os.path.join(download_dir, dataset_name)"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 130,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "if check_overwrite and os.path.exists(dataset_dir):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 132,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "f\"Warning: dataset {dataset_name} already exists at {dataset_dir}. Overwrite? y/n\\n\""
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 135,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Skipping download of {dataset_name}\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 139,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Removing existing folder: {dataset_dir}\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 140,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "shutil.rmtree(dataset_dir)"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 142,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Download the dataset"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 143,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Downloading {dataset_name} from Hugging Face...\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 146,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "repo_type=\"dataset\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 148,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "allow_patterns=f\"{dataset_name}/*\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 154,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "file_count = sum([len(files) for _, _, files in os.walk(os.path.join(download_dir, dataset_name))])"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 155,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Downloaded {file_count} files for {dataset_name}\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 158,
+        "patterns": [
+          "use[-_]huggingface",
+          "dataset"
+        ],
+        "text": "def libero_dataset_download(datasets=\"all\", download_dir=None, check_overwrite=True, use_huggingface=False):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 159,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"\"\"Download libero datasets"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 162,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "datasets (str, optional): Specify which datasets to save. Defaults to \"all\", downloading all the datasets."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 163,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "download_dir (str, optional): Target location for storing datasets. Defaults to None, using the default path."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 164,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "check_overwrite (bool, optional): Check if overwriting datasets. Defaults to True."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 165,
+        "patterns": [
+          "use[-_]huggingface"
+        ],
+        "text": "use_huggingface (bool, optional): Use Hugging Face instead of the original download links. Defaults to False."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 168,
+        "patterns": [
+          "get_libero_path",
+          "dataset"
+        ],
+        "text": "download_dir = get_libero_path(\"datasets\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 172,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "assert datasets in ["
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 174,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 175,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 176,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 177,
+        "patterns": [
+          "libero_100"
+        ],
+        "text": "\"libero_100\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 180,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "datasets_to_download = ["
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 181,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 182,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 183,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 184,
+        "patterns": [
+          "libero_100"
+        ],
+        "text": "\"libero_100\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 185,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "] if datasets == \"all\" else [datasets]"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 187,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "for dataset_name in datasets_to_download:"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 188,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "print(f\"Downloading {dataset_name}\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 190,
+        "patterns": [
+          "use[-_]huggingface"
+        ],
+        "text": "if use_huggingface:"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 192,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_name=dataset_name,"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 199,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "DATASET_LINKS[dataset_name],"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 205,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def check_libero_dataset(download_dir=None):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 206,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "\"\"\"Check the integrity of the downloaded datasets."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 209,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "download_dir (str, optional): The path where datasets are stored. Defaults to None, using the default path."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 212,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "bool: True if the datasets are successfully downloaded, False otherwise."
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 215,
+        "patterns": [
+          "get_libero_path",
+          "dataset"
+        ],
+        "text": "download_dir = get_libero_path(\"datasets\")"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 217,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "for dataset_name in ["
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 218,
+        "patterns": [
+          "libero_object"
+        ],
+        "text": "\"libero_object\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 219,
+        "patterns": [
+          "libero_goal"
+        ],
+        "text": "\"libero_goal\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 220,
+        "patterns": [
+          "libero_spatial"
+        ],
+        "text": "\"libero_spatial\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 225,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_status = False"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 226,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_dir = os.path.join(download_dir, dataset_name)"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 227,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "if os.path.exists(dataset_dir):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 229,
+        "patterns": [
+          "\\.hdf5\\b",
+          "dataset"
+        ],
+        "text": "for path in Path(dataset_dir).glob(\"*.hdf5\"):"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 231,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "if (count == 10 and dataset_name != \"libero_90\") or ("
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 232,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "count == 90 and dataset_name == \"libero_90\""
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 234,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_status = True"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 236,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "f\"[X] Dataset {dataset_name} is complete\", \"green\", attrs=[\"bold\"]"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 240,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "f\"[?] Dataset {dataset_name} is not downloaded completely\","
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 246,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "f\"[ ] Dataset {dataset_name} not found!!!\", \"red\", attrs=[\"bold\"]"
+      },
+      {
+        "file": "libero/libero/utils/download_utils.py",
+        "line": 250,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "check_result = check_result and dataset_status"
+      },
+      {
+        "file": "libero/lifelong/algos/base.py",
+        "line": 76,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def end_task(self, dataset, task_id, benchmark, env=None):"
+      },
+      {
+        "file": "libero/lifelong/algos/base.py",
+        "line": 128,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def learn_one_task(self, dataset, task_id, benchmark, result_summary):"
+      },
+      {
+        "file": "libero/lifelong/algos/base.py",
+        "line": 141,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset,"
+      },
+      {
+        "file": "libero/lifelong/algos/base.py",
+        "line": 144,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "sampler=RandomSampler(dataset),"
+      },
+      {
+        "file": "libero/lifelong/algos/base.py",
+        "line": 235,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.end_task(dataset, task_id, benchmark)"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 8,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "from torch.utils.data import ConcatDataset, RandomSampler"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 11,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "from libero.lifelong.datasets import TruncatedSequenceDataset"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 42,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# we truncate each sequence dataset to a buffer, when replay is used,"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 44,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.datasets = []"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 53,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "TruncatedSequenceDataset(dataset, self.cfg.lifelong.n_memories)"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 54,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "for dataset in self.datasets"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 57,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "buf = ConcatDataset(buffers)"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 68,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def end_task(self, dataset, task_id, benchmark):"
+      },
+      {
+        "file": "libero/lifelong/algos/er.py",
+        "line": 69,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.datasets.append(dataset)"
+      },
+      {
+        "file": "libero/lifelong/algos/ewc.py",
+        "line": 42,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def end_task(self, dataset, task_id, benchmark):"
+      },
+      {
+        "file": "libero/lifelong/algos/ewc.py",
+        "line": 47,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset,"
+      },
+      {
+        "file": "libero/lifelong/algos/multitask.py",
+        "line": 7,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "from torch.utils.data import ConcatDataset, DataLoader, RandomSampler"
+      },
+      {
+        "file": "libero/lifelong/algos/multitask.py",
+        "line": 23,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def learn_all_tasks(self, datasets, benchmark, result_summary):"
+      },
+      {
+        "file": "libero/lifelong/algos/multitask.py",
+        "line": 25,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "concat_dataset = ConcatDataset(datasets)"
+      },
+      {
+        "file": "libero/lifelong/algos/multitask.py",
+        "line": 34,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "concat_dataset,"
+      },
+      {
+        "file": "libero/lifelong/algos/multitask.py",
+        "line": 37,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "sampler=RandomSampler(concat_dataset),"
+      },
+      {
+        "file": "libero/lifelong/algos/multitask.py",
+        "line": 122,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.end_task(concat_dataset, -1, benchmark)"
+      },
+      {
+        "file": "libero/lifelong/algos/packnet.py",
+        "line": 36,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Select all prunable weights, ie. belonging to current dataset."
+      },
+      {
+        "file": "libero/lifelong/algos/packnet.py",
+        "line": 46,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# dataset that we are training for."
+      },
+      {
+        "file": "libero/lifelong/algos/packnet.py",
+        "line": 99,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "# Set grads of all weights not belonging to current dataset to 0."
+      },
+      {
+        "file": "libero/lifelong/algos/packnet.py",
+        "line": 112,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "Turns previously pruned weights into trainable weights for current dataset."
+      },
+      {
+        "file": "libero/lifelong/algos/packnet.py",
+        "line": 147,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def end_task(self, dataset, task_id, benchmark):"
+      },
+      {
+        "file": "libero/lifelong/algos/packnet.py",
+        "line": 176,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset,"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 7,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "from robomimic.utils.dataset import SequenceDataset"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 8,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "from torch.utils.data import Dataset"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 11,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "Helper function from Robomimic to read hdf5 demonstrations into sequence dataset"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 13,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "ISSUE: robomimic's SequenceDataset has two properties: seq_len and frame_stack,"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 19,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def get_dataset("
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 20,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_path,"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 37,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "shape_meta = FileUtils.get_shape_metadata_from_dataset("
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 38,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_path=dataset_path, all_obs_keys=all_obs_keys, verbose=False"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 43,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset = SequenceDataset("
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 44,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "hdf5_path=dataset_path,"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 46,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "dataset_keys=[\"actions\"],"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 54,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "hdf5_cache_mode=hdf5_cache_mode,  # cache dataset in memory to avoid repeated file i/o"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 59,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "return dataset, shape_meta"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 62,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "class SequenceVLDataset(Dataset):"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 63,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "def __init__(self, sequence_dataset, task_emb):"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 64,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.sequence_dataset = sequence_dataset"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 66,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.n_demos = self.sequence_dataset.n_demos"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 67,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "self.total_num_sequences = self.sequence_dataset.total_num_sequences"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 70,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "return len(self.sequence_dataset)"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 73,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "return_dict = self.sequence_dataset.__getitem__(idx)"
+      },
+      {
+        "file": "libero/lifelong/datasets.py",
+        "line": 78,
+        "patterns": [
+          "dataset"
+        ],
+        "text": "class GroupedTaskDataset(Dataset):"
+      }
+    ],
+    "root": "/home/abbayahayya/msc_thesis/third_party/LIBERO",
+    "truncated": true
+  },
+  "libero_repository": {
+    "branch": "master",
+    "exists": true,
+    "head_commit": "8f1084e3132a39270c3a13ebe37270a43ece2a01",
+    "is_directory": true,
+    "is_git_repository": true,
+    "origin_url": "https://github.com/Lifelong-Robot-Learning/LIBERO.git",
+    "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO",
+    "working_tree_clean": true
+  },
+  "libero_tree_data_inventory": {
+    "data_files": [],
+    "root": "/home/abbayahayya/msc_thesis/third_party/LIBERO"
+  },
+  "local_dataset_inventory": {
+    "data_files": [],
+    "directories": 0,
+    "exists": true,
+    "files": 0,
+    "total_bytes": 0
+  },
+  "official_upstream_facts_to_verify_independently": {
+    "claimed_dataset_license": "CC BY 4.0",
+    "claimed_demo_origin": "human teleoperation demonstrations",
+    "claimed_download_script": "benchmark_scripts/download_libero_datasets.py",
+    "claimed_downloadable_suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_100",
+      "libero_goal"
+    ],
+    "claimed_huggingface_option": true,
+    "status": "web facts not treated as locally verified by this script"
+  },
+  "real_episode_safe_splits_verified": false,
+  "real_reasoning_annotations_accepted": 0,
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_block1_demo_source_preflight_v1",
+  "scope": {
+    "downloads_performed": 0,
+    "files_modified_outside_project": 0,
+    "model_inference_executions": 0,
+    "network_requests_performed": 0,
+    "packages_installed": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "starting_commit": "c4f546d",
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  }
+}

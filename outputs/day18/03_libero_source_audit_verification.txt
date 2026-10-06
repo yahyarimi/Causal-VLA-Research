@@ -1,0 +1,26 @@
+========================================================================
+DAY 18 BLOCK 1 — INDEPENDENT SOURCE AUDIT VERIFICATION
+========================================================================
+PASS rejected: fake expert demos
+PASS rejected: fake episode structure
+PASS rejected: fake action semantics
+PASS rejected: fake real labels
+PASS rejected: fake safe splits
+PASS rejected: fake HDF5 evidence
+PASS rejected: fake dataset files
+PASS rejected: fake downloads
+PASS rejected: fake installs
+PASS rejected: fake inference
+PASS rejected: fake training
+PASS rejected: fake simulation
+PASS rejected: promote G1
+
+LIBERO source commit: PASS
+Four downloader suites: 4/4 PASS
+Historical source hashes: 3/3 PASS
+Negative tests: 13/13 PASS
+Expert demo files verified: 0
+HDF5 format established: NO
+Training-readiness gates: 7/7 UNVERIFIED
+Downloads/installs/inference/training/simulation: 0
+DAY 18 BLOCK 1 INDEPENDENT VERIFICATION: PASS
