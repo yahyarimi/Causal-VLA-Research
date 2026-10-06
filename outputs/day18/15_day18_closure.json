@@ -1,0 +1,48 @@
+{
+  "accepted_real_reasoning_annotations": 0,
+  "activity": {
+    "adapter_training_steps": 0,
+    "model_inferences": 0,
+    "simulator_actions": 0
+  },
+  "actual_final_closure_date": "2026-10-07",
+  "checkpoints": {
+    "block1": "4589164",
+    "block2": "d6c7e5f",
+    "block3": "2832d7a"
+  },
+  "day18_status": "closed",
+  "gripper_intention_inside_u": true,
+  "independent_block4_negative_tests": {
+    "passed": 12,
+    "total": 12
+  },
+  "readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "real_episode_safe_split_verified": false,
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_closure_v1",
+  "sixth_gripper_field": false,
+  "starting_checkpoint_for_block4": "2832d7a",
+  "training_ready": false,
+  "verified_real_data": {
+    "episodes": 500,
+    "task_files": 10,
+    "timesteps": 62250,
+    "within_episode_transitions": 61750
+  }
+}

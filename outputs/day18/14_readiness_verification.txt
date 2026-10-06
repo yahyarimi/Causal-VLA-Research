@@ -1,0 +1,32 @@
+========================================================================
+DAY 18 BLOCK 4 — INDEPENDENT READINESS VERIFICATION
+========================================================================
+PASS: independently recomputed 500 episodes
+PASS: independently recomputed 62,250 timesteps
+PASS: independently recomputed 61,750 transitions
+PASS: 500/500 terminal rewards = 1
+PASS: 500/500 terminal dones = 1
+PASS: final action channel values are {-1,+1}
+PASS: exact (q,e,rho,u,g) contract
+PASS: gripper intention remains inside u
+PASS: no sixth gripper field
+PASS: future-state leakage rule intact
+PASS: gripper sign convention remains unresolved
+PASS: G1-G7 all remain unverified
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+REJECTED: promote G1_field_semantics
+REJECTED: promote G2_ground_truth_annotations
+REJECTED: promote G3_leakage_safe_splits
+REJECTED: promote G4_native_training_loss
+REJECTED: promote G5_parameter_isolation
+REJECTED: promote G6_controls_and_metrics
+REJECTED: promote G7_compute_and_safety
+REJECTED: add sixth gripper reasoning field
+REJECTED: promote real reasoning annotation
+REJECTED: claim real split verified
+REJECTED: assign gripper sign without evidence
+REJECTED: allow future observation as policy input
+
+PASS: 12/12 negative integrity tests rejected
+DAY 18 BLOCK 4 INDEPENDENT VERIFICATION: PASS

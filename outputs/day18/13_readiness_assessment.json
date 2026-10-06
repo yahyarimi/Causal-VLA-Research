@@ -1,0 +1,104 @@
+{
+  "actual_catchup_execution_date": "2026-10-07",
+  "day18_activity": {
+    "adapter_training_steps": 0,
+    "dataset_download_performed": true,
+    "installed_package": "h5py",
+    "model_inferences": 0,
+    "package_install_performed": true,
+    "simulator_actions": 0
+  },
+  "day18_decision": {
+    "real_data_pipeline_progressed": true,
+    "reason": "all seven readiness gates remain unverified",
+    "training_ready": false
+  },
+  "day18_verified_evidence": {
+    "accepted_real_reasoning_annotations": 0,
+    "action_dimension": 7,
+    "controller": "OSC_POSE",
+    "demonstration_episode_count": 500,
+    "episode_length_max": 197,
+    "episode_length_min": 75,
+    "final_action_role": "consistent with gripper-control channel",
+    "final_action_values": [
+      -1.0,
+      1.0
+    ],
+    "gripper_open_close_sign_semantics": "not yet independently verified",
+    "h5py_version": "3.16.0",
+    "local_dataset_bytes": 6237050764,
+    "local_hdf5_file_count": 10,
+    "real_episode_safe_split_created": false,
+    "real_episode_safe_split_verified": false,
+    "reasoning_fields": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "recorded_timestep_count": 62250,
+    "remote_dataset_revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a",
+    "task_count": 10,
+    "terminal_done_1_count": 500,
+    "terminal_reward_1_count": 500,
+    "within_episode_transition_count": 61750
+  },
+  "readiness_gates": {
+    "G1_field_semantics": {
+      "blocking_requirement": "operational field-labeling semantics must be validated on real trajectories, including unresolved gripper open/close sign convention",
+      "evidence_available": [
+        "exact five-field schema (q,e,rho,u,g) defined",
+        "real transition contract defined",
+        "gripper intention constrained to u"
+      ],
+      "status": "unverified"
+    },
+    "G2_ground_truth_annotations": {
+      "blocking_requirement": "accepted reviewed real (q,e,rho,u,g) annotations are currently zero",
+      "evidence_available": [
+        "500 real demonstration episodes available",
+        "61,750 valid real transitions available"
+      ],
+      "status": "unverified"
+    },
+    "G3_leakage_safe_splits": {
+      "blocking_requirement": "real episode-level train/validation/test split has not yet been created and independently verified",
+      "evidence_available": [
+        "episode identity is explicitly defined",
+        "cross-episode transition construction is prohibited"
+      ],
+      "status": "unverified"
+    },
+    "G4_native_training_loss": {
+      "blocking_requirement": "native learned-adapter training loss path has not been verified on the real-data pipeline",
+      "evidence_available": [
+        "real action and observation supervision is available"
+      ],
+      "status": "unverified"
+    },
+    "G5_parameter_isolation": {
+      "blocking_requirement": "a native training run must verify that only intended trainable parameters update",
+      "evidence_available": [],
+      "status": "unverified"
+    },
+    "G6_controls_and_metrics": {
+      "blocking_requirement": "real-data reasoning/action evaluation controls and metrics have not yet been executed",
+      "evidence_available": [
+        "real transition inventory is now measurable"
+      ],
+      "status": "unverified"
+    },
+    "G7_compute_and_safety": {
+      "blocking_requirement": "training/rollout compute procedure and safety checks must be verified before full experiments",
+      "evidence_available": [
+        "Day 18 performed zero model inference, training, and simulator rollout"
+      ],
+      "status": "unverified"
+    }
+  },
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_block4_readiness_assessment_v1",
+  "starting_commit": "2832d7a"
+}

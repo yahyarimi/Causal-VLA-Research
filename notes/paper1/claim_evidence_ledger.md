@@ -1011,3 +1011,35 @@ correctly rejected.
 
 **Model activity:** zero inference, adapter training and simulator
 rollout.
+
+## Day 18 Block 4 — Readiness Assessment and Closure
+
+**Scheduled research date:** October 3, 2026.
+
+**Actual catch-up execution:** October 7, 2026.
+
+**Verified cumulative Day 18 evidence:** 10 LIBERO-Spatial HDF5
+files, 500 real demonstration episodes, 62,250 timesteps and
+61,750 valid within-episode transitions.
+
+**Reasoning contract:** exactly `(q,e,rho,u,g)`.
+
+**Accepted real reasoning annotations:** 0.
+
+**Verified real episode-safe split:** no.
+
+**Gripper semantics:** final action channel is consistent with
+gripper control; the `-1/+1` open/close sign mapping remains
+unverified.
+
+**Independent Block 4 integrity verification:** 12/12 attempted
+invalid promotions or contract violations were rejected.
+
+**Readiness result:** G1–G7 remain UNVERIFIED.
+
+**Training readiness:** FALSE.
+
+**Model activity:** zero inference, adapter training and simulator
+rollout.
+
+**Day 18:** CLOSED without promoting unsupported claims.

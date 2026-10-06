@@ -1,0 +1,23 @@
+DAY 18 CLOSURE
+
+Scheduled research date: 2026-10-03
+Actual final closure date: 2026-10-07
+
+Verified:
+- 10 real LIBERO-Spatial HDF5 task files
+- 500 demonstration episodes
+- 62,250 timesteps
+- 61,750PASS: Block 4 readiness note created
+PASS: Day 18 closure note created
+PASS: daily report closed
+PASS: claim-evidence ledger closed
+PASS: machine-readable closure created
+PASS: G1-G7 remain unverified
+PASS: training readiness remains FALSE
+DAY 18 BLOCK 4 DOCUMENTATION: PASS
+- compute/safety readiness
+- gripper -1/+1 open-close sign convention
+
+G1-G7: UNVERIFIED
+Training readiness: FALSE
+Day 18: CLOSED
