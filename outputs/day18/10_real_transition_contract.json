@@ -1,0 +1,1276 @@
+{
+  "activity": {
+    "adapter_training_steps": 0,
+    "model_inferences": 0,
+    "simulator_actions": 0
+  },
+  "actual_catchup_execution_date": "2026-10-07",
+  "annotation_status": {
+    "accepted_real_reasoning_annotations": 0,
+    "field_semantics_fully_verified": false,
+    "human_review_protocol_completed": false
+  },
+  "dataset": {
+    "episode_count": 500,
+    "hdf5_file_count": 10,
+    "suite": "libero_spatial",
+    "task_count": 10,
+    "timestep_count": 62250,
+    "within_episode_transition_count": 61750
+  },
+  "real_transition_unit": {
+    "episode_identity": "<task HDF5 filename>::<demo_N>",
+    "expert_supervision": {
+      "expert_action_t": {
+        "dimension": 7,
+        "final_component_role": "consistent with gripper-control channel",
+        "final_control_component": "index 6",
+        "open_close_sign_semantics": "not yet independently verified",
+        "pose_control_components": "indices 0..5",
+        "source": "actions[t]"
+      }
+    },
+    "future_evidence": {
+      "availability": "offline supervision/evaluation only",
+      "next_observation": "obs[*][t+1]",
+      "policy_input_status": "must not be exposed as current-time policy input"
+    },
+    "inputs_available_at_t": [
+      "language_instruction",
+      "agentview_rgb_t",
+      "eye_in_hand_rgb_t",
+      "ee_pos_t",
+      "ee_ori_t",
+      "ee_states_t",
+      "gripper_states_t",
+      "joint_states_t"
+    ],
+    "outcome_fields": {
+      "done_t": "dones[t]",
+      "reward_t": "rewards[t]"
+    },
+    "valid_timestep_range": "0 <= t < T-1"
+  },
+  "reasoning_contract": {
+    "e": {
+      "meaning": "target entity",
+      "source_status": "requires semantic grounding/review"
+    },
+    "fields": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "g": {
+      "leakage_rule": "future observation may supervise or evaluate g but must not be used as current policy input",
+      "meaning": "expected resulting state",
+      "source_status": "may be reviewed against future observation/outcome evidence"
+    },
+    "q": {
+      "meaning": "current subtask/stage",
+      "source_status": "requires semantic annotation/review"
+    },
+    "rho": {
+      "meaning": "spatial relation",
+      "source_status": "requires coordinate-frame and semantic review"
+    },
+    "sixth_gripper_field_allowed": false,
+    "u": {
+      "includes_gripper_intention": true,
+      "meaning": "action intention",
+      "source_status": "may be grounded against expert_action_t but requires reviewed semantic annotation"
+    }
+  },
+  "representative_transition_references": [
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    },
+    {
+      "episode_id": "demo_0",
+      "expert_action_t": {
+        "dtype": "float64",
+        "shape": [
+          7
+        ]
+      },
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "next_observation_t_plus_1": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "observation_t": {
+        "agentview_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "ee_ori": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_pos": {
+          "dtype": "float64",
+          "shape": [
+            3
+          ]
+        },
+        "ee_states": {
+          "dtype": "float64",
+          "shape": [
+            6
+          ]
+        },
+        "eye_in_hand_rgb": {
+          "dtype": "uint8",
+          "shape": [
+            128,
+            128,
+            3
+          ]
+        },
+        "gripper_states": {
+          "dtype": "float64",
+          "shape": [
+            2
+          ]
+        },
+        "joint_states": {
+          "dtype": "float64",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "reasoning_annotation_status": "unreviewed_not_assigned",
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "transition_t": 0
+    }
+  ],
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_block3_real_transition_contract_v1",
+  "split_status": {
+    "real_episode_safe_split_created": false,
+    "real_episode_safe_split_verified": false
+  },
+  "starting_commit": "d6c7e5f",
+  "tasks": [
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "sha256": "ff6f26121653c77280eb40a38773a74141c11a8509f3466058cb56dd2cc60ead",
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 5068,
+      "transition_count": 5018
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl from table center and place it on the plate",
+      "sha256": "75ede0cf5fbfc925093671b55032ad80f1b1f1cf35442ec6c663460d37d3e0b3",
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 5882,
+      "transition_count": 5832
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "sha256": "7ff1ee60447875c152d8c7819f499d23dbc0eb4d4bf045225d5d87a2cdad99bd",
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 7479,
+      "transition_count": 7429
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "sha256": "9d0b5435b313a8c0d7336b429b5f0f578be6f2a9f5f8a6dd67459ef388f3c74c",
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 6312,
+      "transition_count": 6262
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "sha256": "3961cb7126eaca47d0f5be29eb297bb62e7591e3c86172c9587c0bf670112f84",
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 5963,
+      "transition_count": 5913
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "sha256": "bf1090dd4826eacb49eb052f17d04798e2a1eb2f74f8d024bc3b9c5d234c25f9",
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 6707,
+      "transition_count": 6657
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "sha256": "0c053db7317e584632549bddb963bee8a237661b4bd29f0581a245f715e8eb72",
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 5052,
+      "transition_count": 5002
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "sha256": "d9b2da7399a88bea39024c8ef97713a20734e9b765e14b3399e2755890c828b7",
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 5796,
+      "transition_count": 5746
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the stove and place it on the plate",
+      "sha256": "1fcb3990cf9fd6185f56531cc9f6dec0a77a59bfa0c7f39dff95b7e43cf6aeaa",
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 7111,
+      "transition_count": 7061
+    },
+    {
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "sha256": "4d503d447028f437211880bea4ee1a7f6732113ea8560181fcca163251864794",
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "timestep_count": 6880,
+      "transition_count": 6830
+    }
+  ],
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  }
+}

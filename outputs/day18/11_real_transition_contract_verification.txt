@@ -1,0 +1,33 @@
+========================================================================
+DAY 18 BLOCK 3 — INDEPENDENT TRANSITION CONTRACT VERIFICATION
+========================================================================
+PASS: independently recomputed 500 episodes
+PASS: independently recomputed 62,250 timesteps
+PASS: independently recomputed 61,750 transitions
+PASS: zero cross-episode transitions
+PASS: contract inventory matches independent recomputation
+PASS: exact reasoning fields are (q,e,rho,u,g)
+PASS: gripper intention remains inside u
+PASS: no sixth gripper field
+PASS: t -> action_t -> t+1 temporal contract
+PASS: future observation prohibited as current policy input
+PASS: 7-D action contract preserved
+PASS: final channel claim remains bounded
+PASS: -1/+1 open-close semantics remain unassigned
+PASS: zero accepted real reasoning annotations
+PASS: no real episode-safe split claimed
+PASS: G1-G7 remain unverified
+PASS: zero inference/training/simulation
+REJECTED: add sixth reasoning field
+REJECTED: remove gripper intention from u
+REJECTED: promote accepted reasoning labels
+REJECTED: claim real split verified
+REJECTED: promote G1
+REJECTED: expose future observation to policy
+REJECTED: assign unverified gripper sign semantics
+REJECTED: alter transition count
+REJECTED: claim training occurred
+REJECTED: claim simulator rollout occurred
+
+PASS: 10/10 negative integrity tests rejected
+DAY 18 BLOCK 3 INDEPENDENT VERIFICATION: PASS

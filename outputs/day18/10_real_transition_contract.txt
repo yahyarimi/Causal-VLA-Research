@@ -1,0 +1,14 @@
+========================================================================
+DAY 18 BLOCK 3 — REAL TRANSITION CONTRACT
+========================================================================
+PASS: 500 real episodes
+PASS: 62,250 recorded timesteps
+PASS: 61,750 within-episode transitions
+PASS: observation_t/action_t/observation_t+1 alignment
+PASS: five-field reasoning contract preserved
+PASS: gripper intention remains inside u
+PASS: future-state leakage rule established
+PASS: accepted real reasoning annotations remain 0
+PASS: G1-G7 remain unverified
+PASS: zero inference/training/simulation
+DAY 18 BLOCK 3 REAL TRANSITION CONTRACT: PASS

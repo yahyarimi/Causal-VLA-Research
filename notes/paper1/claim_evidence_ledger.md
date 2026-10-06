@@ -967,3 +967,47 @@ sign convention remains unresolved.
 **Readiness:** G1–G7 remain unverified.
 
 **Model activity:** zero inference, training and simulator rollout.
+
+## Day 18 Block 3 — Verified Real Transition Contract
+
+**Scheduled research date:** October 3, 2026.
+
+**Actual catch-up execution:** October 7, 2026.
+
+**Starting checkpoint:** `d6c7e5f`.
+
+**Verified evidence:** 500 real LIBERO-Spatial demonstration
+episodes, 62,250 timesteps and 61,750 valid within-episode
+one-step transitions.
+
+**Transition unit:**
+
+`observation_t -> expert_action_t -> observation_(t+1)`
+
+with no cross-episode transitions.
+
+**Reasoning representation:** exactly `(q,e,rho,u,g)`.
+
+`u` includes gripper intention; no sixth gripper field is allowed.
+
+**Future-state constraint:** `observation_(t+1)` may supervise or
+evaluate `g` offline but must not be exposed as current-time
+policy input.
+
+**Action contract:** 7-D actions; indices 0–5 are associated with
+OSC pose control and index 6 is the preserved final control
+channel consistent with gripper control.
+
+The `-1/+1` open/close sign convention remains unresolved.
+
+**Accepted real reasoning annotations:** 0.
+
+**Real episode-safe split:** not yet created or verified.
+
+**Independent integrity verification:** 10/10 negative tests
+correctly rejected.
+
+**Readiness:** G1–G7 remain unverified.
+
+**Model activity:** zero inference, adapter training and simulator
+rollout.
