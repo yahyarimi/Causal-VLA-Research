@@ -1,0 +1,83 @@
+{
+  "activity": {
+    "dataset_files_downloaded": 0,
+    "metadata_network_requests": 1,
+    "model_inferences": 0,
+    "packages_installed": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-07",
+  "all_matching_sizes_known": true,
+  "known_total_size_bytes": 6237050764,
+  "local_destination": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial",
+  "matching_file_count": 10,
+  "matching_remote_files": [
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 508779600
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 589630943
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 748271833
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 632345992
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 597677074
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 671583385
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 507189857
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 581087722
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 711715594
+    },
+    {
+      "path": "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "size_bytes": 688768764
+    }
+  ],
+  "remote_source": {
+    "provider": "Hugging Face",
+    "repo_id": "yifengzhu-hf/LIBERO-datasets",
+    "repo_revision": "f13aa24a3da8c43c7225569f28c562979fa0e35a"
+  },
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_block2_demo_acquisition_plan_v1",
+  "scientific_status": {
+    "action_semantics_verified": false,
+    "episode_structure_verified": false,
+    "expert_demonstration_files_locally_verified": false,
+    "real_episode_safe_splits_verified": false,
+    "real_reasoning_annotations_accepted": 0,
+    "remote_dataset_metadata_verified": true
+  },
+  "starting_commit": "4589164",
+  "target_suite": "libero_spatial",
+  "training_readiness_gates": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  }
+}

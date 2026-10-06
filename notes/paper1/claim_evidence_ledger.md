@@ -946,3 +946,24 @@ No local expert demonstration files were verified.
 
 **Experimental activity:** Zero downloads, installs, inference,
 training, or simulator actions.
+
+## Day 18 Block 2 — Verified Real LIBERO-Spatial Demonstrations
+
+**Scheduled research date:** October 3, 2026.
+
+**Evidence:** 10 pinned LIBERO-Spatial HDF5 files; 500
+demonstration episodes; 62,250 aligned timesteps; 500/500
+terminal reward=1 and done=1; consistent 7-D actions.
+
+**Action interpretation:** OSC_POSE metadata is verified.
+The final binary action component is the preserved non-pose
+control channel consistent with gripper control. Its open/close
+sign convention remains unresolved.
+
+**Reasoning labels:** 0 accepted.
+
+**Real episode-safe splits:** not yet verified.
+
+**Readiness:** G1–G7 remain unverified.
+
+**Model activity:** zero inference, training and simulator rollout.

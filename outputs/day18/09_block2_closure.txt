@@ -1,0 +1,19 @@
+========================================================================
+DAY 18 BLOCK 2 — INDEPENDENT REAL-DATA CLOSURE
+========================================================================
+PASS: 10/10 HDF5 files match pinned remote sizes
+PASS: 500/500 real demonstration groups
+PASS: 62,250/62,250 aligned timesteps
+PASS: all 500 terminal rewards equal 1
+PASS: all 500 terminal dones equal 1
+PASS: action shape is consistently 7-D
+PASS: final control dimension is binary {-1,+1}
+PASS: OSC_POSE metadata verified
+PASS: gripper sign convention remains unassigned
+PASS: zero real reasoning annotations
+PASS: no real train/validation/test split claimed
+PASS: Block 2 report created
+PASS: Day 18 daily record updated
+PASS: Paper 1 ledger updated
+PASS: G1-G7 remain unverified
+DAY 18 BLOCK 2 CLOSURE: PASS

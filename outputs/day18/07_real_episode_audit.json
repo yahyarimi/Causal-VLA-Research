@@ -1,0 +1,242 @@
+{
+  "actual_catchup_execution_date": "2026-10-07",
+  "files": [
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl between the plate and the ramekin and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 5068
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 168,
+      "mean_episode_length": 101.36,
+      "min_episode_length": 75,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 5068
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_from_table_center_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_from_table_center_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl from table center and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 5882
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 164,
+      "mean_episode_length": 117.64,
+      "min_episode_length": 93,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 5882
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_in_the_top_layer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_in_the_top_layer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 7479
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 190,
+      "mean_episode_length": 149.58,
+      "min_episode_length": 127,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 7479
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_next_to_the_cookies_box_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_next_to_the_cookies_box_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl next to the cookie box and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 6312
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 159,
+      "mean_episode_length": 126.24,
+      "min_episode_length": 106,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 6312
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl next to the plate and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 5963
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 173,
+      "mean_episode_length": 119.26,
+      "min_episode_length": 95,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 5963
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl next to the ramekin and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 6707
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 189,
+      "mean_episode_length": 134.14,
+      "min_episode_length": 109,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 6707
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_cookies_box_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_cookies_box_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl on the cookie box and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 5052
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 171,
+      "mean_episode_length": 101.04,
+      "min_episode_length": 86,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 5052
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl on the ramekin and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 5796
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 154,
+      "mean_episode_length": 115.92,
+      "min_episode_length": 86,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 5796
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl on the stove and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 7111
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 197,
+      "mean_episode_length": 142.22,
+      "min_episode_length": 120,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 7111
+    },
+    {
+      "data_attributes": {
+        "bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+        "env_args": "{\"type\": 1, \"env_name\": \"Libero_Tabletop_Manipulation\", \"problem_name\": \"libero_tabletop_manipulation\", \"bddl_file\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl\", \"env_kwargs\": {\"robots\": [\"Panda\"], \"controller_configs\": {\"type\": \"OSC_POSE\", \"input_max\": 1, \"input_min\": -1, \"output_max\": [0.05, 0.05, 0.05, 0.5, 0.5, 0.5], \"output_min\": [-0.05, -0.05, -0.05, -0.5, -0.5, -0.5], \"kp\": 150, \"damping_ratio\": 1, \"impedance_mode\": \"fixed\", \"kp_limits\": [0, 300], \"damping_ratio_limits\": [0, 10], \"position_limits\": null, \"orientation_limits\": null, \"uncouple_pos_ori\": true, \"control_delta\": true, \"interpolation\": null, \"ramp_ratio\": 0.2}, \"bddl_file_name\": \"chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl\", \"has_renderer\": false, \"has_offscreen_renderer\": true, \"ignore_done\": true, \"use_camera_obs\": true, \"camera_depths\": false, \"camera_names\": [\"robot0_eye_in_hand\", \"agentview\"], \"reward_shaping\": true, \"control_freq\": 20, \"camera_heights\": 128, \"camera_widths\": 128, \"camera_segmentations\": null}}",
+        "env_name": "Libero_Tabletop_Manipulation",
+        "macros_image_convention": "opengl",
+        "num_demos": 50,
+        "problem_info": "{\"problem_name\": \"libero_tabletop_manipulation\", \"domain_name\": \"robosuite\", \"language_instruction\": \"pick up the black bowl on the wooden cabinet and place it on the plate\"}",
+        "tag": "libero-v1",
+        "total": 6880
+      },
+      "episode_count": 50,
+      "file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "max_episode_length": 193,
+      "mean_episode_length": 137.6,
+      "min_episode_length": 117,
+      "terminal_done_1_count": 50,
+      "terminal_reward_1_count": 50,
+      "timestep_count": 6880
+    }
+  ],
+  "scheduled_research_date": "2026-10-03",
+  "schema_version": "day18_block2_real_episode_audit_v1",
+  "summary": {
+    "action_dimension": 7,
+    "action_last_dimension": {
+      "max": 1.0,
+      "mean": 0.09394377510040161,
+      "min": -1.0,
+      "semantic_interpretation": "not yet assigned; requires source-code verification",
+      "unique_value_count_rounded_6": 2,
+      "unique_values_rounded_6": [
+        -1.0,
+        1.0
+      ]
+    },
+    "expert_action_semantics_verified": false,
+    "hdf5_file_count": 10,
+    "max_episode_length": 197,
+    "mean_episode_length": 124.5,
+    "min_episode_length": 75,
+    "model_inferences": 0,
+    "observation_keys_verified": [
+      "agentview_rgb",
+      "eye_in_hand_rgb",
+      "ee_ori",
+      "ee_pos",
+      "ee_states",
+      "gripper_states",
+      "joint_states"
+    ],
+    "real_episode_safe_splits_verified": false,
+    "real_reasoning_annotations_accepted": 0,
+    "simulator_actions": 0,
+    "total_episode_count": 500,
+    "total_timestep_count": 62250,
+    "training_steps": 0
+  }
+}

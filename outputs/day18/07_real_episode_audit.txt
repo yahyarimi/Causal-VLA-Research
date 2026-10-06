@@ -1,0 +1,28 @@
+========================================================================
+DAY 18 BLOCK 2 — REAL EPISODE/ACTION AUDIT
+========================================================================
+pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 5068 | length: 75 - 168 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 5882 | length: 93 - 164 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 7479 | length: 127 - 190 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 6312 | length: 106 - 159 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 5963 | length: 95 - 173 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 6707 | length: 109 - 189 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 5052 | length: 86 - 171 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 5796 | length: 86 - 154 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 7111 | length: 120 - 197 | final reward=1: 50 | final done=1: 50
+pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5 | episodes: 50 | steps: 6880 | length: 117 - 193 | final reward=1: 50 | final done=1: 50
+
+HDF5 files: 10
+Real demonstration groups: 500
+Total timesteps: 62250
+Episode length range: 75 - 197
+Action dimension: 7
+Action final-dimension range: -1.0 to 1.0
+Action final-dimension unique values: 2
+
+PASS: real episode groups enumerated
+PASS: timestep alignment verified
+PASS: observation/action structures verified
+PASS: action semantics NOT inferred
+PASS: zero inference/training/simulation
+DAY 18 BLOCK 2 REAL EPISODE AUDIT: PASS
