@@ -1,0 +1,447 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-10",
+  "annotation_status": {
+    "accepted_real_reasoning_annotations": 0,
+    "candidate_real_reasoning_annotations": 0,
+    "human_reviewed_real_annotations": 0
+  },
+  "evidence_classes": {
+    "current_observation_t": {
+      "available": [
+        "agentview_rgb_t",
+        "eye_in_hand_rgb_t",
+        "ee_pos_t",
+        "ee_ori_t",
+        "ee_states_t",
+        "gripper_states_t",
+        "joint_states_t"
+      ],
+      "status": "allowed current-time evidence"
+    },
+    "expert_action_t": {
+      "available": [
+        "actions[t][0:6]",
+        "actions[t][6]"
+      ],
+      "restriction": "final action channel is consistent with gripper control, but -1/+1 open-close sign semantics remain unverified",
+      "status": "offline expert-action evidence"
+    },
+    "future_observation_t_plus_1": {
+      "available": [
+        "obs[*][t+1]"
+      ],
+      "restriction": "must not be exposed as current policy input",
+      "status": "offline annotation/evaluation evidence only"
+    },
+    "outcome_evidence": {
+      "available": [
+        "reward[t]",
+        "done[t]"
+      ],
+      "restriction": "does not automatically define q,e,rho,u,g",
+      "status": "offline outcome evidence"
+    },
+    "task_level_context": {
+      "available": [
+        "language_instruction",
+        "task identity"
+      ],
+      "restriction": "task-level text does not itself provide timestep-level reasoning labels"
+    }
+  },
+  "field_preflight": {
+    "e": {
+      "current_status": "entity-grounding rule not yet verified",
+      "meaning": "currently relevant target entity",
+      "potential_evidence": [
+        "task-level instruction",
+        "current visual observation"
+      ]
+    },
+    "g": {
+      "current_status": "expected-state annotation rule not yet verified",
+      "future_leakage_rule": "obs[t+1] may supervise/review g offline but must not become policy input at t",
+      "meaning": "expected resulting state",
+      "potential_evidence": [
+        "current observation",
+        "expert action",
+        "future observation for offline review",
+        "reward/done for offline outcome evidence"
+      ]
+    },
+    "q": {
+      "current_status": "semantic annotation rule not yet verified",
+      "meaning": "current subtask/stage",
+      "potential_evidence": [
+        "task-level instruction",
+        "current observation",
+        "within-episode temporal context",
+        "expert action"
+      ]
+    },
+    "rho": {
+      "current_status": "relation vocabulary and frame not yet verified",
+      "meaning": "spatial relation",
+      "potential_evidence": [
+        "current observation",
+        "visual/geometric relation evidence"
+      ]
+    },
+    "u": {
+      "current_status": "semantic intention mapping not yet verified",
+      "gripper_intention_inside_u": true,
+      "meaning": "action intention including gripper intention",
+      "potential_evidence": [
+        "current observation",
+        "expert action",
+        "task context"
+      ]
+    }
+  },
+  "gate_status": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "prior_annotation_evidence_files": [
+    "experiments/day17/01_generate_annotation_contract.py",
+    "experiments/day17/02_verify_annotation_contract.py",
+    "experiments/day17/03_document_annotation_contract.py",
+    "experiments/day17/04_generate_libero_feasibility_audit.py",
+    "experiments/day17/05_verify_libero_feasibility_audit.py",
+    "experiments/day17/06_document_libero_feasibility.py",
+    "experiments/day17/10_generate_day17_closure.py",
+    "experiments/day17/11_verify_day17_closure.py",
+    "experiments/day17/12_document_day17_closure.py",
+    "notes/causal_reasoning_intervention_protocol.md",
+    "notes/day12_midterm_evidence_package.md",
+    "notes/day13_block3_learned_adapter_prototype.md",
+    "notes/day13_block4_research_consolidation.md",
+    "notes/day15_block1_manuscript_architecture.md",
+    "notes/day15_block2_methodology_interpretation.md",
+    "notes/day16_block3_adapter_protocol_interpretation.md",
+    "notes/day16_block3_adapter_training_protocol.md",
+    "notes/day16_block4_closure_interpretation.md",
+    "notes/day17_block1_annotation_guidelines.md",
+    "notes/day17_block1_annotation_interpretation.md",
+    "notes/day17_block2_libero_feasibility_interpretation.md",
+    "notes/day17_block4_closure_interpretation.md",
+    "notes/day18_block3_real_transition_contract.md",
+    "notes/day18_block4_readiness_assessment.md",
+    "notes/day18_closure.md",
+    "notes/paper1/claim_evidence_ledger.md",
+    "outputs/day17/01_annotation_contract_generation.txt",
+    "outputs/day17/05_libero_feasibility_verification.txt",
+    "outputs/day17/10_day17_closure_generation.txt",
+    "outputs/day17/11_day17_closure_verification.txt"
+  ],
+  "prohibited_shortcuts": [
+    "Do not copy the task filename as a timestep-level q label.",
+    "Do not copy the full language instruction as a timestep-level reasoning label.",
+    "Do not infer -1/+1 gripper open-close semantics without source evidence.",
+    "Do not create a sixth gripper reasoning field.",
+    "Do not use observation_(t+1) as current-time policy input.",
+    "Do not call task BDDL goals timestep-level expert reasoning.",
+    "Do not convert initialization state into an expert trajectory label.",
+    "Do not promote candidate annotations to accepted ground truth without review.",
+    "Do not create frame-random train/validation/test splits across the same episode."
+  ],
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-04",
+  "schema_version": "day19_block1_annotation_evidence_audit_v1",
+  "starting_commit": "6e967bd",
+  "task_evidence": [
+    {
+      "action_shape": [
+        98,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        98
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 98,
+      "reward_shape": [
+        98
+      ],
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        103,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        103
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl from table center and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 103,
+      "reward_shape": [
+        103
+      ],
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        153,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        153
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 153,
+      "reward_shape": [
+        153
+      ],
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        123,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        123
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 123,
+      "reward_shape": [
+        123
+      ],
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        115,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        115
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 115,
+      "reward_shape": [
+        115
+      ],
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        152,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        152
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 152,
+      "reward_shape": [
+        152
+      ],
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        99,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        99
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 99,
+      "reward_shape": [
+        99
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        137,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        137
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 137,
+      "reward_shape": [
+        137
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        155,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        155
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the stove and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 155,
+      "reward_shape": [
+        155
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "action_shape": [
+        136,
+        7
+      ],
+      "controller": "OSC_POSE",
+      "done_shape": [
+        136
+      ],
+      "episode_count": 50,
+      "language_instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "observation_keys": [
+        "agentview_rgb",
+        "ee_ori",
+        "ee_pos",
+        "ee_states",
+        "eye_in_hand_rgb",
+        "gripper_states",
+        "joint_states"
+      ],
+      "representative_episode": "demo_0",
+      "representative_length": 136,
+      "reward_shape": [
+        136
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    }
+  ],
+  "training_ready": false,
+  "verified_dataset": {
+    "episode_count": 500,
+    "task_count": 10,
+    "timestep_count": 62250,
+    "transition_count": 61750
+  }
+}
