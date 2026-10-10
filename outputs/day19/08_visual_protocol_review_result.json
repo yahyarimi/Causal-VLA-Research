@@ -1,0 +1,424 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-10",
+  "g1_decision": {
+    "basis": "five fields have distinct, operational, evidence-grounded semantics that remain usable on the verified real-transition pilot while preserving uncertainty and evidence boundaries",
+    "gate": "G1_field_semantics",
+    "scope": "field-semantics readiness only; does not verify ground-truth labels",
+    "status": "verified"
+  },
+  "integrity": {
+    "future_observation_allowed_as_policy_input": false,
+    "gripper_intention_inside_u": true,
+    "gripper_open_close_sign_verified": false,
+    "sixth_reasoning_field_allowed": false,
+    "task_text_used_as_timestep_reasoning_label": false,
+    "temporal_fraction_used_as_semantic_stage": false
+  },
+  "packet_reviews": [
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task00_demo_0_slot2_t0048",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 48,
+      "t_plus_1": 49,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task00_demo_0_slot3_t0076",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 76,
+      "t_plus_1": 77,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task01_demo_0_slot1_t0020",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 20,
+      "t_plus_1": 21,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task01_demo_0_slot3_t0080",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 80,
+      "t_plus_1": 81,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task02_demo_0_slot1_t0030",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task02_demo_0_slot2_t0075",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 75,
+      "t_plus_1": 76,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task03_demo_0_slot2_t0060",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 60,
+      "t_plus_1": 61,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task03_demo_0_slot3_t0096",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 96,
+      "t_plus_1": 97,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task04_demo_0_slot1_t0022",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 22,
+      "t_plus_1": 23,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task04_demo_0_slot3_t0090",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 90,
+      "t_plus_1": 91,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task05_demo_0_slot1_t0030",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task05_demo_0_slot2_t0075",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 75,
+      "t_plus_1": 76,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task06_demo_0_slot2_t0048",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 48,
+      "t_plus_1": 49,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task06_demo_0_slot3_t0077",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 77,
+      "t_plus_1": 78,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task07_demo_0_slot1_t0027",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 27,
+      "t_plus_1": 28,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task07_demo_0_slot3_t0108",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 108,
+      "t_plus_1": 109,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task08_demo_0_slot1_t0030",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task08_demo_0_slot2_t0076",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 76,
+      "t_plus_1": 77,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task09_demo_0_slot1_t0026",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 26,
+      "t_plus_1": 27,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "packet_id": "task09_demo_0_slot3_t0107",
+      "reasoning_annotation_created": false,
+      "review_scope": "semantic protocol usability only",
+      "review_status": "protocol_usable_without_reasoning_label_assignment",
+      "t": 107,
+      "t_plus_1": 108,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    }
+  ],
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "remaining_gate_status": {
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "review_basis": {
+    "packet_count": 30,
+    "review_pdf": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/day19_block3_pilot_review.pdf",
+    "review_pdf_sha256": "54517caa2d7624dfcc286f22c8db19bfbe1bb7cc4ce9a422625ae2ff3f56e634",
+    "task_count": 10,
+    "verified_rgb_images": 120
+  },
+  "review_findings": {
+    "cross_field_consistency": {
+      "finding": "No reviewed packet requires collapsing q, e, rho, u, and g into one semantic concept or adding another reasoning field.",
+      "status": "pass"
+    },
+    "e_entity_semantics": {
+      "finding": "Relevant physical entities are visually grounded in the real scenes. The protocol permits the manipulated object or destination/reference entity to become relevant depending on the immediate intention.",
+      "status": "pass"
+    },
+    "g_expected_state_semantics": {
+      "finding": "Expected near-term consequence is distinct from current stage and action intention. The paired t+1 views are useful for offline consistency checking without needing to expose future observation as current policy input.",
+      "status": "pass"
+    },
+    "q_stage_semantics": {
+      "finding": "The broader manipulation-stage concept remains distinct from immediate action intention. Some single-step visual pairs are ambiguous, but the protocol correctly supports same-episode context and an uncertain state.",
+      "status": "pass"
+    },
+    "rho_relation_semantics": {
+      "finding": "Task-relevant relations such as near, aligned, contact, held, moving toward, supported by, and at destination are usable without requiring unverified left/right/front/behind coordinate conventions.",
+      "status": "pass"
+    },
+    "temporal_integrity": {
+      "finding": "The review preserves t versus t+1 separation. Temporal sampling fractions are treated only as coverage positions, not semantic stage labels.",
+      "status": "pass"
+    },
+    "u_action_intention_semantics": {
+      "finding": "Immediate action intention is operationally distinct from q. Gripper intention remains nested inside u. Unknown raw action[6] sign semantics can remain uncertain without breaking the field definition.",
+      "status": "pass"
+    },
+    "uncertainty_handling": {
+      "finding": "Several one-step image differences are visually subtle, confirming that explicit uncertain values and local same-episode context are necessary and appropriate.",
+      "status": "pass"
+    }
+  },
+  "review_summary": {
+    "accepted_ground_truth_annotations": 0,
+    "packets_reviewed": 30,
+    "protocol_contradictions_found": 0,
+    "reasoning_annotations_created": 0,
+    "schema_changes_required": 0,
+    "semantic_dimensions_passed": 8,
+    "semantic_dimensions_reviewed": 8,
+    "tasks_reviewed": 10
+  },
+  "scheduled_research_date": "2026-10-04",
+  "schema_version": "day19_block4_visual_protocol_review_result_v1",
+  "starting_commit": "20a0df3",
+  "training_ready": false
+}

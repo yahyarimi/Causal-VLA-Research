@@ -1,0 +1,1459 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-10",
+  "g1_decision_rule": {
+    "current_status": "unverified",
+    "does_not_promote": [
+      "G2_ground_truth_annotations",
+      "G3_leakage_safe_splits",
+      "G4_native_training_loss",
+      "G5_parameter_isolation",
+      "G6_controls_and_metrics",
+      "G7_compute_and_safety"
+    ],
+    "does_not_require": [
+      "accepted ground-truth reasoning annotations",
+      "training split creation",
+      "model training",
+      "model inference",
+      "simulator rollout"
+    ],
+    "gate": "G1_field_semantics",
+    "minimum_required_review": {
+      "packets_reviewed": 30,
+      "review_dimensions_per_packet": 8,
+      "tasks_represented": 10,
+      "unresolved_protocol_contradictions": 0
+    },
+    "promotion_requirement": "G1 may be promoted only after real visual review establishes that q,e,rho,u,g have distinct, usable, evidence-grounded operational meanings across the pilot without prohibited shortcuts."
+  },
+  "integrity_constraints": [
+    "The visual review evaluates protocol usability, not model performance.",
+    "No q,e,rho,u,g values are created merely to pass G1.",
+    "Task filenames are not timestep-level reasoning labels.",
+    "Task instructions are context, not direct timestep labels.",
+    "Temporal sampling fractions are not semantic stages.",
+    "Gripper intention remains inside u.",
+    "No sixth reasoning field is allowed.",
+    "The -1/+1 action[6] open-close sign convention remains unresolved.",
+    "Observation_(t+1) is offline review evidence only.",
+    "Ambiguous cases must remain uncertain rather than fabricated.",
+    "G2-G7 cannot be promoted by this review."
+  ],
+  "other_gate_status": {
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "packet_reviews": [
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot2_t0048",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 48,
+      "t_plus_1": 49,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot3_t0076",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 76,
+      "t_plus_1": 77,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot1_t0020",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 20,
+      "t_plus_1": 21,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot3_t0080",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 80,
+      "t_plus_1": 81,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot1_t0030",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot2_t0075",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 75,
+      "t_plus_1": 76,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot2_t0060",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 60,
+      "t_plus_1": 61,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot3_t0096",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 96,
+      "t_plus_1": 97,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot1_t0022",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 22,
+      "t_plus_1": 23,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot3_t0090",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 90,
+      "t_plus_1": 91,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot1_t0030",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot2_t0075",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 75,
+      "t_plus_1": 76,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot2_t0048",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 48,
+      "t_plus_1": 49,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot3_t0077",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 77,
+      "t_plus_1": 78,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot1_t0027",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 27,
+      "t_plus_1": 28,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot3_t0108",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 108,
+      "t_plus_1": 109,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot1_t0030",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot2_t0076",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 76,
+      "t_plus_1": 77,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot1_t0026",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 26,
+      "t_plus_1": 27,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "candidate_ground_truth_created": false,
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot3_t0107",
+      "reasoning_annotation_created": false,
+      "review_items": {
+        "cross_field_consistency": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "e_entity_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "g_expected_state_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "q_stage_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "rho_relation_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "temporal_integrity": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "u_action_intention_semantics": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        },
+        "uncertainty_handling": {
+          "notes": null,
+          "status": "pending_human_visual_review"
+        }
+      },
+      "t": 107,
+      "t_plus_1": 108,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    }
+  ],
+  "review_dimensions": {
+    "cross_field_consistency": {
+      "pass_condition": "q remains stage, e entity, rho relation, u immediate intention, and g expected consequence.",
+      "question": "Can q,e,rho,u,g be interpreted together without collapsing multiple fields into the same concept?"
+    },
+    "e_entity_semantics": {
+      "pass_condition": "The protocol allows the direct semantic target/reference to be selected or marked uncertain without assuming the same entity at every timestep.",
+      "question": "Can the currently relevant entity be grounded from task context plus current visual evidence?"
+    },
+    "g_expected_state_semantics": {
+      "pass_condition": "The protocol separates expectation from future-state review.",
+      "question": "Can an expected near-term state be formulated from timestep t and then reviewed using t+1 without leaking future input?"
+    },
+    "q_stage_semantics": {
+      "pass_condition": "The protocol offers a usable stage vocabulary and an uncertain option without relying on filename/task-goal shortcuts.",
+      "question": "Can the broader manipulation stage be determined or legitimately marked uncertain without copying task text?"
+    },
+    "rho_relation_semantics": {
+      "pass_condition": "The protocol supports relational grounding or uncertain while preserving the coordinate-frame safeguard.",
+      "question": "Can a task-relevant relation be expressed without relying on unverified coordinate-axis assumptions?"
+    },
+    "temporal_integrity": {
+      "pass_condition": "No cross-episode context and no future observation used as current policy input.",
+      "question": "Does review use only same-episode temporal context and preserve the t versus t+1 boundary?"
+    },
+    "u_action_intention_semantics": {
+      "pass_condition": "The protocol supports arm intention plus gripper intention without introducing a sixth field or inferring raw sign semantics.",
+      "question": "Can immediate action intention be separated from broader q while keeping gripper intention inside u?"
+    },
+    "uncertainty_handling": {
+      "pass_condition": "Each uncertain semantic situation can be deferred or marked uncertain.",
+      "question": "Can ambiguous evidence be represented without fabricating precision?"
+    }
+  },
+  "review_pdf": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/day19_block3_pilot_review.pdf",
+  "review_pdf_sha256": "54517caa2d7624dfcc286f22c8db19bfbe1bb7cc4ce9a422625ae2ff3f56e634",
+  "review_scope": {
+    "packet_count": 30,
+    "reasoning_labels_before_review": 0,
+    "task_count": 10,
+    "verified_rgb_images": 120
+  },
+  "review_status": {
+    "G1_field_semantics": "unverified_pending_human_visual_review",
+    "packets_pending": 30,
+    "packets_reviewed": 0,
+    "protocol_contradictions_found": 0
+  },
+  "scheduled_research_date": "2026-10-04",
+  "schema_version": "day19_block4_visual_protocol_review_v1",
+  "starting_commit": "20a0df3",
+  "training_ready": false
+}

@@ -1,0 +1,54 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_final_closure_date": "2026-10-10",
+  "block1_commit": "152ef9c",
+  "block2_commit": "ec0ce25",
+  "block3_commit": "20a0df3",
+  "day19_pilot": {
+    "accepted_real_reasoning_annotations": 0,
+    "real_transition_packets": 30,
+    "semantic_dimensions_passed": 8,
+    "verified_rgb_images": 120,
+    "visual_review_packets": 30
+  },
+  "day19_status": "closed",
+  "gate_status": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-04",
+  "schema_version": "day19_closure_v1",
+  "starting_commit": "6e967bd",
+  "training_ready": false,
+  "unresolved_items": [
+    "real reviewed ground-truth five-field annotations",
+    "real leakage-safe train/validation/test splits",
+    "native learned adapter training loss",
+    "parameter-isolation verification",
+    "experimental controls and evaluation metrics",
+    "compute/safety readiness",
+    "gripper -1/+1 open-close sign convention"
+  ],
+  "verified_real_data_basis": {
+    "demonstration_episodes": 500,
+    "task_files": 10,
+    "timesteps": 62250,
+    "within_episode_transitions": 61750
+  }
+}

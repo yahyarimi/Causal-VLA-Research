@@ -1043,3 +1043,40 @@ invalid promotions or contract violations were rejected.
 rollout.
 
 **Day 18:** CLOSED without promoting unsupported claims.
+
+## Day 19 - Five-Field Semantic Protocol and G1 Verification
+
+**Scheduled research date:** October 4, 2026.
+
+**Actual catch-up closure:** October 10, 2026.
+
+**Evidence basis:** real LIBERO-Spatial trajectory contract from Day 18,
+30 verified real transition evidence packets across all 10 spatial tasks,
+120 source-matched RGB images, and visual protocol review across eight
+semantic/integrity dimensions.
+
+**Reasoning schema:** exactly `(q,e,rho,u,g)`.
+
+`u` includes gripper intention. No sixth reasoning field is allowed.
+
+**G1 decision:** VERIFIED.
+
+The verified scope is field semantics only: q, e, rho, u, and g have
+distinct, operational, evidence-grounded definitions usable for real
+annotation work.
+
+**Ground truth:** 0 accepted real five-field reasoning annotations.
+
+**G2-G7:** UNVERIFIED.
+
+**Training readiness:** FALSE.
+
+**Outstanding action-semantic limitation:** action[6] is consistent with
+the gripper-control channel, but its `-1/+1` open/close sign convention
+remains unresolved.
+
+**Future-state safeguard:** observation_(t+1) may be used for offline
+review of g but must not be exposed as current-time policy input.
+
+**Experimental activity:** zero model inference, adapter training, and
+simulator rollout.
