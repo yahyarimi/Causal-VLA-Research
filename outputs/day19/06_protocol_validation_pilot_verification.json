@@ -1,0 +1,62 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-10",
+  "gate_status": {
+    "G1_field_semantics": "unverified_pending_real_visual_protocol_review",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "protocol_integrity": {
+    "future_observation_policy_input_allowed": false,
+    "gripper_intention_inside_u": true,
+    "gripper_sign_semantics_verified": false,
+    "reasoning_schema": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "sixth_gripper_field_allowed": false,
+    "temporal_fraction_is_semantic_stage": false
+  },
+  "review_pack": {
+    "page_count": 10,
+    "page_paths": [
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_01_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_02_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_03_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_04_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_05_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_06_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_07_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_08_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_09_review.png",
+      "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/review_pages/task_10_review.png"
+    ],
+    "pdf_path": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/day19_block3_pilot_review.pdf",
+    "pdf_sha256": "54517caa2d7624dfcc286f22c8db19bfbe1bb7cc4ce9a422625ae2ff3f56e634"
+  },
+  "scheduled_research_date": "2026-10-04",
+  "schema_version": "day19_block3_pilot_independent_verification_v1",
+  "starting_commit": "ec0ce25",
+  "training_ready": false,
+  "verification": {
+    "accepted_annotations": 0,
+    "candidate_annotations": 0,
+    "images_verified": 120,
+    "packet_count": 30,
+    "reasoning_fields_assigned": 0,
+    "source_hdf5_action_matches": 30,
+    "source_hdf5_transition_matches": 30,
+    "task_count": 10
+  }
+}

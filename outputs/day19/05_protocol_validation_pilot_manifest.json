@@ -1,0 +1,586 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-10",
+  "evidence_boundaries": {
+    "expert_action_t": "offline expert-action evidence",
+    "observation_t": "current-time evidence",
+    "observation_t_plus_1": "offline review evidence only",
+    "reward_done": "offline outcome evidence",
+    "task_instruction": "task-level context only"
+  },
+  "gate_status_after_pilot_construction": {
+    "G1_field_semantics": "unverified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "integrity_rules": {
+    "gripper_intention_inside_u": true,
+    "gripper_sign_semantics_verified": false,
+    "no_future_observation_as_policy_input": true,
+    "no_reasoning_labels_assigned": true,
+    "no_sixth_gripper_field": true,
+    "no_task_text_as_timestep_label": true
+  },
+  "packets": [
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task00_demo_0_slot1_t0019/packet.json",
+      "packet_json_sha256": "efe7fc6682fc9e0df28235c864fdb5ec159e0a4e54ae8a3163546b749477c56e",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot2_t0048",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task00_demo_0_slot2_t0048/packet.json",
+      "packet_json_sha256": "8a80f5528f9d8b4ce7c863aca38983a67dbca3e2275d46b2f2d30b1301ab5bb7",
+      "t": 48,
+      "t_plus_1": 49,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot3_t0076",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task00_demo_0_slot3_t0076/packet.json",
+      "packet_json_sha256": "ee2bbbae8b210a5ba6b9705324b078d9425f93ce85716769392e7e499de36676",
+      "t": 76,
+      "t_plus_1": 77,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot1_t0020",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task01_demo_0_slot1_t0020/packet.json",
+      "packet_json_sha256": "abf3b594688da868332239fdb7415cffa8118e1d1670e2bb76d7333693d47c2c",
+      "t": 20,
+      "t_plus_1": 21,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task01_demo_0_slot2_t0050/packet.json",
+      "packet_json_sha256": "dd13f1c9f8530a6fdf76aaeffa2896b6cdde3e6a8ccfed67f50d89342d684f8c",
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot3_t0080",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task01_demo_0_slot3_t0080/packet.json",
+      "packet_json_sha256": "17a7456d28b18c1300044cbda02060283ae0e41a216db2735f65ce4df58ec8d1",
+      "t": 80,
+      "t_plus_1": 81,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot1_t0030",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task02_demo_0_slot1_t0030/packet.json",
+      "packet_json_sha256": "39ed03d0b728dc4efb5d3ce26e25219196e7ea7bbaf1963d81ecbc5bb37c6f82",
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot2_t0075",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task02_demo_0_slot2_t0075/packet.json",
+      "packet_json_sha256": "ae413e971db71cebf48469ceb4399d30d4103abb78b1cba08fed345bf97328d4",
+      "t": 75,
+      "t_plus_1": 76,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task02_demo_0_slot3_t0120/packet.json",
+      "packet_json_sha256": "817eb89bf8afdd69127aeb0ec22fd99fd303788f84be66e0ef8954ac2ea474fd",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task03_demo_0_slot1_t0024/packet.json",
+      "packet_json_sha256": "85352508078c92bc6a9a4ae339f89bb4d72ea96be580342a456b525c1fc03547",
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot2_t0060",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task03_demo_0_slot2_t0060/packet.json",
+      "packet_json_sha256": "a8a09d02161db43129b63345454e70e7b28c50406028b62f892df7865150ac54",
+      "t": 60,
+      "t_plus_1": 61,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot3_t0096",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task03_demo_0_slot3_t0096/packet.json",
+      "packet_json_sha256": "8bf21a9845764c1010b3ed572f24bb6ea91799ce7dbfca5e231d4899488e75d8",
+      "t": 96,
+      "t_plus_1": 97,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot1_t0022",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task04_demo_0_slot1_t0022/packet.json",
+      "packet_json_sha256": "8f6aefcc2cdcb91ae068ba86e837fd19519eea1e64cfae5036deb8f5bffcfd83",
+      "t": 22,
+      "t_plus_1": 23,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task04_demo_0_slot2_t0056/packet.json",
+      "packet_json_sha256": "53b384d4a03780927defcdaff93eed7db9b65a0502c391159065e748f341142d",
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot3_t0090",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task04_demo_0_slot3_t0090/packet.json",
+      "packet_json_sha256": "37ff9629cd6dd1fcb1359a75c070433f547d43dddce7df64b2d9684534d115df",
+      "t": 90,
+      "t_plus_1": 91,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot1_t0030",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task05_demo_0_slot1_t0030/packet.json",
+      "packet_json_sha256": "93e360e9810d97bab874396e16cefa657f60d911773fadbb631369b22d3dba0d",
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot2_t0075",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task05_demo_0_slot2_t0075/packet.json",
+      "packet_json_sha256": "b583aeb04ca215063ea56197c3451a404fb834234467dddf2627640fc3076f9e",
+      "t": 75,
+      "t_plus_1": 76,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task05_demo_0_slot3_t0120/packet.json",
+      "packet_json_sha256": "1f75deef9ead23392115a1593cc758e58d2b81558eea463b14dee80fe281d865",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task06_demo_0_slot1_t0019/packet.json",
+      "packet_json_sha256": "276797107eb2caa9c776448d6381848796cbd28a14ba22cbe519ceaff8e168f4",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot2_t0048",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task06_demo_0_slot2_t0048/packet.json",
+      "packet_json_sha256": "8d90d9a3ed6309419bcf104d42377801923ccaf7448482fe0f88f3ce54483070",
+      "t": 48,
+      "t_plus_1": 49,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot3_t0077",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task06_demo_0_slot3_t0077/packet.json",
+      "packet_json_sha256": "68c6fa5982a025200037d7654cfa59bd7db22d5427737276ea805b4c6bbb7e36",
+      "t": 77,
+      "t_plus_1": 78,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot1_t0027",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task07_demo_0_slot1_t0027/packet.json",
+      "packet_json_sha256": "4c2a0dc38d1e6fb4a4153c76c3f899f1ce2449ff19b223fb5894066f944e08af",
+      "t": 27,
+      "t_plus_1": 28,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task07_demo_0_slot2_t0067/packet.json",
+      "packet_json_sha256": "1696538348cac0233c2255c8c0571bd484f8a9ab01a22209a9e2b32eaf4cb5d5",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot3_t0108",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task07_demo_0_slot3_t0108/packet.json",
+      "packet_json_sha256": "f131a99acd7060f1218cb41c4c01027058eabc496e24e4d46703f99e34398301",
+      "t": 108,
+      "t_plus_1": 109,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot1_t0030",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task08_demo_0_slot1_t0030/packet.json",
+      "packet_json_sha256": "fab5807c19ea0cbc2abdee127fe2030bd41088199919aab5a4af0a0a342f775c",
+      "t": 30,
+      "t_plus_1": 31,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot2_t0076",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task08_demo_0_slot2_t0076/packet.json",
+      "packet_json_sha256": "f136e6204009235691adfee2a7e8b770a6561001f0260251648ea3d823737fd6",
+      "t": 76,
+      "t_plus_1": 77,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task08_demo_0_slot3_t0122/packet.json",
+      "packet_json_sha256": "626761c1cb9437a9d186f43fe334e03520095b3a720133f99e8e31846d83e54c",
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot1_t0026",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task09_demo_0_slot1_t0026/packet.json",
+      "packet_json_sha256": "6475508f224fd56b6d766138d00afdd067b3cdb5187c981ef12fc1fc162b1700",
+      "t": 26,
+      "t_plus_1": 27,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task09_demo_0_slot2_t0067/packet.json",
+      "packet_json_sha256": "4134b74c0b67595d3e25d0d7b1281e2e43f966be119672a87c2fb214947ae948",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5
+    },
+    {
+      "annotation_status": "evidence_packet_only_not_annotated",
+      "episode_id": "demo_0",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot3_t0107",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task09_demo_0_slot3_t0107/packet.json",
+      "packet_json_sha256": "d8cb7937d8ae97b83c4426ce62ac4762b4417fa15f63b995ab8cd327e45d85a8",
+      "t": 107,
+      "t_plus_1": 108,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8
+    }
+  ],
+  "pilot_counts": {
+    "accepted_reasoning_annotations": 0,
+    "candidate_reasoning_annotations": 0,
+    "human_reviewed_annotations": 0,
+    "real_transition_evidence_packets": 30
+  },
+  "pilot_purpose": "construct real evidence packets to test annotation protocol applicability without creating reasoning labels",
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "sampling_design": {
+    "episode_selection": "demo_0",
+    "episodes_per_task": 1,
+    "interpretation": "temporal coverage only; fractions do not denote semantic manipulation stages",
+    "normalized_temporal_fractions": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "task_count": 10,
+    "transitions_per_episode": 3
+  },
+  "scheduled_research_date": "2026-10-04",
+  "schema_version": "day19_block3_protocol_validation_pilot_v1",
+  "starting_commit": "ec0ce25",
+  "task_summary": [
+    {
+      "episode_length": 98,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_ids": [
+        "task00_demo_0_slot1_t0019",
+        "task00_demo_0_slot2_t0048",
+        "task00_demo_0_slot3_t0076"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        19,
+        48,
+        76
+      ],
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 103,
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_ids": [
+        "task01_demo_0_slot1_t0020",
+        "task01_demo_0_slot2_t0050",
+        "task01_demo_0_slot3_t0080"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        20,
+        50,
+        80
+      ],
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 153,
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_ids": [
+        "task02_demo_0_slot1_t0030",
+        "task02_demo_0_slot2_t0075",
+        "task02_demo_0_slot3_t0120"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        30,
+        75,
+        120
+      ],
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 123,
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_ids": [
+        "task03_demo_0_slot1_t0024",
+        "task03_demo_0_slot2_t0060",
+        "task03_demo_0_slot3_t0096"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        24,
+        60,
+        96
+      ],
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 115,
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_ids": [
+        "task04_demo_0_slot1_t0022",
+        "task04_demo_0_slot2_t0056",
+        "task04_demo_0_slot3_t0090"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        22,
+        56,
+        90
+      ],
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 152,
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_ids": [
+        "task05_demo_0_slot1_t0030",
+        "task05_demo_0_slot2_t0075",
+        "task05_demo_0_slot3_t0120"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        30,
+        75,
+        120
+      ],
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 99,
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_ids": [
+        "task06_demo_0_slot1_t0019",
+        "task06_demo_0_slot2_t0048",
+        "task06_demo_0_slot3_t0077"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        19,
+        48,
+        77
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 137,
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_ids": [
+        "task07_demo_0_slot1_t0027",
+        "task07_demo_0_slot2_t0067",
+        "task07_demo_0_slot3_t0108"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        27,
+        67,
+        108
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 155,
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_ids": [
+        "task08_demo_0_slot1_t0030",
+        "task08_demo_0_slot2_t0076",
+        "task08_demo_0_slot3_t0122"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        30,
+        76,
+        122
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "episode_length": 136,
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_ids": [
+        "task09_demo_0_slot1_t0026",
+        "task09_demo_0_slot2_t0067",
+        "task09_demo_0_slot3_t0107"
+      ],
+      "pilot_episode": "demo_0",
+      "pilot_transition_indices": [
+        26,
+        67,
+        107
+      ],
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    }
+  ],
+  "training_ready": false
+}
