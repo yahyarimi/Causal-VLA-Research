@@ -1,0 +1,669 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-13",
+  "evidence_role": {
+    "t": "candidate/current evidence",
+    "t_minus_1": "same-episode past annotation context",
+    "t_minus_2": "same-episode past annotation context",
+    "t_plus_1": "offline independent review only"
+  },
+  "gate_status_before_independent_review": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "integrity": {
+    "accepted_ground_truth_count": 0,
+    "all_gripper_intentions_uncertain": true,
+    "automatic_acceptance_allowed": false,
+    "candidate_count": 10,
+    "future_observation_policy_input_allowed": false,
+    "gripper_intention_inside_u": true,
+    "raw_gripper_sign_semantics_verified": false,
+    "reasoning_schema": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "temporal_fraction_is_stage_label": false
+  },
+  "review_entries": [
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 19,
+        "past_t_minus_1": 18,
+        "past_t_minus_2": 17,
+        "review_only_t_plus_1": 20
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/01_task00_demo_0_slot1_t0019.png",
+      "page_sha256": "f368bf6e120cbcd66ae5e118420f03322f0fe00c3d3f3b26b0ee9d42d17d6779",
+      "review_status": "pending_independent_review",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "align_with_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 50,
+        "past_t_minus_1": 49,
+        "past_t_minus_2": 48,
+        "review_only_t_plus_1": 51
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/02_task01_demo_0_slot2_t0050.png",
+      "page_sha256": "cdcf01bcc3d4e346685bdd31a40610f74fabe06d588fe751e4b0626469ffaf3f",
+      "review_status": "pending_independent_review",
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 120,
+        "past_t_minus_1": 119,
+        "past_t_minus_2": 118,
+        "review_only_t_plus_1": 121
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/03_task02_demo_0_slot3_t0120.png",
+      "page_sha256": "abc703c6f6c670e8a2fcda454e29e1c7774cce2e86e8fe2b20f9b183810f9de1",
+      "review_status": "pending_independent_review",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 24,
+        "past_t_minus_1": 23,
+        "past_t_minus_2": 22,
+        "review_only_t_plus_1": 25
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/04_task03_demo_0_slot1_t0024.png",
+      "page_sha256": "3e55dd32236bfaf0b851b761b9b828d83802088aa7e6507d26d1f4ec973e1118",
+      "review_status": "pending_independent_review",
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "uncertain",
+        "g": "uncertain",
+        "q": "uncertain",
+        "rho": {
+          "reference": "plate",
+          "relation": "near",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "uncertain",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 56,
+        "past_t_minus_1": 55,
+        "past_t_minus_2": 54,
+        "review_only_t_plus_1": 57
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "low",
+        "g": "low",
+        "q": "low",
+        "rho": "medium",
+        "u": "low"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/05_task04_demo_0_slot2_t0056.png",
+      "page_sha256": "64a9e87f07c13fbf17a80f80f22c5ff305e7c2eb707e20c6696d4bc2bf1ee241",
+      "review_status": "pending_independent_review",
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 120,
+        "past_t_minus_1": 119,
+        "past_t_minus_2": 118,
+        "review_only_t_plus_1": 121
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/06_task05_demo_0_slot3_t0120.png",
+      "page_sha256": "3b7cc0cdf7b9e81d9f85840caec1e23b1679fd1df0205d4651709d272274bb6c",
+      "review_status": "pending_independent_review",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 19,
+        "past_t_minus_1": 18,
+        "past_t_minus_2": 17,
+        "review_only_t_plus_1": 20
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/07_task06_demo_0_slot1_t0019.png",
+      "page_sha256": "1c0e694c8e1ffeb59ac5153df5392683dbcf8ccb85614f060fb3bedafb247c4f",
+      "review_status": "pending_independent_review",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_into_grasp_pose",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 67,
+        "past_t_minus_1": 66,
+        "past_t_minus_2": 65,
+        "review_only_t_plus_1": 68
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/08_task07_demo_0_slot2_t0067.png",
+      "page_sha256": "66059f66bced171cbfd461ab4acfca3168b792c9aa58c0e7aed181d5771a3eac",
+      "review_status": "pending_independent_review",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 122,
+        "past_t_minus_1": 121,
+        "past_t_minus_2": 120,
+        "review_only_t_plus_1": 123
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/09_task08_demo_0_slot3_t0122.png",
+      "page_sha256": "734411061479a8764440610c0dfdcbfcaa1e9d7116aa34c3f9c904327dc40935",
+      "review_status": "pending_independent_review",
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_into_grasp_pose",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "context_indices": {
+        "candidate_t": 67,
+        "past_t_minus_1": 66,
+        "past_t_minus_2": 65,
+        "review_only_t_plus_1": 68
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "field_review": {
+        "e": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "g": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "q": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "rho": {
+          "decision": "pending",
+          "review_notes": null
+        },
+        "u": {
+          "decision": "pending",
+          "review_notes": null
+        }
+      },
+      "overall_decision": "pending",
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "page_path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/pages/10_task09_demo_0_slot2_t0067.png",
+      "page_sha256": "688498f22bc9ceab24983b61e82024af655dedaa7895c62bf8629bb5818b23a7",
+      "review_status": "pending_independent_review",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    }
+  ],
+  "review_pdf": {
+    "page_count": 10,
+    "path": "/home/abbayahayya/msc_thesis/data/day20_annotation_review/day20_block3_candidate_annotation_review.pdf",
+    "sha256": "6e5c087e11284cb93116b738d5535df20e5228c4ae2f6dfec696541405a1c800"
+  },
+  "review_scope": {
+    "bounded_past_context_frames_per_candidate": 2,
+    "candidate_annotations": 10,
+    "current_frames_per_candidate": 1,
+    "future_review_frames_per_candidate": 1,
+    "review_pages": 10,
+    "tasks_represented": 10
+  },
+  "scheduled_research_date": "2026-10-05",
+  "schema_version": "day20_block3_candidate_review_pack_v1",
+  "starting_commit": "2dc79d6",
+  "training_ready": false
+}

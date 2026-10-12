@@ -1,0 +1,582 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-13",
+  "gate_status_after_block3_review": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "unverified_pending_block4_ground_truth_gate",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "integrity": {
+    "automatic_ground_truth_promotion": false,
+    "future_observation_used_as_policy_input": false,
+    "future_observation_used_only_for_offline_review": true,
+    "gripper_intention_inside_u": true,
+    "sixth_gripper_field_allowed": false,
+    "task_filename_used_as_timestep_label": false,
+    "temporal_fraction_used_as_semantic_stage": false
+  },
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "review_basis": {
+    "bounded_past_context": [
+      "t-2",
+      "t-1"
+    ],
+    "candidate_count": 10,
+    "current_evidence": "t",
+    "future_review_only": "t+1",
+    "review_pack_pages": 10,
+    "task_count": 10
+  },
+  "review_counts": {
+    "accepted_ground_truth": 0,
+    "rejected": 0,
+    "review_completed": 10,
+    "review_passed": 10,
+    "revision_required": 0
+  },
+  "reviewed_candidates": [
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The black bowl is visually grounded as the current task-relevant object.",
+          "g": "t+1 does not contradict the expected result that the end effector becomes closer to the bowl.",
+          "q": "Bounded temporal context supports a broader approach stage; no later-stage interaction is required.",
+          "rho": "Past-to-current context is consistent with the end effector moving toward the bowl.",
+          "u": "Immediate motion toward the object is consistent with the visual sequence; gripper intention remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 1,
+      "review_pack_page_sha256": "f368bf6e120cbcd66ae5e118420f03322f0fe00c3d3f3b26b0ee9d42d17d6779",
+      "review_passed": true,
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "align_with_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The black bowl is the directly grounded object.",
+          "g": "The next observation is consistent with continued alignment and does not contradict the expected state.",
+          "q": "Close wrist-camera proximity across bounded context supports grasp-alignment rather than distant approach.",
+          "rho": "The near relation is strongly supported by the eye-in-hand images.",
+          "u": "Alignment with the object is compatible with the current configuration; gripper intention remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 2,
+      "review_pack_page_sha256": "cdcf01bcc3d4e346685bdd31a40610f74fabe06d588fe751e4b0626469ffaf3f",
+      "review_passed": true,
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The plate is the relevant destination entity at this point.",
+          "g": "t+1 remains compatible with improved bowl/plate alignment without requiring a claim of completed placement.",
+          "q": "Late bounded context shows destination-directed bowl positioning, supporting align-for-place.",
+          "rho": "The wrist views visibly support the bowl being over the destination plate region.",
+          "u": "Destination alignment is distinct from the broader stage; gripper intention remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 3,
+      "review_pack_page_sha256": "abc703c6f6c670e8a2fcda454e29e1c7774cce2e86e8fe2b20f9b183810f9de1",
+      "review_passed": true,
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The black bowl is grounded as the directly relevant object.",
+          "g": "The following frame does not contradict the expected reduction in end-effector/object separation.",
+          "q": "The bounded early sequence remains compatible with an approach stage rather than placement activity.",
+          "rho": "The current and preceding views support movement toward the bowl without requiring contact.",
+          "u": "The immediate semantic intention is consistent with moving toward the object; gripper remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 4,
+      "review_pack_page_sha256": "3e55dd32236bfaf0b851b761b9b828d83802088aa7e6507d26d1f4ec973e1118",
+      "review_passed": true,
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "uncertain",
+        "g": "uncertain",
+        "q": "uncertain",
+        "rho": {
+          "reference": "plate",
+          "relation": "near",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "uncertain",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "low",
+        "g": "low",
+        "q": "low",
+        "rho": "medium",
+        "u": "low"
+      },
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "Both bowl and destination plate are locally relevant; retaining uncertain avoids unsupported target selection.",
+          "g": "Because the immediate intention is unresolved, retaining uncertain for the expected resulting state is appropriate.",
+          "q": "The visual sequence does not uniquely distinguish a specific manipulation stage; retaining uncertain is correct.",
+          "rho": "The bowl and plate are visibly near one another, so the near relation is supported.",
+          "u": "The immediate arm intention is not uniquely identifiable; uncertain is the evidence-consistent value. Gripper is also uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 5,
+      "review_pack_page_sha256": "64a9e87f07c13fbf17a80f80f22c5ff305e7c2eb707e20c6696d4bc2bf1ee241",
+      "review_passed": true,
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The destination plate is directly relevant and visible.",
+          "g": "t+1 remains consistent with continued object/destination alignment and does not require completed placement.",
+          "q": "Bounded late context supports destination alignment.",
+          "rho": "The wrist-camera sequence supports the bowl being over the plate region.",
+          "u": "Alignment with the destination is compatible with the observed sequence; gripper remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 6,
+      "review_pack_page_sha256": "3b7cc0cdf7b9e81d9f85840caec1e23b1679fd1df0205d4651709d272274bb6c",
+      "review_passed": true,
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The black bowl is visually grounded as the manipulation object.",
+          "g": "The next observation does not contradict the expected closer end-effector/object relation.",
+          "q": "The early bounded sequence supports an approach-stage interpretation.",
+          "rho": "The sequence is consistent with movement toward the bowl.",
+          "u": "Moving toward the object is supported without inferring gripper open/close semantics."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 7,
+      "review_pack_page_sha256": "1c0e694c8e1ffeb59ac5153df5392683dbcf8ccb85614f060fb3bedafb247c4f",
+      "review_passed": true,
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_into_grasp_pose",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The black bowl remains the directly relevant object.",
+          "g": "t+1 is compatible with improved end-effector/object alignment.",
+          "q": "Close object proximity in the bounded sequence supports align-for-grasp.",
+          "rho": "Near is strongly grounded by the wrist-camera evidence.",
+          "u": "Moving into a grasp pose is compatible with the local sequence while gripper intention remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 8,
+      "review_pack_page_sha256": "66059f66bced171cbfd461ab4acfca3168b792c9aa58c0e7aed181d5771a3eac",
+      "review_passed": true,
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The plate is grounded as the relevant destination entity.",
+          "g": "The future review frame is compatible with maintained or improved object/destination alignment.",
+          "q": "The late sequence supports destination alignment rather than initial object approach.",
+          "rho": "The wrist views clearly support the bowl-over-plate relation.",
+          "u": "Alignment with the destination is supported while gripper intention remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 9,
+      "review_pack_page_sha256": "734411061479a8764440610c0dfdcbfcaa1e9d7116aa34c3f9c904327dc40935",
+      "review_passed": true,
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": false,
+      "candidate_reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_into_grasp_pose",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "eligible_for_block4_ground_truth_assessment": true,
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "review": {
+        "field_decisions": {
+          "e": "accept",
+          "g": "accept",
+          "q": "accept",
+          "rho": "accept",
+          "u": "accept"
+        },
+        "field_notes": {
+          "e": "The black bowl is visually grounded as the immediate object.",
+          "g": "t+1 does not contradict improved alignment with the bowl.",
+          "q": "The close bounded sequence supports grasp alignment.",
+          "rho": "Near is strongly supported by the wrist-camera evidence.",
+          "u": "Moving into a grasp-aligned pose is consistent with the sequence; gripper intention remains uncertain."
+        },
+        "future_observation_role": "offline consistency review only",
+        "overall_decision": "accept",
+        "review_completed": true
+      },
+      "review_pack_page": 10,
+      "review_pack_page_sha256": "688498f22bc9ceab24983b61e82024af655dedaa7895c62bf8629bb5818b23a7",
+      "review_passed": true,
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    }
+  ],
+  "scheduled_research_date": "2026-10-05",
+  "schema_version": "day20_block3_independent_annotation_review_v1",
+  "special_uncertainty_findings": {
+    "all_gripper_intentions_uncertain": true,
+    "raw_gripper_sign_semantics_verified": false,
+    "task04_uncertainty_retained": true
+  },
+  "starting_commit": "2dc79d6",
+  "training_ready": false
+}

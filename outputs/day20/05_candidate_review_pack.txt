@@ -1,0 +1,25 @@
+========================================================================
+DAY 20 BLOCK 3 — CANDIDATE ANNOTATION REVIEW PACK
+========================================================================
+PASS: 10/10 candidate annotations loaded
+PASS: 10/10 tasks represented
+PASS: bounded t-2/t-1 same-episode context included
+PASS: t current evidence included
+PASS: t+1 restricted to offline independent review
+PASS: 8 camera images included per review page
+PASS: 10 candidate review pages generated
+PASS: one 10-page candidate review PDF generated
+PASS: exact reasoning schema remains (q,e,rho,u,g)
+PASS: gripper intention remains inside u
+PASS: all gripper intentions remain uncertain
+PASS: zero accepted ground-truth annotations
+PASS: automatic candidate acceptance prohibited
+PASS: G1 remains VERIFIED
+PASS: G2-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+REVIEW PDF:
+/home/abbayahayya/msc_thesis/data/day20_annotation_review/day20_block3_candidate_annotation_review.pdf
+
+DAY 20 BLOCK 3 CANDIDATE REVIEW PREPARATION: PASS
