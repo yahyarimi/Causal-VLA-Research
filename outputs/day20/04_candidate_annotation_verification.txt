@@ -1,0 +1,28 @@
+========================================================================
+DAY 20 BLOCK 2 — INDEPENDENT CANDIDATE ANNOTATION VERIFICATION
+========================================================================
+PASS: exactly 10 candidate annotations recovered
+PASS: candidate IDs exactly match Block 1 selection
+PASS: 10/10 reasoning schemas are exactly (q,e,rho,u,g)
+PASS: q values conform to verified protocol vocabulary
+PASS: e values are normalized non-empty semantic entities/uncertain
+PASS: rho remains one structured reasoning field
+PASS: rho relations conform to protocol vocabulary
+PASS: u contains arm_intention + gripper_intention only
+PASS: u arm values conform to protocol vocabulary
+PASS: g values conform to protocol vocabulary
+PASS: all 10 gripper intentions remain uncertain
+PASS: no sixth reasoning field exists
+PASS: candidate annotation count = 10
+PASS: accepted ground-truth annotation count = 0
+PASS: G1 remains VERIFIED
+PASS: G2 remains UNVERIFIED pending Block 3 review
+PASS: training readiness remains FALSE
+PASS: temporal coverage safeguard documented
+PASS: gripper uncertainty safeguard documented
+PASS: candidate-vs-accepted boundary documented
+
+UNCERTAINTY COUNTS
+q=1 e=1 rho=0 u_arm=1 u_gripper=10 g=1
+
+DAY 20 BLOCK 2 INDEPENDENT CANDIDATE VERIFICATION: PASS

@@ -1,0 +1,32 @@
+========================================================================
+DAY 20 BLOCK 2 — FIRST REAL FIVE-FIELD CANDIDATE ANNOTATIONS
+========================================================================
+PASS: 10/10 selected real transitions annotated as candidates
+PASS: exact reasoning schema remains (q,e,rho,u,g)
+PASS: all candidate values conform to protocol vocabularies
+PASS: gripper intention remains inside u
+PASS: all 10 gripper intentions remain uncertain
+PASS: no raw -1/+1 gripper semantics inferred
+PASS: ambiguous evidence represented with uncertainty
+PASS: future observation not cited as generation evidence
+PASS: temporal fractions not used as stage labels
+PASS: zero accepted ground-truth annotations
+PASS: G1 remains VERIFIED
+PASS: G2 remains UNVERIFIED pending independent review
+PASS: G3-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+CANDIDATE ANNOTATIONS
+01. task00_demo_0_slot1_t0019 | q=approach_object | e=black_bowl | rho=moving_toward | u=move_toward_object/gripper:uncertain | g=end_effector_closer_to_target
+02. task01_demo_0_slot2_t0050 | q=align_for_grasp | e=black_bowl | rho=near | u=align_with_object/gripper:uncertain | g=end_effector_aligned_with_target
+03. task02_demo_0_slot3_t0120 | q=align_for_place | e=plate | rho=above_or_over_target | u=align_with_destination/gripper:uncertain | g=object_aligned_with_destination
+04. task03_demo_0_slot1_t0024 | q=approach_object | e=black_bowl | rho=moving_toward | u=move_toward_object/gripper:uncertain | g=end_effector_closer_to_target
+05. task04_demo_0_slot2_t0056 | q=uncertain | e=uncertain | rho=near | u=uncertain/gripper:uncertain | g=uncertain
+06. task05_demo_0_slot3_t0120 | q=align_for_place | e=plate | rho=above_or_over_target | u=align_with_destination/gripper:uncertain | g=object_aligned_with_destination
+07. task06_demo_0_slot1_t0019 | q=approach_object | e=black_bowl | rho=moving_toward | u=move_toward_object/gripper:uncertain | g=end_effector_closer_to_target
+08. task07_demo_0_slot2_t0067 | q=align_for_grasp | e=black_bowl | rho=near | u=move_into_grasp_pose/gripper:uncertain | g=end_effector_aligned_with_target
+09. task08_demo_0_slot3_t0122 | q=align_for_place | e=plate | rho=above_or_over_target | u=align_with_destination/gripper:uncertain | g=object_aligned_with_destination
+10. task09_demo_0_slot2_t0067 | q=align_for_grasp | e=black_bowl | rho=near | u=move_into_grasp_pose/gripper:uncertain | g=end_effector_aligned_with_target
+
+DAY 20 BLOCK 2 CANDIDATE ANNOTATION CREATION: PASS
