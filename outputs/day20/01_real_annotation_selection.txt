@@ -1,0 +1,40 @@
+========================================================================
+DAY 20 BLOCK 1 — REAL ANNOTATION SET SELECTION
+========================================================================
+PASS: starting checkpoint 56d04d3
+PASS: no unexpected working-tree changes
+PASS: Day 19 G1 VERIFIED state loaded
+PASS: G2-G7 remain UNVERIFIED
+PASS: zero candidate/accepted real annotations
+PASS: Day 19 G1 VERIFIED checkpoint loaded
+PASS: source pool contains 30 verified real transitions
+PASS: 10/10 LIBERO-Spatial tasks represented
+PASS: exactly one real transition selected per task
+PASS: temporal coverage balanced 3 early / 4 middle / 3 late
+PASS: all 10 packet hashes verified
+PASS: all 10 selected transitions re-verified against HDF5
+PASS: annotation-generation evidence boundary defined
+PASS: future observation restricted to offline review
+PASS: gripper sign convention remains unresolved
+PASS: exact schema remains (q,e,rho,u,g)
+PASS: gripper intention remains inside u
+PASS: zero candidate real annotations
+PASS: zero accepted real annotations
+PASS: G1 remains VERIFIED
+PASS: G2-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+SELECTED REAL TRANSITIONS
+01. task00_demo_0_slot1_t0019 | coverage=0.2
+02. task01_demo_0_slot2_t0050 | coverage=0.5
+03. task02_demo_0_slot3_t0120 | coverage=0.8
+04. task03_demo_0_slot1_t0024 | coverage=0.2
+05. task04_demo_0_slot2_t0056 | coverage=0.5
+06. task05_demo_0_slot3_t0120 | coverage=0.8
+07. task06_demo_0_slot1_t0019 | coverage=0.2
+08. task07_demo_0_slot2_t0067 | coverage=0.5
+09. task08_demo_0_slot3_t0122 | coverage=0.8
+10. task09_demo_0_slot2_t0067 | coverage=0.5
+
+DAY 20 BLOCK 1 REAL ANNOTATION SELECTION: PASS

@@ -1,0 +1,617 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-13",
+  "annotation_counts": {
+    "accepted_real_annotations": 0,
+    "candidate_real_annotations": 0,
+    "rejected_real_annotations": 0,
+    "selected_real_transitions": 10
+  },
+  "evidence_policy": {
+    "future_observation_policy_input_allowed": false,
+    "generation_may_use": [
+      "task language instruction as context",
+      "observation_t",
+      "expert action_t",
+      "bounded same-episode past context"
+    ],
+    "gripper_intention_field": "u",
+    "offline_review_only": [
+      "observation_(t+1)",
+      "reward_t",
+      "done_t"
+    ],
+    "raw_gripper_sign_semantics_verified": false,
+    "sixth_gripper_field_allowed": false
+  },
+  "gate_status_after_block1": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "unverified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "purpose": "select and independently re-verify a controlled real transition set for first five-field candidate annotation",
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-05",
+  "schema_version": "day20_block1_real_annotation_selection_v1",
+  "selected_transitions": [
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          17,
+          18
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          20
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task00_demo_0_slot1_t0019/packet.json",
+      "packet_json_sha256": "efe7fc6682fc9e0df28235c864fdb5ec159e0a4e54ae8a3163546b749477c56e",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 0,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "ff6f26121653c77280eb40a38773a74141c11a8509f3466058cb56dd2cc60ead",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          48,
+          49
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl from table center and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          51
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task01_demo_0_slot2_t0050/packet.json",
+      "packet_json_sha256": "dd13f1c9f8530a6fdf76aaeffa2896b6cdde3e6a8ccfed67f50d89342d684f8c",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 1,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "75ede0cf5fbfc925093671b55032ad80f1b1f1cf35442ec6c663460d37d3e0b3",
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          118,
+          119
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          121
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task02_demo_0_slot3_t0120/packet.json",
+      "packet_json_sha256": "817eb89bf8afdd69127aeb0ec22fd99fd303788f84be66e0ef8954ac2ea474fd",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 2,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "7ff1ee60447875c152d8c7819f499d23dbc0eb4d4bf045225d5d87a2cdad99bd",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          22,
+          23
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          25
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task03_demo_0_slot1_t0024/packet.json",
+      "packet_json_sha256": "85352508078c92bc6a9a4ae339f89bb4d72ea96be580342a456b525c1fc03547",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 3,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "9d0b5435b313a8c0d7336b429b5f0f578be6f2a9f5f8a6dd67459ef388f3c74c",
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          54,
+          55
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          57
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task04_demo_0_slot2_t0056/packet.json",
+      "packet_json_sha256": "53b384d4a03780927defcdaff93eed7db9b65a0502c391159065e748f341142d",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 4,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "3961cb7126eaca47d0f5be29eb297bb62e7591e3c86172c9587c0bf670112f84",
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          118,
+          119
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          121
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task05_demo_0_slot3_t0120/packet.json",
+      "packet_json_sha256": "1f75deef9ead23392115a1593cc758e58d2b81558eea463b14dee80fe281d865",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 5,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "bf1090dd4826eacb49eb052f17d04798e2a1eb2f74f8d024bc3b9c5d234c25f9",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          17,
+          18
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          20
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task06_demo_0_slot1_t0019/packet.json",
+      "packet_json_sha256": "276797107eb2caa9c776448d6381848796cbd28a14ba22cbe519ceaff8e168f4",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 6,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "0c053db7317e584632549bddb963bee8a237661b4bd29f0581a245f715e8eb72",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.2,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          65,
+          66
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          68
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task07_demo_0_slot2_t0067/packet.json",
+      "packet_json_sha256": "1696538348cac0233c2255c8c0571bd484f8a9ab01a22209a9e2b32eaf4cb5d5",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 7,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "d9b2da7399a88bea39024c8ef97713a20734e9b765e14b3399e2755890c828b7",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          120,
+          121
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl on the stove and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          123
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task08_demo_0_slot3_t0122/packet.json",
+      "packet_json_sha256": "626761c1cb9437a9d186f43fe334e03520095b3a720133f99e8e31846d83e54c",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 8,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "1fcb3990cf9fd6185f56531cc9f6dec0a77a59bfa0c7f39dff95b7e43cf6aeaa",
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.8,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    },
+    {
+      "accepted_ground_truth": false,
+      "allowed_annotation_generation_evidence": {
+        "bounded_past_same_episode_context": [
+          65,
+          66
+        ],
+        "current_observation": [
+          "agentview_rgb_t",
+          "eye_in_hand_rgb_t",
+          "ee_pos_t",
+          "ee_ori_t",
+          "ee_states_t",
+          "gripper_states_t",
+          "joint_states_t"
+        ],
+        "expert_action": [
+          "action_t[0:7]"
+        ],
+        "task_context": [
+          "language_instruction"
+        ]
+      },
+      "candidate_annotation_created": false,
+      "episode_id": "demo_0",
+      "language_instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "offline_review_only_evidence": {
+        "done_t": true,
+        "next_observation_index": [
+          68
+        ],
+        "reward_t": true
+      },
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "packet_json": "/home/abbayahayya/msc_thesis/data/day19_annotation_pilot/task09_demo_0_slot2_t0067/packet.json",
+      "packet_json_sha256": "4134b74c0b67595d3e25d0d7b1281e2e43f966be119672a87c2fb214947ae948",
+      "prohibited_annotation_shortcuts": [
+        "task filename as timestep reasoning label",
+        "full task instruction copied as q",
+        "BDDL goal treated as timestep reasoning",
+        "temporal sampling fraction treated as semantic stage",
+        "raw action[6] sign mapped to open/close without verification",
+        "observation_(t+1) exposed as current-time policy input",
+        "sixth gripper reasoning field"
+      ],
+      "reasoning_annotation_status": "unassigned",
+      "selection_index": 9,
+      "source_hdf5": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "source_hdf5_sha256": "4d503d447028f437211880bea4ee1a7f6732113ea8560181fcca163251864794",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5",
+      "temporal_fraction": 0.5,
+      "temporal_fraction_role": "selection coverage only; not a semantic stage label"
+    }
+  ],
+  "selection_design": {
+    "selected_transition_count": 10,
+    "selection_is_training_split": false,
+    "source_pool": "30 independently verified Day 19 pilot transitions",
+    "task_count": 10,
+    "temporal_coverage_counts": {
+      "early_0.2": 3,
+      "late_0.8": 3,
+      "middle_0.5": 4
+    },
+    "temporal_fraction_semantic_status": "not a stage label",
+    "transitions_per_task": 1
+  },
+  "starting_commit": "56d04d3",
+  "training_ready": false
+}

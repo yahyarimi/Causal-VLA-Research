@@ -1,0 +1,17 @@
+========================================================================
+DAY 20 BLOCK 1 — INDEPENDENT ANNOTATION-SELECTION VERIFICATION
+========================================================================
+PASS: exactly 10 selected transitions recovered
+PASS: selected IDs match Block 1 console record
+PASS: selected set spans 10/10 tasks
+PASS: temporal coverage = 3 early / 4 middle / 3 late
+PASS: 10/10 packet hashes verified
+PASS: 10/10 transitions independently matched HDF5
+PASS: 10/10 expert actions independently matched HDF5
+PASS: current/next numeric evidence independently matched
+PASS: exact reasoning schema remains (q,e,rho,u,g)
+PASS: zero accepted real reasoning annotations
+PASS: G1 remains VERIFIED
+PASS: G2-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+DAY 20 BLOCK 1 INDEPENDENT VERIFICATION: PASS
