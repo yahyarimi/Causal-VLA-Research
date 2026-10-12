@@ -1080,3 +1080,39 @@ review of g but must not be exposed as current-time policy input.
 
 **Experimental activity:** zero model inference, adapter training, and
 simulator rollout.
+
+## Day 20 - First Accepted Real Five-Field Annotations and G2 Verification
+
+**Scheduled research date:** October 5, 2026.
+
+**Actual catch-up closure:** October 13, 2026.
+
+**Evidence basis:** 10 selected real LIBERO-Spatial transitions spanning
+10 tasks, protocol-compliant five-field candidate annotations, bounded
+same-episode evidence review, 10/10 review passes, and explicit researcher
+approval of all 10 annotations.
+
+**Reasoning schema:** exactly `(q,e,rho,u,g)`.
+
+**Accepted real annotations:** 10.
+
+The accepted scope is limited to the selected Day 20 pilot transitions;
+no dataset-wide annotation claim is made.
+
+**G1 Field Semantics:** VERIFIED.
+
+**G2 Ground-Truth Annotations:** VERIFIED.
+
+**G3-G7:** UNVERIFIED.
+
+**Training readiness:** FALSE.
+
+**Uncertainty integrity:** the ambiguous task04 record retains uncertainty,
+and all gripper intentions remain uncertain because the action[6] -1/+1
+open/close sign convention remains unresolved.
+
+**Future-state safeguard:** observation_(t+1) was used only for offline
+consistency review and must not be exposed as current-time policy input.
+
+**Experimental activity:** zero model inference, adapter training, and
+simulator rollout.

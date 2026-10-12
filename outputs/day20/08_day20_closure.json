@@ -1,0 +1,46 @@
+{
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_final_closure_date": "2026-10-13",
+  "annotation_pipeline": {
+    "accepted_project_ground_truth": 10,
+    "candidate_annotations_created": 10,
+    "independently_reviewed": 10,
+    "researcher_approved": 10,
+    "review_passed": 10,
+    "selected_real_transitions": 10
+  },
+  "annotation_scope": "10 selected real LIBERO-Spatial transitions spanning 10 tasks; not dataset-wide annotation coverage",
+  "block1_commit": "f74cd70",
+  "block2_commit": "2dc79d6",
+  "block3_commit": "b2fec1f",
+  "day20_starting_commit": "56d04d3",
+  "day20_status": "closed",
+  "gate_status": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-05",
+  "schema_version": "day20_closure_v1",
+  "training_ready": false,
+  "uncertainty": {
+    "all_gripper_intentions_uncertain": true,
+    "gripper_sign_convention_resolved": false,
+    "task04_deliberate_uncertainty_retained": true
+  }
+}

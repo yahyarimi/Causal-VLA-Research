@@ -1,0 +1,567 @@
+{
+  "acceptance_basis": {
+    "accepted_project_ground_truth": 10,
+    "candidate_annotations": 10,
+    "independently_reviewed": 10,
+    "researcher_approved": 10,
+    "review_passed": 10
+  },
+  "accepted_annotations": [
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl from table center and place it on the plate",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "align_with_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 50,
+      "t_plus_1": 51,
+      "task_file": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 24,
+      "t_plus_1": 25,
+      "task_file": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "low",
+        "g": "low",
+        "q": "low",
+        "rho": "medium",
+        "u": "low"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "reasoning": {
+        "e": "uncertain",
+        "g": "uncertain",
+        "q": "uncertain",
+        "rho": {
+          "reference": "plate",
+          "relation": "near",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "uncertain",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 56,
+      "t_plus_1": 57,
+      "task_file": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 120,
+      "t_plus_1": 121,
+      "task_file": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "medium",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_closer_to_target",
+        "q": "approach_object",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "moving_toward",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_toward_object",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 19,
+      "t_plus_1": 20,
+      "task_file": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_into_grasp_pose",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl on the stove and place it on the plate",
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "reasoning": {
+        "e": "plate",
+        "g": "object_aligned_with_destination",
+        "q": "align_for_place",
+        "rho": {
+          "reference": "plate",
+          "relation": "above_or_over_target",
+          "subject": "black_bowl"
+        },
+        "u": {
+          "arm_intention": "align_with_destination",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 122,
+      "t_plus_1": 123,
+      "task_file": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5"
+    },
+    {
+      "accepted_ground_truth": true,
+      "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+      "annotation_status": "accepted_project_ground_truth",
+      "candidate_provenance": {
+        "candidate_status": "candidate_needs_independent_review",
+        "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+      },
+      "episode_id": "demo_0",
+      "field_confidence": {
+        "e": "high",
+        "g": "medium",
+        "q": "medium",
+        "rho": "high",
+        "u": "medium"
+      },
+      "independent_review_provenance": {
+        "future_observation_role": "offline consistency review only",
+        "review_decision": "accept",
+        "review_passed": true,
+        "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+      },
+      "language_instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "reasoning": {
+        "e": "black_bowl",
+        "g": "end_effector_aligned_with_target",
+        "q": "align_for_grasp",
+        "rho": {
+          "reference": "black_bowl",
+          "relation": "near",
+          "subject": "end_effector"
+        },
+        "u": {
+          "arm_intention": "move_into_grasp_pose",
+          "gripper_intention": "uncertain"
+        }
+      },
+      "researcher_approval": {
+        "approval_confirmed": true,
+        "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+        "approval_date": "2026-10-13",
+        "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+        "approval_statement": "Approve all 10 candidate annotations",
+        "approver_role": "researcher"
+      },
+      "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+      "t": 67,
+      "t_plus_1": 68,
+      "task_file": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5"
+    }
+  ],
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-13",
+  "causal_integrity": {
+    "future_observation_role": "offline independent consistency review only",
+    "future_observation_used_as_policy_input": false,
+    "task_filename_used_as_timestep_label": false,
+    "temporal_fraction_used_as_stage_label": false
+  },
+  "gate_status_after_researcher_acceptance": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "unverified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "ground_truth_scope": "10 selected real LIBERO-Spatial pilot transitions; this does not claim annotation of all 61,750 transitions",
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "researcher_approval": {
+    "approval_confirmed": true,
+    "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+    "approval_date": "2026-10-13",
+    "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+    "approval_statement": "Approve all 10 candidate annotations",
+    "approver_role": "researcher"
+  },
+  "scheduled_research_date": "2026-10-05",
+  "schema_version": "day20_block4_accepted_ground_truth_annotations_v1",
+  "starting_commit": "b2fec1f",
+  "training_ready": false,
+  "uncertainty_integrity": {
+    "all_gripper_intentions_uncertain": true,
+    "raw_gripper_open_close_sign_verified": false,
+    "task04_uncertainty_retained": true
+  }
+}

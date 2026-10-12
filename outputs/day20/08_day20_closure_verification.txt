@@ -1,0 +1,41 @@
+========================================================================
+DAY 20 BLOCK 4 — INDEPENDENT G2 / CLOSURE VERIFICATION
+========================================================================
+PASS: 10 candidate provenance records preserved
+PASS: 10/10 independent reviews preserved
+PASS: explicit researcher approval verified
+PASS: 10/10 accepted-reference annotations present
+PASS: exact five-field schema preserved
+PASS: gripper intention remains inside u
+PASS: all gripper intentions remain uncertain
+PASS: task04 uncertainty preserved
+PASS: future-state leakage prohibited
+PASS: gripper sign convention remains unresolved
+PASS: G1 VERIFIED
+PASS: G2 VERIFIED
+PASS: G3-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+REJECTED: remove researcher approval
+REJECTED: reduce accepted count to nine
+REJECTED: demote G2 after acceptance
+REJECTED: prematurely promote G3
+REJECTED: add sixth reasoning field
+REJECTED: assign gripper sign semantics
+REJECTED: allow future observation as policy input
+REJECTED: replace task04 uncertainty
+REJECTED: declare training ready
+REJECTED: claim dataset-wide annotation
+
+PASS: 10/10 Day 20 closure integrity violations rejected
+
+PASS: Day 20 closure JSON created
+PASS: Day 20 daily report created
+PASS: Day 20 closure note created
+PASS: claim-evidence ledger updated
+PASS: accepted real annotation count = 10
+PASS: G1 VERIFIED
+PASS: G2 VERIFIED
+PASS: G3-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+DAY 20 BLOCK 4 INDEPENDENT VERIFICATION: PASS
+DAY 20: CLOSED

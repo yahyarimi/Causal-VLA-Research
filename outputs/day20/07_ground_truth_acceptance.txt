@@ -1,0 +1,19 @@
+========================================================================
+DAY 20 BLOCK 4 — RESEARCHER-APPROVED ANNOTATION ACCEPTANCE
+========================================================================
+PASS: explicit researcher approval recorded
+PASS: 10/10 independently reviewed candidates accepted
+PASS: accepted annotations span 10/10 tasks
+PASS: exact reasoning schema remains (q,e,rho,u,g)
+PASS: gripper intention remains inside u
+PASS: all 10 gripper intentions remain uncertain
+PASS: task04 uncertainty retained
+PASS: future-state leakage boundary preserved
+PASS: accepted-ground-truth scope limited to 10 pilot transitions
+PASS: G1 remains VERIFIED
+PASS: G2 ground-truth annotations VERIFIED
+PASS: G3-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 20 BLOCK 4 GROUND-TRUTH ACCEPTANCE: PASS
