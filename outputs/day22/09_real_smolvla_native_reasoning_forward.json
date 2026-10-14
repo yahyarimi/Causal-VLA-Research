@@ -1,0 +1,143 @@
+{
+  "actual_catchup_execution_date": "2026-10-15",
+  "checkpoint": {
+    "device": "cpu",
+    "load_seconds": 10.450586753999232,
+    "local_files_only": true,
+    "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+    "weights_loaded": true
+  },
+  "gate_status_after_real_forward": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified_pending_independent_real_forward_audit",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "gradient_verification": {
+    "backward_executed": true,
+    "backward_scope": "project-local reasoning head only",
+    "masked_gripper_gradient_zero": true,
+    "optimizer_step_executed": false,
+    "pretrained_smolvla_parameter_grad_count": 0,
+    "pretrained_smolvla_parameters_frozen": true,
+    "reasoning_head_gradients_finite": true
+  },
+  "native_forward": {
+    "executed": true,
+    "fixed_seed": 220709,
+    "fixed_time": 0.5,
+    "forward_seconds": 9.353849159000674,
+    "loss_finite": true,
+    "native_loss": 0.45086413621902466,
+    "native_loss_dict": {
+      "loss": 0.45086413621902466,
+      "losses_after_forward": 0.45086413621902466,
+      "losses_after_in_ep_bound": 0.45086413621902466,
+      "losses_after_rm_padding": 0.45086413621902466
+    },
+    "optimal_pooling_claimed": false,
+    "prefix_out_shape": [
+      1,
+      149,
+      960
+    ],
+    "prefix_pooling": "simple mean over prefix token dimension for controlled integration probe"
+  },
+  "real_batch": {
+    "action_padding_count": 0,
+    "exact_original_pretraining_resize_claimed": false,
+    "image_compatibility_resize": "128x128 -> 256x256 bilinear",
+    "libero_camera_flip_180": true,
+    "native_padded_action_shape": [
+      1,
+      50,
+      32
+    ],
+    "policy_agentview_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "policy_wrist_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "processed_action_shape": [
+      1,
+      50,
+      7
+    ],
+    "raw_action_chunk_shape": [
+      50,
+      7
+    ],
+    "raw_state_shape": [
+      8
+    ],
+    "stored_agentview_shape": [
+      128,
+      128,
+      3
+    ],
+    "stored_wrist_shape": [
+      128,
+      128,
+      3
+    ]
+  },
+  "real_source_transition": {
+    "done_loaded": false,
+    "episode_id": "demo_0",
+    "episode_length": 98,
+    "future_observation_loaded": false,
+    "global_episode_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_0",
+    "packet_id": "task00_demo_0_slot1_t0019",
+    "reward_loaded": false,
+    "split": "train",
+    "t": 19,
+    "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+  },
+  "reasoning_integration": {
+    "accepted_train_annotation_used": true,
+    "action_suffix_used_as_reasoning_input": false,
+    "additive_equation_verified": true,
+    "combined_loss": 0.942624568939209,
+    "future_observation_used": false,
+    "gripper_target_masked": true,
+    "lambda_reason": 0.25,
+    "lambda_zero_exact_native_compatibility": true,
+    "real_prefix_used": true,
+    "reasoning_loss": 1.9670416116714478,
+    "semantic_fields": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "test_annotation_used": false,
+    "valid_semantic_field_count": 5,
+    "validation_annotation_used": false
+  },
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block3_real_smolvla_native_reasoning_forward_v1",
+  "scientific_boundaries": {
+    "full_training_run_executed": false,
+    "learned_adapter_training_steps": 0,
+    "native_smolvla_loss_numerically_computed": true,
+    "native_smolvla_training_forward_executed": true,
+    "optimizer_step_executed": false,
+    "policy_action_inference_executed": false,
+    "pretrained_parameter_update_executed": false,
+    "simulator_action_executed": false,
+    "third_party_smolvla_source_modified": false
+  },
+  "starting_commit": "65821c8",
+  "training_ready": false
+}

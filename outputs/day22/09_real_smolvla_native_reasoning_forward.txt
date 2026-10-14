@@ -1,0 +1,87 @@
+========================================================================
+DAY 22 BLOCK 3 — REAL SMOLVLA NATIVE + REASONING FORWARD
+========================================================================
+PASS: starting checkpoint 65821c8
+PASS: no unexpected working-tree changes
+PASS: all checkpoint/backbone/processor assets available locally
+INFO: available RAM before model load = 10.50 GiB
+PASS: selected annotation is accepted TRAIN supervision
+PASS: packet = task00_demo_0_slot1_t0019
+PASS: timestep = 19
+PASS: real ee_states = concat(ee_pos, ee_ori)
+PASS: real state constructed as 6-D ee state + 2-D gripper = 8-D
+PASS: complete real expert action chunk shape = [50,7]
+PASS: no future observation/reward/done loaded
+PASS: current-time agentview prepared as [1,3,256,256]
+PASS: current-time wrist image prepared as [1,3,256,256]
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+PASS: offline SmolVLA processor pipeline loaded
+PASS: policy preprocessor produced current-time training batch
+PASS: processed action shape = [1, 50, 7]
+PASS: processed state shape = [1, 8]
+PASS: language tokens shape = [1, 20]
+
+Loading real pretrained SmolVLA checkpoint...
+Loading weights from local directory
+PASS: pretrained SmolVLA loaded in 10.45s
+INFO: process RSS after load = 2.15 GiB
+PASS: native prepare_action output shape = [1,50,32]
+PASS: fixed native flow-matching noise/time prepared (seed=220709, t=0.5)
+
+PASS: temporary project-side vlm_with_expert.forward wrapper installed
+Running genuine native SmolVLA training-loss forward...
+INFO: actual vlm_with_expert.forward return structure:
+  tuple(len=2)[list(len=2)[Tensor[1, 149, 960]:torch.bfloat16, Tensor[1, 50, 480]:torch.bfloat16], None]
+INFO: native first stream = Tensor[1, 149, 960]:torch.bfloat16
+INFO: native suffix stream = Tensor[1, 50, 480]:torch.bfloat16
+INFO: native auxiliary output = None
+PASS: genuine tensor prefix_out captured
+PASS: original vlm_with_expert.forward restored after native forward
+PASS: genuine native SmolVLA forward completed in 9.35s
+PASS: native flow-matching loss = 0.45086414
+PASS: real contextualized prefix_out shape = [1, 149, 960]
+PASS: real-prefix reasoning loss = 1.96704161
+PASS: q/e/rho/u/g = 5 active semantic fields
+PASS: u.gripper remains masked inside u
+PASS: lambda_reason=0 exactly recovers genuine native SmolVLA loss
+PASS: L_total = L_native + 0.25 * L_reason
+PASS: combined controlled loss = 0.94262457
+PASS: controlled backward executed through reasoning head
+PASS: reasoning-head gradients finite
+PASS: masked gripper subhead gradient remains zero
+PASS: frozen pretrained SmolVLA accumulated zero gradients
+
+========================================================================
+REAL-FORWARD VERIFICATION SUMMARY
+========================================================================
+native_loss:       0.45086414
+reasoning_loss:    1.96704161
+combined_loss:     0.94262457
+prefix_out_shape: [1, 149, 960]
+
+PASS: genuine pretrained SmolVLA weights loaded locally
+PASS: genuine native training-loss forward executed
+PASS: genuine native flow-matching loss finite
+PASS: real current-time prefix representation captured
+PASS: accepted TRAIN reasoning target used
+PASS: validation/test annotations not used
+PASS: no future observation/reward/done used
+PASS: exact five-field schema preserved
+PASS: no sixth gripper field
+PASS: uncertain gripper target remains masked
+PASS: lambda_reason=0 exactly recovers native SmolVLA loss
+PASS: additive native + reasoning loss verified
+PASS: controlled reasoning-head backward succeeded
+PASS: pretrained SmolVLA accumulated zero gradients
+PASS: no optimizer step
+PASS: no pretrained parameter update
+PASS: no policy action inference
+PASS: no simulator action
+PASS: no third-party SmolVLA source modified
+PASS: G1-G3 remain VERIFIED
+PASS: G4 remains UNVERIFIED pending independent real-forward audit
+PASS: G5-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+
+DAY 22 BLOCK 3 REAL NATIVE + REASONING FORWARD: PASS

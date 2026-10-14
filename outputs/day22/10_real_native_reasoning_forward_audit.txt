@@ -1,0 +1,37 @@
+========================================================================
+DAY 22 BLOCK 3 — INDEPENDENT REAL-FORWARD EVIDENCE AUDIT
+========================================================================
+PASS: starting checkpoint 65821c8
+PASS: only expected real-forward artifacts present
+PASS: real-forward evidence artifacts loaded
+PASS: genuine local pretrained SmolVLA checkpoint used
+PASS: accepted supervision comes from TRAIN split
+PASS: no observation_(t+1), reward, or done used
+PASS: real observation/action dimensions verified
+PASS: complete 50-step real expert target chunk verified
+PASS: image-resize claim remains appropriately limited
+PASS: genuine native loss = 0.45086414
+PASS: real contextualized prefix shape = [1,149,960]
+PASS: reasoning loss = 1.96704161
+PASS: combined loss = 0.94262457
+PASS: L_total = L_native + lambda_reason * L_reason
+PASS: lambda_reason=0 native compatibility recorded
+PASS: exact five-field schema preserved
+PASS: uncertain gripper remains masked inside u
+PASS: controlled reasoning-head backward verified
+PASS: pretrained SmolVLA gradient count = 0
+PASS: no optimizer step executed
+PASS: no policy action inference
+PASS: no simulator action
+PASS: no parameter update or training run
+PASS: no third-party SmolVLA source modification
+PASS: AST confirms zero optimizer.step() calls
+PASS: AST confirms zero select_action() calls
+PASS: AST confirms zero predict_action_chunk() calls
+PASS: runtime text independently matches stored evidence
+PASS: G1-G3 remain VERIFIED
+PASS: G4 remains UNVERIFIED for Block 4 decision
+PASS: G5-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+
+DAY 22 BLOCK 3 INDEPENDENT REAL-FORWARD AUDIT: PASS
