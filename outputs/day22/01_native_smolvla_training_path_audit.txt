@@ -1,0 +1,83 @@
+========================================================================
+DAY 22 BLOCK 1 — NATIVE SMOLVLA TRAINING-PATH & LOSS AUDIT
+========================================================================
+PASS: starting checkpoint 2dfc285
+PASS: no unexpected working-tree changes
+PASS: Python executable = /home/abbayahayya/miniconda3/envs/smolvla_local/bin/python
+PASS: lerobot import is discoverable
+PASS: installed lerobot version = 0.6.1
+PASS: 657 Python source files available for static inspection
+PASS: discovered 71 SmolVLA-related source files
+PASS: discovered 5 files containing backward + optimizer-step logic
+PASS: discovered 5 policy/model training-loop candidates
+PASS: primary SmolVLA source candidate = /home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py
+PASS: native SmolVLA forward() location discovered
+PASS: native SmolVLA loss-related source discovered
+PASS: native SmolVLA action-related source discovered
+
+PRIMARY SMOLVLA SOURCE
+/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py
+
+FORWARD HITS
+  L277: def forward(
+  L689: def forward(
+
+LOSS-RELATED HITS
+  L165: self.config = config
+  L166: self.init_rtc_processor()
+  L167: self.model = VLAFlowMatching(config, rtc_processor=self.rtc_processor)
+  L168: self.reset()
+  L172: self._queues = {
+  L173: ACTION: deque(maxlen=self.config.n_action_steps),
+  L178: self.rtc_processor = None
+  L182: if self.config.rtc_config is not None:
+  L183: self.rtc_processor = RTCProcessor(self.config.rtc_config)
+  L190: model_value.rtc_processor = self.rtc_processor
+  L193: return self.parameters()
+  L199: # Context: In fact, self.queues contains only ACTION field, and in inference, we don't have action in the batch
+  L204: if k in self._queues and k != ACTION:
+  L205: batch[k] = torch.stack(list(self._queues[k]), dim=1)
+  L207: images, img_masks = self.prepare_images(batch)
+  L208: state = self.prepare_state(batch)
+
+ACTION-RELATED HITS
+  L39: and an action expert.
+  L63: from lerobot.utils.constants import ACTION, OBS_LANGUAGE_ATTENTION_MASK, OBS_LANGUAGE_TOKENS, OBS_STATE
+  L173: ACTION: deque(maxlen=self.config.n_action_steps),
+  L199: # Context: In fact, self.queues contains only ACTION field, and in inference, we don't have action in the batch
+  L200: # In the case of offline inference, we have the action in the batch
+  L201: # that why without the k != ACTION check, it will raise an error because we are trying to stack
+  L204: if k in self._queues and k != ACTION:
+  L212: actions = self.model.sample_actions(
+  L216: # Unpad actions
+  L218: actions = actions[:, :, :original_action_dim]
+  L221: actions = self._pi_aloha_encode_actions(actions)
+  L223: return actions
+  L238: self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])
+  L240: actions = self._get_action_chunk(batch, noise, **kwargs)
+  L241: return actions
+  L247: """Select a single action given environment observations.
+
+TOP TRAINING-LOOP CANDIDATES
+  /home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/scripts/lerobot_train.py
+  /home/abbayahayya/msc_thesis/project/experiments/day22/01_audit_native_smolvla_training_path.py
+  /home/abbayahayya/msc_thesis/project/experiments/day13/03_test_learned_reasoning_adapter.py
+  /home/abbayahayya/msc_thesis/project/experiments/day13/04_independent_adapter_audit.py
+  /home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/vqbet/vqbet_utils.py
+
+PASS: static SmolVLA source audit completed
+PASS: no model weights loaded
+PASS: no model forward pass executed
+PASS: no numerical loss computation executed
+PASS: no backward pass executed
+PASS: no optimizer step executed
+PASS: no SmolVLA source modified
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 remains VERIFIED
+PASS: G4 remains UNVERIFIED
+PASS: G5-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 22 BLOCK 1 NATIVE SMOLVLA SOURCE DISCOVERY: PASS

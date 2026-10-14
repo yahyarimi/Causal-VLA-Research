@@ -1,0 +1,315 @@
+========================================================================
+DAY 22 BLOCK 1 — EXACT NATIVE SMOLVLA LOSS TRACE
+========================================================================
+PASS: repository checkpoint verified
+PASS: modeling_smolvla.py available
+PASS: lerobot_train.py available
+
+FORWARD METHOD OWNERSHIP
+  SmolVLAPolicy.forward L277-L332
+  VLAFlowMatching.forward L689-L724
+
+PASS: wrapper/model forward near L277 belongs to SmolVLAPolicy
+PASS: native lower-level forward near L689 belongs to VLAFlowMatching
+
+========================================================================
+SmolVLAPolicy.forward L277-L332
+========================================================================
+0277:     def forward(
+0278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = "mean"
+0279:     ) -> dict[str, Tensor]:
+0280:         """Do a full training forward pass to compute the loss.
+0281:
+0282:         Args:
+0283:             batch: Training batch containing observations and actions.
+0284:             noise: Optional noise tensor for flow matching.
+0285:             time: Optional time tensor for flow matching.
+0286:             reduction: How to reduce the loss. Options:
+0287:                 - "mean": Return scalar mean loss (default, backward compatible)
+0288:                 - "none": Return per-sample losses of shape (batch_size,) for RA-BC weighting
+0289:         """
+0290:         if self.config.adapt_to_pi_aloha:
+0291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])
+0292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])
+0293:
+0294:         images, img_masks = self.prepare_images(batch)
+0295:         state = self.prepare_state(batch)
+0296:         lang_tokens = batch[f"{OBS_LANGUAGE_TOKENS}"]
+0297:         lang_masks = batch[f"{OBS_LANGUAGE_ATTENTION_MASK}"]
+0298:         actions = self.prepare_action(batch)
+0299:         actions_is_pad = batch.get("action_is_pad")
+0300:         loss_dict = {}
+0301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)
+0302:         original_action_dim = self.config.action_feature.shape[0]
+0303:         losses = losses[:, :, :original_action_dim]
+0304:         loss_dict["losses_after_forward"] = losses.clone().mean().item()
+0305:
+0306:         if actions_is_pad is not None:
+0307:             in_episode_bound = ~actions_is_pad
+0308:             losses = losses * in_episode_bound.unsqueeze(-1)
+0309:             loss_dict["losses_after_in_ep_bound"] = losses.clone().mean().item()
+0310:
+0311:         # Remove padding
+0312:         losses = losses[:, :, : self.config.max_action_dim]
+0313:         loss_dict["losses_after_rm_padding"] = losses.clone().mean().item()
+0314:
+0315:         if reduction == "none":
+0316:             # Return per-sample losses (B,) by averaging over valid (time, action) entries
+0317:             if actions_is_pad is None:
+0318:                 per_sample_loss = losses.mean(dim=(1, 2))
+0319:             else:
+0320:                 num_valid = ((~actions_is_pad).sum(dim=1) * losses.shape[-1]).clamp_min(1)
+0321:                 per_sample_loss = losses.sum(dim=(1, 2)) / num_valid
+0322:             loss_dict["loss"] = per_sample_loss.mean().item()
+0323:             return per_sample_loss, loss_dict
+0324:         else:
+0325:             # Default: return scalar mean loss over valid (time, action) entries
+0326:             if actions_is_pad is None:
+0327:                 loss = losses.mean()
+0328:             else:
+0329:                 num_valid = ((~actions_is_pad).sum() * losses.shape[-1]).clamp_min(1)
+0330:                 loss = losses.sum() / num_valid
+0331:             loss_dict["loss"] = loss.item()
+0332:             return loss, loss_dict
+
+========================================================================
+VLAFlowMatching.forward L689-L724
+========================================================================
+0689:     def forward(
+0690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+0691:     ) -> Tensor:
+0692:         """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+0693:         if noise is None:
+0694:             noise = self.sample_noise(actions.shape, actions.device)
+0695:
+0696:         if time is None:
+0697:             time = self.sample_time(actions.shape[0], actions.device)
+0698:
+0699:         time_expanded = time[:, None, None]
+0700:         x_t = time_expanded * noise + (1 - time_expanded) * actions
+0701:         u_t = noise - actions
+0702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(
+0703:             images, img_masks, lang_tokens, lang_masks, state=state
+0704:         )
+0705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)
+0706:
+0707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)
+0708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)
+0709:
+0710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)
+0711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1
+0712:         (_, suffix_out), _ = self.vlm_with_expert.forward(
+0713:             attention_mask=att_2d_masks,
+0714:             position_ids=position_ids,
+0715:             past_key_values=None,
+0716:             inputs_embeds=[prefix_embs, suffix_embs],
+0717:             use_cache=False,
+0718:         )
+0719:         suffix_out = suffix_out[:, -self.config.chunk_size :]
+0720:         # Original openpi code, upcast attention output
+0721:         suffix_out = suffix_out.to(dtype=torch.float32)
+0722:         v_t = self.action_out_proj(suffix_out)
+0723:         losses = F.mse_loss(u_t, v_t, reduction="none")
+0724:         return losses
+
+========================================================================
+MODEL LOSS / TARGET / MASK HITS
+========================================================================
+  L653: action_emb = self.action_in_proj(noisy_actions)
+  L690: self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None
+  L692: """Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)"""
+  L693: if noise is None:
+  L694: noise = self.sample_noise(actions.shape, actions.device)
+  L697: time = self.sample_time(actions.shape[0], actions.device)
+  L700: x_t = time_expanded * noise + (1 - time_expanded) * actions
+  L701: u_t = noise - actions
+  L723: losses = F.mse_loss(u_t, v_t, reduction="none")
+  L724: return losses
+  L726: def sample_actions(
+  L733: noise=None,
+  L734: **kwargs: Unpack[ActionSelectKwargs],
+  L740: if noise is None:
+  L741: actions_shape = (bsize, self.config.chunk_size, self.config.max_action_dim)
+  L742: noise = self.sample_noise(actions_shape, device)
+  L760: lambda input_x_t, current_timestep: self.denoise_step(
+
+WRAPPER FORWARD RETURNS
+  L323: return per_sample_loss, loss_dict
+  L332: return loss, loss_dict
+
+NATIVE FORWARD RETURNS
+  L724: return losses
+
+========================================================================
+TRAINING LOOP LOSS / BACKWARD / OPTIMIZER HITS
+========================================================================
+  L105: def update_policy(
+  L131: sample_weighter: Optional SampleWeighter instance for per-sample loss weighting.
+  L153: # Use per-sample loss for weighted training
+  L155: per_sample_loss, output_dict = policy.forward(batch, reduction="none")
+  L157: # Weighted loss: each sample's contribution is scaled by its weight.
+  L162: loss = (per_sample_loss * sample_weights).sum() / (sample_weights.sum() + epsilon)
+  L170: loss, output_dict = policy.forward(batch)
+  L175: accelerator.backward(loss)
+  L179: grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)
+  L181: grad_norm = torch.nn.utils.clip_grad_norm_(
+  L187: optimizer.step()
+  L189: optimizer.zero_grad()
+  L199: train_metrics.loss = loss.item()
+  L200: train_metrics.grad_norm = grad_norm.item()
+  L325: policy = make_policy(
+  L560: # Per-rank loss reflects only one shard of the global batch; mean recovers the loss DDP
+  L561: # is actually optimizing. grad_norm and lr are already identical on every rank (post
+  L563: "loss": AverageMeter("loss", ":.3f", reduction="mean"),
+  L564: "grad_norm": AverageMeter("grdn", ":.3f"),
+  L610: train_tracker, _ = update_policy(
+  L643: # Policy sub-losses (latent_loss, action_loss, ...) are aggregated into the
+  L656: eval_loss_sum = 0.0
+  L664: loss, _ = policy.forward(eval_batch)
+  L665: eval_loss_sum += loss.item()
+  L667: eval_loss = eval_loss_sum / max(n_eval_batches, 1)
+  L668: eval_loss = torch.tensor(eval_loss, device=device)
+  L669: eval_loss = accelerator.reduce(eval_loss, reduction="mean").item()
+  L673: logging.info(f"step {step}: eval_loss={eval_loss:.4f}")
+  L675: wandb_logger.log_dict({"eval_loss": eval_loss}, step=step, mode="eval")
+  L711: wandb_logger.log_policy(checkpoint_dir)
+
+========================================================================
+TRAINING FUNCTIONS CONTAINING BACKWARD + OPTIMIZER.STEP
+========================================================================
+
+update_policy L105-L208
+0105: def update_policy(
+0106:     train_metrics: MetricsTracker,
+0107:     policy: PreTrainedPolicy,
+0108:     batch: Any,
+0109:     optimizer: Optimizer,
+0110:     grad_clip_norm: float,
+0111:     accelerator: "Accelerator",
+0112:     lr_scheduler=None,
+0113:     lock=None,
+0114:     sample_weighter=None,
+0115: ) -> tuple[MetricsTracker, dict | None]:
+0116:     """
+0117:     Performs a single training step to update the policy's weights.
+0118:
+0119:     This function executes the forward and backward passes, clips gradients, and steps the optimizer and
+0120:     learning rate scheduler. Accelerator handles mixed-precision training automatically.
+0121:
+0122:     Args:
+0123:         train_metrics: A MetricsTracker instance to record training statistics.
+0124:         policy: The policy model to be trained.
+0125:         batch: A batch of training data.
+0126:         optimizer: The optimizer used to update the policy's parameters.
+0127:         grad_clip_norm: The maximum norm for gradient clipping.
+0128:         accelerator: The Accelerator instance for distributed training and mixed precision.
+0129:         lr_scheduler: An optional learning rate scheduler.
+0130:         lock: An optional lock for thread-safe optimizer updates.
+0131:         sample_weighter: Optional SampleWeighter instance for per-sample loss weighting.
+0132:
+0133:     Returns:
+0134:         A tuple containing:
+0135:         - The updated MetricsTracker with new statistics for this step.
+0136:         - A dictionary of outputs from the policy's forward pass, for logging purposes.
+0137:     """
+0138:     start_time = time.perf_counter()
+0139:     policy.train()
+0140:
+0141:     if torch.cuda.is_available():
+0142:         torch.cuda.reset_peak_memory_stats()
+0143:
+0144:     # Compute sample weights if a weighter is provided
+0145:     sample_weights = None
+0146:     weight_stats = None
+0147:     if sample_weighter is not None:
+0148:         sample_weights, weight_stats = sample_weighter.compute_batch_weights(batch)
+0149:
+0150:     # Let accelerator handle mixed precision
+0151:     with accelerator.autocast():
+0152:         if sample_weights is not None:
+0153:             # Use per-sample loss for weighted training
+0154:             # Note: Policies supporting sample weighting must implement forward(batch, reduction="none")
+0155:             per_sample_loss, output_dict = policy.forward(batch, reduction="none")
+0156:
+0157:             # Weighted loss: each sample's contribution is scaled by its weight.
+0158:             # We divide by weight sum (not batch size) so that if some weights are zero,
+0159:             # the remaining samples contribute proportionally more, preserving gradient scale.
+0160:             # Weights are pre-normalized to sum to batch_size for stable training dynamics.
+0161:             epsilon = 1e-6
+0162:             loss = (per_sample_loss * sample_weights).sum() / (sample_weights.sum() + epsilon)
+0163:
+0164:             # Log weighting statistics
+0165:             if output_dict is None:
+0166:                 output_dict = {}
+0167:             for key, value in weight_stats.items():
+0168:                 output_dict[f"sample_weight_{key}"] = value
+0169:         else:
+0170:             loss, output_dict = policy.forward(batch)
+0171:
+0172:         # TODO(rcadene): policy.unnormalize_outputs(out_dict)
+0173:
+0174:     # Use accelerator's backward method
+0175:     accelerator.backward(loss)
+0176:
+0177:     # Clip gradients if specified
+0178:     if grad_clip_norm > 0:
+0179:         grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)
+0180:     else:
+0181:         grad_norm = torch.nn.utils.clip_grad_norm_(
+0182:             policy.parameters(), float("inf"), error_if_nonfinite=False
+0183:         )
+0184:
+0185:     # Optimizer step
+0186:     with lock if lock is not None else nullcontext():
+0187:         optimizer.step()
+0188:
+0189:     optimizer.zero_grad()
+0190:
+0191:     # Step through pytorch scheduler at every batch instead of epoch
+0192:     if lr_scheduler is not None:
+0193:         lr_scheduler.step()
+0194:
+0195:     # Update internal buffers if policy has update method
+0196:     if has_method(accelerator.unwrap_model(policy, keep_fp32_wrapper=True), "update"):
+0197:         accelerator.unwrap_model(policy, keep_fp32_wrapper=True).update()
+0198:
+0199:     train_metrics.loss = loss.item()
+0200:     train_metrics.grad_norm = grad_norm.item()
+0201:     train_metrics.lr = optimizer.param_groups[0]["lr"]
+0202:     train_metrics.update_s = time.perf_counter() - start_time
+0203:     if torch.cuda.is_available():
+0204:         train_metrics.gpu_mem_gb = torch.cuda.max_memory_allocated() / (1024**3)
+0205:     # Aggregate the policy's scalar outputs for logging and rank-reduction across the log window.
+0206:     if output_dict:
+0207:         train_metrics.update_metrics(output_dict)
+0208:     return train_metrics, output_dict
+
+========================================================================
+STATIC SYMBOL CHECKS
+========================================================================
+  wrapper_mentions_action: True
+  wrapper_mentions_loss: True
+  native_mentions_action: True
+  native_mentions_loss: True
+  native_mentions_noise: True
+  native_mentions_time: True
+  native_mentions_mask: True
+
+PASS: exact forward ownership resolved
+PASS: complete wrapper forward captured
+PASS: complete native forward captured
+PASS: forward return statements captured
+PASS: model loss/target/mask source hits captured
+PASS: training loss/backward/optimizer path captured
+PASS: no model weights loaded
+PASS: no forward pass executed
+PASS: no numerical loss computed
+PASS: no backward pass executed
+PASS: no optimizer step executed
+PASS: no source modified
+PASS: G1-G3 remain VERIFIED
+PASS: G4 remains UNVERIFIED
+PASS: G5-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+
+DAY 22 BLOCK 1 EXACT NATIVE LOSS TRACE: PASS

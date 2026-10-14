@@ -1,0 +1,599 @@
+{
+  "activity": {
+    "backward_executed": false,
+    "loss_numerically_computed": false,
+    "model_forward_executed": false,
+    "model_weights_loaded": false,
+    "optimizer_step_executed": false,
+    "source_modified": false
+  },
+  "actual_catchup_execution_date": "2026-10-14",
+  "environment": {
+    "model_source": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+    "training_source": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/scripts/lerobot_train.py"
+  },
+  "forward_methods": [
+    {
+      "class": "SmolVLAPolicy",
+      "end_lineno": 332,
+      "function": "forward",
+      "lineno": 277
+    },
+    {
+      "class": "VLAFlowMatching",
+      "end_lineno": 724,
+      "function": "forward",
+      "lineno": 689
+    }
+  ],
+  "gate_status_after_trace": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "model_loss_related_hits": [
+    {
+      "lineno": 66,
+      "text": "from ..common.flow_matching import euler_integrate, sample_noise, sample_time_beta"
+    },
+    {
+      "lineno": 82,
+      "text": "class ActionSelectKwargs(TypedDict, total=False):"
+    },
+    {
+      "lineno": 143,
+      "text": "\"\"\"Wrapper class around VLAFlowMatching model to train and run inference within LeRobot.\"\"\""
+    },
+    {
+      "lineno": 167,
+      "text": "self.model = VLAFlowMatching(config, rtc_processor=self.rtc_processor)"
+    },
+    {
+      "lineno": 196,
+      "text": "self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]"
+    },
+    {
+      "lineno": 212,
+      "text": "actions = self.model.sample_actions("
+    },
+    {
+      "lineno": 213,
+      "text": "images, img_masks, lang_tokens, lang_masks, state, noise=noise, **kwargs"
+    },
+    {
+      "lineno": 216,
+      "text": "# Unpad actions"
+    },
+    {
+      "lineno": 218,
+      "text": "actions = actions[:, :, :original_action_dim]"
+    },
+    {
+      "lineno": 221,
+      "text": "actions = self._pi_aloha_encode_actions(actions)"
+    },
+    {
+      "lineno": 223,
+      "text": "return actions"
+    },
+    {
+      "lineno": 233,
+      "text": "self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]"
+    },
+    {
+      "lineno": 240,
+      "text": "actions = self._get_action_chunk(batch, noise, **kwargs)"
+    },
+    {
+      "lineno": 241,
+      "text": "return actions"
+    },
+    {
+      "lineno": 245,
+      "text": "self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]"
+    },
+    {
+      "lineno": 249,
+      "text": "This method wraps `select_actions` in order to return one action at a time for execution in the"
+    },
+    {
+      "lineno": 250,
+      "text": "environment. It works by managing the actions in a queue and only calling `select_actions` when the"
+    },
+    {
+      "lineno": 262,
+      "text": "if self._check_get_actions_condition():"
+    },
+    {
+      "lineno": 263,
+      "text": "actions = self._get_action_chunk(batch, noise)"
+    },
+    {
+      "lineno": 267,
+      "text": "self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])"
+    },
+    {
+      "lineno": 271,
+      "text": "def _check_get_actions_condition(self) -> bool:"
+    },
+    {
+      "lineno": 278,
+      "text": "self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = \"mean\""
+    },
+    {
+      "lineno": 280,
+      "text": "\"\"\"Do a full training forward pass to compute the loss."
+    },
+    {
+      "lineno": 283,
+      "text": "batch: Training batch containing observations and actions."
+    },
+    {
+      "lineno": 284,
+      "text": "noise: Optional noise tensor for flow matching."
+    },
+    {
+      "lineno": 285,
+      "text": "time: Optional time tensor for flow matching."
+    },
+    {
+      "lineno": 286,
+      "text": "reduction: How to reduce the loss. Options:"
+    },
+    {
+      "lineno": 287,
+      "text": "- \"mean\": Return scalar mean loss (default, backward compatible)"
+    },
+    {
+      "lineno": 288,
+      "text": "- \"none\": Return per-sample losses of shape (batch_size,) for RA-BC weighting"
+    },
+    {
+      "lineno": 292,
+      "text": "batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])"
+    },
+    {
+      "lineno": 298,
+      "text": "actions = self.prepare_action(batch)"
+    },
+    {
+      "lineno": 299,
+      "text": "actions_is_pad = batch.get(\"action_is_pad\")"
+    },
+    {
+      "lineno": 300,
+      "text": "loss_dict = {}"
+    },
+    {
+      "lineno": 301,
+      "text": "losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)"
+    },
+    {
+      "lineno": 303,
+      "text": "losses = losses[:, :, :original_action_dim]"
+    },
+    {
+      "lineno": 304,
+      "text": "loss_dict[\"losses_after_forward\"] = losses.clone().mean().item()"
+    },
+    {
+      "lineno": 306,
+      "text": "if actions_is_pad is not None:"
+    },
+    {
+      "lineno": 307,
+      "text": "in_episode_bound = ~actions_is_pad"
+    },
+    {
+      "lineno": 308,
+      "text": "losses = losses * in_episode_bound.unsqueeze(-1)"
+    },
+    {
+      "lineno": 309,
+      "text": "loss_dict[\"losses_after_in_ep_bound\"] = losses.clone().mean().item()"
+    },
+    {
+      "lineno": 312,
+      "text": "losses = losses[:, :, : self.config.max_action_dim]"
+    },
+    {
+      "lineno": 313,
+      "text": "loss_dict[\"losses_after_rm_padding\"] = losses.clone().mean().item()"
+    },
+    {
+      "lineno": 315,
+      "text": "if reduction == \"none\":"
+    },
+    {
+      "lineno": 316,
+      "text": "# Return per-sample losses (B,) by averaging over valid (time, action) entries"
+    },
+    {
+      "lineno": 317,
+      "text": "if actions_is_pad is None:"
+    },
+    {
+      "lineno": 318,
+      "text": "per_sample_loss = losses.mean(dim=(1, 2))"
+    },
+    {
+      "lineno": 320,
+      "text": "num_valid = ((~actions_is_pad).sum(dim=1) * losses.shape[-1]).clamp_min(1)"
+    },
+    {
+      "lineno": 321,
+      "text": "per_sample_loss = losses.sum(dim=(1, 2)) / num_valid"
+    },
+    {
+      "lineno": 322,
+      "text": "loss_dict[\"loss\"] = per_sample_loss.mean().item()"
+    },
+    {
+      "lineno": 323,
+      "text": "return per_sample_loss, loss_dict"
+    },
+    {
+      "lineno": 325,
+      "text": "# Default: return scalar mean loss over valid (time, action) entries"
+    },
+    {
+      "lineno": 326,
+      "text": "if actions_is_pad is None:"
+    },
+    {
+      "lineno": 327,
+      "text": "loss = losses.mean()"
+    },
+    {
+      "lineno": 329,
+      "text": "num_valid = ((~actions_is_pad).sum() * losses.shape[-1]).clamp_min(1)"
+    },
+    {
+      "lineno": 330,
+      "text": "loss = losses.sum() / num_valid"
+    },
+    {
+      "lineno": 331,
+      "text": "loss_dict[\"loss\"] = loss.item()"
+    },
+    {
+      "lineno": 332,
+      "text": "return loss, loss_dict"
+    },
+    {
+      "lineno": 391,
+      "text": "def _pi_aloha_encode_actions(self, actions):"
+    },
+    {
+      "lineno": 394,
+      "text": "actions[:, :, motor_idx] *= -1"
+    },
+    {
+      "lineno": 397,
+      "text": "actions[:, :, motor_idx] = aloha_gripper_from_angular(actions[:, :, motor_idx])"
+    },
+    {
+      "lineno": 398,
+      "text": "return actions"
+    },
+    {
+      "lineno": 400,
+      "text": "def _pi_aloha_encode_actions_inv(self, actions):"
+    },
+    {
+      "lineno": 403,
+      "text": "actions[:, :, motor_idx] *= -1"
+    },
+    {
+      "lineno": 406,
+      "text": "actions[:, :, motor_idx] = aloha_gripper_from_angular_inv(actions[:, :, motor_idx])"
+    },
+    {
+      "lineno": 407,
+      "text": "return actions"
+    },
+    {
+      "lineno": 417,
+      "text": "actions = pad_vector(batch[ACTION], self.config.max_action_dim)"
+    },
+    {
+      "lineno": 418,
+      "text": "return actions"
+    },
+    {
+      "lineno": 466,
+      "text": "class VLAFlowMatching(nn.Module):"
+    },
+    {
+      "lineno": 474,
+      "text": "\u2502                 actions      \u2502"
+    },
+    {
+      "lineno": 485,
+      "text": "\u2502  |  |   |          noise     \u2502"
+    },
+    {
+      "lineno": 536,
+      "text": "self.sample_actions = torch.compile(self.sample_actions, mode=config.compile_mode)"
+    },
+    {
+      "lineno": 546,
+      "text": "def sample_noise(self, shape, device):"
+    },
+    {
+      "lineno": 547,
+      "text": "return sample_noise(shape, device)"
+    },
+    {
+      "lineno": 629,
+      "text": "# Set attention masks so that image and language inputs do not attend to state or actions"
+    },
+    {
+      "lineno": 646,
+      "text": "def embed_suffix(self, noisy_actions, timestep):"
+    },
+    {
+      "lineno": 647,
+      "text": "\"\"\"Embed state, noisy_actions, timestep to prepare for Expert Gemma processing.\"\"\""
+    },
+    {
+      "lineno": 653,
+      "text": "action_emb = self.action_in_proj(noisy_actions)"
+    },
+    {
+      "lineno": 690,
+      "text": "self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None"
+    },
+    {
+      "lineno": 692,
+      "text": "\"\"\"Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)\"\"\""
+    },
+    {
+      "lineno": 693,
+      "text": "if noise is None:"
+    },
+    {
+      "lineno": 694,
+      "text": "noise = self.sample_noise(actions.shape, actions.device)"
+    },
+    {
+      "lineno": 697,
+      "text": "time = self.sample_time(actions.shape[0], actions.device)"
+    },
+    {
+      "lineno": 700,
+      "text": "x_t = time_expanded * noise + (1 - time_expanded) * actions"
+    },
+    {
+      "lineno": 701,
+      "text": "u_t = noise - actions"
+    },
+    {
+      "lineno": 723,
+      "text": "losses = F.mse_loss(u_t, v_t, reduction=\"none\")"
+    },
+    {
+      "lineno": 724,
+      "text": "return losses"
+    },
+    {
+      "lineno": 726,
+      "text": "def sample_actions("
+    },
+    {
+      "lineno": 733,
+      "text": "noise=None,"
+    },
+    {
+      "lineno": 734,
+      "text": "**kwargs: Unpack[ActionSelectKwargs],"
+    },
+    {
+      "lineno": 740,
+      "text": "if noise is None:"
+    },
+    {
+      "lineno": 741,
+      "text": "actions_shape = (bsize, self.config.chunk_size, self.config.max_action_dim)"
+    },
+    {
+      "lineno": 742,
+      "text": "noise = self.sample_noise(actions_shape, device)"
+    },
+    {
+      "lineno": 760,
+      "text": "lambda input_x_t, current_timestep: self.denoise_step("
+    },
+    {
+      "lineno": 766,
+      "text": "noise,"
+    },
+    {
+      "lineno": 775,
+      "text": "def denoise_step("
+    },
+    {
+      "lineno": 782,
+      "text": "\"\"\"Apply one denoising step of the noise `x_t` at a given timestep.\"\"\""
+    }
+  ],
+  "native_forward_excerpt": "0689:     def forward(\n0690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None\n0691:     ) -> Tensor:\n0692:         \"\"\"Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)\"\"\"\n0693:         if noise is None:\n0694:             noise = self.sample_noise(actions.shape, actions.device)\n0695:\n0696:         if time is None:\n0697:             time = self.sample_time(actions.shape[0], actions.device)\n0698:\n0699:         time_expanded = time[:, None, None]\n0700:         x_t = time_expanded * noise + (1 - time_expanded) * actions\n0701:         u_t = noise - actions\n0702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(\n0703:             images, img_masks, lang_tokens, lang_masks, state=state\n0704:         )\n0705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)\n0706:\n0707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)\n0708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)\n0709:\n0710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)\n0711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1\n0712:         (_, suffix_out), _ = self.vlm_with_expert.forward(\n0713:             attention_mask=att_2d_masks,\n0714:             position_ids=position_ids,\n0715:             past_key_values=None,\n0716:             inputs_embeds=[prefix_embs, suffix_embs],\n0717:             use_cache=False,\n0718:         )\n0719:         suffix_out = suffix_out[:, -self.config.chunk_size :]\n0720:         # Original openpi code, upcast attention output\n0721:         suffix_out = suffix_out.to(dtype=torch.float32)\n0722:         v_t = self.action_out_proj(suffix_out)\n0723:         losses = F.mse_loss(u_t, v_t, reduction=\"none\")\n0724:         return losses",
+  "native_return_statements": [
+    {
+      "lineno": 724,
+      "text": "return losses"
+    }
+  ],
+  "resolved_forward_roles": {
+    "forward_near_277": {
+      "class": "SmolVLAPolicy",
+      "end_lineno": 332,
+      "function": "forward",
+      "lineno": 277
+    },
+    "forward_near_689": {
+      "class": "VLAFlowMatching",
+      "end_lineno": 724,
+      "function": "forward",
+      "lineno": 689
+    }
+  },
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block1_native_smolvla_loss_trace_v1",
+  "starting_commit": "2dfc285",
+  "static_symbol_checks": {
+    "native_mentions_action": true,
+    "native_mentions_loss": true,
+    "native_mentions_mask": true,
+    "native_mentions_noise": true,
+    "native_mentions_time": true,
+    "wrapper_mentions_action": true,
+    "wrapper_mentions_loss": true
+  },
+  "training_functions_with_backward_and_step": [
+    {
+      "end_lineno": 208,
+      "excerpt": "0105: def update_policy(\n0106:     train_metrics: MetricsTracker,\n0107:     policy: PreTrainedPolicy,\n0108:     batch: Any,\n0109:     optimizer: Optimizer,\n0110:     grad_clip_norm: float,\n0111:     accelerator: \"Accelerator\",\n0112:     lr_scheduler=None,\n0113:     lock=None,\n0114:     sample_weighter=None,\n0115: ) -> tuple[MetricsTracker, dict | None]:\n0116:     \"\"\"\n0117:     Performs a single training step to update the policy's weights.\n0118:\n0119:     This function executes the forward and backward passes, clips gradients, and steps the optimizer and\n0120:     learning rate scheduler. Accelerator handles mixed-precision training automatically.\n0121:\n0122:     Args:\n0123:         train_metrics: A MetricsTracker instance to record training statistics.\n0124:         policy: The policy model to be trained.\n0125:         batch: A batch of training data.\n0126:         optimizer: The optimizer used to update the policy's parameters.\n0127:         grad_clip_norm: The maximum norm for gradient clipping.\n0128:         accelerator: The Accelerator instance for distributed training and mixed precision.\n0129:         lr_scheduler: An optional learning rate scheduler.\n0130:         lock: An optional lock for thread-safe optimizer updates.\n0131:         sample_weighter: Optional SampleWeighter instance for per-sample loss weighting.\n0132:\n0133:     Returns:\n0134:         A tuple containing:\n0135:         - The updated MetricsTracker with new statistics for this step.\n0136:         - A dictionary of outputs from the policy's forward pass, for logging purposes.\n0137:     \"\"\"\n0138:     start_time = time.perf_counter()\n0139:     policy.train()\n0140:\n0141:     if torch.cuda.is_available():\n0142:         torch.cuda.reset_peak_memory_stats()\n0143:\n0144:     # Compute sample weights if a weighter is provided\n0145:     sample_weights = None\n0146:     weight_stats = None\n0147:     if sample_weighter is not None:\n0148:         sample_weights, weight_stats = sample_weighter.compute_batch_weights(batch)\n0149:\n0150:     # Let accelerator handle mixed precision\n0151:     with accelerator.autocast():\n0152:         if sample_weights is not None:\n0153:             # Use per-sample loss for weighted training\n0154:             # Note: Policies supporting sample weighting must implement forward(batch, reduction=\"none\")\n0155:             per_sample_loss, output_dict = policy.forward(batch, reduction=\"none\")\n0156:\n0157:             # Weighted loss: each sample's contribution is scaled by its weight.\n0158:             # We divide by weight sum (not batch size) so that if some weights are zero,\n0159:             # the remaining samples contribute proportionally more, preserving gradient scale.\n0160:             # Weights are pre-normalized to sum to batch_size for stable training dynamics.\n0161:             epsilon = 1e-6\n0162:             loss = (per_sample_loss * sample_weights).sum() / (sample_weights.sum() + epsilon)\n0163:\n0164:             # Log weighting statistics\n0165:             if output_dict is None:\n0166:                 output_dict = {}\n0167:             for key, value in weight_stats.items():\n0168:                 output_dict[f\"sample_weight_{key}\"] = value\n0169:         else:\n0170:             loss, output_dict = policy.forward(batch)\n0171:\n0172:         # TODO(rcadene): policy.unnormalize_outputs(out_dict)\n0173:\n0174:     # Use accelerator's backward method\n0175:     accelerator.backward(loss)\n0176:\n0177:     # Clip gradients if specified\n0178:     if grad_clip_norm > 0:\n0179:         grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)\n0180:     else:\n0181:         grad_norm = torch.nn.utils.clip_grad_norm_(\n0182:             policy.parameters(), float(\"inf\"), error_if_nonfinite=False\n0183:         )\n0184:\n0185:     # Optimizer step\n0186:     with lock if lock is not None else nullcontext():\n0187:         optimizer.step()\n0188:\n0189:     optimizer.zero_grad()\n0190:\n0191:     # Step through pytorch scheduler at every batch instead of epoch\n0192:     if lr_scheduler is not None:\n0193:         lr_scheduler.step()\n0194:\n0195:     # Update internal buffers if policy has update method\n0196:     if has_method(accelerator.unwrap_model(policy, keep_fp32_wrapper=True), \"update\"):\n0197:         accelerator.unwrap_model(policy, keep_fp32_wrapper=True).update()\n0198:\n0199:     train_metrics.loss = loss.item()\n0200:     train_metrics.grad_norm = grad_norm.item()\n0201:     train_metrics.lr = optimizer.param_groups[0][\"lr\"]\n0202:     train_metrics.update_s = time.perf_counter() - start_time\n0203:     if torch.cuda.is_available():\n0204:         train_metrics.gpu_mem_gb = torch.cuda.max_memory_allocated() / (1024**3)\n0205:     # Aggregate the policy's scalar outputs for logging and rank-reduction across the log window.\n0206:     if output_dict:\n0207:         train_metrics.update_metrics(output_dict)\n0208:     return train_metrics, output_dict",
+      "lineno": 105,
+      "name": "update_policy"
+    }
+  ],
+  "training_loop_hits": [
+    {
+      "lineno": 105,
+      "text": "def update_policy("
+    },
+    {
+      "lineno": 131,
+      "text": "sample_weighter: Optional SampleWeighter instance for per-sample loss weighting."
+    },
+    {
+      "lineno": 153,
+      "text": "# Use per-sample loss for weighted training"
+    },
+    {
+      "lineno": 155,
+      "text": "per_sample_loss, output_dict = policy.forward(batch, reduction=\"none\")"
+    },
+    {
+      "lineno": 157,
+      "text": "# Weighted loss: each sample's contribution is scaled by its weight."
+    },
+    {
+      "lineno": 162,
+      "text": "loss = (per_sample_loss * sample_weights).sum() / (sample_weights.sum() + epsilon)"
+    },
+    {
+      "lineno": 170,
+      "text": "loss, output_dict = policy.forward(batch)"
+    },
+    {
+      "lineno": 175,
+      "text": "accelerator.backward(loss)"
+    },
+    {
+      "lineno": 179,
+      "text": "grad_norm = accelerator.clip_grad_norm_(policy.parameters(), grad_clip_norm)"
+    },
+    {
+      "lineno": 181,
+      "text": "grad_norm = torch.nn.utils.clip_grad_norm_("
+    },
+    {
+      "lineno": 187,
+      "text": "optimizer.step()"
+    },
+    {
+      "lineno": 189,
+      "text": "optimizer.zero_grad()"
+    },
+    {
+      "lineno": 199,
+      "text": "train_metrics.loss = loss.item()"
+    },
+    {
+      "lineno": 200,
+      "text": "train_metrics.grad_norm = grad_norm.item()"
+    },
+    {
+      "lineno": 325,
+      "text": "policy = make_policy("
+    },
+    {
+      "lineno": 560,
+      "text": "# Per-rank loss reflects only one shard of the global batch; mean recovers the loss DDP"
+    },
+    {
+      "lineno": 561,
+      "text": "# is actually optimizing. grad_norm and lr are already identical on every rank (post"
+    },
+    {
+      "lineno": 563,
+      "text": "\"loss\": AverageMeter(\"loss\", \":.3f\", reduction=\"mean\"),"
+    },
+    {
+      "lineno": 564,
+      "text": "\"grad_norm\": AverageMeter(\"grdn\", \":.3f\"),"
+    },
+    {
+      "lineno": 610,
+      "text": "train_tracker, _ = update_policy("
+    },
+    {
+      "lineno": 643,
+      "text": "# Policy sub-losses (latent_loss, action_loss, ...) are aggregated into the"
+    },
+    {
+      "lineno": 656,
+      "text": "eval_loss_sum = 0.0"
+    },
+    {
+      "lineno": 664,
+      "text": "loss, _ = policy.forward(eval_batch)"
+    },
+    {
+      "lineno": 665,
+      "text": "eval_loss_sum += loss.item()"
+    },
+    {
+      "lineno": 667,
+      "text": "eval_loss = eval_loss_sum / max(n_eval_batches, 1)"
+    },
+    {
+      "lineno": 668,
+      "text": "eval_loss = torch.tensor(eval_loss, device=device)"
+    },
+    {
+      "lineno": 669,
+      "text": "eval_loss = accelerator.reduce(eval_loss, reduction=\"mean\").item()"
+    },
+    {
+      "lineno": 673,
+      "text": "logging.info(f\"step {step}: eval_loss={eval_loss:.4f}\")"
+    },
+    {
+      "lineno": 675,
+      "text": "wandb_logger.log_dict({\"eval_loss\": eval_loss}, step=step, mode=\"eval\")"
+    },
+    {
+      "lineno": 711,
+      "text": "wandb_logger.log_policy(checkpoint_dir)"
+    }
+  ],
+  "training_ready": false,
+  "wrapper_forward_excerpt": "0277:     def forward(\n0278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = \"mean\"\n0279:     ) -> dict[str, Tensor]:\n0280:         \"\"\"Do a full training forward pass to compute the loss.\n0281:\n0282:         Args:\n0283:             batch: Training batch containing observations and actions.\n0284:             noise: Optional noise tensor for flow matching.\n0285:             time: Optional time tensor for flow matching.\n0286:             reduction: How to reduce the loss. Options:\n0287:                 - \"mean\": Return scalar mean loss (default, backward compatible)\n0288:                 - \"none\": Return per-sample losses of shape (batch_size,) for RA-BC weighting\n0289:         \"\"\"\n0290:         if self.config.adapt_to_pi_aloha:\n0291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])\n0292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])\n0293:\n0294:         images, img_masks = self.prepare_images(batch)\n0295:         state = self.prepare_state(batch)\n0296:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n0297:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]\n0298:         actions = self.prepare_action(batch)\n0299:         actions_is_pad = batch.get(\"action_is_pad\")\n0300:         loss_dict = {}\n0301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)\n0302:         original_action_dim = self.config.action_feature.shape[0]\n0303:         losses = losses[:, :, :original_action_dim]\n0304:         loss_dict[\"losses_after_forward\"] = losses.clone().mean().item()\n0305:\n0306:         if actions_is_pad is not None:\n0307:             in_episode_bound = ~actions_is_pad\n0308:             losses = losses * in_episode_bound.unsqueeze(-1)\n0309:             loss_dict[\"losses_after_in_ep_bound\"] = losses.clone().mean().item()\n0310:\n0311:         # Remove padding\n0312:         losses = losses[:, :, : self.config.max_action_dim]\n0313:         loss_dict[\"losses_after_rm_padding\"] = losses.clone().mean().item()\n0314:\n0315:         if reduction == \"none\":\n0316:             # Return per-sample losses (B,) by averaging over valid (time, action) entries\n0317:             if actions_is_pad is None:\n0318:                 per_sample_loss = losses.mean(dim=(1, 2))\n0319:             else:\n0320:                 num_valid = ((~actions_is_pad).sum(dim=1) * losses.shape[-1]).clamp_min(1)\n0321:                 per_sample_loss = losses.sum(dim=(1, 2)) / num_valid\n0322:             loss_dict[\"loss\"] = per_sample_loss.mean().item()\n0323:             return per_sample_loss, loss_dict\n0324:         else:\n0325:             # Default: return scalar mean loss over valid (time, action) entries\n0326:             if actions_is_pad is None:\n0327:                 loss = losses.mean()\n0328:             else:\n0329:                 num_valid = ((~actions_is_pad).sum() * losses.shape[-1]).clamp_min(1)\n0330:                 loss = losses.sum() / num_valid\n0331:             loss_dict[\"loss\"] = loss.item()\n0332:             return loss, loss_dict",
+  "wrapper_return_statements": [
+    {
+      "lineno": 323,
+      "text": "return per_sample_loss, loss_dict"
+    },
+    {
+      "lineno": 332,
+      "text": "return loss, loss_dict"
+    }
+  ]
+}
