@@ -1,0 +1,1762 @@
+{
+  "actual_catchup_execution_date": "2026-10-14",
+  "checkpoint_candidates": [
+    {
+      "files": [
+        {
+          "name": "model.safetensors",
+          "size_bytes": 1218047032
+        },
+        {
+          "name": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "size_bytes": 416
+        },
+        {
+          "name": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+          "size_bytes": 416
+        },
+        {
+          "name": "config.json",
+          "size_bytes": 2109
+        }
+      ],
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero"
+    },
+    {
+      "files": [
+        {
+          "name": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+          "size_bytes": 416
+        },
+        {
+          "name": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+          "size_bytes": 416
+        }
+      ],
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_cpu_processors"
+    }
+  ],
+  "gate_status": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified_pending_real_forward_verification",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "integration_strategy": {
+    "action_suffix_used_as_reasoning_input": false,
+    "feature_capture_method": "temporary project-side forward hook",
+    "future_observation_used": false,
+    "native_action_loss_source": "SmolVLAPolicy.forward -> VLAFlowMatching.forward",
+    "native_policy_forward_must_remain_callable": true,
+    "not_allowed_during_g4_verification": [
+      "optimizer.step",
+      "multi-step training",
+      "validation/test annotation supervision",
+      "future observation as policy input",
+      "replacement of native flow-matching MSE",
+      "sixth gripper reasoning field"
+    ],
+    "reasoning_feature": "prefix_out from real vlm_with_expert.forward",
+    "reasoning_module": "src/causal_vla/reasoning_loss.py",
+    "required_real_verification": [
+      "load locally available pretrained SmolVLAPolicy",
+      "construct one permitted current-time batch",
+      "execute native policy.forward with fixed noise/time where possible",
+      "capture real prefix_out",
+      "verify native loss finite",
+      "compute masked reasoning loss",
+      "verify lambda_reason=0 equals native loss",
+      "verify additive total loss",
+      "execute backward without optimizer.step"
+    ],
+    "third_party_source_modification_required": false
+  },
+  "native_loading_source_hits": [
+    {
+      "line": 29,
+      "text": "Example of finetuning the smolvla pretrained model (`smolvla_base`):"
+    },
+    {
+      "line": 38,
+      "text": "Example of finetuning a smolVLA. SmolVLA is composed of a pretrained VLM,"
+    },
+    {
+      "line": 48,
+      "text": "Example of using the smolvla pretrained model outside LeRobot training framework:"
+    },
+    {
+      "line": 50,
+      "text": "policy = SmolVLAPolicy.from_pretrained(\"lerobot/smolvla_base\")"
+    },
+    {
+      "line": 73,
+      "text": "from ..pretrained import PreTrainedPolicy"
+    },
+    {
+      "line": 104,
+      "text": "# reverses this transformation to be consistent with smolvla which is pretrained in"
+    },
+    {
+      "line": 142,
+      "text": "class SmolVLAPolicy(PreTrainedPolicy):"
+    },
+    {
+      "line": 151,
+      "text": "def __init__("
+    },
+    {
+      "line": 153,
+      "text": "config: SmolVLAConfig,"
+    },
+    {
+      "line": 158,
+      "text": "config: Policy configuration class instance or None, in which case the default instantiation of"
+    },
+    {
+      "line": 492,
+      "text": "def __init__(self, config: SmolVLAConfig, rtc_processor: RTCProcessor | None = None):"
+    }
+  ],
+  "native_source_contract": {
+    "joint_forward": true,
+    "native_action_projection": true,
+    "native_flow_matching_mse": true,
+    "prefix_constructed": true,
+    "suffix_constructed": true
+  },
+  "prior_loading_references": [
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/02_inspect_smolvla_checkpoint.py",
+      "text": "Day 7: SmolVLA checkpoint feasibility inspection."
+    },
+    {
+      "line": 31,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/02_inspect_smolvla_checkpoint.py",
+      "text": "/ \"outputs/day07/smolvla_metadata\""
+    },
+    {
+      "line": 41,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/02_inspect_smolvla_checkpoint.py",
+      "text": "\"HuggingFaceVLA/smolvla_libero\""
+    },
+    {
+      "line": 68,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/02_inspect_smolvla_checkpoint.py",
+      "text": "\"DAY 7: SMOLVLA CHECKPOINT INSPECTION\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "text": "Day 7: Verify LIBERO observations against SmolVLA requirements."
+    },
+    {
+      "line": 8,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "text": "- Reads the pinned SmolVLA checkpoint configuration."
+    },
+    {
+      "line": 34,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "text": "PROJECT_ROOT / \"outputs/day07/smolvla_metadata\""
+    },
+    {
+      "line": 86,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "text": "print(\"DAY 7: SMOLVLA OBSERVATION COMPATIBILITY\")"
+    },
+    {
+      "line": 380,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "text": "/ \"smolvla_observation_contract.json\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "Day 8: Inspect the installed SmolVLA runtime."
+    },
+    {
+      "line": 21,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 22,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 42,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "/ \"outputs/day07/smolvla_metadata\""
+    },
+    {
+      "line": 47,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "print(\"DAY 8: SMOLVLA RUNTIME CONTRACT\")"
+    },
+    {
+      "line": 77,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "\"SmolVLAPolicy.from_pretrained\","
+    },
+    {
+      "line": 78,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "SmolVLAPolicy.from_pretrained,"
+    },
+    {
+      "line": 81,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "\"SmolVLAPolicy.select_action\","
+    },
+    {
+      "line": 82,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "SmolVLAPolicy.select_action,"
+    },
+    {
+      "line": 85,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "\"SmolVLAPolicy.predict_action_chunk\","
+    },
+    {
+      "line": 86,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "SmolVLAPolicy.predict_action_chunk,"
+    },
+    {
+      "line": 126,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "SmolVLAPolicy.from_pretrained,"
+    },
+    {
+      "line": 130,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "text": "SmolVLAPolicy.select_action,"
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "text": "Day 8: Download the complete pinned SmolVLA checkpoint."
+    },
+    {
+      "line": 29,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "text": "MODEL_ID = \"HuggingFaceVLA/smolvla_libero\""
+    },
+    {
+      "line": 46,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "text": "CHECKPOINT_ROOT / \"smolvla_libero\""
+    },
+    {
+      "line": 86,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "text": "print(\"DAY 8: PINNED SMOLVLA CHECKPOINT DOWNLOAD\")"
+    },
+    {
+      "line": 274,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "text": "/ \"smolvla_checkpoint_manifest.json\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "Day 8: Prepare SmolVLA for controlled local loading."
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "1. Inspect the downloaded SmolVLA checkpoint."
+    },
+    {
+      "line": 33,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 57,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "print(\"DAY 8: PREPARE SMOLVLA MODEL LOADING\")"
+    },
+    {
+      "line": 76,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "print(\"\\nSmolVLA configuration\")"
+    },
+    {
+      "line": 270,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "backbone_config = AutoConfig.from_pretrained("
+    },
+    {
+      "line": 285,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "backbone_processor = AutoProcessor.from_pretrained("
+    },
+    {
+      "line": 302,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "\"smolvla_checkpoint\":"
+    },
+    {
+      "line": 303,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "\"HuggingFaceVLA/smolvla_libero\","
+    },
+    {
+      "line": 305,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "\"smolvla_revision\":"
+    },
+    {
+      "line": 335,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "\"smolvla_model_loaded\":"
+    },
+    {
+      "line": 345,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "text": "/ \"smolvla_loading_preparation.json\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "Day 8: Controlled CPU loading of pretrained SmolVLA."
+    },
+    {
+      "line": 29,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 30,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 60,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "OUTPUT / \"smolvla_cpu_loading_report.json\""
+    },
+    {
+      "line": 114,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "\"DAY 8: CONTROLLED SMOLVLA CPU LOADING\""
+    },
+    {
+      "line": 212,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "\"\\nLoading local SmolVLA configuration...\""
+    },
+    {
+      "line": 216,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 290,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "\"\\nConstructing SmolVLA and loading \""
+    },
+    {
+      "line": 295,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "Day 8: Prepare and validate offline SmolVLA processors."
+    },
+    {
+      "line": 30,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 40,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 50,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "print(\"DAY 8: OFFLINE SMOLVLA PROCESSOR VALIDATION\")"
+    },
+    {
+      "line": 183,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 203,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 266,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "text": "/ \"smolvla_offline_processor_report.json\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "Day 8: First genuine pretrained SmolVLA inference."
+    },
+    {
+      "line": 8,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "- Original SmolVLA normalization statistics"
+    },
+    {
+      "line": 9,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "- Pretrained SmolVLA checkpoint"
+    },
+    {
+      "line": 49,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 50,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 65,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 73,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 81,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "OUTPUT / \"first_smolvla_inference_report.json\""
+    },
+    {
+      "line": 85,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "OUTPUT / \"first_smolvla_preflight_report.json\""
+    },
+    {
+      "line": 168,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "log(\"DAY 8: FIRST GENUINE SMOLVLA INFERENCE\")"
+    },
+    {
+      "line": 376,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 493,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "# 5. Apply original SmolVLA preprocessing"
+    },
+    {
+      "line": 497,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "\"\\nLoading saved SmolVLA preprocessing \""
+    },
+    {
+      "line": 505,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 646,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "\"\\nLoading complete pretrained SmolVLA...\""
+    },
+    {
+      "line": 653,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 698,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "\"SmolVLA CPU prediction...\""
+    },
+    {
+      "line": 811,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "text": "\"\\nFIRST GENUINE SMOLVLA \""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "Day 8: Verify the learned SmolVLA action interface."
+    },
+    {
+      "line": 6,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "2. Registers the SmolVLA policy configuration correctly."
+    },
+    {
+      "line": 22,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "# Import SmolVLAPolicy before loading its configuration."
+    },
+    {
+      "line": 23,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "# This registers the SmolVLA configuration type."
+    },
+    {
+      "line": 25,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 26,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 40,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 46,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "OUTPUT / \"first_smolvla_inference_report.json\""
+    },
+    {
+      "line": 50,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "OUTPUT / \"smolvla_action_interface_report.json\""
+    },
+    {
+      "line": 97,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "assert \"smolvla\" in registered"
+    },
+    {
+      "line": 100,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "print(\"\\nLoading SmolVLA configuration...\")"
+    },
+    {
+      "line": 103,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 6,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/01_verify_libero_action_space.py",
+      "text": "2. Compare the genuine Day-8 SmolVLA prediction with those bounds."
+    },
+    {
+      "line": 58,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/01_verify_libero_action_space.py",
+      "text": "/ \"first_smolvla_inference_report.json\""
+    },
+    {
+      "line": 47,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/02_inspect_nested_action_interface.py",
+      "text": "/ \"first_smolvla_inference_report.json\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/03_execute_first_learned_action.py",
+      "text": "Day 9: Execute the first genuine learned SmolVLA action in LIBERO."
+    },
+    {
+      "line": 7,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/03_execute_first_learned_action.py",
+      "text": "actually used for SmolVLA inference."
+    },
+    {
+      "line": 64,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/03_execute_first_learned_action.py",
+      "text": "/ \"first_smolvla_inference_report.json\""
+    },
+    {
+      "line": 284,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/03_execute_first_learned_action.py",
+      "text": "\"used for Day-8 SmolVLA inference. \""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "Day 9: Persistent CPU SmolVLA inference server."
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "Runs under the smolvla_local Python environment."
+    },
+    {
+      "line": 37,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 38,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 45,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 53,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 83,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 118,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 129,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "Day 9: Persistent SmolVLA bridge preflight."
+    },
+    {
+      "line": 8,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "2. Launch the SmolVLA server using smolvla_local Python."
+    },
+    {
+      "line": 45,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "SMOLVLA_PYTHON = ("
+    },
+    {
+      "line": 48,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "\"smolvla_local/bin/python\""
+    },
+    {
+      "line": 54,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "\"04_smolvla_cpu_server.py\""
+    },
+    {
+      "line": 93,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "\"first_smolvla_inference_report.json\""
+    },
+    {
+      "line": 171,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "\"SmolVLA server terminated \""
+    },
+    {
+      "line": 179,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "\"[SmolVLA]\","
+    },
+    {
+      "line": 236,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "print(\"DAY 9: PERSISTENT SMOLVLA BRIDGE PREFLIGHT\")"
+    },
+    {
+      "line": 413,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "\"SmolVLA CPU server...\""
+    },
+    {
+      "line": 464,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "text": "str(SMOLVLA_PYTHON),"
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "Day 9: First short closed-loop SmolVLA rollout in LIBERO."
+    },
+    {
+      "line": 13,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "smolvla_local subprocess:"
+    },
+    {
+      "line": 14,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "persistent pretrained SmolVLA"
+    },
+    {
+      "line": 63,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "SMOLVLA_PYTHON = ("
+    },
+    {
+      "line": 66,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"smolvla_local/bin/python\""
+    },
+    {
+      "line": 72,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"04_smolvla_cpu_server.py\""
+    },
+    {
+      "line": 293,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"SmolVLA server terminated \""
+    },
+    {
+      "line": 302,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"[SmolVLA]\","
+    },
+    {
+      "line": 349,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"SMOLVLA ROLLOUT\""
+    },
+    {
+      "line": 514,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "# Start persistent SmolVLA server"
+    },
+    {
+      "line": 519,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"SmolVLA policy...\""
+    },
+    {
+      "line": 572,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "str(SMOLVLA_PYTHON),"
+    },
+    {
+      "line": 1289,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "text": "\"SMOLVLA ROLLOUT: PASS\""
+    },
+    {
+      "line": 2,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "Day 9: Fixed-noise control experiment for SmolVLA."
+    },
+    {
+      "line": 43,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 58,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 68,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 109,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "print(\"DAY 9: SMOLVLA FIXED-NOISE CONTROL TEST\")"
+    },
+    {
+      "line": 117,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 176,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 185,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "print(\"\\nLoading pretrained SmolVLA...\")"
+    },
+    {
+      "line": 191,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 3,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "Multi-state fixed-noise SmolVLA baseline."
+    },
+    {
+      "line": 47,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 48,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 64,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 74,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 121,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "\"MULTI-STATE FIXED-NOISE SMOLVLA BASELINE\""
+    },
+    {
+      "line": 131,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 191,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 203,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "\"\\nLoading pretrained SmolVLA...\""
+    },
+    {
+      "line": 212,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 1275,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "text": "\"HuggingFaceVLA/smolvla_libero\","
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "Persistent CPU SmolVLA inference server with explicit"
+    },
+    {
+      "line": 7,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "Runs inside the smolvla_local environment."
+    },
+    {
+      "line": 26,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "@@SMOLVLA_JSON@@"
+    },
+    {
+      "line": 45,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 46,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 58,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 68,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 71,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "MARKER = \"@@SMOLVLA_JSON@@\""
+    },
+    {
+      "line": 87,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 115,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 126,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 314,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "text": "# SmolVLA is not recurrent here."
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "Multi-state seeded closed-loop SmolVLA evaluation."
+    },
+    {
+      "line": 10,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "same explicit SmolVLA flow-matching noise seed."
+    },
+    {
+      "line": 51,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "SMOLVLA_PYTHON = ("
+    },
+    {
+      "line": 54,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"smolvla_local/bin/python\""
+    },
+    {
+      "line": 60,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"04_smolvla_seeded_cpu_server.py\""
+    },
+    {
+      "line": 83,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "MARKER = \"@@SMOLVLA_JSON@@\""
+    },
+    {
+      "line": 213,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "# Start persistent SmolVLA server"
+    },
+    {
+      "line": 263,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"SMOLVLA EVALUATION\""
+    },
+    {
+      "line": 270,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"\\nLaunching persistent SmolVLA CPU server...\""
+    },
+    {
+      "line": 276,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "str(SMOLVLA_PYTHON),"
+    },
+    {
+      "line": 301,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"SmolVLA server terminated \""
+    },
+    {
+      "line": 320,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"[smolvla-server]\","
+    },
+    {
+      "line": 333,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "\"SmolVLA server unavailable.\""
+    },
+    {
+      "line": 419,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "text": "prefix=\"day10_smolvla_\""
+    },
+    {
+      "line": 767,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/01_reasoning_interface_preflight.py",
+      "text": "\"The current SmolVLA checkpoint accepts \""
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "Reasoning-conditioned SmolVLA tokenization audit."
+    },
+    {
+      "line": 9,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "reasoning intervention actually survives the SmolVLA preprocessing"
+    },
+    {
+      "line": 39,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 278,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "# SmolVLA preprocessing configuration"
+    },
+    {
+      "line": 282,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 312,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 413,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "text": "\"SMOLVLA REASONING TOKENIZATION AUDIT\""
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "Reasoning-conditioned SmolVLA tokenization audit."
+    },
+    {
+      "line": 9,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "reasoning intervention actually survives the SmolVLA preprocessing"
+    },
+    {
+      "line": 39,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 278,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "# SmolVLA preprocessing configuration"
+    },
+    {
+      "line": 282,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 312,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 413,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "text": "\"SMOLVLA REASONING TOKENIZATION AUDIT\""
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02b_compact_reasoning_preflight.py",
+      "text": "verbose serialization failed the SmolVLA tokenization audit."
+    },
+    {
+      "line": 247,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02b_compact_reasoning_preflight.py",
+      "text": "\"48-token SmolVLA language sequence and caused \""
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "Reasoning-conditioned SmolVLA tokenization audit."
+    },
+    {
+      "line": 9,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "reasoning intervention actually survives the SmolVLA preprocessing"
+    },
+    {
+      "line": 39,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 278,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "# SmolVLA preprocessing configuration"
+    },
+    {
+      "line": 282,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 312,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 413,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "text": "\"SMOLVLA COMPACT REASONING TOKENIZATION AUDIT \u2014 V2\""
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "First genuine reasoning-conditioned SmolVLA sensitivity experiment."
+    },
+    {
+      "line": 43,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 60,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 70,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 98,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "/ \"reasoning_conditioned_smolvla_inference.json\""
+    },
+    {
+      "line": 103,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "/ \"reasoning_conditioned_smolvla_inference.csv\""
+    },
+    {
+      "line": 383,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "# Configure SmolVLA"
+    },
+    {
+      "line": 393,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "\"REASONING-CONDITIONED SMOLVLA \""
+    },
+    {
+      "line": 401,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 435,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 447,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "\"\\nLoading pretrained SmolVLA...\""
+    },
+    {
+      "line": 457,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 1485,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "\"SMOLVLA INFERENCE: PASS\""
+    },
+    {
+      "line": 1492,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "text": "\"SMOLVLA INFERENCE: \""
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "SmolVLA sensitivity diagnostic."
+    },
+    {
+      "line": 49,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 50,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 64,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 74,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 365,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "\"SMOLVLA SENSITIVITY\""
+    },
+    {
+      "line": 372,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 406,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 418,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "\"\\nLoading pretrained SmolVLA...\""
+    },
+    {
+      "line": 428,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "text": "SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 11,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "text": "2. survive SmolVLA preprocessing;"
+    },
+    {
+      "line": 41,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 46,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 203,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "text": "# SmolVLA preprocessors"
+    },
+    {
+      "line": 207,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 235,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 41,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 46,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 237,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 264,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "experiment for SmolVLA."
+    },
+    {
+      "line": 42,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 52,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 121,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 122,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 449,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 485,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "pretrained_path=str("
+    },
+    {
+      "line": 493,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "\"\\nLoading pretrained SmolVLA...\""
+    },
+    {
+      "line": 501,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "text": "SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 32,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/01_audit_archived_evidence.py",
+      "text": "\"single\": \"reasoning_conditioned_smolvla_inference.json\","
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "pretrained SmolVLA inference."
+    },
+    {
+      "line": 51,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 59,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 111,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import ("
+    },
+    {
+      "line": 112,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "SmolVLAPolicy,"
+    },
+    {
+      "line": 515,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 538,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 542,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "print(\"\\nLoading pretrained SmolVLA...\")"
+    },
+    {
+      "line": 546,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/03_test_learned_reasoning_adapter.py",
+      "text": "Not a real SmolVLA training run or robotics evaluation."
+    },
+    {
+      "line": 161,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/03_test_learned_reasoning_adapter.py",
+      "text": "\"actual_smolvla_checkpoint_loaded\": False,"
+    },
+    {
+      "line": 162,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/03_test_learned_reasoning_adapter.py",
+      "text": "\"actual_smolvla_inferences\": 0,"
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/04_independent_adapter_audit.py",
+      "text": "No pretrained SmolVLA checkpoint, actual robot action, or simulator."
+    },
+    {
+      "line": 284,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/04_independent_adapter_audit.py",
+      "text": "\"policies/smolvla/modeling_smolvla.py\""
+    },
+    {
+      "line": 292,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/04_independent_adapter_audit.py",
+      "text": "print(\"PASS: inspected SmolVLA source contains the proposed hook site\")"
+    },
+    {
+      "line": 299,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/04_independent_adapter_audit.py",
+      "text": "\"actual_smolvla_checkpoint_loaded\": False,"
+    },
+    {
+      "line": 300,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/04_independent_adapter_audit.py",
+      "text": "\"actual_smolvla_inferences\": 0,"
+    },
+    {
+      "line": 30,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/05_verify_daily_evidence.py",
+      "text": "assert report[\"actual_smolvla_checkpoint_loaded\"] is False"
+    },
+    {
+      "line": 31,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/05_verify_daily_evidence.py",
+      "text": "assert report[\"actual_smolvla_inferences\"] == 0"
+    },
+    {
+      "line": 78,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/05_verify_daily_evidence.py",
+      "text": "\"Integration with the actual pretrained SmolVLA checkpoint\","
+    },
+    {
+      "line": 95,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day13/05_verify_daily_evidence.py",
+      "text": "print(\"Actual SmolVLA adapter inferences: 0\")"
+    },
+    {
+      "line": 5,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "pretrained SmolVLA checkpoint."
+    },
+    {
+      "line": 29,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "CHECKPOINT = HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 31,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "RUNTIME = HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 57,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy"
+    },
+    {
+      "line": 92,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "print(\"SEPTEMBER 29 \u2014 REAL SMOLVLA BASELINE\")"
+    },
+    {
+      "line": 174,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 199,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 204,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "model = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 397,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "text": "\"inference_api\": \"SmolVLAPolicy.select_action\","
+    },
+    {
+      "line": 27,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/02_verify_real_checkpoint_baseline.py",
+      "text": "CHECKPOINT = Path.home() / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 171,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/02_verify_real_checkpoint_baseline.py",
+      "text": "candidate[\"inference_api\"] == \"SmolVLAPolicy.select_action\""
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "Real pretrained SmolVLA zero-adapter integration test."
+    },
+    {
+      "line": 27,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "CHECKPOINT = HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 29,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "RUNTIME = HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 55,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy"
+    },
+    {
+      "line": 169,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 195,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 202,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "text": "policy = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 32,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/04_verify_zero_adapter_integration.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\""
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "Actual pretrained SmolVLA technical conditioning-sensitivity test."
+    },
+    {
+      "line": 31,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "CHECKPOINT = HOME / \"msc_thesis/checkpoints/smolvla_libero\""
+    },
+    {
+      "line": 33,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "RUNTIME = HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\""
+    },
+    {
+      "line": 71,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy"
+    },
+    {
+      "line": 273,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "config = PreTrainedConfig.from_pretrained("
+    },
+    {
+      "line": 298,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "pretrained_path=str(RUNTIME),"
+    },
+    {
+      "line": 306,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "text": "policy = SmolVLAPolicy.from_pretrained("
+    },
+    {
+      "line": 43,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/07_verify_real_fixed_probe.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\""
+    },
+    {
+      "line": 32,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/08_crossblock_evidence_audit.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\""
+    },
+    {
+      "line": 175,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/09_generate_research_documents.py",
+      "text": "SmolVLA policy and test whether that pathway could affect action"
+    },
+    {
+      "line": 185,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/09_generate_research_documents.py",
+      "text": "SmolVLA state-conditioning dimension."
+    },
+    {
+      "line": 212,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/09_generate_research_documents.py",
+      "text": "- A single unchanged local pretrained SmolVLA checkpoint."
+    },
+    {
+      "line": 315,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/09_generate_research_documents.py",
+      "text": "supplied conditioning in the actual SmolVLA action pathway."
+    },
+    {
+      "line": 399,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/09_generate_research_documents.py",
+      "text": "supplied reasoning representation within SmolVLA's action"
+    },
+    {
+      "line": 52,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/10_verify_research_documents.py",
+      "text": "/ \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\""
+    },
+    {
+      "line": 379,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day15/04_generate_methodology_draft.py",
+      "text": "The evaluation uses a local pretrained SmolVLA checkpoint with"
+    },
+    {
+      "line": 451,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day15/04_generate_methodology_draft.py",
+      "text": "noise supplied to SmolVLA."
+    },
+    {
+      "line": 501,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day15/04_generate_methodology_draft.py",
+      "text": "SmolVLA's action generation is stochastic under changes to"
+    },
+    {
+      "line": 750,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day15/07_generate_results_draft.py",
+      "text": "conditioning adapter in the real pretrained SmolVLA checkpoint."
+    },
+    {
+      "line": 343,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day15/10_generate_integrated_manuscript.py",
+      "text": "conditioning adapter with the actual pretrained SmolVLA"
+    },
+    {
+      "line": 445,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/01_generate_midterm_evidence_audit.py",
+      "text": "Completed research engineering includes a pretrained SmolVLA"
+    },
+    {
+      "line": 294,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/04_generate_midterm_research_sections.py",
+      "text": "for evaluating a pretrained SmolVLA policy and using"
+    },
+    {
+      "line": 362,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/07_generate_adapter_training_protocol.py",
+      "text": "that the real SmolVLA action-generation training path"
+    },
+    {
+      "line": 469,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/07_generate_adapter_training_protocol.py",
+      "text": "Before real training, inspect the installed SmolVLA"
+    },
+    {
+      "line": 634,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/07_generate_adapter_training_protocol.py",
+      "text": "SmolVLA policy training loss and adapter gradient"
+    },
+    {
+      "line": 666,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/07_generate_adapter_training_protocol.py",
+      "text": "SmolVLA training-loss integration, and independent"
+    },
+    {
+      "line": 396,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/09_document_adapter_training_protocol.py",
+      "text": "SmolVLA training objective."
+    },
+    {
+      "line": 789,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day16/10_generate_catchup_closure.py",
+      "text": "Third, inspect the installed SmolVLA training loss,"
+    },
+    {
+      "line": 51,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day17/04_generate_libero_feasibility_audit.py",
+      "text": "\"outputs/day07/smolvla_observation_contract.json\""
+    },
+    {
+      "line": 40,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day17/05_verify_libero_feasibility_audit.py",
+      "text": "\"outputs/day07/smolvla_observation_contract.json\","
+    },
+    {
+      "line": 4,
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/learned_state_adapter.py",
+      "text": "This module does not load SmolVLA or modify third-party source."
+    },
+    {
+      "line": 6,
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/libero_task0_conditions.py",
+      "text": "because SmolVLA preprocessing limits the language sequence."
+    },
+    {
+      "line": 26,
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/reasoning_state.py",
+      "text": "The current SmolVLA checkpoint exposes one textual task input rather"
+    },
+    {
+      "line": 372,
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/reasoning_state.py",
+      "text": "accepted by SmolVLA."
+    }
+  ],
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block3_real_smolvla_integration_discovery_v1",
+  "scientific_boundaries": {
+    "backward_executed": false,
+    "model_weights_loaded": false,
+    "native_loss_computed": false,
+    "optimizer_step_executed": false,
+    "reasoning_loss_on_real_prefix_computed": false,
+    "simulator_actions": 0,
+    "smolvla_forward_executed": false,
+    "training_steps": 0
+  },
+  "selected_checkpoint_candidate": {
+    "files": [
+      {
+        "name": "model.safetensors",
+        "size_bytes": 1218047032
+      },
+      {
+        "name": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+        "size_bytes": 416
+      },
+      {
+        "name": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+        "size_bytes": 416
+      },
+      {
+        "name": "config.json",
+        "size_bytes": 2109
+      }
+    ],
+    "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero"
+  },
+  "starting_commit": "86c2b7b",
+  "training_ready": false
+}
