@@ -1,0 +1,232 @@
+========================================================================
+DAY 22 BLOCK 2 — FIVE-FIELD REASONING LOSS INTEGRATION DESIGN
+========================================================================
+PASS: starting checkpoint 1028668
+PASS: no unexpected working-tree changes
+PASS: make_att_2d_masks definition located at /home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/common/vla_utils.py:61
+
+========================================================================
+make_att_2d_masks
+========================================================================
+0061: def make_att_2d_masks(pad_masks: Tensor, att_masks: Tensor) -> Tensor:  # see openpi (exact copy)
+0062:     """Copied from big_vision.
+0063:
+0064:     Tokens can attend to valid inputs tokens which have a cumulative mask_ar
+0065:     smaller or equal to theirs. This way `mask_ar` int[B, N] can be used to
+0066:     setup several types of attention, for example:
+0067:
+0068:       [[1 1 1 1 1 1]]: pure causal attention.
+0069:
+0070:       [[0 0 0 1 1 1]]: prefix-lm attention. The first 3 tokens can attend between
+0071:           themselves and the last 3 tokens have a causal attention. The first
+0072:           entry could also be a 1 without changing behaviour.
+0073:
+0074:       [[1 0 1 0 1 0 0 1 0 0]]: causal attention between 4 blocks. Tokens of a
+0075:           block can attend all previous blocks and all tokens on the same block.
+0076:
+0077:     Args:
+0078:       input_mask: bool[B, N] true if its part of the input, false if padding.
+0079:       mask_ar: int32[B, N] mask that's 1 where previous tokens cannot depend on
+0080:         it and 0 where it shares the same attention mask as the previous token.
+0081:     """
+0082:     if att_masks.ndim != 2:
+0083:         raise ValueError(att_masks.ndim)
+0084:     if pad_masks.ndim != 2:
+0085:         raise ValueError(pad_masks.ndim)
+0086:
+0087:     cumsum = torch.cumsum(att_masks, dim=1)
+0088:     att_2d_masks = cumsum[:, None, :] <= cumsum[:, :, None]
+0089:     pad_2d_masks = pad_masks[:, None, :] * pad_masks[:, :, None]
+0090:     return att_2d_masks & pad_2d_masks
+
+========================================================================
+VLAFlowMatching.embed_prefix
+========================================================================
+0552:     def embed_prefix(
+0553:         self, images, img_masks, lang_tokens, lang_masks, state: torch.Tensor = None
+0554:     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+0555:         """Embed images with SigLIP and language tokens with embedding layer to prepare
+0556:         for SmolVLM transformer processing.
+0557:         """
+0558:         embs = []
+0559:         pad_masks = []
+0560:         att_masks = []
+0561:         for _img_idx, (
+0562:             img,
+0563:             img_mask,
+0564:         ) in enumerate(zip(images, img_masks, strict=False)):
+0565:             if self.add_image_special_tokens:
+0566:                 image_start_token = (
+0567:                     self.vlm_with_expert.embed_language_tokens(
+0568:                         self.global_image_start_token.to(device=self.vlm_with_expert.vlm.device)
+0569:                     )
+0570:                     .unsqueeze(0)
+0571:                     .expand(img.shape[0], -1, -1)
+0572:                 )
+0573:                 image_start_mask = torch.ones_like(
+0574:                     image_start_token[:, :, 0], dtype=torch.bool, device=image_start_token.device
+0575:                 )
+0576:                 att_masks += [0] * (image_start_mask.shape[-1])
+0577:                 embs.append(image_start_token)
+0578:                 pad_masks.append(image_start_mask)
+0579:
+0580:             img_emb = self.vlm_with_expert.embed_image(img)
+0581:             img_emb = img_emb
+0582:
+0583:             # Normalize image embeddings
+0584:             img_emb_dim = img_emb.shape[-1]
+0585:             img_emb = img_emb * torch.tensor(img_emb_dim**0.5, dtype=img_emb.dtype, device=img_emb.device)
+0586:
+0587:             bsize, num_img_embs = img_emb.shape[:2]
+0588:             img_mask = img_mask[:, None].expand(bsize, num_img_embs)
+0589:
+0590:             embs.append(img_emb)
+0591:             pad_masks.append(img_mask)
+0592:
+0593:             att_masks += [0] * (num_img_embs)
+0594:             if self.add_image_special_tokens:
+0595:                 image_end_token = (
+0596:                     self.vlm_with_expert.embed_language_tokens(
+0597:                         self.image_end_token.to(device=self.vlm_with_expert.vlm.device)
+0598:                     )
+0599:                     .unsqueeze(0)
+0600:                     .expand(img.shape[0], -1, -1)
+0601:                 )
+0602:                 image_end_mask = torch.ones_like(
+0603:                     image_end_token[:, :, 0], dtype=torch.bool, device=image_end_token.device
+0604:                 )
+0605:                 embs.append(image_end_token)
+0606:                 pad_masks.append(image_end_mask)
+0607:                 att_masks += [0] * (image_end_mask.shape[1])
+0608:         lang_emb = self.vlm_with_expert.embed_language_tokens(lang_tokens)
+0609:         # Normalize language embeddings
+0610:         lang_emb_dim = lang_emb.shape[-1]
+0611:         lang_emb = lang_emb * math.sqrt(lang_emb_dim)
+0612:
+0613:         embs.append(lang_emb)
+0614:         pad_masks.append(lang_masks)
+0615:
+0616:         num_lang_embs = lang_emb.shape[1]
+0617:         att_masks += [0] * num_lang_embs
+0618:
+0619:         state_emb = self.state_proj(state)
+0620:         state_emb = state_emb[:, None, :] if state_emb.ndim == 2 else state_emb
+0621:         embs.append(state_emb)
+0622:         bsize = state_emb.shape[0]
+0623:         device = state_emb.device
+0624:
+0625:         states_seq_len = state_emb.shape[1]
+0626:         state_mask = torch.ones(bsize, states_seq_len, dtype=torch.bool, device=device)
+0627:         pad_masks.append(state_mask)
+0628:
+0629:         # Set attention masks so that image and language inputs do not attend to state or actions
+0630:         att_masks += [1] * (states_seq_len)
+0631:         embs = torch.cat(embs, dim=1)
+0632:         pad_masks = torch.cat(pad_masks, dim=1)
+0633:         att_masks = torch.tensor(att_masks, dtype=torch.bool, device=pad_masks.device)
+0634:         att_masks = att_masks[None, :]
+0635:
+0636:         seq_len = pad_masks.shape[1]
+0637:         if seq_len < self.prefix_length:
+0638:             embs = pad_tensor(embs, self.prefix_length, pad_value=0)
+0639:             pad_masks = pad_tensor(pad_masks, self.prefix_length, pad_value=0)
+0640:             att_masks = pad_tensor(att_masks, self.prefix_length, pad_value=0)
+0641:
+0642:         att_masks = att_masks.expand(bsize, -1)
+0643:
+0644:         return embs, pad_masks, att_masks
+
+========================================================================
+VLAFlowMatching.embed_suffix
+========================================================================
+0646:     def embed_suffix(self, noisy_actions, timestep):
+0647:         """Embed state, noisy_actions, timestep to prepare for Expert Gemma processing."""
+0648:         embs = []
+0649:         pad_masks = []
+0650:         att_masks = []
+0651:
+0652:         # Fuse timestep + action information using an MLP
+0653:         action_emb = self.action_in_proj(noisy_actions)
+0654:         device = action_emb.device
+0655:         bsize = action_emb.shape[0]
+0656:         dtype = action_emb.dtype
+0657:         # Embed timestep using sine-cosine positional encoding with sensitivity in the range [0, 1]
+0658:         time_emb = create_sinusoidal_pos_embedding(
+0659:             timestep,
+0660:             self.vlm_with_expert.expert_hidden_size,
+0661:             self.config.min_period,
+0662:             self.config.max_period,
+0663:             device=device,
+0664:         )
+0665:         time_emb = time_emb.type(dtype=dtype)
+0666:
+0667:         time_emb = time_emb[:, None, :].expand_as(action_emb)
+0668:         action_time_emb = torch.cat([action_emb, time_emb], dim=2)
+0669:
+0670:         action_time_emb = self.action_time_mlp_in(action_time_emb)
+0671:         action_time_emb = F.silu(action_time_emb)  # swish == silu
+0672:         action_time_emb = self.action_time_mlp_out(action_time_emb)
+0673:
+0674:         # Add to input tokens
+0675:         embs.append(action_time_emb)
+0676:
+0677:         bsize, action_time_dim = action_time_emb.shape[:2]
+0678:         action_time_mask = torch.ones(bsize, action_time_dim, dtype=torch.bool, device=device)
+0679:         pad_masks.append(action_time_mask)
+0680:
+0681:         # Set attention masks so that image, language and state inputs do not attend to action tokens
+0682:         att_masks += [1] * self.config.chunk_size
+0683:         embs = torch.cat(embs, dim=1)
+0684:         pad_masks = torch.cat(pad_masks, dim=1)
+0685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)
+0686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))
+0687:         return embs, pad_masks, att_masks
+
+PASS: prefix is constructed from images/language/state
+PASS: prefix constructor does not take actions as an argument
+PASS: suffix path is action/noise conditioned
+PASS: joint attention-mask construction located
+PASS: prefix and suffix streams are explicitly distinguishable
+PASS: accepted annotation split = 8 train / 1 validation / 1 test
+PASS: only 8 train annotations are eligible for loss supervision
+PASS: validation/test annotations reserved from training loss
+
+TRAIN-ONLY OPEN VOCABULARIES
+  e: ['<unk>', 'black_bowl', 'plate']
+  rho.subject: ['<unk>', 'black_bowl', 'end_effector']
+  rho.reference: ['<unk>', 'black_bowl', 'plate']
+
+TRAIN SUPERVISION COUNTS
+  q: 7/8
+  e: 7/8
+  rho_subject: 8/8
+  rho_relation: 8/8
+  rho_reference: 8/8
+  u_arm: 7/8
+  u_gripper: 0/8
+  g: 7/8
+PASS: uncertain targets are masked rather than learned as classes
+PASS: u.gripper has zero supervised training labels
+
+PASS: native action loss preserved as mandatory objective
+PASS: total-loss form defined as native action + auxiliary reasoning
+PASS: exact reasoning schema remains (q,e,rho,u,g)
+PASS: rho remains one structured field
+PASS: u remains one structured field
+PASS: no sixth gripper reasoning field created
+PASS: uncertain labels are masked, not trained as semantic classes
+PASS: gripper reasoning supervision remains inactive
+PASS: reasoning supervision restricted to 8 train annotations
+PASS: 1 validation + 1 test annotation withheld from training
+PASS: train-only open semantic vocabularies constructed
+PASS: future observations prohibited from policy/reasoning input
+PASS: lambda_reason=0 defined as native-compatibility mode
+PASS: no optimal reasoning-loss weight claimed
+PASS: no SmolVLA source modified
+PASS: no numerical forward/loss/backward/optimizer step
+PASS: G1-G3 remain VERIFIED
+PASS: G4 remains UNVERIFIED
+PASS: G5-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+
+DAY 22 BLOCK 2 REASONING-LOSS DESIGN: PASS

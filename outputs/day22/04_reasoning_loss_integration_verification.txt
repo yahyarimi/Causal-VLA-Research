@@ -1,0 +1,33 @@
+========================================================================
+DAY 22 BLOCK 2 — INDEPENDENT REASONING-LOSS CONTRACT VERIFICATION
+========================================================================
+PASS: exact reasoning schema = (q,e,rho,u,g)
+PASS: reasoning supervision restricted to 8 train annotations
+PASS: validation annotation excluded from training loss
+PASS: test annotation excluded from training loss
+PASS: uncertain labels are masked
+PASS: unannotated samples contribute zero reasoning loss
+PASS: u.gripper has 0/8 supervised train targets
+PASS: no sixth gripper field exists
+PASS: rho remains one structured field
+PASS: u remains one structured field
+PASS: native SmolVLA action loss remains mandatory
+PASS: auxiliary reasoning loss is additive
+PASS: lambda_reason=0 preserves native objective
+PASS: no optimal lambda_reason claimed
+PASS: reasoning input limited to current-time prefix evidence
+PASS: future observation prohibited
+PASS: action-conditioned suffix prohibited
+PASS: independent attention-mask reconstruction completed
+PASS: prefix queries cannot attend to action suffix
+PASS: action suffix can attend to permitted prefix context
+PASS: open semantic vocabularies derived from train labels only
+PASS: <unk> reserved for unseen validation/test semantics
+PASS: no SmolVLA implementation change occurred
+PASS: zero forward/loss/backward/optimizer execution
+PASS: G1-G3 remain VERIFIED
+PASS: G4 remains UNVERIFIED
+PASS: G5-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+
+DAY 22 BLOCK 2 INDEPENDENT CONTRACT VERIFICATION: PASS

@@ -1,0 +1,804 @@
+{
+  "actual_catchup_execution_date": "2026-10-14",
+  "annotation_split_counts": {
+    "test": 1,
+    "train": 8,
+    "validation": 1
+  },
+  "encoded_annotation_targets": [
+    {
+      "global_episode_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "black_bowl",
+          "mask": true,
+          "target_id": 1
+        },
+        "g": {
+          "label": "end_effector_closer_to_target",
+          "mask": true,
+          "target_id": 0
+        },
+        "q": {
+          "label": "approach_object",
+          "mask": true,
+          "target_id": 0
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          },
+          "relation": {
+            "label": "moving_toward",
+            "mask": true,
+            "target_id": 5
+          },
+          "subject": {
+            "label": "end_effector",
+            "mask": true,
+            "target_id": 2
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "move_toward_object",
+            "mask": true,
+            "target_id": 0
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "black_bowl",
+          "mask": true,
+          "target_id": 1
+        },
+        "g": {
+          "label": "end_effector_aligned_with_target",
+          "mask": true,
+          "target_id": 1
+        },
+        "q": {
+          "label": "align_for_grasp",
+          "mask": true,
+          "target_id": 1
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          },
+          "relation": {
+            "label": "near",
+            "mask": true,
+            "target_id": 1
+          },
+          "subject": {
+            "label": "end_effector",
+            "mask": true,
+            "target_id": 2
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "align_with_object",
+            "mask": true,
+            "target_id": 1
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "plate",
+          "mask": true,
+          "target_id": 2
+        },
+        "g": {
+          "label": "object_aligned_with_destination",
+          "mask": true,
+          "target_id": 5
+        },
+        "q": {
+          "label": "align_for_place",
+          "mask": true,
+          "target_id": 5
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "plate",
+            "mask": true,
+            "target_id": 2
+          },
+          "relation": {
+            "label": "above_or_over_target",
+            "mask": true,
+            "target_id": 6
+          },
+          "subject": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "align_with_destination",
+            "mask": true,
+            "target_id": 6
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "split": "test",
+      "targets": {
+        "e": {
+          "label": "black_bowl",
+          "mask": true,
+          "target_id": 1
+        },
+        "g": {
+          "label": "end_effector_closer_to_target",
+          "mask": true,
+          "target_id": 0
+        },
+        "q": {
+          "label": "approach_object",
+          "mask": true,
+          "target_id": 0
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          },
+          "relation": {
+            "label": "moving_toward",
+            "mask": true,
+            "target_id": 5
+          },
+          "subject": {
+            "label": "end_effector",
+            "mask": true,
+            "target_id": 2
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "move_toward_object",
+            "mask": true,
+            "target_id": 0
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": false
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "uncertain",
+          "mask": false,
+          "target_id": -100
+        },
+        "g": {
+          "label": "uncertain",
+          "mask": false,
+          "target_id": -100
+        },
+        "q": {
+          "label": "uncertain",
+          "mask": false,
+          "target_id": -100
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "plate",
+            "mask": true,
+            "target_id": 2
+          },
+          "relation": {
+            "label": "near",
+            "mask": true,
+            "target_id": 1
+          },
+          "subject": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          },
+          "field_mask": false,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "split": "validation",
+      "targets": {
+        "e": {
+          "label": "plate",
+          "mask": true,
+          "target_id": 2
+        },
+        "g": {
+          "label": "object_aligned_with_destination",
+          "mask": true,
+          "target_id": 5
+        },
+        "q": {
+          "label": "align_for_place",
+          "mask": true,
+          "target_id": 5
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "plate",
+            "mask": true,
+            "target_id": 2
+          },
+          "relation": {
+            "label": "above_or_over_target",
+            "mask": true,
+            "target_id": 6
+          },
+          "subject": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "align_with_destination",
+            "mask": true,
+            "target_id": 6
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": false
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "black_bowl",
+          "mask": true,
+          "target_id": 1
+        },
+        "g": {
+          "label": "end_effector_closer_to_target",
+          "mask": true,
+          "target_id": 0
+        },
+        "q": {
+          "label": "approach_object",
+          "mask": true,
+          "target_id": 0
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          },
+          "relation": {
+            "label": "moving_toward",
+            "mask": true,
+            "target_id": 5
+          },
+          "subject": {
+            "label": "end_effector",
+            "mask": true,
+            "target_id": 2
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "move_toward_object",
+            "mask": true,
+            "target_id": 0
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "black_bowl",
+          "mask": true,
+          "target_id": 1
+        },
+        "g": {
+          "label": "end_effector_aligned_with_target",
+          "mask": true,
+          "target_id": 1
+        },
+        "q": {
+          "label": "align_for_grasp",
+          "mask": true,
+          "target_id": 1
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          },
+          "relation": {
+            "label": "near",
+            "mask": true,
+            "target_id": 1
+          },
+          "subject": {
+            "label": "end_effector",
+            "mask": true,
+            "target_id": 2
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "move_into_grasp_pose",
+            "mask": true,
+            "target_id": 2
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "plate",
+          "mask": true,
+          "target_id": 2
+        },
+        "g": {
+          "label": "object_aligned_with_destination",
+          "mask": true,
+          "target_id": 5
+        },
+        "q": {
+          "label": "align_for_place",
+          "mask": true,
+          "target_id": 5
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "plate",
+            "mask": true,
+            "target_id": 2
+          },
+          "relation": {
+            "label": "above_or_over_target",
+            "mask": true,
+            "target_id": 6
+          },
+          "subject": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "align_with_destination",
+            "mask": true,
+            "target_id": 6
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    },
+    {
+      "global_episode_id": "pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate_demo.hdf5::demo_0",
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "split": "train",
+      "targets": {
+        "e": {
+          "label": "black_bowl",
+          "mask": true,
+          "target_id": 1
+        },
+        "g": {
+          "label": "end_effector_aligned_with_target",
+          "mask": true,
+          "target_id": 1
+        },
+        "q": {
+          "label": "align_for_grasp",
+          "mask": true,
+          "target_id": 1
+        },
+        "rho": {
+          "field_mask": true,
+          "reference": {
+            "label": "black_bowl",
+            "mask": true,
+            "target_id": 1
+          },
+          "relation": {
+            "label": "near",
+            "mask": true,
+            "target_id": 1
+          },
+          "subject": {
+            "label": "end_effector",
+            "mask": true,
+            "target_id": 2
+          }
+        },
+        "u": {
+          "arm_intention": {
+            "label": "move_into_grasp_pose",
+            "mask": true,
+            "target_id": 2
+          },
+          "field_mask": true,
+          "gripper_intention": {
+            "label": "uncertain",
+            "mask": false,
+            "target_id": -100
+          }
+        }
+      },
+      "training_supervision_allowed": true
+    }
+  ],
+  "gate_status_after_block2_design": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "implementation_boundaries": {
+    "backward_executed": false,
+    "g4_verified": false,
+    "model_inferences": 0,
+    "numerical_forward_executed": false,
+    "numerical_loss_computed": false,
+    "optimizer_step_executed": false,
+    "reasoning_head_implemented": false,
+    "simulator_actions": 0,
+    "smolvla_source_modified_in_block2": false,
+    "training_steps": 0
+  },
+  "loss_contract": {
+    "field_balancing": {
+      "reasoning_sample_loss": "mean over available q/e/rho/u/g field losses",
+      "rho_counts_as_one_field": true,
+      "semantic_fields": [
+        "q",
+        "e",
+        "rho",
+        "u",
+        "g"
+      ],
+      "structured_subcomponents_do_not_create_extra_reasoning_fields": true,
+      "u_counts_as_one_field": true
+    },
+    "native_action_loss": {
+      "elementwise_loss": "MSE(u_t, v_t)",
+      "equation": "L_action = native SmolVLA flow-matching loss",
+      "may_be_replaced": false,
+      "native_padding_behavior": "preserved unchanged",
+      "native_prediction": "v_t = action_out_proj(suffix_out)",
+      "native_target": "u_t = noise - actions",
+      "status": "preserve_exact_native_path"
+    },
+    "reasoning_feature_source_candidate": {
+      "inputs": [
+        "current images",
+        "current robot state",
+        "task language tokens"
+      ],
+      "must_not_use": [
+        "observation_(t+1)",
+        "reward_(t+1)",
+        "done_(t+1)",
+        "future frames",
+        "validation labels as training targets",
+        "test labels as training targets"
+      ],
+      "source": "prefix_out",
+      "status": "candidate_pending_explicit_prefix-attention-isolation_verification",
+      "suffix_or_action_conditioning_allowed": false
+    },
+    "reasoning_heads": {
+      "e": "categorical classifier using train-only entity vocabulary plus <unk>",
+      "g": "categorical classifier",
+      "q": "categorical classifier",
+      "rho": {
+        "field_loss": "mean of available rho subcomponent CE losses",
+        "internal_subheads": [
+          "subject",
+          "relation",
+          "reference"
+        ],
+        "semantic_field_count": 1
+      },
+      "u": {
+        "field_loss": "mean of available u subcomponent CE losses",
+        "gripper_loss_currently_active": false,
+        "internal_subheads": [
+          "arm_intention",
+          "gripper_intention"
+        ],
+        "semantic_field_count": 1
+      }
+    },
+    "reduction_contract": {
+      "mean": "retain native scalar action reduction and add masked reasoning loss",
+      "none": "return native per-sample action loss plus per-sample masked reasoning loss",
+      "sample_weighting_compatibility_required": true,
+      "unannotated_sample_reasoning_term": 0.0
+    },
+    "total_loss": {
+      "equation": "L_total = L_action_native + lambda_reason * L_reason",
+      "lambda_reason": "configurable experimental coefficient",
+      "native_action_loss_may_be_removed": false,
+      "native_compatibility_mode": "lambda_reason = 0 reproduces native action-loss objective",
+      "optimal_lambda_claimed": false
+    },
+    "training_split_policy": {
+      "accepted_train_annotations": 8,
+      "full_action_bc_training_data": "train split only",
+      "reasoning_supervision_split": "train only",
+      "test_annotations": 1,
+      "validation_annotations": 1,
+      "validation_test_used_in_training_loss": false
+    },
+    "uncertainty_policy": {
+      "missing_annotation_loss_mask": false,
+      "unannotated_real_transition_reasoning_loss": 0.0,
+      "uncertain_is_a_trainable_class": false,
+      "uncertain_loss_mask": false,
+      "uncertain_target_id": -100
+    }
+  },
+  "reasoning_schema": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block2_reasoning_loss_integration_contract_v1",
+  "source_evidence": {
+    "embed_prefix": {
+      "excerpt": "0552:     def embed_prefix(\n0553:         self, images, img_masks, lang_tokens, lang_masks, state: torch.Tensor = None\n0554:     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:\n0555:         \"\"\"Embed images with SigLIP and language tokens with embedding layer to prepare\n0556:         for SmolVLM transformer processing.\n0557:         \"\"\"\n0558:         embs = []\n0559:         pad_masks = []\n0560:         att_masks = []\n0561:         for _img_idx, (\n0562:             img,\n0563:             img_mask,\n0564:         ) in enumerate(zip(images, img_masks, strict=False)):\n0565:             if self.add_image_special_tokens:\n0566:                 image_start_token = (\n0567:                     self.vlm_with_expert.embed_language_tokens(\n0568:                         self.global_image_start_token.to(device=self.vlm_with_expert.vlm.device)\n0569:                     )\n0570:                     .unsqueeze(0)\n0571:                     .expand(img.shape[0], -1, -1)\n0572:                 )\n0573:                 image_start_mask = torch.ones_like(\n0574:                     image_start_token[:, :, 0], dtype=torch.bool, device=image_start_token.device\n0575:                 )\n0576:                 att_masks += [0] * (image_start_mask.shape[-1])\n0577:                 embs.append(image_start_token)\n0578:                 pad_masks.append(image_start_mask)\n0579:\n0580:             img_emb = self.vlm_with_expert.embed_image(img)\n0581:             img_emb = img_emb\n0582:\n0583:             # Normalize image embeddings\n0584:             img_emb_dim = img_emb.shape[-1]\n0585:             img_emb = img_emb * torch.tensor(img_emb_dim**0.5, dtype=img_emb.dtype, device=img_emb.device)\n0586:\n0587:             bsize, num_img_embs = img_emb.shape[:2]\n0588:             img_mask = img_mask[:, None].expand(bsize, num_img_embs)\n0589:\n0590:             embs.append(img_emb)\n0591:             pad_masks.append(img_mask)\n0592:\n0593:             att_masks += [0] * (num_img_embs)\n0594:             if self.add_image_special_tokens:\n0595:                 image_end_token = (\n0596:                     self.vlm_with_expert.embed_language_tokens(\n0597:                         self.image_end_token.to(device=self.vlm_with_expert.vlm.device)\n0598:                     )\n0599:                     .unsqueeze(0)\n0600:                     .expand(img.shape[0], -1, -1)\n0601:                 )\n0602:                 image_end_mask = torch.ones_like(\n0603:                     image_end_token[:, :, 0], dtype=torch.bool, device=image_end_token.device\n0604:                 )\n0605:                 embs.append(image_end_token)\n0606:                 pad_masks.append(image_end_mask)\n0607:                 att_masks += [0] * (image_end_mask.shape[1])\n0608:         lang_emb = self.vlm_with_expert.embed_language_tokens(lang_tokens)\n0609:         # Normalize language embeddings\n0610:         lang_emb_dim = lang_emb.shape[-1]\n0611:         lang_emb = lang_emb * math.sqrt(lang_emb_dim)\n0612:\n0613:         embs.append(lang_emb)\n0614:         pad_masks.append(lang_masks)\n0615:\n0616:         num_lang_embs = lang_emb.shape[1]\n0617:         att_masks += [0] * num_lang_embs\n0618:\n0619:         state_emb = self.state_proj(state)\n0620:         state_emb = state_emb[:, None, :] if state_emb.ndim == 2 else state_emb\n0621:         embs.append(state_emb)\n0622:         bsize = state_emb.shape[0]\n0623:         device = state_emb.device\n0624:\n0625:         states_seq_len = state_emb.shape[1]\n0626:         state_mask = torch.ones(bsize, states_seq_len, dtype=torch.bool, device=device)\n0627:         pad_masks.append(state_mask)\n0628:\n0629:         # Set attention masks so that image and language inputs do not attend to state or actions\n0630:         att_masks += [1] * (states_seq_len)\n0631:         embs = torch.cat(embs, dim=1)\n0632:         pad_masks = torch.cat(pad_masks, dim=1)\n0633:         att_masks = torch.tensor(att_masks, dtype=torch.bool, device=pad_masks.device)\n0634:         att_masks = att_masks[None, :]\n0635:\n0636:         seq_len = pad_masks.shape[1]\n0637:         if seq_len < self.prefix_length:\n0638:             embs = pad_tensor(embs, self.prefix_length, pad_value=0)\n0639:             pad_masks = pad_tensor(pad_masks, self.prefix_length, pad_value=0)\n0640:             att_masks = pad_tensor(att_masks, self.prefix_length, pad_value=0)\n0641:\n0642:         att_masks = att_masks.expand(bsize, -1)\n0643:\n0644:         return embs, pad_masks, att_masks",
+      "location": {
+        "end_lineno": 644,
+        "kind": "function",
+        "lineno": 552,
+        "name": "embed_prefix",
+        "owner": "VLAFlowMatching"
+      }
+    },
+    "embed_suffix": {
+      "excerpt": "0646:     def embed_suffix(self, noisy_actions, timestep):\n0647:         \"\"\"Embed state, noisy_actions, timestep to prepare for Expert Gemma processing.\"\"\"\n0648:         embs = []\n0649:         pad_masks = []\n0650:         att_masks = []\n0651:\n0652:         # Fuse timestep + action information using an MLP\n0653:         action_emb = self.action_in_proj(noisy_actions)\n0654:         device = action_emb.device\n0655:         bsize = action_emb.shape[0]\n0656:         dtype = action_emb.dtype\n0657:         # Embed timestep using sine-cosine positional encoding with sensitivity in the range [0, 1]\n0658:         time_emb = create_sinusoidal_pos_embedding(\n0659:             timestep,\n0660:             self.vlm_with_expert.expert_hidden_size,\n0661:             self.config.min_period,\n0662:             self.config.max_period,\n0663:             device=device,\n0664:         )\n0665:         time_emb = time_emb.type(dtype=dtype)\n0666:\n0667:         time_emb = time_emb[:, None, :].expand_as(action_emb)\n0668:         action_time_emb = torch.cat([action_emb, time_emb], dim=2)\n0669:\n0670:         action_time_emb = self.action_time_mlp_in(action_time_emb)\n0671:         action_time_emb = F.silu(action_time_emb)  # swish == silu\n0672:         action_time_emb = self.action_time_mlp_out(action_time_emb)\n0673:\n0674:         # Add to input tokens\n0675:         embs.append(action_time_emb)\n0676:\n0677:         bsize, action_time_dim = action_time_emb.shape[:2]\n0678:         action_time_mask = torch.ones(bsize, action_time_dim, dtype=torch.bool, device=device)\n0679:         pad_masks.append(action_time_mask)\n0680:\n0681:         # Set attention masks so that image, language and state inputs do not attend to action tokens\n0682:         att_masks += [1] * self.config.chunk_size\n0683:         embs = torch.cat(embs, dim=1)\n0684:         pad_masks = torch.cat(pad_masks, dim=1)\n0685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)\n0686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))\n0687:         return embs, pad_masks, att_masks",
+      "location": {
+        "end_lineno": 687,
+        "kind": "function",
+        "lineno": 646,
+        "name": "embed_suffix",
+        "owner": "VLAFlowMatching"
+      }
+    },
+    "flow_forward": {
+      "excerpt": "0689:     def forward(\n0690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None\n0691:     ) -> Tensor:\n0692:         \"\"\"Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)\"\"\"\n0693:         if noise is None:\n0694:             noise = self.sample_noise(actions.shape, actions.device)\n0695:\n0696:         if time is None:\n0697:             time = self.sample_time(actions.shape[0], actions.device)\n0698:\n0699:         time_expanded = time[:, None, None]\n0700:         x_t = time_expanded * noise + (1 - time_expanded) * actions\n0701:         u_t = noise - actions\n0702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(\n0703:             images, img_masks, lang_tokens, lang_masks, state=state\n0704:         )\n0705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)\n0706:\n0707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)\n0708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)\n0709:\n0710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)\n0711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1\n0712:         (_, suffix_out), _ = self.vlm_with_expert.forward(\n0713:             attention_mask=att_2d_masks,\n0714:             position_ids=position_ids,\n0715:             past_key_values=None,\n0716:             inputs_embeds=[prefix_embs, suffix_embs],\n0717:             use_cache=False,\n0718:         )\n0719:         suffix_out = suffix_out[:, -self.config.chunk_size :]\n0720:         # Original openpi code, upcast attention output\n0721:         suffix_out = suffix_out.to(dtype=torch.float32)\n0722:         v_t = self.action_out_proj(suffix_out)\n0723:         losses = F.mse_loss(u_t, v_t, reduction=\"none\")\n0724:         return losses",
+      "location": {
+        "end_lineno": 724,
+        "kind": "function",
+        "lineno": 689,
+        "name": "forward",
+        "owner": "VLAFlowMatching"
+      }
+    },
+    "make_att_2d_masks": {
+      "excerpt": "0061: def make_att_2d_masks(pad_masks: Tensor, att_masks: Tensor) -> Tensor:  # see openpi (exact copy)\n0062:     \"\"\"Copied from big_vision.\n0063:\n0064:     Tokens can attend to valid inputs tokens which have a cumulative mask_ar\n0065:     smaller or equal to theirs. This way `mask_ar` int[B, N] can be used to\n0066:     setup several types of attention, for example:\n0067:\n0068:       [[1 1 1 1 1 1]]: pure causal attention.\n0069:\n0070:       [[0 0 0 1 1 1]]: prefix-lm attention. The first 3 tokens can attend between\n0071:           themselves and the last 3 tokens have a causal attention. The first\n0072:           entry could also be a 1 without changing behaviour.\n0073:\n0074:       [[1 0 1 0 1 0 0 1 0 0]]: causal attention between 4 blocks. Tokens of a\n0075:           block can attend all previous blocks and all tokens on the same block.\n0076:\n0077:     Args:\n0078:       input_mask: bool[B, N] true if its part of the input, false if padding.\n0079:       mask_ar: int32[B, N] mask that's 1 where previous tokens cannot depend on\n0080:         it and 0 where it shares the same attention mask as the previous token.\n0081:     \"\"\"\n0082:     if att_masks.ndim != 2:\n0083:         raise ValueError(att_masks.ndim)\n0084:     if pad_masks.ndim != 2:\n0085:         raise ValueError(pad_masks.ndim)\n0086:\n0087:     cumsum = torch.cumsum(att_masks, dim=1)\n0088:     att_2d_masks = cumsum[:, None, :] <= cumsum[:, :, None]\n0089:     pad_2d_masks = pad_masks[:, None, :] * pad_masks[:, :, None]\n0090:     return att_2d_masks & pad_2d_masks",
+      "location": {
+        "end_lineno": 90,
+        "kind": "function",
+        "lineno": 61,
+        "name": "make_att_2d_masks",
+        "owner": null,
+        "source_path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/common/vla_utils.py"
+      }
+    },
+    "smolvla_source": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+    "static_checks": {
+      "attention_mask_function_uses_cumulative_structure": true,
+      "forward_builds_prefix_before_suffix": true,
+      "joint_forward_returns_prefix_and_suffix_streams": true,
+      "prefix_constructed_from_current_inputs": true,
+      "prefix_does_not_accept_actions_argument": true,
+      "suffix_uses_noisy_actions": true
+    }
+  },
+  "starting_commit": "1028668",
+  "train_supervision_counts": {
+    "e": 7,
+    "g": 7,
+    "q": 7,
+    "rho_reference": 8,
+    "rho_relation": 8,
+    "rho_subject": 8,
+    "u_arm": 7,
+    "u_gripper": 0
+  },
+  "training_ready": false,
+  "vocabularies": {
+    "e_train_only": [
+      "<unk>",
+      "black_bowl",
+      "plate"
+    ],
+    "g": [
+      "end_effector_closer_to_target",
+      "end_effector_aligned_with_target",
+      "object_secured_by_gripper",
+      "object_lifted",
+      "object_closer_to_destination",
+      "object_aligned_with_destination",
+      "object_supported_at_destination",
+      "object_released",
+      "stable_task_completion_state"
+    ],
+    "q": [
+      "approach_object",
+      "align_for_grasp",
+      "grasp_object",
+      "lift_object",
+      "transport_object",
+      "align_for_place",
+      "place_object",
+      "release_object",
+      "retreat_or_stabilize"
+    ],
+    "rho_reference_train_only": [
+      "<unk>",
+      "black_bowl",
+      "plate"
+    ],
+    "rho_relation": [
+      "separated",
+      "near",
+      "aligned_for_interaction",
+      "contact",
+      "held_by_gripper",
+      "moving_toward",
+      "above_or_over_target",
+      "supported_by",
+      "at_destination"
+    ],
+    "rho_subject_train_only": [
+      "<unk>",
+      "black_bowl",
+      "end_effector"
+    ],
+    "u_arm": [
+      "move_toward_object",
+      "align_with_object",
+      "move_into_grasp_pose",
+      "secure_object",
+      "lift",
+      "transport_toward_destination",
+      "align_with_destination",
+      "lower_or_place",
+      "release_and_withdraw",
+      "hold_or_stabilize"
+    ],
+    "u_gripper": [
+      "open",
+      "close",
+      "hold"
+    ]
+  }
+}
