@@ -1,0 +1,48 @@
+{
+  "accepted_annotations": {
+    "annotation_specific_reassignment": false,
+    "count": 10,
+    "test": 1,
+    "train": 8,
+    "validation": 1
+  },
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_final_closure_date": "2026-10-14",
+  "block1_commit": "c7660aa",
+  "block2_commit": "43c2643",
+  "block3_commit": "2b6f92a",
+  "day21_starting_commit": "67644dc",
+  "day21_status": "closed",
+  "gate_status": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "real_split": {
+    "deterministic_method": "SHA256(seed|global_episode_id)",
+    "deterministic_seed": "day21-g3-libero-spatial-v1-20261006",
+    "episode_count": 500,
+    "episode_overlap": 0,
+    "task_count": 10,
+    "test_episode_count": 50,
+    "test_transition_count": 6073,
+    "timestep_count": 62250,
+    "train_episode_count": 400,
+    "train_transition_count": 49510,
+    "transition_count": 61750,
+    "transition_overlap": 0,
+    "validation_episode_count": 50,
+    "validation_transition_count": 6167
+  },
+  "scheduled_research_date": "2026-10-06",
+  "schema_version": "day21_closure_v1",
+  "training_ready": false
+}

@@ -1,0 +1,38 @@
+========================================================================
+DAY 21 BLOCK 4 — INDEPENDENT G3 / CLOSURE VERIFICATION
+========================================================================
+PASS: G1 VERIFIED
+PASS: G2 VERIFIED
+PASS: G3 VERIFIED
+PASS: G4-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: 500 episodes remain completely partitioned
+PASS: 61,750 transitions remain completely partitioned
+PASS: episode leakage remains zero
+PASS: transition leakage remains zero
+PASS: accepted annotation split remains 8/1/1
+PASS: accepted annotation count remains 10
+REJECTED: demote G3 after verified audit
+REJECTED: prematurely promote G4
+REJECTED: declare training ready
+REJECTED: inject episode leakage
+REJECTED: inject transition leakage
+REJECTED: enable episode fragmentation
+REJECTED: alter train episode count
+REJECTED: alter total transition count
+REJECTED: alter deterministic seed
+REJECTED: claim annotation-specific reassignment
+
+PASS: 10/10 Day 21 closure integrity violations rejected
+
+PASS: Day 21 closure JSON created
+PASS: Day 21 daily report created
+PASS: Day 21 closure note created
+PASS: claim-evidence ledger updated
+PASS: G1 VERIFIED
+PASS: G2 VERIFIED
+PASS: G3 VERIFIED
+PASS: G4-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+DAY 21 BLOCK 4 INDEPENDENT VERIFICATION: PASS
+DAY 21: CLOSED

@@ -1,0 +1,35 @@
+========================================================================
+DAY 21 BLOCK 4 — G3 LEAKAGE-SAFE SPLIT READINESS ASSESSMENT
+========================================================================
+PASS: 500/500 episodes assigned
+PASS: 62,250/62,250 timesteps accounted for
+PASS: 61,750/61,750 transitions accounted for
+PASS: split episodes = 400 / 50 / 50
+PASS: split transitions = 49,510 / 6,167 / 6,073
+PASS: all 10 tasks preserve exact 40/5/5 episode split
+PASS: episode overlap = 0
+PASS: transition overlap = 0
+PASS: missing/duplicate/unknown episodes = 0
+PASS: unassigned/duplicate transition membership = 0
+PASS: 12/12 leakage/integrity violations rejected
+PASS: deterministic SHA256 method independently reproduced
+PASS: deterministic seed preserved
+PASS: atomic split unit remains complete episode
+PASS: accepted annotation distribution = 8/1/1
+PASS: annotations inherit complete source-episode split
+PASS: no annotation-specific episode reassignment
+PASS: episode fragmentation prohibited
+PASS: frame-level random splitting prohibited
+PASS: transition-level random splitting prohibited
+PASS: cross-episode transitions prohibited
+PASS: complete leakage-safe split evidence satisfied
+PASS: deterministic reproducibility satisfied
+PASS: accepted-annotation inheritance satisfied
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 leakage-safe splits VERIFIED
+PASS: G4-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 21 BLOCK 4 G3 READINESS ASSESSMENT: PASS

@@ -1116,3 +1116,39 @@ consistency review and must not be exposed as current-time policy input.
 
 **Experimental activity:** zero model inference, adapter training, and
 simulator rollout.
+
+## Day 21 - Leakage-Safe Episode Splits and G3 Verification
+
+**Scheduled research date:** October 6, 2026.
+
+**Actual catch-up closure:** October 14, 2026.
+
+**Evidence basis:** complete reconstruction of 500 real LIBERO-Spatial
+episodes and 61,750 valid within-episode transitions; deterministic
+episode-level SHA256 split; independent source reconstruction;
+exhaustive episode/transition overlap checks; and 12/12 rejected
+leakage/integrity corruption tests.
+
+**Split unit:** complete demonstration episode.
+
+**Episode split:** 400 train / 50 validation / 50 test.
+
+**Transition split:** 49,510 train / 6,167 validation / 6,073 test.
+
+**Leakage:** zero episode overlap and zero transition overlap.
+
+**Accepted annotation inheritance:** 8 train / 1 validation / 1 test,
+with no annotation-specific episode reassignment.
+
+**G1 Field Semantics:** VERIFIED.
+
+**G2 Ground-Truth Annotations:** VERIFIED.
+
+**G3 Leakage-Safe Splits:** VERIFIED.
+
+**G4-G7:** UNVERIFIED.
+
+**Training readiness:** FALSE.
+
+**Experimental activity:** zero model inference, adapter training, and
+simulator rollout.

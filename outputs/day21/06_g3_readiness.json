@@ -1,0 +1,60 @@
+{
+  "accepted_annotation_split": {
+    "annotation_specific_reassignment": false,
+    "test": 1,
+    "train": 8,
+    "validation": 1
+  },
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-14",
+  "g3_decision": {
+    "basis": "complete episode-level deterministic split with independently verified episode and transition disjointness, complete coverage, reproducibility, and corruption rejection",
+    "gate": "G3_leakage_safe_splits",
+    "status": "verified"
+  },
+  "gate_status_after_g3_assessment": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "integrity_evidence": {
+    "deterministic_method": "SHA256(seed|global_episode_id)",
+    "deterministic_seed": "day21-g3-libero-spatial-v1-20261006",
+    "episode_fragmentation": false,
+    "episode_overlap": 0,
+    "frame_level_random_split": false,
+    "negative_integrity_tests": 12,
+    "negative_integrity_tests_rejected": 12,
+    "transition_level_random_split": false,
+    "transition_overlap": 0
+  },
+  "scheduled_research_date": "2026-10-06",
+  "schema_version": "day21_block4_g3_readiness_v1",
+  "split_evidence": {
+    "episode_count": 500,
+    "per_task_episode_split": {
+      "test": 5,
+      "train": 40,
+      "validation": 5
+    },
+    "task_count": 10,
+    "test_episodes": 50,
+    "test_transitions": 6073,
+    "timestep_count": 62250,
+    "train_episodes": 400,
+    "train_transitions": 49510,
+    "transition_count": 61750,
+    "validation_episodes": 50,
+    "validation_transitions": 6167
+  },
+  "starting_commit": "2b6f92a",
+  "training_ready": false
+}
