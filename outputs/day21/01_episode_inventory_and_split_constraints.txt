@@ -1,0 +1,38 @@
+========================================================================
+DAY 21 BLOCK 1 — REAL EPISODE INVENTORY & SPLIT-CONSTRAINT AUDIT
+========================================================================
+PASS: starting checkpoint 67644dc
+PASS: no unexpected working-tree changes
+PASS: Day 20 G1 VERIFIED state loaded
+PASS: Day 20 G2 VERIFIED state loaded
+PASS: 10 accepted real annotations loaded
+PASS: G3-G7 remain UNVERIFIED
+PASS: 10 LIBERO-Spatial task files inventoried
+PASS: 500/500 real episodes reconstructed
+PASS: 500 unique global episode IDs
+PASS: 62,250 total timesteps
+PASS: 61,750 valid within-episode transitions
+PASS: all 500 terminal rewards = 1
+PASS: all 500 terminal dones = 1
+PASS: each task contains exactly 50 episodes
+PASS: 10/10 accepted annotations mapped to source episodes
+PASS: accepted annotations originate from 10 unique episodes
+PASS: accepted annotation episodes span 10/10 tasks
+PASS: complete real episode inventory reconstructed
+PASS: exact episode split unit defined
+PASS: global episode identity pinned as <task_file>::<demo_N>
+PASS: frame-level random splitting prohibited
+PASS: transition-level random splitting prohibited
+PASS: episode fragmentation prohibited
+PASS: all 61,750 transitions must inherit episode membership
+PASS: 10 accepted annotations mapped to 10 source episodes
+PASS: accepted annotation episodes span 10/10 tasks
+PASS: no train/validation/test split created yet
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 remains UNVERIFIED
+PASS: G4-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 21 BLOCK 1 EPISODE INVENTORY & SPLIT-CONSTRAINT AUDIT: PASS

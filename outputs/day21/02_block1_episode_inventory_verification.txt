@@ -1,0 +1,28 @@
+========================================================================
+DAY 21 BLOCK 1 — INDEPENDENT EPISODE-INVENTORY VERIFICATION
+========================================================================
+PASS: Day 20 G1/G2 VERIFIED state preserved
+PASS: G3-G7 remain UNVERIFIED before split construction
+PASS: independently reconstructed 10 task files
+PASS: independently reconstructed 500 episodes
+PASS: 500 unique <task_file>::<demo_N> identities
+PASS: independently recomputed 62,250 timesteps
+PASS: independently recomputed 61,750 transitions
+PASS: 500/500 terminal rewards = 1
+PASS: 500/500 terminal dones = 1
+PASS: each task independently verified at 50 episodes
+PASS: 10/10 accepted annotations mapped to inventory episodes
+PASS: accepted annotations map to 10 unique episodes
+PASS: accepted annotation episodes span 10/10 tasks
+PASS: frame-level splitting prohibition preserved
+PASS: transition-level splitting prohibition preserved
+PASS: episode fragmentation prohibition preserved
+PASS: all transitions required to inherit whole-episode membership
+PASS: no actual train/validation/test split exists yet
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 remains UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 21 BLOCK 1 INDEPENDENT VERIFICATION: PASS
