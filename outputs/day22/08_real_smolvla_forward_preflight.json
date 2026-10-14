@@ -1,0 +1,1363 @@
+{
+  "actual_catchup_execution_date": "2026-10-15",
+  "checkpoint": {
+    "config": {
+      "adapt_to_pi_aloha": false,
+      "add_image_special_tokens": false,
+      "attention_mode": "cross_attn",
+      "chunk_size": 50,
+      "device": "cuda",
+      "empty_cameras": 0,
+      "expert_width_multiplier": 0.5,
+      "freeze_vision_encoder": true,
+      "input_features": {
+        "observation.images.image": {
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "type": "VISUAL"
+        },
+        "observation.images.image2": {
+          "shape": [
+            3,
+            256,
+            256
+          ],
+          "type": "VISUAL"
+        },
+        "observation.state": {
+          "shape": [
+            8
+          ],
+          "type": "STATE"
+        }
+      },
+      "license": null,
+      "load_vlm_weights": true,
+      "max_action_dim": 32,
+      "max_period": 4.0,
+      "max_state_dim": 32,
+      "min_period": 0.004,
+      "n_action_steps": 1,
+      "n_obs_steps": 1,
+      "normalization_mapping": {
+        "ACTION": "MEAN_STD",
+        "STATE": "MEAN_STD",
+        "VISUAL": "IDENTITY"
+      },
+      "num_expert_layers": -1,
+      "num_steps": 10,
+      "num_vlm_layers": 0,
+      "optimizer_betas": [
+        0.9,
+        0.95
+      ],
+      "optimizer_eps": 1e-08,
+      "optimizer_grad_clip_norm": 10,
+      "optimizer_lr": 0.0001,
+      "optimizer_weight_decay": 1e-10,
+      "output_features": {
+        "action": {
+          "shape": [
+            7
+          ],
+          "type": "ACTION"
+        }
+      },
+      "pad_language_to": "longest",
+      "prefix_length": 0,
+      "private": null,
+      "push_to_hub": true,
+      "repo_id": "None",
+      "resize_imgs_with_padding": [
+        512,
+        512
+      ],
+      "scheduler_decay_lr": 2.5e-06,
+      "scheduler_decay_steps": 30000,
+      "scheduler_warmup_steps": 1000,
+      "self_attn_every_n_layers": 2,
+      "tags": null,
+      "tokenizer_max_length": 48,
+      "train_expert_only": true,
+      "train_state_proj": true,
+      "type": "smolvla",
+      "use_amp": false,
+      "use_cache": true,
+      "use_delta_joint_actions_aloha": false,
+      "vlm_model_name": "HuggingFaceTB/SmolVLM2-500M-Instruct"
+    },
+    "files": [
+      {
+        "name": "config.json",
+        "size_bytes": 2109
+      },
+      {
+        "name": "model.safetensors",
+        "size_bytes": 1218047032
+      },
+      {
+        "name": "policy_postprocessor.json",
+        "size_bytes": 660
+      },
+      {
+        "name": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+        "size_bytes": 416
+      },
+      {
+        "name": "policy_preprocessor.json",
+        "size_bytes": 1709
+      },
+      {
+        "name": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+        "size_bytes": 416
+      }
+    ],
+    "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero"
+  },
+  "checkpoint_feature_expectations": {
+    "chunk_size": 50,
+    "input_features": {
+      "observation.images.image": {
+        "shape": [
+          3,
+          256,
+          256
+        ],
+        "type": "VISUAL"
+      },
+      "observation.images.image2": {
+        "shape": [
+          3,
+          256,
+          256
+        ],
+        "type": "VISUAL"
+      },
+      "observation.state": {
+        "shape": [
+          8
+        ],
+        "type": "STATE"
+      }
+    },
+    "max_action_dim": 32,
+    "max_state_dim": 32,
+    "n_action_steps": 1,
+    "output_features": {
+      "action": {
+        "shape": [
+          7
+        ],
+        "type": "ACTION"
+      }
+    }
+  },
+  "gate_status": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified_pending_real_forward_verification",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "hdf5_sample": {
+    "datasets": {
+      "actions": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          7
+        ]
+      },
+      "dones": {
+        "dtype": "uint8",
+        "shape": [
+          98
+        ]
+      },
+      "obs/agentview_rgb": {
+        "dtype": "uint8",
+        "shape": [
+          98,
+          128,
+          128,
+          3
+        ]
+      },
+      "obs/ee_ori": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          3
+        ]
+      },
+      "obs/ee_pos": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          3
+        ]
+      },
+      "obs/ee_states": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          6
+        ]
+      },
+      "obs/eye_in_hand_rgb": {
+        "dtype": "uint8",
+        "shape": [
+          98,
+          128,
+          128,
+          3
+        ]
+      },
+      "obs/gripper_states": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          2
+        ]
+      },
+      "obs/joint_states": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          7
+        ]
+      },
+      "rewards": {
+        "dtype": "uint8",
+        "shape": [
+          98
+        ]
+      },
+      "robot_states": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          9
+        ]
+      },
+      "states": {
+        "dtype": "float64",
+        "shape": [
+          98,
+          92
+        ]
+      }
+    },
+    "episode": "demo_0",
+    "file": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "selected_action_dtype": "float64",
+    "selected_action_shape": [
+      7
+    ],
+    "timestep": 19
+  },
+  "loader_api": {
+    "SmolVLAPolicy.from_pretrained_signature": "(pretrained_name_or_path: 'str | Path', *, config: 'PreTrainedConfig | None' = None, force_download: 'bool' = False, resume_download: 'bool | None' = None, proxies: 'dict | None' = None, token: 'str | bool | None' = None, cache_dir: 'str | Path | None' = None, local_files_only: 'bool' = False, revision: 'str | None' = None, strict: 'bool' = False, **kwargs) -> 'T'",
+    "SmolVLAPolicy.init_signature": "(self, config: lerobot.policies.smolvla.configuration_smolvla.SmolVLAConfig, **kwargs)"
+  },
+  "prior_project_examples": [
+    {
+      "end_line": 59,
+      "excerpt": "0033:\n0034: OUTPUT_DIR.mkdir(\n0035:     parents=True,\n0036:     exist_ok=True,\n0037: )\n0038:\n0039:\n0040: MODEL_ID = (\n0041:     \"HuggingFaceVLA/smolvla_libero\"\n0042: )\n0043:\n0044:\n0045: CONFIG_FILES = [\n0046:     \"config.json\",\n0047:     \"policy_preprocessor.json\",\n0048:     \"policy_postprocessor.json\",\n0049: ]\n0050:\n0051:\n0052: def read_json(path):\n0053:\n0054:     with open(\n0055:         path,\n0056:         \"r\",\n0057:         encoding=\"utf-8\",\n0058:     ) as f:\n0059:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/02_inspect_smolvla_checkpoint.py",
+      "start_line": 33
+    },
+    {
+      "end_line": 216,
+      "excerpt": "0196:         \"repository_files\":\n0197:             repository_files,\n0198:\n0199:         \"configuration\":\n0200:             config,\n0201:\n0202:         \"preprocessor\":\n0203:             configurations[\n0204:                 \"policy_preprocessor.json\"\n0205:             ],\n0206:\n0207:         \"postprocessor\":\n0208:             configurations[\n0209:                 \"policy_postprocessor.json\"\n0210:             ],\n0211:\n0212:         \"model_weights_downloaded\":\n0213:             False,\n0214:\n0215:         \"model_loaded\":\n0216:             False,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/02_inspect_smolvla_checkpoint.py",
+      "start_line": 196
+    },
+    {
+      "end_line": 80,
+      "excerpt": "0060:     \"r\",\n0061:     encoding=\"utf-8\",\n0062: ) as f:\n0063:\n0064:     config = json.load(f)\n0065:\n0066:\n0067: with open(\n0068:     METADATA_DIR / \"policy_preprocessor.json\",\n0069:     \"r\",\n0070:     encoding=\"utf-8\",\n0071: ) as f:\n0072:\n0073:     preprocessor = json.load(f)\n0074:\n0075:\n0076: with open(\n0077:     METADATA_DIR / \"policy_postprocessor.json\",\n0078:     \"r\",\n0079:     encoding=\"utf-8\",\n0080: ) as f:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "start_line": 60
+    },
+    {
+      "end_line": 173,
+      "excerpt": "0150:         )\n0151:\n0152:\n0153:     # ----------------------------------------------\n0154:     # Required raw camera observations\n0155:     # ----------------------------------------------\n0156:\n0157:     camera_keys = {\n0158:         \"observation.images.image\":\n0159:             \"agentview_image\",\n0160:\n0161:         \"observation.images.image2\":\n0162:             \"robot0_eye_in_hand_image\",\n0163:     }\n0164:\n0165:\n0166:     camera_results = {}\n0167:\n0168:\n0169:     print(\"\\nCamera observations:\")\n0170:\n0171:\n0172:     for model_key, libero_key in camera_keys.items():\n0173:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "start_line": 150
+    },
+    {
+      "end_line": 316,
+      "excerpt": "0296:\n0297:     assert np.asarray(\n0298:         obs[\"robot0_eef_quat\"]\n0299:     ).shape == (4,)\n0300:\n0301:\n0302:     assert (\n0303:         config[\"input_features\"][\n0304:             \"observation.state\"\n0305:         ][\"shape\"]\n0306:         == [8]\n0307:     )\n0308:\n0309:\n0310:     assert (\n0311:         config[\"output_features\"][\n0312:             \"action\"\n0313:         ][\"shape\"]\n0314:         == [7]\n0315:     )\n0316:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "start_line": 296
+    },
+    {
+      "end_line": 38,
+      "excerpt": "0018:\n0019: import torch\n0020:\n0021: from lerobot.policies.smolvla.modeling_smolvla import (\n0022:     SmolVLAPolicy,\n0023: )\n0024:\n0025: from lerobot.policies.factory import (\n0026:     make_pre_post_processors,\n0027: )\n0028:\n0029:\n0030: HOME = Path.home()\n0031:\n0032: PROJECT_ROOT = (\n0033:     HOME / \"msc_thesis\" / \"project\"\n0034: )\n0035:\n0036: LEROBOT_ROOT = (\n0037:     HOME / \"msc_thesis\" / \"third_party\" / \"lerobot\"\n0038: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "start_line": 18
+    },
+    {
+      "end_line": 102,
+      "excerpt": "0069:\n0070:\n0071: # --------------------------------------------------\n0072: # Model-loading and inference APIs\n0073: # --------------------------------------------------\n0074:\n0075: functions = [\n0076:     (\n0077:         \"SmolVLAPolicy.from_pretrained\",\n0078:         SmolVLAPolicy.from_pretrained,\n0079:     ),\n0080:     (\n0081:         \"SmolVLAPolicy.select_action\",\n0082:         SmolVLAPolicy.select_action,\n0083:     ),\n0084:     (\n0085:         \"SmolVLAPolicy.predict_action_chunk\",\n0086:         SmolVLAPolicy.predict_action_chunk,\n0087:     ),\n0088:     (\n0089:         \"make_pre_post_processors\",\n0090:         make_pre_post_processors,\n0091:     ),\n0092: ]\n0093:\n0094:\n0095: print(\"\\n\" + \"=\" * 75)\n0096: print(\"FUNCTION SIGNATURES\")\n0097: print(\"=\" * 75)\n0098:\n0099:\n0100: for name, function in functions:\n0101:\n0102:     print(f\"\\n{name}\")",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "start_line": 69
+    },
+    {
+      "end_line": 146,
+      "excerpt": "0118: print(\"\\n\" + \"=\" * 75)\n0119: print(\"SOURCE IMPLEMENTATIONS\")\n0120: print(\"=\" * 75)\n0121:\n0122:\n0123: source_targets = [\n0124:     (\n0125:         \"Pretrained model loading\",\n0126:         SmolVLAPolicy.from_pretrained,\n0127:     ),\n0128:     (\n0129:         \"Single-action selection\",\n0130:         SmolVLAPolicy.select_action,\n0131:     ),\n0132:     (\n0133:         \"Processor factory\",\n0134:         make_pre_post_processors,\n0135:     ),\n0136: ]\n0137:\n0138:\n0139: for name, function in source_targets:\n0140:\n0141:     print(f\"\\n--- {name} ---\")\n0142:\n0143:     try:\n0144:\n0145:         source = inspect.getsource(\n0146:             function",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "start_line": 118
+    },
+    {
+      "end_line": 199,
+      "excerpt": "0179:\n0180: print(\"\\n\" + \"=\" * 75)\n0181: print(\"CHECKPOINT CONFIGURATION\")\n0182: print(\"=\" * 75)\n0183:\n0184:\n0185: files = [\n0186:     \"config.json\",\n0187:     \"policy_preprocessor.json\",\n0188:     \"policy_postprocessor.json\",\n0189: ]\n0190:\n0191:\n0192: for filename in files:\n0193:\n0194:     path = (\n0195:         METADATA_ROOT / filename\n0196:     )\n0197:\n0198:     print(f\"\\nFile: {filename}\")\n0199:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/01_inspect_smolvla_runtime.py",
+      "start_line": 179
+    },
+    {
+      "end_line": 58,
+      "excerpt": "0021:\n0022: from huggingface_hub import snapshot_download\n0023:\n0024:\n0025: # ============================================================\n0026: # Configuration\n0027: # ============================================================\n0028:\n0029: MODEL_ID = \"HuggingFaceVLA/smolvla_libero\"\n0030:\n0031: REVISION = (\n0032:     \"6721902bc4d61e50a3bfdb11dfb4cb626f05d102\"\n0033: )\n0034:\n0035: HOME = Path.home()\n0036:\n0037: PROJECT_ROOT = (\n0038:     HOME / \"msc_thesis\" / \"project\"\n0039: )\n0040:\n0041: CHECKPOINT_ROOT = (\n0042:     HOME / \"msc_thesis\" / \"checkpoints\"\n0043: )\n0044:\n0045: CHECKPOINT_DIR = (\n0046:     CHECKPOINT_ROOT / \"smolvla_libero\"\n0047: )\n0048:\n0049: OUTPUT_DIR = (\n0050:     PROJECT_ROOT / \"outputs\" / \"day08\"\n0051: )\n0052:\n0053: OUTPUT_DIR.mkdir(\n0054:     parents=True,\n0055:     exist_ok=True,\n0056: )\n0057:\n0058: CHECKPOINT_DIR.mkdir(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "start_line": 21
+    },
+    {
+      "end_line": 85,
+      "excerpt": "0063:\n0064: # ============================================================\n0065: # Required checkpoint files\n0066: # ============================================================\n0067:\n0068: REQUIRED_FILES = [\n0069:     \"config.json\",\n0070:     \"model.safetensors\",\n0071:     \"policy_preprocessor.json\",\n0072:     \"policy_postprocessor.json\",\n0073:     \"policy_preprocessor_step_5_normalizer_processor.safetensors\",\n0074:     \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\",\n0075: ]\n0076:\n0077:\n0078: EXPECTED_MODEL_BYTES = 1218047032\n0079:\n0080:\n0081: # ============================================================\n0082: # Storage check\n0083: # ============================================================\n0084:\n0085: print(\"=\" * 75)",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "start_line": 63
+    },
+    {
+      "end_line": 232,
+      "excerpt": "0212:\n0213:\n0214: # ============================================================\n0215: # Validate JSON files\n0216: # ============================================================\n0217:\n0218: for filename in [\n0219:     \"config.json\",\n0220:     \"policy_preprocessor.json\",\n0221:     \"policy_postprocessor.json\",\n0222: ]:\n0223:\n0224:     with open(\n0225:         downloaded_path / filename,\n0226:         \"r\",\n0227:         encoding=\"utf-8\",\n0228:     ) as f:\n0229:\n0230:         json.load(f)\n0231:\n0232:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/02_download_smolvla_checkpoint.py",
+      "start_line": 212
+    },
+    {
+      "end_line": 45,
+      "excerpt": "0025:\n0026:\n0027: HOME = Path.home()\n0028:\n0029: PROJECT = HOME / \"msc_thesis/project\"\n0030:\n0031: CHECKPOINT = (\n0032:     HOME\n0033:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0034: )\n0035:\n0036: BACKBONE_ROOT = (\n0037:     HOME\n0038:     / \"msc_thesis/checkpoints\"\n0039: )\n0040:\n0041: BACKBONE_DIR = (\n0042:     BACKBONE_ROOT\n0043:     / \"smolvlm_backbone_assets\"\n0044: )\n0045:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "start_line": 25
+    },
+    {
+      "end_line": 315,
+      "excerpt": "0262:\n0263: # ---------------------------------------------------\n0264: # 6. Verify assets using local files only\n0265: # ---------------------------------------------------\n0266:\n0267: print(\"\\nTesting local configuration...\")\n0268:\n0269:\n0270: backbone_config = AutoConfig.from_pretrained(\n0271:     str(BACKBONE_DIR),\n0272:     local_files_only=True,\n0273: )\n0274:\n0275:\n0276: print(\n0277:     \"Backbone configuration:\",\n0278:     type(backbone_config).__name__,\n0279: )\n0280:\n0281:\n0282: print(\"\\nTesting local processor...\")\n0283:\n0284:\n0285: backbone_processor = AutoProcessor.from_pretrained(\n0286:     str(BACKBONE_DIR),\n0287:     local_files_only=True,\n0288: )\n0289:\n0290:\n0291: print(\n0292:     \"Backbone processor:\",\n0293:     type(backbone_processor).__name__,\n0294: )\n0295:\n0296:\n0297: # ---------------------------------------------------\n0298: # 7. Save reproducibility record\n0299: # ---------------------------------------------------\n0300:\n0301: report = {\n0302:     \"smolvla_checkpoint\":\n0303:         \"HuggingFaceVLA/smolvla_libero\",\n0304:\n0305:     \"smolvla_revision\":\n0306:         \"6721902bc4d61e50a3bfdb11dfb4cb626f05d102\",\n0307:\n0308:     \"backbone_model\":\n0309:         model_id,\n0310:\n0311:     \"backbone_revision\":\n0312:         revision,\n0313:\n0314:     \"backbone_assets_directory\":\n0315:         str(BACKBONE_DIR),",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/03_prepare_smolvla_loading.py",
+      "start_line": 262
+    },
+    {
+      "end_line": 56,
+      "excerpt": "0036: # ============================================================\n0037:\n0038: HOME = Path.home()\n0039:\n0040: PROJECT = HOME / \"msc_thesis/project\"\n0041:\n0042: CHECKPOINT = (\n0043:     HOME\n0044:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0045: )\n0046:\n0047: BACKBONE = (\n0048:     HOME\n0049:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0050: )\n0051:\n0052: OUTPUT = PROJECT / \"outputs/day08\"\n0053:\n0054: OUTPUT.mkdir(\n0055:     parents=True,\n0056:     exist_ok=True,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "start_line": 36
+    },
+    {
+      "end_line": 228,
+      "excerpt": "0208:\n0209: try:\n0210:\n0211:     log(\n0212:         \"\\nLoading local SmolVLA configuration...\"\n0213:     )\n0214:\n0215:\n0216:     config = PreTrainedConfig.from_pretrained(\n0217:         str(CHECKPOINT),\n0218:         local_files_only=True,\n0219:     )\n0220:\n0221:\n0222:     log(\n0223:         \"Saved device: \"\n0224:         f\"{config.device}\"\n0225:     )\n0226:\n0227:\n0228:     log(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "start_line": 208
+    },
+    {
+      "end_line": 307,
+      "excerpt": "0287:     # ========================================================\n0288:\n0289:     log(\n0290:         \"\\nConstructing SmolVLA and loading \"\n0291:         \"pretrained parameters...\"\n0292:     )\n0293:\n0294:\n0295:     model = SmolVLAPolicy.from_pretrained(\n0296:         str(CHECKPOINT),\n0297:\n0298:         config=config,\n0299:\n0300:         local_files_only=True,\n0301:\n0302:         strict=True,\n0303:     )\n0304:\n0305:\n0306:     model.eval()\n0307:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/04_cpu_smolvla_loading_test.py",
+      "start_line": 287
+    },
+    {
+      "end_line": 42,
+      "excerpt": "0013: No model inference is performed.\n0014: \"\"\"\n0015:\n0016: import json\n0017: import shutil\n0018: from pathlib import Path\n0019:\n0020: from lerobot.configs.policies import PreTrainedConfig\n0021: from lerobot.policies.factory import make_pre_post_processors\n0022:\n0023:\n0024: HOME = Path.home()\n0025:\n0026: PROJECT = HOME / \"msc_thesis/project\"\n0027:\n0028: CHECKPOINT = (\n0029:     HOME\n0030:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0031: )\n0032:\n0033: BACKBONE = (\n0034:     HOME\n0035:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0036: )\n0037:\n0038: RUNTIME = (\n0039:     HOME\n0040:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0041: )\n0042:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "start_line": 13
+    },
+    {
+      "end_line": 73,
+      "excerpt": "0051: print(\"=\" * 75)\n0052:\n0053:\n0054: # --------------------------------------------------\n0055: # Verify original checkpoint files\n0056: # --------------------------------------------------\n0057:\n0058: required_files = [\n0059:     \"policy_preprocessor.json\",\n0060:     \"policy_postprocessor.json\",\n0061:     \"policy_preprocessor_step_5_normalizer_processor.safetensors\",\n0062:     \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\",\n0063: ]\n0064:\n0065:\n0066: for filename in required_files:\n0067:\n0068:     source = CHECKPOINT / filename\n0069:\n0070:     if not source.is_file():\n0071:         raise FileNotFoundError(source)\n0072:\n0073:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "start_line": 51
+    },
+    {
+      "end_line": 113,
+      "excerpt": "0093:     )\n0094:\n0095:\n0096: # --------------------------------------------------\n0097: # Modify only runtime preprocessing settings\n0098: # --------------------------------------------------\n0099:\n0100: preprocessor_path = (\n0101:     RUNTIME / \"policy_preprocessor.json\"\n0102: )\n0103:\n0104:\n0105: with open(\n0106:     preprocessor_path,\n0107:     encoding=\"utf-8\",\n0108: ) as f:\n0109:\n0110:     preprocessor_config = json.load(f)\n0111:\n0112:\n0113: tokenizer_updates = 0",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "start_line": 93
+    },
+    {
+      "end_line": 213,
+      "excerpt": "0175:\n0176:     print(\"Preserved:\", filename)\n0177:\n0178:\n0179: # --------------------------------------------------\n0180: # Read the pretrained policy configuration\n0181: # --------------------------------------------------\n0182:\n0183: config = PreTrainedConfig.from_pretrained(\n0184:     str(CHECKPOINT),\n0185:     local_files_only=True,\n0186: )\n0187:\n0188: config.device = \"cpu\"\n0189: config.load_vlm_weights = False\n0190: config.vlm_model_name = str(BACKBONE)\n0191:\n0192:\n0193: # --------------------------------------------------\n0194: # Load the saved processor pipelines\n0195: # --------------------------------------------------\n0196:\n0197: print(\"\\nLoading pretrained processor pipelines...\")\n0198:\n0199:\n0200: preprocessor, postprocessor = (\n0201:     make_pre_post_processors(\n0202:         config,\n0203:         pretrained_path=str(RUNTIME),\n0204:     )\n0205: )\n0206:\n0207:\n0208: print(\"\\nPreprocessor steps:\")\n0209:\n0210: for step in preprocessor.steps:\n0211:     print(type(step).__name__)\n0212:\n0213:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/05_prepare_offline_processors.py",
+      "start_line": 175
+    },
+    {
+      "end_line": 77,
+      "excerpt": "0038: from lerobot.envs import (\n0039:     make_env_pre_post_processors,\n0040:     preprocess_observation,\n0041: )\n0042:\n0043: from lerobot.envs.configs import LiberoEnv\n0044:\n0045: from lerobot.policies.factory import (\n0046:     make_pre_post_processors,\n0047: )\n0048:\n0049: from lerobot.policies.smolvla.modeling_smolvla import (\n0050:     SmolVLAPolicy,\n0051: )\n0052:\n0053:\n0054: # ============================================================\n0055: # Experiment configuration\n0056: # ============================================================\n0057:\n0058: HOME = Path.home()\n0059:\n0060: PROJECT = HOME / \"msc_thesis/project\"\n0061:\n0062: OUTPUT = PROJECT / \"outputs/day08\"\n0063:\n0064: CHECKPOINT = (\n0065:     HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0066: )\n0067:\n0068: BACKBONE = (\n0069:     HOME / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0070: )\n0071:\n0072: RUNTIME = (\n0073:     HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0074: )\n0075:\n0076: OBSERVATION = (\n0077:     OUTPUT / \"libero_spatial_task00_state00_raw.npz\"",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 38
+    },
+    {
+      "end_line": 191,
+      "excerpt": "0171:\n0172:\n0173: required_files = [\n0174:     OBSERVATION,\n0175:     CHECKPOINT / \"config.json\",\n0176:     CHECKPOINT / \"model.safetensors\",\n0177:     BACKBONE / \"config.json\",\n0178:     BACKBONE / \"tokenizer.json\",\n0179:     RUNTIME / \"policy_preprocessor.json\",\n0180:     RUNTIME / \"policy_postprocessor.json\",\n0181: ]\n0182:\n0183:\n0184: for filename in required_files:\n0185:\n0186:     if not filename.is_file():\n0187:\n0188:         raise FileNotFoundError(filename)\n0189:\n0190:\n0191: if torch.cuda.is_available():",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 171
+    },
+    {
+      "end_line": 388,
+      "excerpt": "0346:\n0347:\n0348: observation[\"task\"] = [\n0349:     instruction\n0350: ]\n0351:\n0352:\n0353: original_agentview = observation[\n0354:     \"observation.images.image\"\n0355: ].clone()\n0356:\n0357:\n0358: original_wrist = observation[\n0359:     \"observation.images.image2\"\n0360: ].clone()\n0361:\n0362:\n0363: assert original_agentview.shape == (\n0364:     1, 3, 256, 256\n0365: )\n0366:\n0367: assert original_wrist.shape == (\n0368:     1, 3, 256, 256\n0369: )\n0370:\n0371:\n0372: # ============================================================\n0373: # 3. Configure the pretrained policy\n0374: # ============================================================\n0375:\n0376: config = PreTrainedConfig.from_pretrained(\n0377:     str(CHECKPOINT),\n0378:     local_files_only=True,\n0379: )\n0380:\n0381:\n0382: config.device = \"cpu\"\n0383:\n0384: config.load_vlm_weights = False\n0385:\n0386: config.vlm_model_name = str(\n0387:     BACKBONE\n0388: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 346
+    },
+    {
+      "end_line": 436,
+      "excerpt": "0405:         config,\n0406:     )\n0407: )\n0408:\n0409:\n0410: log(\"\\nApplying official LIBERO processor...\")\n0411:\n0412:\n0413: observation = env_preprocessor(\n0414:     observation\n0415: )\n0416:\n0417:\n0418: processed_agentview = observation[\n0419:     \"observation.images.image\"\n0420: ]\n0421:\n0422:\n0423: processed_wrist = observation[\n0424:     \"observation.images.image2\"\n0425: ]\n0426:\n0427:\n0428: # Verify that the official processor rotated\n0429: # both images by exactly 180 degrees.\n0430:\n0431:\n0432: assert torch.equal(\n0433:     processed_agentview,\n0434:     torch.flip(\n0435:         original_agentview,\n0436:         dims=[2, 3],",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 405
+    },
+    {
+      "end_line": 463,
+      "excerpt": "0443:     torch.flip(\n0444:         original_wrist,\n0445:         dims=[2, 3],\n0446:     ),\n0447: )\n0448:\n0449:\n0450: state = observation[\n0451:     \"observation.state\"\n0452: ]\n0453:\n0454:\n0455: assert state.shape == (1, 8)\n0456:\n0457:\n0458: assert torch.all(\n0459:     torch.isfinite(state)\n0460: )\n0461:\n0462:\n0463: assert torch.allclose(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 443
+    },
+    {
+      "end_line": 530,
+      "excerpt": "0495:\n0496: log(\n0497:     \"\\nLoading saved SmolVLA preprocessing \"\n0498:     \"and postprocessing...\"\n0499: )\n0500:\n0501:\n0502: preprocessor, postprocessor = (\n0503:     make_pre_post_processors(\n0504:         config,\n0505:         pretrained_path=str(RUNTIME),\n0506:     )\n0507: )\n0508:\n0509:\n0510: batch = preprocessor(\n0511:     observation\n0512: )\n0513:\n0514:\n0515: required_features = [\n0516:     \"observation.images.image\",\n0517:     \"observation.images.image2\",\n0518:     \"observation.state\",\n0519: ]\n0520:\n0521:\n0522: for key in required_features:\n0523:\n0524:     assert key in batch\n0525:\n0526:     assert torch.is_tensor(\n0527:         batch[key]\n0528:     )\n0529:\n0530:     assert batch[key].device.type == \"cpu\"",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 495
+    },
+    {
+      "end_line": 580,
+      "excerpt": "0550:     else:\n0551:\n0552:         log(\n0553:             f\"{key}: {type(value).__name__}\"\n0554:         )\n0555:\n0556:\n0557: assert batch[\n0558:     \"observation.images.image\"\n0559: ].shape[0] == 1\n0560:\n0561:\n0562: assert batch[\n0563:     \"observation.images.image2\"\n0564: ].shape[0] == 1\n0565:\n0566:\n0567: assert batch[\n0568:     \"observation.state\"\n0569: ].shape == (1, 8)\n0570:\n0571:\n0572: report.update(\n0573:     {\n0574:         \"observation_validation\":\n0575:             True,\n0576:\n0577:         \"camera_rotation_verified\":\n0578:             True,\n0579:\n0580:         \"state_shape_verified\":",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 550
+    },
+    {
+      "end_line": 665,
+      "excerpt": "0645:     log(\n0646:         \"\\nLoading complete pretrained SmolVLA...\"\n0647:     )\n0648:\n0649:\n0650:     start_load = time.perf_counter()\n0651:\n0652:\n0653:     model = SmolVLAPolicy.from_pretrained(\n0654:         str(CHECKPOINT),\n0655:\n0656:         config=config,\n0657:\n0658:         local_files_only=True,\n0659:\n0660:         strict=True,\n0661:     )\n0662:\n0663:\n0664:     model.eval()\n0665:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "start_line": 645
+    },
+    {
+      "end_line": 52,
+      "excerpt": "0032: from lerobot.envs.configs import LiberoEnv\n0033:\n0034:\n0035: HOME = Path.home()\n0036:\n0037: PROJECT = HOME / \"msc_thesis/project\"\n0038:\n0039: CHECKPOINT = (\n0040:     HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0041: )\n0042:\n0043: OUTPUT = PROJECT / \"outputs/day08\"\n0044:\n0045: INPUT_REPORT = (\n0046:     OUTPUT / \"first_smolvla_inference_report.json\"\n0047: )\n0048:\n0049: OUTPUT_REPORT = (\n0050:     OUTPUT / \"smolvla_action_interface_report.json\"\n0051: )\n0052:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "start_line": 32
+    },
+    {
+      "end_line": 115,
+      "excerpt": "0095: print(list(registered.keys()))\n0096:\n0097: assert \"smolvla\" in registered\n0098:\n0099:\n0100: print(\"\\nLoading SmolVLA configuration...\")\n0101:\n0102:\n0103: config = PreTrainedConfig.from_pretrained(\n0104:     str(CHECKPOINT),\n0105:     local_files_only=True,\n0106: )\n0107:\n0108: config.device = \"cpu\"\n0109:\n0110:\n0111: print(\"Configuration type:\", type(config).__name__)\n0112:\n0113:\n0114: # --------------------------------------------------\n0115: # Inspect official environment processors",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/08_verify_smolvla_action_interface.py",
+      "start_line": 95
+    },
+    {
+      "end_line": 57,
+      "excerpt": "0028: import torch\n0029:\n0030: from lerobot.configs.policies import PreTrainedConfig\n0031: from lerobot.envs import (\n0032:     make_env_pre_post_processors,\n0033:     preprocess_observation,\n0034: )\n0035: from lerobot.envs.configs import LiberoEnv\n0036: from lerobot.policies.factory import make_pre_post_processors\n0037: from lerobot.policies.smolvla.modeling_smolvla import (\n0038:     SmolVLAPolicy,\n0039: )\n0040:\n0041:\n0042: HOME = Path.home()\n0043:\n0044: CHECKPOINT = (\n0045:     HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0046: )\n0047:\n0048: BACKBONE = (\n0049:     HOME / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0050: )\n0051:\n0052: RUNTIME = (\n0053:     HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0054: )\n0055:\n0056: PROCESS = psutil.Process(os.getpid())\n0057:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "start_line": 28
+    },
+    {
+      "end_line": 95,
+      "excerpt": "0075: torch.manual_seed(7)\n0076: np.random.seed(7)\n0077:\n0078:\n0079: # ------------------------------------------------------------\n0080: # Load configuration\n0081: # ------------------------------------------------------------\n0082:\n0083: config = PreTrainedConfig.from_pretrained(\n0084:     str(CHECKPOINT),\n0085:     local_files_only=True,\n0086: )\n0087:\n0088: config.device = \"cpu\"\n0089: config.load_vlm_weights = False\n0090: config.vlm_model_name = str(BACKBONE)\n0091:\n0092:\n0093: # ------------------------------------------------------------\n0094: # Load environment processors\n0095: # ------------------------------------------------------------",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "start_line": 75
+    },
+    {
+      "end_line": 141,
+      "excerpt": "0108: )\n0109:\n0110:\n0111: # ------------------------------------------------------------\n0112: # Load policy processors\n0113: # ------------------------------------------------------------\n0114:\n0115: preprocessor, postprocessor = (\n0116:     make_pre_post_processors(\n0117:         config,\n0118:         pretrained_path=str(RUNTIME),\n0119:     )\n0120: )\n0121:\n0122:\n0123: # ------------------------------------------------------------\n0124: # Load model once\n0125: # ------------------------------------------------------------\n0126:\n0127: start = time.perf_counter()\n0128:\n0129: model = SmolVLAPolicy.from_pretrained(\n0130:     str(CHECKPOINT),\n0131:     config=config,\n0132:     local_files_only=True,\n0133:     strict=True,\n0134: )\n0135:\n0136: model.eval()\n0137: model.reset()\n0138:\n0139: load_seconds = time.perf_counter() - start\n0140:\n0141:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "start_line": 108
+    },
+    {
+      "end_line": 276,
+      "excerpt": "0252:         raw_observation\n0253:     )\n0254:\n0255:     observation[\"task\"] = [\n0256:         instruction\n0257:     ]\n0258:\n0259:\n0260:     observation = env_preprocessor(\n0261:         observation\n0262:     )\n0263:\n0264:     batch = preprocessor(\n0265:         observation\n0266:     )\n0267:\n0268:\n0269:     start = time.perf_counter()\n0270:\n0271:\n0272:     with torch.inference_mode():\n0273:\n0274:         with torch.autocast(\n0275:             device_type=\"cpu\",\n0276:             dtype=torch.bfloat16,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "start_line": 252
+    },
+    {
+      "end_line": 70,
+      "excerpt": "0032: from lerobot.envs import (\n0033:     make_env_pre_post_processors,\n0034:     preprocess_observation,\n0035: )\n0036:\n0037: from lerobot.envs.configs import LiberoEnv\n0038:\n0039: from lerobot.policies.factory import (\n0040:     make_pre_post_processors,\n0041: )\n0042:\n0043: from lerobot.policies.smolvla.modeling_smolvla import (\n0044:     SmolVLAPolicy,\n0045: )\n0046:\n0047:\n0048: # ============================================================\n0049: # Paths\n0050: # ============================================================\n0051:\n0052: HOME = Path.home()\n0053:\n0054: PROJECT = HOME / \"msc_thesis/project\"\n0055:\n0056: CHECKPOINT = (\n0057:     HOME\n0058:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0059: )\n0060:\n0061: BACKBONE = (\n0062:     HOME\n0063:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0064: )\n0065:\n0066: RUNTIME = (\n0067:     HOME\n0068:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0069: )\n0070:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "start_line": 32
+    },
+    {
+      "end_line": 129,
+      "excerpt": "0109: print(\"DAY 9: SMOLVLA FIXED-NOISE CONTROL TEST\")\n0110: print(\"=\" * 78)\n0111:\n0112:\n0113: # ============================================================\n0114: # Load policy configuration\n0115: # ============================================================\n0116:\n0117: config = PreTrainedConfig.from_pretrained(\n0118:     str(CHECKPOINT),\n0119:     local_files_only=True,\n0120: )\n0121:\n0122: config.device = \"cpu\"\n0123:\n0124: config.load_vlm_weights = False\n0125:\n0126: config.vlm_model_name = str(\n0127:     BACKBONE\n0128: )\n0129:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "start_line": 109
+    },
+    {
+      "end_line": 203,
+      "excerpt": "0166:     make_env_pre_post_processors(\n0167:         env_config,\n0168:         config,\n0169:     )\n0170: )\n0171:\n0172:\n0173: preprocessor, postprocessor = (\n0174:     make_pre_post_processors(\n0175:         config,\n0176:         pretrained_path=str(RUNTIME),\n0177:     )\n0178: )\n0179:\n0180:\n0181: # ============================================================\n0182: # Model\n0183: # ============================================================\n0184:\n0185: print(\"\\nLoading pretrained SmolVLA...\")\n0186:\n0187:\n0188: load_start = time.perf_counter()\n0189:\n0190:\n0191: model = SmolVLAPolicy.from_pretrained(\n0192:     str(CHECKPOINT),\n0193:     config=config,\n0194:     local_files_only=True,\n0195:     strict=True,\n0196: )\n0197:\n0198:\n0199: model.eval()\n0200:\n0201:\n0202: loading_seconds = (\n0203:     time.perf_counter()",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "start_line": 166
+    },
+    {
+      "end_line": 326,
+      "excerpt": "0280:     )\n0281:\n0282:\n0283:     observation[\"task\"] = [\n0284:         instruction\n0285:     ]\n0286:\n0287:\n0288:     observation = env_preprocessor(\n0289:         observation\n0290:     )\n0291:\n0292:\n0293:     batch = preprocessor(\n0294:         observation\n0295:     )\n0296:\n0297:\n0298:     return batch\n0299:\n0300:\n0301: print(\"\\nPreparing observations...\")\n0302:\n0303:\n0304: batch_initial = load_batch(\n0305:     OBS_INITIAL\n0306: )\n0307:\n0308: batch_changed = load_batch(\n0309:     OBS_CHANGED\n0310: )\n0311:\n0312:\n0313: state = batch_initial[\n0314:     \"observation.state\"\n0315: ]\n0316:\n0317:\n0318: print(\n0319:     \"Initial normalized state shape:\",\n0320:     tuple(state.shape),\n0321: )\n0322:\n0323:\n0324: # ============================================================\n0325: # Explicit noise generation\n0326: # ============================================================",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "start_line": 280
+    },
+    {
+      "end_line": 76,
+      "excerpt": "0036:     preprocess_observation,\n0037: )\n0038:\n0039: from lerobot.envs.configs import (\n0040:     LiberoEnv,\n0041: )\n0042:\n0043: from lerobot.policies.factory import (\n0044:     make_pre_post_processors,\n0045: )\n0046:\n0047: from lerobot.policies.smolvla.modeling_smolvla import (\n0048:     SmolVLAPolicy,\n0049: )\n0050:\n0051:\n0052: # ============================================================\n0053: # Paths\n0054: # ============================================================\n0055:\n0056: HOME = Path.home()\n0057:\n0058: PROJECT = (\n0059:     HOME / \"msc_thesis/project\"\n0060: )\n0061:\n0062: CHECKPOINT = (\n0063:     HOME\n0064:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0065: )\n0066:\n0067: BACKBONE = (\n0068:     HOME\n0069:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0070: )\n0071:\n0072: RUNTIME = (\n0073:     HOME\n0074:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0075: )\n0076:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 36
+    },
+    {
+      "end_line": 143,
+      "excerpt": "0123:\n0124: print(\"=\" * 78)\n0125:\n0126:\n0127: # ============================================================\n0128: # Configuration\n0129: # ============================================================\n0130:\n0131: config = PreTrainedConfig.from_pretrained(\n0132:     str(CHECKPOINT),\n0133:     local_files_only=True,\n0134: )\n0135:\n0136:\n0137: config.device = \"cpu\"\n0138:\n0139: config.load_vlm_weights = False\n0140:\n0141: config.vlm_model_name = str(\n0142:     BACKBONE\n0143: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 123
+    },
+    {
+      "end_line": 201,
+      "excerpt": "0181:     make_env_pre_post_processors(\n0182:         env_config,\n0183:         config,\n0184:     )\n0185: )\n0186:\n0187:\n0188: preprocessor, postprocessor = (\n0189:     make_pre_post_processors(\n0190:         config,\n0191:         pretrained_path=str(\n0192:             RUNTIME\n0193:         ),\n0194:     )\n0195: )\n0196:\n0197:\n0198: # ============================================================\n0199: # Load model once\n0200: # ============================================================\n0201:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 181
+    },
+    {
+      "end_line": 224,
+      "excerpt": "0204: )\n0205:\n0206:\n0207: load_start = (\n0208:     time.perf_counter()\n0209: )\n0210:\n0211:\n0212: model = SmolVLAPolicy.from_pretrained(\n0213:     str(CHECKPOINT),\n0214:     config=config,\n0215:     local_files_only=True,\n0216:     strict=True,\n0217: )\n0218:\n0219:\n0220: model.eval()\n0221:\n0222:\n0223: model_loading_seconds = (\n0224:     time.perf_counter()",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 204
+    },
+    {
+      "end_line": 379,
+      "excerpt": "0352:     observation[\n0353:         \"task\"\n0354:     ] = [\n0355:         instruction\n0356:     ]\n0357:\n0358:\n0359:     observation = (\n0360:         env_preprocessor(\n0361:             observation\n0362:         )\n0363:     )\n0364:\n0365:\n0366:     batch = (\n0367:         preprocessor(\n0368:             observation\n0369:         )\n0370:     )\n0371:\n0372:\n0373:     return (\n0374:         batch,\n0375:         position,\n0376:         instruction,\n0377:     )\n0378:\n0379:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 352
+    },
+    {
+      "end_line": 405,
+      "excerpt": "0385:     load_batch(\n0386:         STATE_IDS[0]\n0387:     )\n0388: )\n0389:\n0390:\n0391: state_tensor = (\n0392:     reference_batch[\n0393:         \"observation.state\"\n0394:     ]\n0395: )\n0396:\n0397:\n0398: noise_shape = (\n0399:     state_tensor.shape[0],\n0400:     config.chunk_size,\n0401:     config.max_action_dim,\n0402: )\n0403:\n0404:\n0405: print(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 385
+    },
+    {
+      "end_line": 1287,
+      "excerpt": "1267:\n1268:     \"catch_up_execution_date\":\n1269:         \"2026-09-26\",\n1270:\n1271:     \"block\":\n1272:         1,\n1273:\n1274:     \"checkpoint\":\n1275:         \"HuggingFaceVLA/smolvla_libero\",\n1276:\n1277:     \"state_ids\":\n1278:         STATE_IDS,\n1279:\n1280:     \"model_loading_seconds\":\n1281:         model_loading_seconds,\n1282:\n1283:     \"records\":\n1284:         records,\n1285:\n1286:     \"cross_state_pairs\":\n1287:         cross_state_pairs,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "start_line": 1267
+    },
+    {
+      "end_line": 70,
+      "excerpt": "0036: import torch\n0037:\n0038: from lerobot.configs.policies import PreTrainedConfig\n0039: from lerobot.envs import (\n0040:     make_env_pre_post_processors,\n0041:     preprocess_observation,\n0042: )\n0043: from lerobot.envs.configs import LiberoEnv\n0044: from lerobot.policies.factory import make_pre_post_processors\n0045: from lerobot.policies.smolvla.modeling_smolvla import (\n0046:     SmolVLAPolicy,\n0047: )\n0048:\n0049:\n0050: # ============================================================\n0051: # Configuration\n0052: # ============================================================\n0053:\n0054: HOME = Path.home()\n0055:\n0056: CHECKPOINT = (\n0057:     HOME\n0058:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0059: )\n0060:\n0061: BACKBONE = (\n0062:     HOME\n0063:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0064: )\n0065:\n0066: RUNTIME = (\n0067:     HOME\n0068:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0069: )\n0070:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "start_line": 36
+    },
+    {
+      "end_line": 99,
+      "excerpt": "0079:         flush=True,\n0080:     )\n0081:\n0082:\n0083: # ============================================================\n0084: # Model configuration\n0085: # ============================================================\n0086:\n0087: config = PreTrainedConfig.from_pretrained(\n0088:     str(CHECKPOINT),\n0089:     local_files_only=True,\n0090: )\n0091:\n0092: config.device = \"cpu\"\n0093: config.load_vlm_weights = False\n0094: config.vlm_model_name = str(BACKBONE)\n0095:\n0096:\n0097: env_config = LiberoEnv(\n0098:     task=\"libero_spatial\",\n0099:     observation_height=256,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "start_line": 79
+    },
+    {
+      "end_line": 138,
+      "excerpt": "0105:     make_env_pre_post_processors(\n0106:         env_config,\n0107:         config,\n0108:     )\n0109: )\n0110:\n0111:\n0112: preprocessor, postprocessor = (\n0113:     make_pre_post_processors(\n0114:         config,\n0115:         pretrained_path=str(RUNTIME),\n0116:     )\n0117: )\n0118:\n0119:\n0120: # ============================================================\n0121: # Load model once\n0122: # ============================================================\n0123:\n0124: load_start = time.perf_counter()\n0125:\n0126: model = SmolVLAPolicy.from_pretrained(\n0127:     str(CHECKPOINT),\n0128:     config=config,\n0129:     local_files_only=True,\n0130:     strict=True,\n0131: )\n0132:\n0133: model.eval()\n0134:\n0135: load_seconds = (\n0136:     time.perf_counter()\n0137:     - load_start\n0138: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "start_line": 105
+    },
+    {
+      "end_line": 260,
+      "excerpt": "0235:         preprocess_observation(raw)\n0236:     )\n0237:\n0238:     observation[\"task\"] = [\n0239:         instruction\n0240:     ]\n0241:\n0242:     observation = (\n0243:         env_preprocessor(\n0244:             observation\n0245:         )\n0246:     )\n0247:\n0248:     batch = preprocessor(\n0249:         observation\n0250:     )\n0251:\n0252:     return batch\n0253:\n0254:\n0255: # ============================================================\n0256: # Seeded inference\n0257: # ============================================================\n0258:\n0259: def predict(\n0260:     observation_path,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "start_line": 235
+    },
+    {
+      "end_line": 283,
+      "excerpt": "0263:\n0264:     batch = load_batch(\n0265:         observation_path\n0266:     )\n0267:\n0268:\n0269:     state_tensor = (\n0270:         batch[\n0271:             \"observation.state\"\n0272:         ]\n0273:     )\n0274:\n0275:\n0276:     noise_shape = (\n0277:         state_tensor.shape[0],\n0278:         config.chunk_size,\n0279:         config.max_action_dim,\n0280:     )\n0281:\n0282:\n0283:     # Reset RNG before sampling noise.",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "start_line": 263
+    },
+    {
+      "end_line": 51,
+      "excerpt": "0031: HOME = Path.home()\n0032:\n0033: PROJECT = (\n0034:     HOME / \"msc_thesis/project\"\n0035: )\n0036:\n0037: CHECKPOINT = (\n0038:     HOME\n0039:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0040: )\n0041:\n0042: RUNTIME = (\n0043:     HOME\n0044:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0045: )\n0046:\n0047: OBSERVATION_PATH = (\n0048:     PROJECT\n0049:     / \"outputs/day10/multistate_observations/\"\n0050:       \"task_00_state_00.npz\"\n0051: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "start_line": 31
+    },
+    {
+      "end_line": 105,
+      "excerpt": "0085:     preprocess_observation,\n0086: )\n0087:\n0088: from lerobot.envs.configs import (\n0089:     LiberoEnv,\n0090: )\n0091:\n0092: from lerobot.policies.factory import (\n0093:     make_pre_post_processors,\n0094: )\n0095:\n0096:\n0097: # ============================================================\n0098: # Helpers\n0099: # ============================================================\n0100:\n0101: def sha256_array(\n0102:     value,\n0103: ):\n0104:\n0105:     array = (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "start_line": 85
+    },
+    {
+      "end_line": 294,
+      "excerpt": "0274:     )\n0275:\n0276:\n0277: # ============================================================\n0278: # SmolVLA preprocessing configuration\n0279: # ============================================================\n0280:\n0281: config = (\n0282:     PreTrainedConfig.from_pretrained(\n0283:         str(\n0284:             CHECKPOINT\n0285:         ),\n0286:         local_files_only=True,\n0287:     )\n0288: )\n0289:\n0290:\n0291: config.device = \"cpu\"\n0292:\n0293:\n0294: env_config = LiberoEnv(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "start_line": 274
+    },
+    {
+      "end_line": 322,
+      "excerpt": "0302:     make_env_pre_post_processors(\n0303:         env_config,\n0304:         config,\n0305:     )\n0306: )\n0307:\n0308:\n0309: preprocessor, _ = (\n0310:     make_pre_post_processors(\n0311:         config,\n0312:         pretrained_path=str(\n0313:             RUNTIME\n0314:         ),\n0315:     )\n0316: )\n0317:\n0318:\n0319: # ============================================================\n0320: # Preprocess one language condition\n0321: # ============================================================\n0322:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "start_line": 302
+    },
+    {
+      "end_line": 396,
+      "excerpt": "0369:     observation[\n0370:         \"task\"\n0371:     ] = [\n0372:         model_task_text\n0373:     ]\n0374:\n0375:\n0376:     observation = (\n0377:         env_preprocessor(\n0378:             observation\n0379:         )\n0380:     )\n0381:\n0382:\n0383:     batch = (\n0384:         preprocessor(\n0385:             observation\n0386:         )\n0387:     )\n0388:\n0389:\n0390:     return batch\n0391:\n0392:\n0393: # ============================================================\n0394: # Inspect first batch and locate token tensors\n0395: # ============================================================\n0396:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "start_line": 369
+    },
+    {
+      "end_line": 51,
+      "excerpt": "0031: HOME = Path.home()\n0032:\n0033: PROJECT = (\n0034:     HOME / \"msc_thesis/project\"\n0035: )\n0036:\n0037: CHECKPOINT = (\n0038:     HOME\n0039:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0040: )\n0041:\n0042: RUNTIME = (\n0043:     HOME\n0044:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0045: )\n0046:\n0047: OBSERVATION_PATH = (\n0048:     PROJECT\n0049:     / \"outputs/day10/multistate_observations/\"\n0050:       \"task_00_state_00.npz\"\n0051: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "start_line": 31
+    },
+    {
+      "end_line": 105,
+      "excerpt": "0085:     preprocess_observation,\n0086: )\n0087:\n0088: from lerobot.envs.configs import (\n0089:     LiberoEnv,\n0090: )\n0091:\n0092: from lerobot.policies.factory import (\n0093:     make_pre_post_processors,\n0094: )\n0095:\n0096:\n0097: # ============================================================\n0098: # Helpers\n0099: # ============================================================\n0100:\n0101: def sha256_array(\n0102:     value,\n0103: ):\n0104:\n0105:     array = (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "start_line": 85
+    },
+    {
+      "end_line": 294,
+      "excerpt": "0274:     )\n0275:\n0276:\n0277: # ============================================================\n0278: # SmolVLA preprocessing configuration\n0279: # ============================================================\n0280:\n0281: config = (\n0282:     PreTrainedConfig.from_pretrained(\n0283:         str(\n0284:             CHECKPOINT\n0285:         ),\n0286:         local_files_only=True,\n0287:     )\n0288: )\n0289:\n0290:\n0291: config.device = \"cpu\"\n0292:\n0293:\n0294: env_config = LiberoEnv(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "start_line": 274
+    },
+    {
+      "end_line": 322,
+      "excerpt": "0302:     make_env_pre_post_processors(\n0303:         env_config,\n0304:         config,\n0305:     )\n0306: )\n0307:\n0308:\n0309: preprocessor, _ = (\n0310:     make_pre_post_processors(\n0311:         config,\n0312:         pretrained_path=str(\n0313:             RUNTIME\n0314:         ),\n0315:     )\n0316: )\n0317:\n0318:\n0319: # ============================================================\n0320: # Preprocess one language condition\n0321: # ============================================================\n0322:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "start_line": 302
+    },
+    {
+      "end_line": 396,
+      "excerpt": "0369:     observation[\n0370:         \"task\"\n0371:     ] = [\n0372:         model_task_text\n0373:     ]\n0374:\n0375:\n0376:     observation = (\n0377:         env_preprocessor(\n0378:             observation\n0379:         )\n0380:     )\n0381:\n0382:\n0383:     batch = (\n0384:         preprocessor(\n0385:             observation\n0386:         )\n0387:     )\n0388:\n0389:\n0390:     return batch\n0391:\n0392:\n0393: # ============================================================\n0394: # Inspect first batch and locate token tensors\n0395: # ============================================================\n0396:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "start_line": 369
+    },
+    {
+      "end_line": 51,
+      "excerpt": "0031: HOME = Path.home()\n0032:\n0033: PROJECT = (\n0034:     HOME / \"msc_thesis/project\"\n0035: )\n0036:\n0037: CHECKPOINT = (\n0038:     HOME\n0039:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0040: )\n0041:\n0042: RUNTIME = (\n0043:     HOME\n0044:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0045: )\n0046:\n0047: OBSERVATION_PATH = (\n0048:     PROJECT\n0049:     / \"outputs/day10/multistate_observations/\"\n0050:       \"task_00_state_00.npz\"\n0051: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "start_line": 31
+    },
+    {
+      "end_line": 105,
+      "excerpt": "0085:     preprocess_observation,\n0086: )\n0087:\n0088: from lerobot.envs.configs import (\n0089:     LiberoEnv,\n0090: )\n0091:\n0092: from lerobot.policies.factory import (\n0093:     make_pre_post_processors,\n0094: )\n0095:\n0096:\n0097: # ============================================================\n0098: # Helpers\n0099: # ============================================================\n0100:\n0101: def sha256_array(\n0102:     value,\n0103: ):\n0104:\n0105:     array = (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "start_line": 85
+    },
+    {
+      "end_line": 294,
+      "excerpt": "0274:     )\n0275:\n0276:\n0277: # ============================================================\n0278: # SmolVLA preprocessing configuration\n0279: # ============================================================\n0280:\n0281: config = (\n0282:     PreTrainedConfig.from_pretrained(\n0283:         str(\n0284:             CHECKPOINT\n0285:         ),\n0286:         local_files_only=True,\n0287:     )\n0288: )\n0289:\n0290:\n0291: config.device = \"cpu\"\n0292:\n0293:\n0294: env_config = LiberoEnv(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "start_line": 274
+    },
+    {
+      "end_line": 322,
+      "excerpt": "0302:     make_env_pre_post_processors(\n0303:         env_config,\n0304:         config,\n0305:     )\n0306: )\n0307:\n0308:\n0309: preprocessor, _ = (\n0310:     make_pre_post_processors(\n0311:         config,\n0312:         pretrained_path=str(\n0313:             RUNTIME\n0314:         ),\n0315:     )\n0316: )\n0317:\n0318:\n0319: # ============================================================\n0320: # Preprocess one language condition\n0321: # ============================================================\n0322:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "start_line": 302
+    },
+    {
+      "end_line": 396,
+      "excerpt": "0369:     observation[\n0370:         \"task\"\n0371:     ] = [\n0372:         model_task_text\n0373:     ]\n0374:\n0375:\n0376:     observation = (\n0377:         env_preprocessor(\n0378:             observation\n0379:         )\n0380:     )\n0381:\n0382:\n0383:     batch = (\n0384:         preprocessor(\n0385:             observation\n0386:         )\n0387:     )\n0388:\n0389:\n0390:     return batch\n0391:\n0392:\n0393: # ============================================================\n0394: # Inspect first batch and locate token tensors\n0395: # ============================================================\n0396:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "start_line": 369
+    },
+    {
+      "end_line": 72,
+      "excerpt": "0032:     preprocess_observation,\n0033: )\n0034:\n0035: from lerobot.envs.configs import (\n0036:     LiberoEnv,\n0037: )\n0038:\n0039: from lerobot.policies.factory import (\n0040:     make_pre_post_processors,\n0041: )\n0042:\n0043: from lerobot.policies.smolvla.modeling_smolvla import (\n0044:     SmolVLAPolicy,\n0045: )\n0046:\n0047:\n0048: # ============================================================\n0049: # Paths\n0050: # ============================================================\n0051:\n0052: HOME = Path.home()\n0053:\n0054: PROJECT = (\n0055:     HOME / \"msc_thesis/project\"\n0056: )\n0057:\n0058: CHECKPOINT = (\n0059:     HOME\n0060:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0061: )\n0062:\n0063: BACKBONE = (\n0064:     HOME\n0065:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0066: )\n0067:\n0068: RUNTIME = (\n0069:     HOME\n0070:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0071: )\n0072:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "start_line": 32
+    },
+    {
+      "end_line": 413,
+      "excerpt": "0393:     \"REASONING-CONDITIONED SMOLVLA \"\n0394:     \"SENSITIVITY EXPERIMENT\"\n0395: )\n0396:\n0397: print(\"=\" * 78)\n0398:\n0399:\n0400: config = (\n0401:     PreTrainedConfig.from_pretrained(\n0402:         str(CHECKPOINT),\n0403:         local_files_only=True,\n0404:     )\n0405: )\n0406:\n0407:\n0408: config.device = \"cpu\"\n0409:\n0410: config.load_vlm_weights = False\n0411:\n0412: config.vlm_model_name = str(\n0413:     BACKBONE",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "start_line": 393
+    },
+    {
+      "end_line": 445,
+      "excerpt": "0425:     make_env_pre_post_processors(\n0426:         env_config,\n0427:         config,\n0428:     )\n0429: )\n0430:\n0431:\n0432: preprocessor, postprocessor = (\n0433:     make_pre_post_processors(\n0434:         config,\n0435:         pretrained_path=str(\n0436:             RUNTIME\n0437:         ),\n0438:     )\n0439: )\n0440:\n0441:\n0442: # ============================================================\n0443: # Load model once\n0444: # ============================================================\n0445:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "start_line": 425
+    },
+    {
+      "end_line": 469,
+      "excerpt": "0449:\n0450:\n0451: load_start = (\n0452:     time.perf_counter()\n0453: )\n0454:\n0455:\n0456: model = (\n0457:     SmolVLAPolicy.from_pretrained(\n0458:         str(CHECKPOINT),\n0459:         config=config,\n0460:         local_files_only=True,\n0461:         strict=True,\n0462:     )\n0463: )\n0464:\n0465:\n0466: model.eval()\n0467:\n0468:\n0469: model_loading_seconds = (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "start_line": 449
+    },
+    {
+      "end_line": 577,
+      "excerpt": "0531:     observation[\n0532:         \"task\"\n0533:     ] = [\n0534:         model_task_text\n0535:     ]\n0536:\n0537:\n0538:     observation = (\n0539:         env_preprocessor(\n0540:             observation\n0541:         )\n0542:     )\n0543:\n0544:\n0545:     return preprocessor(\n0546:         observation\n0547:     )\n0548:\n0549:\n0550: # ============================================================\n0551: # Create ONE exact fixed noise tensor\n0552: # ============================================================\n0553:\n0554: reference_batch = (\n0555:     make_batch(\n0556:         factual_metadata[\n0557:             \"model_task_text\"\n0558:         ]\n0559:     )\n0560: )\n0561:\n0562:\n0563: state_tensor = (\n0564:     reference_batch[\n0565:         \"observation.state\"\n0566:     ]\n0567: )\n0568:\n0569:\n0570: noise_shape = (\n0571:     state_tensor.shape[0],\n0572:     config.chunk_size,\n0573:     config.max_action_dim,\n0574: )\n0575:\n0576:\n0577: torch.manual_seed(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "start_line": 531
+    },
+    {
+      "end_line": 76,
+      "excerpt": "0038: from lerobot.envs import (\n0039:     make_env_pre_post_processors,\n0040:     preprocess_observation,\n0041: )\n0042:\n0043: from lerobot.envs.configs import LiberoEnv\n0044:\n0045: from lerobot.policies.factory import (\n0046:     make_pre_post_processors,\n0047: )\n0048:\n0049: from lerobot.policies.smolvla.modeling_smolvla import (\n0050:     SmolVLAPolicy,\n0051: )\n0052:\n0053:\n0054: # ============================================================\n0055: # Paths\n0056: # ============================================================\n0057:\n0058: HOME = Path.home()\n0059:\n0060: PROJECT = HOME / \"msc_thesis/project\"\n0061:\n0062: CHECKPOINT = (\n0063:     HOME\n0064:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0065: )\n0066:\n0067: BACKBONE = (\n0068:     HOME\n0069:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0070: )\n0071:\n0072: RUNTIME = (\n0073:     HOME\n0074:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0075: )\n0076:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "start_line": 38
+    },
+    {
+      "end_line": 384,
+      "excerpt": "0364:     \"MULTI-STATE REASONING-CONDITIONED \"\n0365:     \"SMOLVLA SENSITIVITY\"\n0366: )\n0367:\n0368: print(\"=\" * 78)\n0369:\n0370:\n0371: config = (\n0372:     PreTrainedConfig.from_pretrained(\n0373:         str(CHECKPOINT),\n0374:         local_files_only=True,\n0375:     )\n0376: )\n0377:\n0378:\n0379: config.device = \"cpu\"\n0380:\n0381: config.load_vlm_weights = False\n0382:\n0383: config.vlm_model_name = str(\n0384:     BACKBONE",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "start_line": 364
+    },
+    {
+      "end_line": 416,
+      "excerpt": "0396:     make_env_pre_post_processors(\n0397:         env_config,\n0398:         config,\n0399:     )\n0400: )\n0401:\n0402:\n0403: preprocessor, postprocessor = (\n0404:     make_pre_post_processors(\n0405:         config,\n0406:         pretrained_path=str(\n0407:             RUNTIME\n0408:         ),\n0409:     )\n0410: )\n0411:\n0412:\n0413: # ============================================================\n0414: # Load model once\n0415: # ============================================================\n0416:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "start_line": 396
+    },
+    {
+      "end_line": 440,
+      "excerpt": "0420:\n0421:\n0422: load_start = (\n0423:     time.perf_counter()\n0424: )\n0425:\n0426:\n0427: model = (\n0428:     SmolVLAPolicy.from_pretrained(\n0429:         str(CHECKPOINT),\n0430:         config=config,\n0431:         local_files_only=True,\n0432:         strict=True,\n0433:     )\n0434: )\n0435:\n0436:\n0437: model.eval()\n0438:\n0439:\n0440: model_loading_seconds = (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "start_line": 420
+    },
+    {
+      "end_line": 639,
+      "excerpt": "0613:     processed[\n0614:         \"task\"\n0615:     ] = [\n0616:         model_task_text\n0617:     ]\n0618:\n0619:\n0620:     processed = (\n0621:         env_preprocessor(\n0622:             processed\n0623:         )\n0624:     )\n0625:\n0626:\n0627:     return preprocessor(\n0628:         processed\n0629:     )\n0630:\n0631:\n0632: # ============================================================\n0633: # Generate one shared fixed-noise tensor\n0634: # ============================================================\n0635:\n0636: reference_observation = (\n0637:     load_observation(\n0638:         STATE_IDS[0]\n0639:     )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "start_line": 613
+    },
+    {
+      "end_line": 667,
+      "excerpt": "0647:             \"model_task_text\"\n0648:         ],\n0649:     )\n0650: )\n0651:\n0652:\n0653: state_tensor = (\n0654:     reference_batch[\n0655:         \"observation.state\"\n0656:     ]\n0657: )\n0658:\n0659:\n0660: noise_shape = (\n0661:     state_tensor.shape[0],\n0662:     config.chunk_size,\n0663:     config.max_action_dim,\n0664: )\n0665:\n0666:\n0667: torch.manual_seed(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "start_line": 647
+    },
+    {
+      "end_line": 53,
+      "excerpt": "0033: # ============================================================\n0034:\n0035: HOME = Path.home()\n0036:\n0037: PROJECT = HOME / \"msc_thesis/project\"\n0038:\n0039: CHECKPOINT = (\n0040:     HOME\n0041:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0042: )\n0043:\n0044: RUNTIME = (\n0045:     HOME\n0046:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0047: )\n0048:\n0049: OBSERVATION_PATH = (\n0050:     PROJECT\n0051:     / \"outputs/day10/multistate_observations/\"\n0052:       \"task_00_state_00.npz\"\n0053: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "start_line": 33
+    },
+    {
+      "end_line": 125,
+      "excerpt": "0105:     preprocess_observation,\n0106: )\n0107:\n0108: from lerobot.envs.configs import (\n0109:     LiberoEnv,\n0110: )\n0111:\n0112: from lerobot.policies.factory import (\n0113:     make_pre_post_processors,\n0114: )\n0115:\n0116:\n0117: # ============================================================\n0118: # Candidate surface forms\n0119: # ============================================================\n0120:\n0121: # All candidates retain the SAME semantic concept ID\n0122: # as factual q_t:\n0123: #\n0124: # subtask.locate_and_approach_target\n0125:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "start_line": 105
+    },
+    {
+      "end_line": 219,
+      "excerpt": "0199:     )\n0200:\n0201:\n0202: # ============================================================\n0203: # SmolVLA preprocessors\n0204: # ============================================================\n0205:\n0206: config = (\n0207:     PreTrainedConfig.from_pretrained(\n0208:         str(CHECKPOINT),\n0209:         local_files_only=True,\n0210:     )\n0211: )\n0212:\n0213:\n0214: config.device = \"cpu\"\n0215:\n0216:\n0217: env_config = LiberoEnv(\n0218:     task=\"libero_spatial\",\n0219:     observation_height=256,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "start_line": 199
+    },
+    {
+      "end_line": 245,
+      "excerpt": "0225:     make_env_pre_post_processors(\n0226:         env_config,\n0227:         config,\n0228:     )\n0229: )\n0230:\n0231:\n0232: preprocessor, _ = (\n0233:     make_pre_post_processors(\n0234:         config,\n0235:         pretrained_path=str(\n0236:             RUNTIME\n0237:         ),\n0238:     )\n0239: )\n0240:\n0241:\n0242: def make_batch(\n0243:     task_text,\n0244: ):\n0245:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "start_line": 225
+    },
+    {
+      "end_line": 314,
+      "excerpt": "0288:     observation[\n0289:         \"task\"\n0290:     ] = [\n0291:         task_text\n0292:     ]\n0293:\n0294:\n0295:     observation = (\n0296:         env_preprocessor(\n0297:             observation\n0298:         )\n0299:     )\n0300:\n0301:\n0302:     return preprocessor(\n0303:         observation\n0304:     )\n0305:\n0306:\n0307: # ============================================================\n0308: # Factual reference\n0309: # ============================================================\n0310:\n0311: factual_text = (\n0312:     FACTUAL_CONDITION.model_task_text()\n0313: )\n0314:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "start_line": 288
+    },
+    {
+      "end_line": 53,
+      "excerpt": "0033: # ============================================================\n0034:\n0035: HOME = Path.home()\n0036:\n0037: PROJECT = HOME / \"msc_thesis/project\"\n0038:\n0039: CHECKPOINT = (\n0040:     HOME\n0041:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0042: )\n0043:\n0044: RUNTIME = (\n0045:     HOME\n0046:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0047: )\n0048:\n0049: OBSERVATION_PATH = (\n0050:     PROJECT\n0051:     / \"outputs/day10/multistate_observations/\"\n0052:       \"task_00_state_00.npz\"\n0053: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "start_line": 33
+    },
+    {
+      "end_line": 125,
+      "excerpt": "0105:     preprocess_observation,\n0106: )\n0107:\n0108: from lerobot.envs.configs import (\n0109:     LiberoEnv,\n0110: )\n0111:\n0112: from lerobot.policies.factory import (\n0113:     make_pre_post_processors,\n0114: )\n0115:\n0116:\n0117: # ============================================================\n0118: # Candidate bank\n0119: # ============================================================\n0120:\n0121: # These retain the SAME semantic concept IDs as the\n0122: # corresponding factual reasoning fields.\n0123: #\n0124: # They are lexical/surface controls, not semantic interventions.\n0125:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "start_line": 105
+    },
+    {
+      "end_line": 249,
+      "excerpt": "0229:     )\n0230:\n0231:\n0232: # ============================================================\n0233: # Preprocessors\n0234: # ============================================================\n0235:\n0236: config = (\n0237:     PreTrainedConfig.from_pretrained(\n0238:         str(CHECKPOINT),\n0239:         local_files_only=True,\n0240:     )\n0241: )\n0242:\n0243: config.device = \"cpu\"\n0244:\n0245:\n0246: env_config = LiberoEnv(\n0247:     task=\"libero_spatial\",\n0248:     observation_height=256,\n0249:     observation_width=256,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "start_line": 229
+    },
+    {
+      "end_line": 274,
+      "excerpt": "0254:     make_env_pre_post_processors(\n0255:         env_config,\n0256:         config,\n0257:     )\n0258: )\n0259:\n0260:\n0261: preprocessor, _ = (\n0262:     make_pre_post_processors(\n0263:         config,\n0264:         pretrained_path=str(\n0265:             RUNTIME\n0266:         ),\n0267:     )\n0268: )\n0269:\n0270:\n0271: def make_batch(\n0272:     task_text,\n0273: ):\n0274:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "start_line": 254
+    },
+    {
+      "end_line": 343,
+      "excerpt": "0317:     observation[\n0318:         \"task\"\n0319:     ] = [\n0320:         task_text\n0321:     ]\n0322:\n0323:\n0324:     observation = (\n0325:         env_preprocessor(\n0326:             observation\n0327:         )\n0328:     )\n0329:\n0330:\n0331:     return preprocessor(\n0332:         observation\n0333:     )\n0334:\n0335:\n0336: # ============================================================\n0337: # Factual token reference\n0338: # ============================================================\n0339:\n0340: factual_text = (\n0341:     FACTUAL_CONDITION.model_task_text()\n0342: )\n0343:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "start_line": 317
+    },
+    {
+      "end_line": 54,
+      "excerpt": "0034: # ============================================================\n0035:\n0036: HOME = Path.home()\n0037:\n0038: PROJECT = HOME / \"msc_thesis/project\"\n0039:\n0040: CHECKPOINT = (\n0041:     HOME\n0042:     / \"msc_thesis/checkpoints/smolvla_libero\"\n0043: )\n0044:\n0045: BACKBONE = (\n0046:     HOME\n0047:     / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0048: )\n0049:\n0050: RUNTIME = (\n0051:     HOME\n0052:     / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0053: )\n0054:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "start_line": 34
+    },
+    {
+      "end_line": 130,
+      "excerpt": "0110:     preprocess_observation,\n0111: )\n0112:\n0113: from lerobot.envs.configs import (\n0114:     LiberoEnv,\n0115: )\n0116:\n0117: from lerobot.policies.factory import (\n0118:     make_pre_post_processors,\n0119: )\n0120:\n0121: from lerobot.policies.smolvla.modeling_smolvla import (\n0122:     SmolVLAPolicy,\n0123: )\n0124:\n0125:\n0126: STATE_IDS = [0, 1, 2, 3, 4]\n0127:\n0128: torch.set_num_threads(4)\n0129:\n0130:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "start_line": 110
+    },
+    {
+      "end_line": 461,
+      "excerpt": "0441:     \"MULTI-STATE TOKEN-MATCHED \"\n0442:     \"SURFACE CONTROLS\"\n0443: )\n0444:\n0445: print(\"=\" * 78)\n0446:\n0447:\n0448: config = (\n0449:     PreTrainedConfig.from_pretrained(\n0450:         str(\n0451:             CHECKPOINT\n0452:         ),\n0453:         local_files_only=True,\n0454:     )\n0455: )\n0456:\n0457:\n0458: config.device = \"cpu\"\n0459:\n0460: config.load_vlm_weights = False\n0461:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "start_line": 441
+    },
+    {
+      "end_line": 513,
+      "excerpt": "0475:     make_env_pre_post_processors(\n0476:         env_config,\n0477:         config,\n0478:     )\n0479: )\n0480:\n0481:\n0482: preprocessor, postprocessor = (\n0483:     make_pre_post_processors(\n0484:         config,\n0485:         pretrained_path=str(\n0486:             RUNTIME\n0487:         ),\n0488:     )\n0489: )\n0490:\n0491:\n0492: print(\n0493:     \"\\nLoading pretrained SmolVLA...\"\n0494: )\n0495:\n0496:\n0497: start = time.perf_counter()\n0498:\n0499:\n0500: model = (\n0501:     SmolVLAPolicy.from_pretrained(\n0502:         str(\n0503:             CHECKPOINT\n0504:         ),\n0505:         config=config,\n0506:         local_files_only=True,\n0507:         strict=True,\n0508:     )\n0509: )\n0510:\n0511:\n0512: model.eval()\n0513:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "start_line": 475
+    },
+    {
+      "end_line": 656,
+      "excerpt": "0630:     processed[\n0631:         \"task\"\n0632:     ] = [\n0633:         task_text\n0634:     ]\n0635:\n0636:\n0637:     processed = (\n0638:         env_preprocessor(\n0639:             processed\n0640:         )\n0641:     )\n0642:\n0643:\n0644:     return preprocessor(\n0645:         processed\n0646:     )\n0647:\n0648:\n0649: # ============================================================\n0650: # Verify all selected controls are exactly token matched\n0651: # ============================================================\n0652:\n0653: reference_observation = (\n0654:     load_observation(\n0655:         0\n0656:     )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "start_line": 630
+    },
+    {
+      "end_line": 830,
+      "excerpt": "0810:\n0811:\n0812: # ============================================================\n0813: # Recreate Block-3 fixed noise\n0814: # ============================================================\n0815:\n0816: state_tensor = (\n0817:     factual_batch[\n0818:         \"observation.state\"\n0819:     ]\n0820: )\n0821:\n0822:\n0823: noise_shape = (\n0824:     state_tensor.shape[\n0825:         0\n0826:     ],\n0827:     config.chunk_size,\n0828:     config.max_action_dim,\n0829: )\n0830:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "start_line": 810
+    },
+    {
+      "end_line": 63,
+      "excerpt": "0043:\n0044: ROOT = Path(__file__).resolve().parents[2]\n0045:\n0046: HOME = Path.home()\n0047:\n0048: sys.path.insert(0, str(ROOT))\n0049:\n0050: CHECKPOINT = (\n0051:     HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0052: )\n0053:\n0054: BACKBONE = (\n0055:     HOME / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0056: )\n0057:\n0058: RUNTIME = (\n0059:     HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0060: )\n0061:\n0062: OBS_DIR = (\n0063:     ROOT / \"outputs/day10/multistate_observations\"",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "start_line": 43
+    },
+    {
+      "end_line": 120,
+      "excerpt": "0100: from lerobot.envs import (\n0101:     make_env_pre_post_processors,\n0102:     preprocess_observation,\n0103: )\n0104:\n0105: from lerobot.envs.configs import LiberoEnv\n0106:\n0107: from lerobot.policies.factory import (\n0108:     make_pre_post_processors,\n0109: )\n0110:\n0111: from lerobot.policies.smolvla.modeling_smolvla import (\n0112:     SmolVLAPolicy,\n0113: )\n0114:\n0115:\n0116: # ============================================================\n0117: # Helpers\n0118: # ============================================================\n0119:\n0120: def sha256_array(value):",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "start_line": 100
+    },
+    {
+      "end_line": 558,
+      "excerpt": "0507: print(\"ADDITIONAL FIXED-NOISE REPLICATION\")\n0508: print(\"=\" * 76)\n0509:\n0510: print(\"Requested seeds:\", requested_seeds)\n0511: print(\"Requested states:\", requested_states)\n0512: print(\"Conditions per group:\", len(conditions))\n0513:\n0514:\n0515: config = PreTrainedConfig.from_pretrained(\n0516:     str(CHECKPOINT),\n0517:     local_files_only=True,\n0518: )\n0519:\n0520: config.device = \"cpu\"\n0521: config.load_vlm_weights = False\n0522: config.vlm_model_name = str(BACKBONE)\n0523:\n0524:\n0525: env_config = LiberoEnv(\n0526:     task=\"libero_spatial\",\n0527:     observation_height=256,\n0528:     observation_width=256,\n0529: )\n0530:\n0531: env_preprocessor, _ = make_env_pre_post_processors(\n0532:     env_config,\n0533:     config,\n0534: )\n0535:\n0536: preprocessor, postprocessor = make_pre_post_processors(\n0537:     config,\n0538:     pretrained_path=str(RUNTIME),\n0539: )\n0540:\n0541:\n0542: print(\"\\nLoading pretrained SmolVLA...\")\n0543:\n0544: load_start = time.perf_counter()\n0545:\n0546: model = SmolVLAPolicy.from_pretrained(\n0547:     str(CHECKPOINT),\n0548:     config=config,\n0549:     local_files_only=True,\n0550:     strict=True,\n0551: )\n0552:\n0553: model.eval()\n0554:\n0555: print(\n0556:     \"Model loading seconds:\",\n0557:     time.perf_counter() - load_start,\n0558: )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "start_line": 507
+    },
+    {
+      "end_line": 610,
+      "excerpt": "0574:                 \"qpos\": observation[\"gripper\"][None, :],\n0575:             },\n0576:         },\n0577:     }\n0578:\n0579:     processed = preprocess_observation(raw)\n0580:     processed[\"task\"] = [task_text]\n0581:\n0582:     processed = env_preprocessor(processed)\n0583:\n0584:     return preprocessor(processed)\n0585:\n0586:\n0587: # ============================================================\n0588: # Noise-generation function\n0589: # ============================================================\n0590:\n0591: reference_observation = load_observation(0)\n0592:\n0593: reference_batch = make_batch(\n0594:     reference_observation,\n0595:     FACTUAL_CONDITION.model_task_text(),\n0596: )\n0597:\n0598: state_tensor = reference_batch[\"observation.state\"]\n0599:\n0600: noise_shape = (\n0601:     state_tensor.shape[0],\n0602:     config.chunk_size,\n0603:     config.max_action_dim,\n0604: )\n0605:\n0606: assert noise_shape == (1, 50, 32)\n0607:\n0608:\n0609: def generate_noise(seed):\n0610:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "start_line": 574
+    },
+    {
+      "end_line": 41,
+      "excerpt": "0021:\n0022: import numpy as np\n0023: import torch\n0024:\n0025: ROOT = Path(__file__).resolve().parents[2]\n0026: HOME = Path.home()\n0027: sys.path.insert(0, str(ROOT))\n0028:\n0029: CHECKPOINT = HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0030: BACKBONE = HOME / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0031: RUNTIME = HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0032:\n0033: OBS_PATH = (\n0034:     ROOT\n0035:     / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0036: )\n0037: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0038: ARCHIVE_PATH = (\n0039:     ROOT / \"outputs/day12/multiseed_seed20260925_state00.json\"\n0040: )\n0041:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "start_line": 21
+    },
+    {
+      "end_line": 68,
+      "excerpt": "0048: )\n0049:\n0050: from lerobot.configs.policies import PreTrainedConfig\n0051: from lerobot.envs import (\n0052:     make_env_pre_post_processors,\n0053:     preprocess_observation,\n0054: )\n0055: from lerobot.envs.configs import LiberoEnv\n0056: from lerobot.policies.factory import make_pre_post_processors\n0057: from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy\n0058:\n0059:\n0060: def sha256_file(path):\n0061:     hasher = hashlib.sha256()\n0062:\n0063:     with path.open(\"rb\") as stream:\n0064:         while True:\n0065:             block = stream.read(4 * 1024 * 1024)\n0066:\n0067:             if not block:\n0068:                 break",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "start_line": 48
+    },
+    {
+      "end_line": 186,
+      "excerpt": "0166: print(\"Execution device: CPU\")\n0167:\n0168: weights_path = CHECKPOINT / \"model.safetensors\"\n0169: weights_hash_before = sha256_file(weights_path)\n0170:\n0171: print()\n0172: print(\"Loading pretrained checkpoint...\")\n0173:\n0174: config = PreTrainedConfig.from_pretrained(\n0175:     str(CHECKPOINT),\n0176:     local_files_only=True,\n0177: )\n0178:\n0179: config.device = \"cpu\"\n0180: config.load_vlm_weights = False\n0181: config.vlm_model_name = str(BACKBONE)\n0182:\n0183: assert config.chunk_size == 50\n0184: assert config.max_action_dim == 32\n0185:\n0186: env_config = LiberoEnv(",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "start_line": 166
+    },
+    {
+      "end_line": 216,
+      "excerpt": "0189:     observation_width=256,\n0190: )\n0191:\n0192: env_preprocessor, _ = make_env_pre_post_processors(\n0193:     env_config,\n0194:     config,\n0195: )\n0196:\n0197: preprocessor, postprocessor = make_pre_post_processors(\n0198:     config,\n0199:     pretrained_path=str(RUNTIME),\n0200: )\n0201:\n0202: loading_start = time.perf_counter()\n0203:\n0204: model = SmolVLAPolicy.from_pretrained(\n0205:     str(CHECKPOINT),\n0206:     config=config,\n0207:     local_files_only=True,\n0208:     strict=True,\n0209: )\n0210:\n0211: model.eval()\n0212:\n0213: loading_seconds = time.perf_counter() - loading_start\n0214:\n0215: print(\"Checkpoint loading seconds:\", round(loading_seconds, 3))\n0216:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "start_line": 189
+    },
+    {
+      "end_line": 254,
+      "excerpt": "0232:         },\n0233:     }\n0234:\n0235:     processed = preprocess_observation(raw)\n0236:\n0237:     # The language input is intentionally ONLY the original instruction.\n0238:     processed[\"task\"] = [observation[\"instruction\"]]\n0239:\n0240:     processed = env_preprocessor(processed)\n0241:\n0242:     return preprocessor(processed)\n0243:\n0244:\n0245: def run_once(run_id):\n0246:     # Build the batch independently on every run.\n0247:     batch = make_batch()\n0248:\n0249:     tokens = (\n0250:         batch[\"observation.language.tokens\"]\n0251:         .detach()\n0252:         .cpu()\n0253:         .contiguous()\n0254:         .numpy()",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "start_line": 232
+    },
+    {
+      "end_line": 277,
+      "excerpt": "0257:     attention_mask = batch[\"observation.language.attention_mask\"]\n0258:\n0259:     token_hash = sha256_array(tokens)\n0260:     active_tokens = int(attention_mask.sum().item())\n0261:\n0262:     if not 0 < active_tokens <= config.tokenizer_max_length:\n0263:         raise RuntimeError(\"Invalid or truncated original instruction.\")\n0264:\n0265:     prepared_state = batch[\"observation.state\"]\n0266:\n0267:     assert prepared_state.shape[0] == 1\n0268:     assert prepared_state.device.type == \"cpu\"\n0269:     assert tuple(noise.shape) == (\n0270:         prepared_state.shape[0],\n0271:         config.chunk_size,\n0272:         config.max_action_dim,\n0273:     )\n0274:\n0275:     model.reset()\n0276:\n0277:     start = time.perf_counter()",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "start_line": 257
+    },
+    {
+      "end_line": 39,
+      "excerpt": "0019: REPORT_PATH = ROOT / \"outputs/day14/01_real_checkpoint_baseline.json\"\n0020: HISTORICAL_PATH = (\n0021:     ROOT / \"outputs/day12/multiseed_seed20260925_state00.json\"\n0022: )\n0023: OBS_PATH = (\n0024:     ROOT / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0025: )\n0026: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0027: CHECKPOINT = Path.home() / \"msc_thesis/checkpoints/smolvla_libero\"\n0028: WEIGHTS_PATH = CHECKPOINT / \"model.safetensors\"\n0029:\n0030:\n0031: def require(condition, message):\n0032:     if not condition:\n0033:         raise ValueError(message)\n0034:\n0035:\n0036: def sha256_file(path):\n0037:     digest = hashlib.sha256()\n0038:\n0039:     with path.open(\"rb\") as stream:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/02_verify_real_checkpoint_baseline.py",
+      "start_line": 19
+    },
+    {
+      "end_line": 39,
+      "excerpt": "0019:\n0020: import numpy as np\n0021: import torch\n0022:\n0023: ROOT = Path(__file__).resolve().parents[2]\n0024: HOME = Path.home()\n0025: sys.path.insert(0, str(ROOT))\n0026:\n0027: CHECKPOINT = HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0028: BACKBONE = HOME / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0029: RUNTIME = HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0030:\n0031: OBS_PATH = (\n0032:     ROOT / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0033: )\n0034: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0035: BASELINE_PATH = ROOT / \"outputs/day14/01_real_checkpoint_baseline.json\"\n0036:\n0037: DESTINATION = ROOT / \"outputs/day14/03_zero_adapter_real_integration.json\"\n0038:\n0039: from src.reasoning.libero_task0_conditions import (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "start_line": 19
+    },
+    {
+      "end_line": 66,
+      "excerpt": "0046: )\n0047:\n0048: from lerobot.configs.policies import PreTrainedConfig\n0049: from lerobot.envs import (\n0050:     make_env_pre_post_processors,\n0051:     preprocess_observation,\n0052: )\n0053: from lerobot.envs.configs import LiberoEnv\n0054: from lerobot.policies.factory import make_pre_post_processors\n0055: from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy\n0056:\n0057:\n0058: def sha256_file(path):\n0059:     digest = hashlib.sha256()\n0060:\n0061:     with path.open(\"rb\") as stream:\n0062:         for block in iter(lambda: stream.read(4 * 1024 * 1024), b\"\"):\n0063:             digest.update(block)\n0064:\n0065:     return digest.hexdigest()\n0066:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "start_line": 46
+    },
+    {
+      "end_line": 181,
+      "excerpt": "0161: weights_path = CHECKPOINT / \"model.safetensors\"\n0162: weights_hash_before = sha256_file(weights_path)\n0163:\n0164: assert (\n0165:     weights_hash_before\n0166:     == baseline[\"checkpoint_weights_sha256\"]\n0167: )\n0168:\n0169: config = PreTrainedConfig.from_pretrained(\n0170:     str(CHECKPOINT),\n0171:     local_files_only=True,\n0172: )\n0173:\n0174: config.device = \"cpu\"\n0175: config.load_vlm_weights = False\n0176: config.vlm_model_name = str(BACKBONE)\n0177:\n0178: assert config.chunk_size == 50\n0179: assert config.max_action_dim == 32\n0180: assert config.tokenizer_max_length == 48\n0181:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "start_line": 161
+    },
+    {
+      "end_line": 214,
+      "excerpt": "0185:     observation_width=256,\n0186: )\n0187:\n0188: env_preprocessor, _ = make_env_pre_post_processors(\n0189:     env_config,\n0190:     config,\n0191: )\n0192:\n0193: preprocessor, postprocessor = make_pre_post_processors(\n0194:     config,\n0195:     pretrained_path=str(RUNTIME),\n0196: )\n0197:\n0198: print(\"Loading actual pretrained policy...\")\n0199:\n0200: start = time.perf_counter()\n0201:\n0202: policy = SmolVLAPolicy.from_pretrained(\n0203:     str(CHECKPOINT),\n0204:     config=config,\n0205:     local_files_only=True,\n0206:     strict=True,\n0207: )\n0208:\n0209: policy.eval()\n0210:\n0211: loading_seconds = time.perf_counter() - start\n0212:\n0213: state_projection = policy.model.state_proj\n0214:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "start_line": 185
+    },
+    {
+      "end_line": 308,
+      "excerpt": "0286:         },\n0287:     }\n0288:\n0289:     processed = preprocess_observation(raw)\n0290:\n0291:     # Reasoning input is intentionally separate from this text.\n0292:     processed[\"task\"] = [observation[\"instruction\"]]\n0293:\n0294:     processed = env_preprocessor(processed)\n0295:\n0296:     return preprocessor(processed)\n0297:\n0298:\n0299: def predict_first_action(batch):\n0300:     with torch.inference_mode():\n0301:         with torch.autocast(\n0302:             device_type=\"cpu\",\n0303:             dtype=torch.bfloat16,\n0304:         ):\n0305:             prediction = policy.select_action(\n0306:                 batch,\n0307:                 noise=noise.clone(),\n0308:             )",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "start_line": 286
+    },
+    {
+      "end_line": 357,
+      "excerpt": "0337:\n0338:     token_hash = sha256_array(token_array)\n0339:\n0340:     assert (\n0341:         token_hash\n0342:         == baseline[\"records\"][0][\"language_token_sha256\"]\n0343:     )\n0344:\n0345:     prepared_state = batch[\"observation.state\"]\n0346:\n0347:     assert prepared_state.shape[0] == 1\n0348:     assert prepared_state.device.type == \"cpu\"\n0349:\n0350:     policy.reset()\n0351:\n0352:     start = time.perf_counter()\n0353:     hook_calls = 0\n0354:\n0355:     if use_adapter:\n0356:         with inject_reasoning_at_state_projection(\n0357:             state_projection,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "start_line": 337
+    },
+    {
+      "end_line": 44,
+      "excerpt": "0024: REPORT_PATH = ROOT / \"outputs/day14/03_zero_adapter_real_integration.json\"\n0025:\n0026: OBS_PATH = (\n0027:     ROOT / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0028: )\n0029: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0030: WEIGHTS_PATH = (\n0031:     Path.home()\n0032:     / \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\"\n0033: )\n0034:\n0035:\n0036: def require(condition, message):\n0037:     if not condition:\n0038:         raise ValueError(message)\n0039:\n0040:\n0041: def sha256_file(path):\n0042:     digest = hashlib.sha256()\n0043:     with path.open(\"rb\") as stream:\n0044:         for block in iter(lambda: stream.read(4 * 1024 * 1024), b\"\"):",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/04_verify_zero_adapter_integration.py",
+      "start_line": 24
+    },
+    {
+      "end_line": 273,
+      "excerpt": "0253:         require(\n0254:             isinstance(r[\"input_fingerprints\"], dict)\n0255:             and bool(r[\"input_fingerprints\"]),\n0256:             \"Missing input fingerprints\",\n0257:         )\n0258:\n0259:         require(\n0260:             {\n0261:                 \"observation.state\",\n0262:                 \"observation.language.tokens\",\n0263:                 \"observation.language.attention_mask\",\n0264:             }.issubset(r[\"input_fingerprints\"]),\n0265:             \"Missing required model-input fingerprints\",\n0266:         )\n0267:\n0268:         for key, fingerprint in r[\"input_fingerprints\"].items():\n0269:             require(\n0270:                 valid_hash(fingerprint[\"sha256\"])\n0271:                 and isinstance(fingerprint[\"shape\"], list)\n0272:                 and isinstance(fingerprint[\"dtype\"], str),\n0273:                 \"Malformed tensor fingerprint: \" + key,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/04_verify_zero_adapter_integration.py",
+      "start_line": 253
+    },
+    {
+      "end_line": 403,
+      "excerpt": "0383: expect_rejection(\"modified conditioned action\", modified_action)\n0384:\n0385: modified_hook = copy.deepcopy(report)\n0386: modified_hook[\"records\"][1][\"hook_invocations\"] = 0\n0387: expect_rejection(\"missing adapter-hook invocation\", modified_hook)\n0388:\n0389: modified_input = copy.deepcopy(report)\n0390: modified_input[\"records\"][1][\"input_fingerprints\"][\n0391:     \"observation.state\"\n0392: ][\"sha256\"] = \"0\" * 64\n0393: expect_rejection(\"changed conditioned-model input\", modified_input)\n0394:\n0395: modified_flag = copy.deepcopy(report)\n0396: modified_flag[\"checks\"][\n0397:     \"zero_adapter_hook_invoked_exactly_once\"\n0398: ] = False\n0399: expect_rejection(\"falsified acceptance status\", modified_flag)\n0400:\n0401: print()\n0402: print(\"Independent artifact verification: PASS\")\n0403: print(\"Negative/rejection tests: 5/5 PASS\")",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/04_verify_zero_adapter_integration.py",
+      "start_line": 383
+    },
+    {
+      "end_line": 43,
+      "excerpt": "0023:\n0024: import numpy as np\n0025: import torch\n0026:\n0027: ROOT = Path(__file__).resolve().parents[2]\n0028: HOME = Path.home()\n0029: sys.path.insert(0, str(ROOT))\n0030:\n0031: CHECKPOINT = HOME / \"msc_thesis/checkpoints/smolvla_libero\"\n0032: BACKBONE = HOME / \"msc_thesis/checkpoints/smolvlm_backbone_assets\"\n0033: RUNTIME = HOME / \"msc_thesis/checkpoints/smolvla_cpu_processors\"\n0034:\n0035: OBS_PATH = (\n0036:     ROOT / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0037: )\n0038: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0039:\n0040: BASELINE_PATH = ROOT / \"outputs/day14/01_real_checkpoint_baseline.json\"\n0041: PREFLIGHT_PATH = ROOT / \"outputs/day14/05_fixed_probe_adapter_preflight.json\"\n0042:\n0043: DESTINATION = ROOT / \"outputs/day14/06_real_fixed_probe_inference.json\"",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "start_line": 23
+    },
+    {
+      "end_line": 82,
+      "excerpt": "0062: )\n0063:\n0064: from lerobot.configs.policies import PreTrainedConfig\n0065: from lerobot.envs import (\n0066:     make_env_pre_post_processors,\n0067:     preprocess_observation,\n0068: )\n0069: from lerobot.envs.configs import LiberoEnv\n0070: from lerobot.policies.factory import make_pre_post_processors\n0071: from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy\n0072:\n0073:\n0074: def sha256_array(value):\n0075:     return hashlib.sha256(\n0076:         np.ascontiguousarray(value).tobytes()\n0077:     ).hexdigest()\n0078:\n0079:\n0080: def sha256_file(path):\n0081:     digest = hashlib.sha256()\n0082:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "start_line": 62
+    },
+    {
+      "end_line": 285,
+      "excerpt": "0265: # Actual pretrained checkpoint\n0266: # ------------------------------------------------------------\n0267:\n0268: weights_path = CHECKPOINT / \"model.safetensors\"\n0269: weights_hash_before = sha256_file(weights_path)\n0270:\n0271: assert weights_hash_before == baseline[\"checkpoint_weights_sha256\"]\n0272:\n0273: config = PreTrainedConfig.from_pretrained(\n0274:     str(CHECKPOINT),\n0275:     local_files_only=True,\n0276: )\n0277:\n0278: config.device = \"cpu\"\n0279: config.load_vlm_weights = False\n0280: config.vlm_model_name = str(BACKBONE)\n0281:\n0282: assert config.chunk_size == 50\n0283: assert config.max_action_dim == 32\n0284: assert config.tokenizer_max_length == 48\n0285:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "start_line": 265
+    },
+    {
+      "end_line": 318,
+      "excerpt": "0288:     observation_height=256,\n0289:     observation_width=256,\n0290: )\n0291:\n0292: env_preprocessor, _ = make_env_pre_post_processors(\n0293:     env_config, config\n0294: )\n0295:\n0296: preprocessor, postprocessor = make_pre_post_processors(\n0297:     config,\n0298:     pretrained_path=str(RUNTIME),\n0299: )\n0300:\n0301: print()\n0302: print(\"Loading actual pretrained policy...\")\n0303:\n0304: start = time.perf_counter()\n0305:\n0306: policy = SmolVLAPolicy.from_pretrained(\n0307:     str(CHECKPOINT),\n0308:     config=config,\n0309:     local_files_only=True,\n0310:     strict=True,\n0311: )\n0312:\n0313: policy.eval()\n0314:\n0315: loading_seconds = time.perf_counter() - start\n0316:\n0317: state_proj = policy.model.state_proj\n0318:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "start_line": 288
+    },
+    {
+      "end_line": 368,
+      "excerpt": "0346:         },\n0347:     }\n0348:\n0349:     processed = preprocess_observation(raw)\n0350:\n0351:     # Keep task text unchanged across every condition.\n0352:     processed[\"task\"] = [observation[\"instruction\"]]\n0353:\n0354:     processed = env_preprocessor(processed)\n0355:\n0356:     return preprocessor(processed)\n0357:\n0358:\n0359: def run_condition(identifier, adapter=None, reasoning_ids=None):\n0360:     batch = make_batch()\n0361:\n0362:     input_hashes = {\n0363:         name: tensor_fingerprint(value)\n0364:         for name, value in batch.items()\n0365:         if isinstance(value, torch.Tensor)\n0366:     }\n0367:\n0368:     tokens = (",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "start_line": 346
+    },
+    {
+      "end_line": 397,
+      "excerpt": "0377:\n0378:     assert token_hash == baseline[\"records\"][0][\"language_token_sha256\"]\n0379:\n0380:     active_tokens = int(\n0381:         batch[\"observation.language.attention_mask\"].sum().item()\n0382:     )\n0383:\n0384:     assert active_tokens == 20\n0385:     assert batch[\"observation.state\"].shape[0] == 1\n0386:\n0387:     policy.reset()\n0388:\n0389:     hook_calls = 0\n0390:     start = time.perf_counter()\n0391:\n0392:     def predict():\n0393:         with torch.inference_mode():\n0394:             with torch.autocast(\n0395:                 device_type=\"cpu\",\n0396:                 dtype=torch.bfloat16,\n0397:             ):",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "start_line": 377
+    },
+    {
+      "end_line": 55,
+      "excerpt": "0035: OBS_PATH = (\n0036:     ROOT / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0037: )\n0038:\n0039: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0040:\n0041: WEIGHTS_PATH = (\n0042:     Path.home()\n0043:     / \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\"\n0044: )\n0045:\n0046:\n0047: def require(condition, message):\n0048:     if not condition:\n0049:         raise ValueError(message)\n0050:\n0051:\n0052: def read_json(path):\n0053:     return json.loads(path.read_text(encoding=\"utf-8\"))\n0054:\n0055:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/07_verify_real_fixed_probe.py",
+      "start_line": 35
+    },
+    {
+      "end_line": 395,
+      "excerpt": "0375:             \"Invalid inference duration\",\n0376:         )\n0377:\n0378:         fingerprints = item[\"input_fingerprints\"]\n0379:\n0380:         require(\n0381:             isinstance(fingerprints, dict)\n0382:             and {\n0383:                 \"observation.state\",\n0384:                 \"observation.language.tokens\",\n0385:                 \"observation.language.attention_mask\",\n0386:             }.issubset(fingerprints),\n0387:             \"Missing required model-input fingerprints\",\n0388:         )\n0389:\n0390:         for name, fingerprint in fingerprints.items():\n0391:             require(\n0392:                 valid_hash(fingerprint[\"sha256\"])\n0393:                 and isinstance(fingerprint[\"shape\"], list)\n0394:                 and isinstance(fingerprint[\"dtype\"], str),\n0395:                 \"Invalid input fingerprint: \" + name,",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/07_verify_real_fixed_probe.py",
+      "start_line": 375
+    },
+    {
+      "end_line": 556,
+      "excerpt": "0536: modified_ids = copy.deepcopy(report)\n0537: modified_ids[\"records\"][3][\"reasoning_ids\"] = [\n0538:     list(FACTUAL_PROBE_IDS)\n0539: ]\n0540: expect_rejection(\"incorrect one-field intervention\", modified_ids)\n0541:\n0542: modified_input = copy.deepcopy(report)\n0543: modified_input[\"records\"][3][\"input_fingerprints\"][\n0544:     \"observation.state\"\n0545: ][\"sha256\"] = \"0\" * 64\n0546: expect_rejection(\"changed input fingerprint\", modified_input)\n0547:\n0548: modified_probe = copy.deepcopy(report)\n0549: modified_probe[\"adapter_parameter_sha256_after\"] = \"0\" * 64\n0550: expect_rejection(\"changed probe parameter fingerprint\", modified_probe)\n0551:\n0552: false_training = copy.deepcopy(report)\n0553: false_training[\"adapter_is_trained\"] = True\n0554: expect_rejection(\"untrained probe mislabeled trained\", false_training)\n0555:\n0556: false_sensitivity = copy.deepcopy(report)",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/07_verify_real_fixed_probe.py",
+      "start_line": 536
+    },
+    {
+      "end_line": 44,
+      "excerpt": "0024: PROBE_PATH = OUT / \"06_real_fixed_probe_inference.json\"\n0025:\n0026: OBS_PATH = (\n0027:     ROOT / \"outputs/day10/multistate_observations/task_00_state_00.npz\"\n0028: )\n0029: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0030: WEIGHTS_PATH = (\n0031:     Path.home()\n0032:     / \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\"\n0033: )\n0034:\n0035: DESTINATION = OUT / \"08_crossblock_evidence_audit.json\"\n0036:\n0037:\n0038: def require(condition, message):\n0039:     if not condition:\n0040:         raise ValueError(message)\n0041:\n0042:\n0043: def read_json(path):\n0044:     return json.loads(path.read_text(encoding=\"utf-8\"))",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/08_crossblock_evidence_audit.py",
+      "start_line": 24
+    },
+    {
+      "end_line": 64,
+      "excerpt": "0044:     ROOT / \"outputs/day10/\"\n0045:     \"multistate_observations/task_00_state_00.npz\"\n0046: )\n0047:\n0048: NOISE_PATH = ROOT / \"outputs/day12/noise_seed_20260925.npy\"\n0049:\n0050: WEIGHTS_PATH = (\n0051:     Path.home()\n0052:     / \"msc_thesis/checkpoints/smolvla_libero/model.safetensors\"\n0053: )\n0054:\n0055:\n0056: def require(condition, message):\n0057:     if not condition:\n0058:         raise ValueError(message)\n0059:\n0060:\n0061: def read_json(path):\n0062:     return json.loads(path.read_text(encoding=\"utf-8\"))\n0063:\n0064:",
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/10_verify_research_documents.py",
+      "start_line": 44
+    }
+  ],
+  "processor_api_candidates": [
+    {
+      "line": 160,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/eo1/processor_eo1.py",
+      "text": "class EO1QwenProcessorStep(ComplementaryDataProcessorStep):"
+    },
+    {
+      "line": 80,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/evo1/processor_evo1.py",
+      "text": "class Evo1PadStateProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 115,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/evo1/processor_evo1.py",
+      "text": "class Evo1PadActionProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 170,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/evo1/processor_evo1.py",
+      "text": "class Evo1ActionProcessorStep(PolicyActionProcessorStep):"
+    },
+    {
+      "line": 150,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/factory.py",
+      "text": "def make_pre_post_processors("
+    },
+    {
+      "line": 127,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/factory.py",
+      "text": "class ProcessorConfigKwargs(TypedDict, total=False):"
+    },
+    {
+      "line": 37,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/fastwam/processor_fastwam.py",
+      "text": "class FastWAMActionToggleProcessorStep(ActionProcessorStep):"
+    },
+    {
+      "line": 125,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/groot/processor_groot.py",
+      "text": "class _GrootN17CheckpointProcessorAssets:"
+    },
+    {
+      "line": 2600,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/groot/processor_groot.py",
+      "text": "class _RemovedGrootN15ProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 633,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/molmoact2/processor_molmoact2.py",
+      "text": "class MolmoAct2MaskedNormalizerProcessorStep(_MolmoAct2MaskedNormalizationMixin, NormalizerProcessorStep):"
+    },
+    {
+      "line": 639,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/molmoact2/processor_molmoact2.py",
+      "text": "class MolmoAct2MaskedUnnormalizerProcessorStep(_MolmoAct2MaskedNormalizationMixin, UnnormalizerProcessorStep):"
+    },
+    {
+      "line": 645,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/molmoact2/processor_molmoact2.py",
+      "text": "class MolmoAct2ClampNormalizedProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 700,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/molmoact2/processor_molmoact2.py",
+      "text": "class MolmoAct2PackInputsProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 1097,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/molmoact2/processor_molmoact2.py",
+      "text": "class MolmoAct2ClampActionProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 39,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/pi0/processor_pi0.py",
+      "text": "class Pi0NewLineProcessor(ComplementaryDataProcessorStep):"
+    },
+    {
+      "line": 44,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/pi05/processor_pi05.py",
+      "text": "class Pi05PrepareStateTokenizerProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 45,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/pi0_fast/processor_pi0_fast.py",
+      "text": "class Pi0FastPrepareStateAndLanguageTokenizerProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 36,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/vla_jepa/processor_vla_jepa.py",
+      "text": "class ClipActionsProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 51,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/vla_jepa/processor_vla_jepa.py",
+      "text": "class PreSnapGripperProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 79,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/vla_jepa/processor_vla_jepa.py",
+      "text": "class BinarizeGripperProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 81,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/wall_x/processor_wall_x.py",
+      "text": "class WallXTaskProcessor(ComplementaryDataProcessorStep):"
+    },
+    {
+      "line": 84,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/xvla/processor_xvla.py",
+      "text": "class LiberoProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 204,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/xvla/processor_xvla.py",
+      "text": "class XVLAImageScaleProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 254,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/xvla/processor_xvla.py",
+      "text": "class XVLAImageToFloatProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 328,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/xvla/processor_xvla.py",
+      "text": "class XVLAImageNetNormalizeProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 405,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/xvla/processor_xvla.py",
+      "text": "class XVLAAddDomainIdProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 451,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/xvla/processor_xvla.py",
+      "text": "class XVLARotation6DToAxisAngleProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 216,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/batch_processor.py",
+      "text": "class AddBatchDimensionProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 36,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/device_processor.py",
+      "text": "class DeviceProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 28,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/env_processor.py",
+      "text": "class LiberoProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 158,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/env_processor.py",
+      "text": "class IsaaclabArenaProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 85,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/factory.py",
+      "text": "class DefaultPolicyProcessorSteps:"
+    },
+    {
+      "line": 29,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/gym_action_processor.py",
+      "text": "class Torch2NumpyActionProcessorStep(ActionProcessorStep):"
+    },
+    {
+      "line": 73,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/gym_action_processor.py",
+      "text": "class Numpy2TorchActionProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 175,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/hil_processor.py",
+      "text": "class ImageCropResizeProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 266,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/hil_processor.py",
+      "text": "class TimeLimitProcessorStep(TruncatedProcessorStep):"
+    },
+    {
+      "line": 316,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/hil_processor.py",
+      "text": "class GymHILAdapterProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 352,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/hil_processor.py",
+      "text": "class GripperPenaltyProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 451,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/hil_processor.py",
+      "text": "class InterventionActionProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 553,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/hil_processor.py",
+      "text": "class RewardClassifierProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 25,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/newline_task_processor.py",
+      "text": "class NewLineTaskProcessorStep(ComplementaryDataProcessorStep):"
+    },
+    {
+      "line": 426,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/normalize_processor.py",
+      "text": "class NormalizerProcessorStep(_NormalizationMixin, ProcessorStep):"
+    },
+    {
+      "line": 500,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/normalize_processor.py",
+      "text": "class UnnormalizerProcessorStep(_NormalizationMixin, ProcessorStep):"
+    },
+    {
+      "line": 31,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/observation_processor.py",
+      "text": "class VanillaObservationProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 31,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/policy_robot_bridge.py",
+      "text": "class RobotActionToPolicyActionProcessorStep(ActionProcessorStep):"
+    },
+    {
+      "line": 53,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/policy_robot_bridge.py",
+      "text": "class PolicyActionToRobotActionProcessorStep(ActionProcessorStep):"
+    },
+    {
+      "line": 86,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/relative_action_processor.py",
+      "text": "class RelativeActionsProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 164,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/relative_action_processor.py",
+      "text": "class AbsoluteActionsProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 27,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/rename_processor.py",
+      "text": "class RenameObservationsProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 56,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/tokenizer_processor.py",
+      "text": "class TokenizerProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 328,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/tokenizer_processor.py",
+      "text": "class ActionTokenizerProcessorStep(ActionProcessorStep):"
+    },
+    {
+      "line": 108,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/rewards/robometer/processor_robometer.py",
+      "text": "class RobometerEncoderProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 76,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/rewards/sarm/processor_sarm.py",
+      "text": "class SARMEncodingProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 110,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/rewards/topreward/processor_topreward.py",
+      "text": "class TOPRewardEncoderProcessorStep(ProcessorStep):"
+    },
+    {
+      "line": 33,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/rl/joint_observations_processor.py",
+      "text": "class JointVelocityProcessorStep(ObservationProcessorStep):"
+    },
+    {
+      "line": 134,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/rl/joint_observations_processor.py",
+      "text": "class MotorCurrentProcessorStep(ObservationProcessorStep):"
+    }
+  ],
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block3_real_smolvla_forward_preflight_v1",
+  "scientific_boundaries": {
+    "backward_executed": false,
+    "checkpoint_weights_loaded": false,
+    "native_loss_computed": false,
+    "optimizer_step_executed": false,
+    "reasoning_loss_computed": false,
+    "simulator_actions": 0,
+    "smolvla_forward_executed": false,
+    "smolvla_instantiated": false,
+    "training_steps": 0
+  },
+  "selected_train_annotation": {
+    "accepted_ground_truth": true,
+    "annotation_schema": "day20_real_five_field_accepted_reference_v1",
+    "annotation_status": "accepted_project_ground_truth",
+    "candidate_provenance": {
+      "candidate_status": "candidate_needs_independent_review",
+      "source_candidate_artifact": "outputs/day20/03_real_candidate_annotations.json"
+    },
+    "episode_id": "demo_0",
+    "field_confidence": {
+      "e": "high",
+      "g": "medium",
+      "q": "medium",
+      "rho": "medium",
+      "u": "medium"
+    },
+    "independent_review_provenance": {
+      "future_observation_role": "offline consistency review only",
+      "review_decision": "accept",
+      "review_passed": true,
+      "source_review_artifact": "outputs/day20/06_independent_annotation_review.json"
+    },
+    "language_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+    "packet_id": "task00_demo_0_slot1_t0019",
+    "reasoning": {
+      "e": "black_bowl",
+      "g": "end_effector_closer_to_target",
+      "q": "approach_object",
+      "rho": {
+        "reference": "black_bowl",
+        "relation": "moving_toward",
+        "subject": "end_effector"
+      },
+      "u": {
+        "arm_intention": "move_toward_object",
+        "gripper_intention": "uncertain"
+      }
+    },
+    "researcher_approval": {
+      "approval_confirmed": true,
+      "approval_context": "explicit approval provided after review of the 10-page Day 20 candidate annotation review pack",
+      "approval_date": "2026-10-13",
+      "approval_scope": "all 10 Day 20 reviewed candidate annotations",
+      "approval_statement": "Approve all 10 candidate annotations",
+      "approver_role": "researcher"
+    },
+    "scope_note": "accepted reference annotation for the selected Day 20 pilot transition only; not dataset-wide ground truth",
+    "t": 19,
+    "t_plus_1": 20,
+    "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5"
+  },
+  "selected_train_global_episode_id": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5::demo_0",
+  "starting_commit": "ed8efff",
+  "training_ready": false
+}
