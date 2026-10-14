@@ -1,0 +1,78 @@
+{
+  "actual_catchup_execution_date": "2026-10-14",
+  "gate_status_after_block3_module_test": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "unverified_pending_real_smolvla_integration_verification",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "implementation": {
+    "internal_outputs": [
+      "q",
+      "e",
+      "rho_subject",
+      "rho_relation",
+      "rho_reference",
+      "u_arm",
+      "u_gripper",
+      "g"
+    ],
+    "module": "src/causal_vla/reasoning_loss.py",
+    "semantic_fields": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "third_party_smolvla_modified": false
+  },
+  "negative_integrity_tests": {
+    "count": 3,
+    "rejected": 3,
+    "tests": [
+      "negative lambda_reason",
+      "native/reasoning per-sample shape mismatch",
+      "non-pooled prefix feature tensor"
+    ]
+  },
+  "numerical_verification": {
+    "additive_combination_verified": true,
+    "controlled_backward_executed": true,
+    "gripper_head_supervised_gradient_zero": true,
+    "gripper_loss_masked": true,
+    "lambda_zero_exact_native_compatibility": true,
+    "prefix_feature_gradient_finite": true,
+    "reasoning_head_gradient_finite": true,
+    "reasoning_loss_finite": true,
+    "synthetic_prefix_feature_shape": [
+      4,
+      32
+    ],
+    "unannotated_sample_zero": true,
+    "valid_semantic_field_counts": [
+      5,
+      1,
+      0,
+      5
+    ]
+  },
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block3_reasoning_loss_module_verification_v1",
+  "scientific_boundaries": {
+    "learned_adapter_training_steps": 0,
+    "model_inferences": 0,
+    "native_smolvla_loss_numerically_computed": false,
+    "optimizer_step_executed": false,
+    "pretrained_smolvla_weights_loaded": false,
+    "simulator_actions": 0,
+    "smolvla_backward_executed": false,
+    "smolvla_forward_executed": false,
+    "synthetic_auxiliary_backward_only": true
+  },
+  "starting_commit": "e18d3a6",
+  "training_ready": false
+}
