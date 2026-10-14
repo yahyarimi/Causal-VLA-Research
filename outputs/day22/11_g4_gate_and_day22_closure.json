@@ -1,0 +1,80 @@
+{
+  "accepted_annotation_scope": "G2 remains limited to the 10 reviewed and researcher-approved Day 20 reference transitions; no dataset-wide annotation coverage is claimed.",
+  "actual_catchup_execution_date": "2026-10-15",
+  "day22_closed": true,
+  "day22_objective": "G4 \u2014 Native Training Loss",
+  "final_gate_status": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "verified",
+    "G4_native_training_loss": "verified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "g4_decision": "verified",
+  "g4_promotion_criteria": {
+    "additive_combined_objective_verified": true,
+    "controlled_auxiliary_gradient_verified": true,
+    "five_field_reasoning_loss_finite": true,
+    "future_state_leakage_excluded": true,
+    "independent_real_forward_audit_passed": true,
+    "lambda_zero_exact_native_compatibility": true,
+    "native_loss_not_replaced": true,
+    "native_source_loss_equation_verified": true,
+    "native_training_loop_ownership_verified": true,
+    "optimizer_step_absent": true,
+    "parameter_update_absent": true,
+    "real_contextualized_prefix_captured": true,
+    "real_native_forward_executed": true,
+    "real_native_loss_finite": true,
+    "real_pretrained_checkpoint_loaded": true,
+    "real_train_batch_used": true,
+    "uncertain_gripper_masked": true,
+    "validation_test_supervision_excluded": true
+  },
+  "g4_verified_scope": {
+    "additive_objective": "L_total = L_native + lambda_reason * L_reason",
+    "combined_loss_numeric_value": 0.942624568939209,
+    "five_field_schema": [
+      "q",
+      "e",
+      "rho",
+      "u",
+      "g"
+    ],
+    "future_observation_policy_input": false,
+    "genuine_pretrained_checkpoint": true,
+    "genuine_real_libero_train_batch": true,
+    "gripper_is_internal_to_u": true,
+    "lambda_reason": 0.25,
+    "lambda_zero_exact_native_compatibility": true,
+    "native_loss_numeric_value": 0.45086413621902466,
+    "native_smolvla_flow_matching_loss": true,
+    "real_prefix_shape": [
+      1,
+      149,
+      960
+    ],
+    "reasoning_loss_numeric_value": 1.9670416116714478,
+    "uncertain_gripper_masked": true,
+    "validation_test_reasoning_supervision": false
+  },
+  "scheduled_research_date": "2026-10-07",
+  "schema_version": "day22_block4_g4_gate_and_closure_v1",
+  "scientific_boundaries": {
+    "full_training_run_executed": false,
+    "g5_parameter_isolation_claimed": false,
+    "g6_controls_and_metrics_claimed": false,
+    "g7_compute_and_safety_claimed": false,
+    "learned_adapter_training_steps": 0,
+    "optimizer_step_executed": false,
+    "policy_action_inference_executed_during_g4_test": false,
+    "pretrained_parameter_update_executed": false,
+    "simulator_action_executed_during_g4_test": false,
+    "third_party_smolvla_source_modified": false
+  },
+  "split_scope": "G3 remains the deterministic episode-level 400/50/50 train/validation/test split over 500 LIBERO-Spatial demonstrations.",
+  "starting_commit": "8844865",
+  "training_ready": false
+}

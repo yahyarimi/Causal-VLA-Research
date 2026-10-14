@@ -1,0 +1,66 @@
+========================================================================
+DAY 22 BLOCK 4 — G4 NATIVE TRAINING LOSS GATE + DAY 22 CLOSURE
+========================================================================
+PASS: starting checkpoint 8844865
+PASS: no unexpected working-tree changes
+PASS: complete Day 22 evidence chain present
+PASS: native flow-matching target u_t = noise - actions
+PASS: native predicted velocity v_t retained
+PASS: native elementwise MSE retained
+PASS: native episode-padding reduction retained
+PASS: native training loop forward/backward/optimizer ownership confirmed
+PASS: reasoning schema remains exactly (q,e,rho,u,g)
+PASS: gripper remains internal to u
+PASS: no sixth semantic field introduced
+PASS: project-local reasoning loss independently verified
+PASS: uncertainty masking independently verified
+PASS: lambda_reason=0 compatibility verified at module level
+PASS: additive loss equation verified at module level
+PASS: genuine local pretrained SmolVLA checkpoint pinned
+PASS: accepted TRAIN annotation provenance pinned
+PASS: real source transition remains task00/demo_0/t=19
+PASS: genuine native loss finite = 0.45086414
+PASS: genuine real-prefix reasoning loss finite = 1.96704161
+PASS: combined loss finite = 0.94262457
+PASS: numerical equation L_total = L_native + lambda_reason * L_reason
+PASS: lambda_reason=0 exactly preserves genuine native loss
+PASS: reasoning input uses genuine contextualized prefix only
+PASS: validation/test supervision excluded
+PASS: future-state leakage excluded
+PASS: controlled backward evidence present
+PASS: reasoning-head gradients finite
+PASS: pretrained SmolVLA parameter gradients = 0
+PASS: no optimizer step
+PASS: no pretrained parameter update
+PASS: no learned-adapter training step
+PASS: no policy action inference
+PASS: no simulator action
+PASS: independent real-forward evidence audit passed
+PASS: AST recheck finds no optimizer.step()
+PASS: AST recheck finds no select_action()
+PASS: AST recheck finds no predict_action_chunk()
+
+PASS: all G4 promotion criteria satisfied
+PASS: G4 — Native Training Loss = VERIFIED
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 remains VERIFIED
+PASS: G4 promoted to VERIFIED
+PASS: G5 remains UNVERIFIED
+PASS: G6 remains UNVERIFIED
+PASS: G7 remains UNVERIFIED
+PASS: training readiness remains FALSE
+
+========================================================================
+DAY 22 FINAL STATUS
+========================================================================
+G1 Field Semantics:             VERIFIED
+G2 Ground-Truth Annotations:    VERIFIED
+G3 Leakage-Safe Splits:         VERIFIED
+G4 Native Training Loss:        VERIFIED
+G5 Parameter Isolation:         UNVERIFIED
+G6 Controls and Metrics:        UNVERIFIED
+G7 Compute and Safety:          UNVERIFIED
+Training readiness:             FALSE
+
+DAY 22 BLOCK 4 G4 GATE + CLOSURE: PASS
