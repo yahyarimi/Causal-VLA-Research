@@ -1,0 +1,38 @@
+========================================================================
+DAY 21 BLOCK 2 — DETERMINISTIC EPISODE-LEVEL SPLIT
+========================================================================
+PASS: starting checkpoint c7660aa
+PASS: no unexpected working-tree changes
+PASS: verified 500-episode inventory loaded
+PASS: G1/G2 remain VERIFIED
+PASS: G3 remains UNVERIFIED before split construction
+PASS: each task split exactly 40 train / 5 validation / 5 test
+PASS: all 500 episodes assigned exactly once
+PASS: all 62,250 timesteps accounted for exactly once
+PASS: all 61,750 transitions accounted for exactly once
+PASS: train/validation episode sets disjoint
+PASS: train/test episode sets disjoint
+PASS: validation/test episode sets disjoint
+PASS: 10 accepted annotations inherited source-episode splits
+PASS: accepted annotation distribution train=8 validation=1 test=1
+PASS: no episode moved to balance accepted annotations
+PASS: deterministic split reproduced exactly
+PASS: deterministic SHA256 episode ranking pinned
+PASS: exact per-task split = 40 train / 5 validation / 5 test
+PASS: global split = 400 train / 50 validation / 50 test
+PASS: all 10 tasks represented in every split
+PASS: transition totals train=49510 validation=6167 test=6073
+PASS: pairwise episode overlap = 0
+PASS: episode fragmentation = FALSE
+PASS: frame-level random splitting = FALSE
+PASS: transition-level random splitting = FALSE
+PASS: deterministic regeneration matched exactly
+PASS: accepted annotation split inherited from source episodes
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 remains UNVERIFIED pending independent verification
+PASS: G4-G7 remain UNVERIFIED
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 21 BLOCK 2 EPISODE-LEVEL SPLIT CONSTRUCTION: PASS

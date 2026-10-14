@@ -1,0 +1,34 @@
+========================================================================
+DAY 21 BLOCK 2 — INDEPENDENT EPISODE-SPLIT VERIFICATION
+========================================================================
+PASS: recovered exactly 500 episode-level assignments
+PASS: split names are train / validation / test
+PASS: independently reconstructed 500 real HDF5 episodes
+PASS: manifest contains every real episode exactly once
+PASS: no unknown episode exists in split manifest
+PASS: episode totals = 400 train / 50 validation / 50 test
+PASS: transition totals = 49,510 train / 6,167 validation / 6,073 test
+PASS: all 62,250 timesteps accounted for
+PASS: all 61,750 transitions accounted for
+PASS: every task = 40 train / 5 validation / 5 test
+PASS: train/validation episode overlap = 0
+PASS: train/test episode overlap = 0
+PASS: validation/test episode overlap = 0
+PASS: train/validation transition overlap = 0
+PASS: train/test transition overlap = 0
+PASS: validation/test transition overlap = 0
+PASS: no episode fragmentation detected
+PASS: all 10 accepted annotations inherit source-episode split
+PASS: accepted annotation distribution = 8 train / 1 validation / 1 test
+PASS: no annotation-specific reassignment required
+PASS: deterministic SHA256 method recorded
+PASS: construction-time deterministic regeneration recorded
+PASS: frame/transition-level random splitting prohibited
+PASS: G1 remains VERIFIED
+PASS: G2 remains VERIFIED
+PASS: G3 remains UNVERIFIED pending Block 3
+PASS: G4-G7 remain outside this promotion
+PASS: training readiness remains FALSE
+PASS: zero inference/training/simulation
+
+DAY 21 BLOCK 2 INDEPENDENT SPLIT VERIFICATION: PASS
