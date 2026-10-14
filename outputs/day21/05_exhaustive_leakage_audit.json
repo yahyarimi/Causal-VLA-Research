@@ -1,0 +1,81 @@
+{
+  "accepted_annotation_mapping": {
+    "annotation_specific_reassignment": false,
+    "count": 10,
+    "mapping_verified": true,
+    "test": 1,
+    "train": 8,
+    "validation": 1
+  },
+  "activity": {
+    "model_inferences": 0,
+    "simulator_actions": 0,
+    "training_steps": 0
+  },
+  "actual_catchup_execution_date": "2026-10-14",
+  "gate_status_after_block3": {
+    "G1_field_semantics": "verified",
+    "G2_ground_truth_annotations": "verified",
+    "G3_leakage_safe_splits": "unverified_pending_block4_promotion_gate",
+    "G4_native_training_loss": "unverified",
+    "G5_parameter_isolation": "unverified",
+    "G6_controls_and_metrics": "unverified",
+    "G7_compute_and_safety": "unverified"
+  },
+  "leakage_results": {
+    "duplicate_episodes": 0,
+    "duplicate_transition_memberships": 0,
+    "missing_episodes": 0,
+    "train_test_episode_overlap": 0,
+    "train_test_transition_overlap": 0,
+    "train_validation_episode_overlap": 0,
+    "train_validation_transition_overlap": 0,
+    "unassigned_transitions": 0,
+    "unknown_episodes": 0,
+    "validation_test_episode_overlap": 0,
+    "validation_test_transition_overlap": 0
+  },
+  "negative_integrity_tests": {
+    "count": 12,
+    "rejected": 12,
+    "tests": [
+      "duplicate episode assignment",
+      "missing episode assignment",
+      "unknown episode injected",
+      "single episode reassigned",
+      "deterministic seed altered",
+      "same transition placed in train and validation",
+      "episode fragmentation enabled",
+      "frame-level random split enabled",
+      "transition-level random split enabled",
+      "accepted annotation episode mapping altered",
+      "premature G3 promotion",
+      "declare training ready"
+    ]
+  },
+  "scheduled_research_date": "2026-10-06",
+  "schema_version": "day21_block3_exhaustive_leakage_audit_v1",
+  "source_reconstruction": {
+    "episode_count": 500,
+    "task_count": 10,
+    "timestep_count": 62250,
+    "transition_count": 61750
+  },
+  "starting_commit": "43c2643",
+  "training_ready": false,
+  "verified_split": {
+    "deterministic_method": "SHA256(seed|global_episode_id)",
+    "deterministic_seed": "day21-g3-libero-spatial-v1-20261006",
+    "task_split_counts": {
+      "test": 5,
+      "train": 40,
+      "validation": 5
+    },
+    "test_episode_count": 50,
+    "test_transition_count": 6073,
+    "train_episode_count": 400,
+    "train_transition_count": 49510,
+    "validation_episode_count": 50,
+    "validation_transition_count": 6167
+  }
+}
