@@ -1,0 +1,193 @@
+{
+  "day": 23,
+  "block": 1,
+  "starting_commit": "25f30c6",
+  "gate": "G5",
+  "gate_status": "UNVERIFIED",
+  "training_readiness": false,
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "vocabulary_sizes": {
+    "q": 9,
+    "e": 3,
+    "rho_subject": 3,
+    "rho_relation": 9,
+    "rho_reference": 3,
+    "u_arm": 10,
+    "u_gripper": 3,
+    "g": 9
+  },
+  "reasoning_head": {
+    "hidden_size": 960,
+    "total_parameters": 47089,
+    "trainable_parameters": 47089,
+    "frozen_parameters": 0,
+    "parameters": [
+      {
+        "name": "q_head.weight",
+        "shape": [
+          9,
+          960
+        ],
+        "count": 8640,
+        "requires_grad": true
+      },
+      {
+        "name": "q_head.bias",
+        "shape": [
+          9
+        ],
+        "count": 9,
+        "requires_grad": true
+      },
+      {
+        "name": "e_head.weight",
+        "shape": [
+          3,
+          960
+        ],
+        "count": 2880,
+        "requires_grad": true
+      },
+      {
+        "name": "e_head.bias",
+        "shape": [
+          3
+        ],
+        "count": 3,
+        "requires_grad": true
+      },
+      {
+        "name": "rho_subject_head.weight",
+        "shape": [
+          3,
+          960
+        ],
+        "count": 2880,
+        "requires_grad": true
+      },
+      {
+        "name": "rho_subject_head.bias",
+        "shape": [
+          3
+        ],
+        "count": 3,
+        "requires_grad": true
+      },
+      {
+        "name": "rho_relation_head.weight",
+        "shape": [
+          9,
+          960
+        ],
+        "count": 8640,
+        "requires_grad": true
+      },
+      {
+        "name": "rho_relation_head.bias",
+        "shape": [
+          9
+        ],
+        "count": 9,
+        "requires_grad": true
+      },
+      {
+        "name": "rho_reference_head.weight",
+        "shape": [
+          3,
+          960
+        ],
+        "count": 2880,
+        "requires_grad": true
+      },
+      {
+        "name": "rho_reference_head.bias",
+        "shape": [
+          3
+        ],
+        "count": 3,
+        "requires_grad": true
+      },
+      {
+        "name": "u_arm_head.weight",
+        "shape": [
+          10,
+          960
+        ],
+        "count": 9600,
+        "requires_grad": true
+      },
+      {
+        "name": "u_arm_head.bias",
+        "shape": [
+          10
+        ],
+        "count": 10,
+        "requires_grad": true
+      },
+      {
+        "name": "u_gripper_head.weight",
+        "shape": [
+          3,
+          960
+        ],
+        "count": 2880,
+        "requires_grad": true
+      },
+      {
+        "name": "u_gripper_head.bias",
+        "shape": [
+          3
+        ],
+        "count": 3,
+        "requires_grad": true
+      },
+      {
+        "name": "g_head.weight",
+        "shape": [
+          9,
+          960
+        ],
+        "count": 8640,
+        "requires_grad": true
+      },
+      {
+        "name": "g_head.bias",
+        "shape": [
+          9
+        ],
+        "count": 9,
+        "requires_grad": true
+      }
+    ]
+  },
+  "pretrained_backbone": {
+    "g4_freeze_code_present": true,
+    "loaded_during_block1": false,
+    "parameter_count_verified": false,
+    "g5_isolation_verified": false
+  },
+  "learned_adapter": {
+    "source_present": true,
+    "instantiated_during_block1": false,
+    "parameter_count_verified": false,
+    "native_action_gradient_path_verified": false
+  },
+  "source_sha256": {
+    "reasoning_head": "cf8a5733ea55e0cd63d81b844514a1a64b6033ce4dcdd4dc774270a5a7f79b72",
+    "learned_adapter": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "g4_real_forward": "3d31c94033a013240e32c13503ff6607944f15fd87d9723bfb8058dd695d1f11",
+    "g4_contract": "96d7deb9a44fc00eb6a90e1cfa6608bf6313ce855caeedcab6e7ab747cba8324"
+  },
+  "safety": {
+    "optimizer_created": false,
+    "optimizer_step": false,
+    "backward_pass": false,
+    "training": false
+  }
+}
