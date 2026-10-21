@@ -1,0 +1,48 @@
+{
+  "day": 23,
+  "block": 4,
+  "starting_commit": "0b61a98",
+  "review_type": "evidence_only_no_model_execution",
+  "checks": {
+    "pretrained_checkpoint_and_parameter_inventory": "VERIFIED",
+    "pretrained_backbone_freezing": "VERIFIED",
+    "auxiliary_optimizer_parameter_allowlist": "VERIFIED",
+    "negative_parameter_isolation_tests": "VERIFIED",
+    "zero_adapter_identity_at_initialization": "VERIFIED",
+    "projection_level_adapter_gradient": "VERIFIED",
+    "native_action_loss_to_diagnostic_adapter_gradient": "VERIFIED",
+    "full_in_memory_pretrained_weight_integrity": "VERIFIED",
+    "approved_day20_semantic_to_adapter_id_mapping": "UNVERIFIED",
+    "learned_adapter_checkpoint_save_reload": "UNVERIFIED",
+    "complete_training_pipeline_validation": "UNVERIFIED"
+  },
+  "outstanding_requirements": [
+    "approved_day20_semantic_to_adapter_id_mapping",
+    "learned_adapter_checkpoint_save_reload",
+    "complete_training_pipeline_validation"
+  ],
+  "native_loss": 0.45086413621902466,
+  "native_adapter_weight_grad_norm": 5.470762729644775,
+  "native_adapter_bias_grad_norm": 0.5583164095878601,
+  "pretrained_parameter_count": 604934176,
+  "pretrained_parameter_tensors": 788,
+  "pretrained_parameter_fingerprint": "e85a01a9b1a4872667913f4f00d41343c5942027df006318c4de0a0f9eeec1cf",
+  "source_artifact_sha256": {
+    "outputs/day23/01_block1_g5_parameter_inventory.json": "89b4b0df41ca5b16234832873f0b10ebe94bab8403bb0e4184498f1609b7e966",
+    "outputs/day23/02_g5_isolation_preflight.json": "6c7024b850949745bbdd5e4d702c8cd199c28094e88a1698a37f7a44260d05f4",
+    "outputs/day23/03_g5_real_parameter_ownership.json": "c18942c9e0a450ad58a6f7daa8d37c02d43b129d51979822202352c2b06da7bd",
+    "outputs/day23/04_real_projection_gradient_diagnostic.json": "7d5c918230489b39082d487155f67e3fccc375c0aaf0547bacfa8ea937eeae83",
+    "outputs/day23/05_native_loss_adapter_gradient.json": "ec21c8779985a066c788282dbd506c433b50e0f8342e23a360823e1220aac791",
+    "outputs/day23/06_native_loss_full_weight_integrity.json": "63c1363bfd5f494fa9b30c7a1ddeeee7296b79ded5f0638c65c347f4ece91075",
+    "experiments/day23/01_close_block1_g5_audit.py": "af152396255aae7e089b3abaea96189820fb92d0ccdb14836d803c21cc23d38e",
+    "experiments/day23/02_g5_isolation_preflight.py": "03569b065e307a8d1a39da7b71fc0209a04605a1e7a573e3d9b27d225884f8f7",
+    "experiments/day23/03_g5_real_parameter_ownership.py": "759bbe645fddea8f79894792dc647933953e89fa206dda5a0c7777ab516ad997",
+    "experiments/day23/04_verify_real_projection_gradient.py": "86270aa880d77f142c5af5d43a794909b90f4bd59b440ae0e6cafc1a6c8a5702",
+    "experiments/day23/05_native_loss_adapter_gradient.py": "f11315c8253a2a73440d337d3b6bbfa857c931d9a062ebe274e1f52a9efd8e44",
+    "experiments/day23/06_native_loss_full_weight_integrity.py": "acbb9a5ba8d8710967fed697388d4a760e8624a402f9e0d631036b5ace7b0b48"
+  },
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
