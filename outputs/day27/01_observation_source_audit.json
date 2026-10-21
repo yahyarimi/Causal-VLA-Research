@@ -1,0 +1,63 @@
+{
+  "research_day": 27,
+  "block": 1,
+  "baseline_commit": "83c74ea",
+  "status": "OBSERVATION_SOURCE_INVENTORY_PASSED",
+  "source_categories": [
+    {
+      "category": "direct_libero_hdf5",
+      "source_verified": "source_code_reader_identified",
+      "trusted_origin_verified": false,
+      "current_t_index_in_source_verified": true,
+      "actual_capture_time_verified": false,
+      "reasoning_conditioning_authorized": false
+    },
+    {
+      "category": "caller_supplied_policy_tensors",
+      "source_verified": "schema_and_claim_consistency_only",
+      "trusted_origin_verified": false,
+      "current_t_index_in_source_verified": false,
+      "actual_capture_time_verified": false,
+      "reasoning_conditioning_authorized": false
+    },
+    {
+      "category": "live_robot_sensor",
+      "source_verified": "not_established",
+      "trusted_origin_verified": false,
+      "current_t_index_in_source_verified": false,
+      "actual_capture_time_verified": false,
+      "reasoning_conditioning_authorized": false
+    },
+    {
+      "category": "gold_reasoning_and_expert_actions",
+      "source_verified": "offline_reference_or_training_target",
+      "trusted_origin_verified": false,
+      "current_t_index_in_source_verified": false,
+      "actual_capture_time_verified": false,
+      "reasoning_conditioning_authorized": false
+    }
+  ],
+  "direct_libero_reader_identified": true,
+  "current_timestep_source_indexing_verified": true,
+  "expert_actions_separate_target_identified": true,
+  "offline_instruction_source_identified": true,
+  "dataset_bytes_authenticated": false,
+  "dataset_source_ownership_authenticated": false,
+  "live_sensor_capture_verified": false,
+  "actual_timestep_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_model_loaded": false,
+  "gpu_execution_required": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false,
+  "source_sha256": {
+    "experiments/day23/05_native_loss_adapter_gradient.py": "f11315c8253a2a73440d337d3b6bbfa857c931d9a062ebe274e1f52a9efd8e44",
+    "src/reasoning/temporal_provenance.py": "26efa522a67088ad2214ff862cbebad11788b434ee5e4c0077e2e49b433fd06c",
+    "src/reasoning/inference_source_boundary.py": "4d1450d653fb76c1937380e05fdbe89053addbf762a697f915a04d33642d0e84",
+    "outputs/day26/04_final_gate_review.json": "6bc5b0c0abd8ef910ed25d8dad9bb85a67063725f541bbd49e7fb5a69595a2d2"
+  }
+}
