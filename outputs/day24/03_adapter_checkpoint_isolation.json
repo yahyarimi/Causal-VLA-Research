@@ -1,0 +1,38 @@
+{
+  "day": 24,
+  "block": 3,
+  "baseline_commit": "a104e13",
+  "status": "CHECKPOINT_AND_ISOLATION_DIAGNOSTICS_PASSED",
+  "adapter_vocab_sizes": [
+    5,
+    4,
+    5,
+    6,
+    5
+  ],
+  "compute_device": "cuda",
+  "gpu_details": {
+    "cuda_available": true,
+    "total_mib": 3770,
+    "free_mib": 3682,
+    "name": "NVIDIA GeForce RTX 3050 Laptop GPU"
+  },
+  "initial_parameter_fingerprint": "e23277cadef98ce1d2fcee74861efc8df5ed14c8eb49f98b3bda21d20ac0d2f6",
+  "initial_checkpoint_sha256": "82e1c8e7c15377795cf018be990487a7777c6713b155e7c3d4f4a0cfcc0ad6fc",
+  "synthetic_perturbation_fingerprint": "1e651fa24b0b268cbd9011663b9420c20907142b5aac2912cc0e5fdede911467",
+  "initial_checkpoint_roundtrip_verified": true,
+  "synthetic_checkpoint_roundtrip_verified": true,
+  "checkpoint_negative_tests_passed": 3,
+  "frozen_surrogate_gradient_absent": true,
+  "adapter_synthetic_gradient_verified": true,
+  "surrogate_parameter_integrity_verified": true,
+  "adapter_parameter_integrity_without_step": true,
+  "full_pretrained_model_loaded": false,
+  "learned_checkpoint_verified": false,
+  "approved_non_oracle_inference_source": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
