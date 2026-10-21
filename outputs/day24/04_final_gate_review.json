@@ -1,0 +1,62 @@
+{
+  "research_day": 24,
+  "report_date": "2026-10-22",
+  "starting_commit": "de594ba",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "approved_reference_count": 10,
+  "split_counts": {
+    "train": 8,
+    "validation": 1,
+    "test": 1
+  },
+  "semantic_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "train_only_adapter_vocabulary_sizes": [
+    5,
+    4,
+    5,
+    6,
+    5
+  ],
+  "encoder_negative_tests_passed": 4,
+  "checkpoint_negative_tests_passed": 3,
+  "cuda_adapter_test_verified": true,
+  "initial_checkpoint_roundtrip_verified": true,
+  "synthetic_checkpoint_roundtrip_verified": true,
+  "learned_checkpoint_verified": false,
+  "approved_non_oracle_inference_source": false,
+  "full_native_model_run_performed_on_day24": false,
+  "remaining_requirements": [
+    "Validate a non-oracle reasoning source for policy conditioning",
+    "Verify a genuinely learned adapter checkpoint after approved training",
+    "Validate the complete training pipeline and remaining safety gates"
+  ],
+  "gates": {
+    "G1": "VERIFIED_WITH_PREVIOUS_SCOPE",
+    "G2": "VERIFIED_FOR_TEN_REFERENCE_ANNOTATIONS_ONLY",
+    "G3": "VERIFIED",
+    "G4": "VERIFIED",
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "sources_sha256": {
+    "outputs/day24/01_train_only_five_field_audit.json": "c3eb579c30672e7377ec19c5ddf8832bc6ed0c2ba1958a6d2fcf2e819cfa3e47",
+    "outputs/day24/02_five_field_encoder_verification.json": "e1d9c1d3ef8509f38ccc73b65ebe854ab2b9e847634ea9e92eaa747d743e4403",
+    "outputs/day24/03_adapter_checkpoint_isolation.json": "5f92c379df375fd7d422c3b3f71a7ac20ab787efbe0e2e567bc89df0ba17b533",
+    "outputs/day23/07_g5_final_gate_review.json": "daa18b9108dd46312794bbf64cdf533cee3898e8245654dc27d7d8eb481d6d21"
+  }
+}
