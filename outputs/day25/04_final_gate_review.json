@@ -1,0 +1,55 @@
+{
+  "research_day": 25,
+  "research_date": "2026-10-23",
+  "starting_commit": "dde0fc3",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "block1_reasoning_provenance_audit": "PASSED",
+  "block2_negative_tests_passed": 10,
+  "block3_negative_tests_passed": 8,
+  "cuda_adapter_guard_verified": true,
+  "manual_conditions_are_predictions": false,
+  "non_oracle_generator_verified": false,
+  "input_schema_verified": true,
+  "temporal_provenance_verified": false,
+  "sensor_origin_authenticated": false,
+  "guarded_interface_denied_unauthorized_conditioning": true,
+  "global_prototype_hook_enforcement_verified": false,
+  "projection_and_adapter_parameter_integrity_verified": true,
+  "full_smolvla_loaded_on_day25": false,
+  "native_action_loss_run_on_day25": false,
+  "learned_checkpoint_verified": false,
+  "remaining_requirements": [
+    "Validate a genuine non-oracle reasoning source",
+    "Verify observation and instruction temporal provenance",
+    "Establish authorized policy integration without bypass paths",
+    "Validate genuinely learned adapter checkpoint and pipeline",
+    "Complete G5, G6, and G7 gate requirements"
+  ],
+  "gates": {
+    "G1": "VERIFIED_WITH_PREVIOUS_SCOPE",
+    "G2": "VERIFIED_FOR_TEN_REFERENCE_ANNOTATIONS_ONLY",
+    "G3": "VERIFIED",
+    "G4": "VERIFIED",
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "source_sha256": {
+    "outputs/day25/01_inference_source_audit.json": "fd776dae48b78899c0bef3431c965881256e68755b0fdd2c91b8b244cede2a12",
+    "outputs/day25/02_inference_source_boundary.json": "562084fef46d497ea58cd662e584bf587e5cab428d1b2beb5a98038c79f95cdd",
+    "outputs/day25/03_gpu_adapter_guard.json": "079b9136e842246600e3da9224f04fd70caf12369371c44416b8f5ea9fcf5af3",
+    "outputs/day24/04_final_gate_review.json": "c645027b8b63d9a6f3df64cf0b96c992430c30027e2c91e16be789193641bf81",
+    "outputs/day23/07_g5_final_gate_review.json": "daa18b9108dd46312794bbf64cdf533cee3898e8245654dc27d7d8eb481d6d21",
+    "outputs/day22/03_reasoning_loss_integration_contract.json": "96d7deb9a44fc00eb6a90e1cfa6608bf6313ce855caeedcab6e7ab747cba8324",
+    "outputs/day21/03_episode_level_split_manifest.json": "613027016a1363bade3a15746717bfbbb7ebd5c14855025f08ec584539a7f076",
+    "reports/daily/2026-10-22.md": "4f3b111489488534c118e33437265cc7e4e6a7b977db6143bc9d3170fb81e601"
+  }
+}
