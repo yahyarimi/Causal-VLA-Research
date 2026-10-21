@@ -1,0 +1,60 @@
+
+========================================================================
+1. VERIFY SELECTED TRAIN ANNOTATION
+========================================================================
+PASS: approved TRAIN transition
+Packet: task00_demo_0_slot1_t0019
+
+========================================================================
+2. LOAD REAL CURRENT-TIME LIBERO INPUTS
+========================================================================
+PASS: real current-time observation prepared
+PASS: expert action chunk [50,7]
+PASS: no future observation/reward/done loaded
+
+========================================================================
+3. LOAD VERIFIED OFFLINE CONFIGURATION
+========================================================================
+WARNING:root:No accelerated backend detected. Using default cpu, this will be slow.
+WARNING:lerobot.configs.policies:Device 'cuda' is not available. Switching to 'cpu'.
+PASS: verified offline processor
+
+========================================================================
+4. LOAD AND FREEZE PRETRAINED SMOLVLA
+========================================================================
+Loading weights from local directory
+PASS: real pretrained SmolVLA loaded
+PASS: all backbone parameters frozen
+
+========================================================================
+5. CONFIGURE DIAGNOSTIC ADAPTER
+========================================================================
+PASS: frozen backbone
+PASS: zero-initialized diagnostic adapter
+PASS: unsupported gripper subhead frozen
+
+========================================================================
+6. PREPARE NATIVE FLOW-MATCHING INPUTS
+========================================================================
+PASS: genuine native flow-matching inputs
+PASS: deterministic noise and time
+
+========================================================================
+7. REAL NATIVE-LOSS BACKWARD — NO OPTIMIZER
+========================================================================
+Native flow-matching loss: 0.45086413621902466
+
+========================================================================
+8. VERIFY ACTUAL GRADIENT OWNERSHIP
+========================================================================
+PASS: native action loss reaches adapter
+Adapter final weight grad norm: 5.470762729644775
+Adapter final bias grad norm: 0.5583164095878601
+PASS: frozen pretrained parameters have no gradients
+PASS: unsupported reasoning head has no gradients
+PASS: state-projection weight unchanged
+PASS: temporary hook removed
+PASS: real native-loss evidence saved
+Optimizer step: NONE
+Training: NONE
+G5: UNVERIFIED

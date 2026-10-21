@@ -1,0 +1,27 @@
+{
+  "day": 23,
+  "block": 3,
+  "starting_commit": "c7857b1",
+  "test": "real_state_projection_gradient_diagnostic",
+  "checkpoint_weight_key": "model.state_proj.weight",
+  "state_projection_shape": [
+    960,
+    32
+  ],
+  "adapter_parameters": 1000672,
+  "semantic_field_count": 5,
+  "diagnostic_ids_only": true,
+  "native_action_loss_used": false,
+  "native_action_gradient_verified": false,
+  "exact_baseline_preserved": true,
+  "final_weight_gradient_norm": 181.78958129882812,
+  "final_bias_gradient_norm": 18.8503360748291,
+  "upstream_nonzero_gradient_elements": 0,
+  "pretrained_projection_unchanged": true,
+  "temporary_hook_removed": true,
+  "optimizer_created": false,
+  "optimizer_step_executed": false,
+  "training_executed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
