@@ -1,0 +1,134 @@
+{
+  "day": 24,
+  "block": 1,
+  "baseline_commit": "9fbcdba",
+  "status": "AUDIT_VERIFIED",
+  "representation_status": "CANDIDATE_NOT_IMPLEMENTED",
+  "five_semantic_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "internal_annotation_components": [
+    "q",
+    "e",
+    "rho_subject",
+    "rho_relation",
+    "rho_reference",
+    "u_arm",
+    "u_gripper",
+    "g"
+  ],
+  "approved_annotation_counts": {
+    "test": 1,
+    "train": 8,
+    "validation": 1
+  },
+  "train_masked_component_counts": {
+    "e": 1,
+    "g": 1,
+    "q": 1,
+    "u_arm": 1,
+    "u_gripper": 8
+  },
+  "train_candidate_vocabularies": {
+    "q": [
+      "align_for_grasp",
+      "align_for_place",
+      "approach_object",
+      "uncertain"
+    ],
+    "e": [
+      "black_bowl",
+      "plate",
+      "uncertain"
+    ],
+    "rho": [
+      "[\"black_bowl\",\"above_or_over_target\",\"plate\"]",
+      "[\"black_bowl\",\"near\",\"plate\"]",
+      "[\"end_effector\",\"moving_toward\",\"black_bowl\"]",
+      "[\"end_effector\",\"near\",\"black_bowl\"]"
+    ],
+    "u": [
+      "[\"align_with_destination\",\"uncertain\"]",
+      "[\"align_with_object\",\"uncertain\"]",
+      "[\"move_into_grasp_pose\",\"uncertain\"]",
+      "[\"move_toward_object\",\"uncertain\"]",
+      "[\"uncertain\",\"uncertain\"]"
+    ],
+    "g": [
+      "end_effector_aligned_with_target",
+      "end_effector_closer_to_target",
+      "object_aligned_with_destination",
+      "uncertain"
+    ]
+  },
+  "train_component_distributions": {
+    "q": {
+      "align_for_grasp": 3,
+      "align_for_place": 2,
+      "approach_object": 2,
+      "uncertain": 1
+    },
+    "e": {
+      "black_bowl": 5,
+      "plate": 2,
+      "uncertain": 1
+    },
+    "rho": {
+      "[\"black_bowl\",\"above_or_over_target\",\"plate\"]": 2,
+      "[\"black_bowl\",\"near\",\"plate\"]": 1,
+      "[\"end_effector\",\"moving_toward\",\"black_bowl\"]": 2,
+      "[\"end_effector\",\"near\",\"black_bowl\"]": 3
+    },
+    "u": {
+      "[\"align_with_destination\",\"uncertain\"]": 2,
+      "[\"align_with_object\",\"uncertain\"]": 1,
+      "[\"move_into_grasp_pose\",\"uncertain\"]": 2,
+      "[\"move_toward_object\",\"uncertain\"]": 2,
+      "[\"uncertain\",\"uncertain\"]": 1
+    },
+    "g": {
+      "end_effector_aligned_with_target": 3,
+      "end_effector_closer_to_target": 2,
+      "object_aligned_with_destination": 2,
+      "uncertain": 1
+    }
+  },
+  "heldout_coverage_diagnostic_only": [
+    {
+      "packet_id": "task03_demo_0_slot1_t0024",
+      "split": "test",
+      "unseen_train_only_categories": []
+    },
+    {
+      "packet_id": "task05_demo_0_slot3_t0120",
+      "split": "validation",
+      "unseen_train_only_categories": []
+    }
+  ],
+  "source_sha256": {
+    "outputs/day20/07_accepted_ground_truth_annotations.json": "7bff2d1b85828b3a6aa0f92ee49004d02d37b3fb612e529beee94596863e7eb3",
+    "outputs/day21/03_episode_level_split_manifest.json": "613027016a1363bade3a15746717bfbbb7ebd5c14855025f08ec584539a7f076",
+    "outputs/day22/03_reasoning_loss_integration_contract.json": "96d7deb9a44fc00eb6a90e1cfa6608bf6313ce855caeedcab6e7ab747cba8324",
+    "src/reasoning/learned_state_adapter.py": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "outputs/day23/07_g5_final_gate_review.json": "daa18b9108dd46312794bbf64cdf533cee3898e8245654dc27d7d8eb481d6d21"
+  },
+  "design_constraints": [
+    "Build candidate vocabularies from TRAIN references only",
+    "Preserve structured rho and u without adding semantic fields",
+    "Keep uncertain gripper targets masked",
+    "Do not pass -100 targets to embedding layers",
+    "Define unseen-category handling before implementation approval",
+    "Do not assume gold reasoning annotations exist at inference",
+    "Do not equate reference pilot coverage with dataset-wide validity"
+  ],
+  "gpu_available_from_previous_audit": true,
+  "gpu_execution_required_for_this_audit": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
