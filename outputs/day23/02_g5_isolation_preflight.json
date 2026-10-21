@@ -1,0 +1,16 @@
+{
+  "day": 23,
+  "block": 2,
+  "starting_commit": "19196fb",
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false,
+  "reasoning_head_total": 47089,
+  "masked_gripper_parameters": 2883,
+  "auxiliary_only_allowed_parameters": 44206,
+  "historical_prototype_adapter_parameters": 1000672,
+  "diagnostic_candidate_parameters": 1044878,
+  "negative_tests_passed": 7,
+  "real_backbone_used_in_this_preflight": false,
+  "optimizer_step_executed": false,
+  "native_action_loss_gradient_verified": false
+}
