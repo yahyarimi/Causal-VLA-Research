@@ -1,0 +1,72 @@
+{
+  "research_day": 25,
+  "scheduled_date": "2026-10-23",
+  "block": 1,
+  "baseline_commit": "8b8ecd3",
+  "audit_status": "PASSED",
+  "reasoning_fields": [
+    "q",
+    "e",
+    "rho",
+    "u",
+    "g"
+  ],
+  "manual_conditions_identified": true,
+  "manual_conditions_are_learned_predictions": false,
+  "controlled_intervention_interface_found": true,
+  "adapter_injection_interface_found": true,
+  "smolvla_source_found": true,
+  "policy_methods": [
+    "__init__",
+    "_check_get_actions_condition",
+    "_get_action_chunk",
+    "_get_default_peft_targets",
+    "_pi_aloha_decode_state",
+    "_pi_aloha_encode_actions",
+    "_pi_aloha_encode_actions_inv",
+    "_prepare_batch",
+    "_rtc_enabled",
+    "_validate_peft_config",
+    "forward",
+    "get_optim_params",
+    "init_rtc_processor",
+    "predict_action_chunk",
+    "prepare_action",
+    "prepare_images",
+    "prepare_state",
+    "reset",
+    "select_action",
+    "supports_rtc"
+  ],
+  "validated_non_oracle_reasoning_generator_found": false,
+  "generator_search_scope": [
+    "src/reasoning",
+    "src/causal",
+    "previously inspected experiment call sites"
+  ],
+  "approved_current_input_candidates": [
+    "current visual observations",
+    "current robot state",
+    "current task instruction"
+  ],
+  "prohibited_unverified_inference_inputs": [
+    "gold reasoning annotations",
+    "future observations",
+    "expert future actions",
+    "held-out labels"
+  ],
+  "source_sha256": {
+    "src/reasoning/libero_task0_conditions.py": "9e54bb48f06adc184cdb56f9c2b068dc81efd6ff75f78ff0facff8c9990c4752",
+    "src/reasoning/reasoning_state.py": "25bce5ca65f13a34df4a2273d2377050f8388561cd74ff0f070843a07dfe2826",
+    "src/causal/reasoning_schema.py": "547942607b40351c9f6be2452f3d9a4c5d5d3fe464a7f9c281c71674fbb0bcfa",
+    "src/reasoning/semantic_encoder.py": "e29ea55218fd5d4e403a3db69a16a2c4346af1c28198f9fce03a715d087b944d",
+    "src/reasoning/learned_state_adapter.py": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "outputs/day24/04_final_gate_review.json": "c645027b8b63d9a6f3df64cf0b96c992430c30027e2c91e16be789193641bf81",
+    "installed_lerobot/smolvla/modeling_smolvla.py": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d"
+  },
+  "model_loaded": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
