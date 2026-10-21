@@ -1,0 +1,40 @@
+{
+  "research_day": 26,
+  "block": 1,
+  "baseline_commit": "a87a1de",
+  "status": "SOURCE_LEVEL_TEMPORAL_AUDIT_PASSED",
+  "current_observation_t_index_verified": true,
+  "current_observation_fields": [
+    "episode['obs/agentview_rgb'][t]",
+    "episode['obs/ee_states'][t]",
+    "episode['obs/eye_in_hand_rgb'][t]",
+    "episode['obs/gripper_states'][t]"
+  ],
+  "expert_action_target_slice": "t:t+50",
+  "training_batch_keys": [
+    "action",
+    "observation.images.image",
+    "observation.images.image2",
+    "observation.state",
+    "task"
+  ],
+  "expert_actions_separate_training_target": true,
+  "inference_action_queue_exclusion_source_verified": true,
+  "offline_instruction_source_identified": true,
+  "live_sensor_origin_authenticated": false,
+  "live_instruction_origin_authenticated": false,
+  "inference_timestep_synchronization_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_model_loaded": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false,
+  "source_sha256": {
+    "experiments/day23/05_native_loss_adapter_gradient.py": "f11315c8253a2a73440d337d3b6bbfa857c931d9a062ebe274e1f52a9efd8e44",
+    "src/reasoning/inference_source_boundary.py": "4d1450d653fb76c1937380e05fdbe89053addbf762a697f915a04d33642d0e84",
+    "outputs/day25/04_final_gate_review.json": "6b5669884e66ee05f48ec28a781c44b8ebac88498be79cddbf377f33e59b16f4",
+    "installed_lerobot/smolvla/modeling_smolvla.py": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d"
+  }
+}
