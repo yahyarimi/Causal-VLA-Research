@@ -1,0 +1,23 @@
+{
+  "research_day": 25,
+  "block": 2,
+  "baseline_commit": "e754530",
+  "status": "DENY_BY_DEFAULT_INTERFACE_TESTS_PASSED",
+  "current_input_schema_verified": true,
+  "negative_tests_passed": 10,
+  "temporal_provenance_verified": false,
+  "sensor_origin_authenticated": false,
+  "validated_non_oracle_generator_present": false,
+  "reasoning_predictions_generated": false,
+  "gold_annotations_accessed": false,
+  "adapter_conditioning_authorized": false,
+  "reasoning_ids": null,
+  "policy_baseline_inference_tested": false,
+  "full_smolvla_model_loaded": false,
+  "compute_device": "cpu",
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
