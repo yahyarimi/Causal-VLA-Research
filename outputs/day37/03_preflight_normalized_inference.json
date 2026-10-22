@@ -1,0 +1,90 @@
+{
+  "research_day": 37,
+  "block": 3,
+  "substep": "normalized_inference_preflight",
+  "baseline_commit": "074aa4a",
+  "execution_recorded_at": "2026-10-22T22:33:31.932394+08:00",
+  "status": "NORMALIZED_INFERENCE_PREFLIGHT_PASSED",
+  "previous_checkpoint_weight_loading_verified": true,
+  "previous_real_unconditioned_inference_verified": true,
+  "saved_preprocessing_parity_verified": true,
+  "saved_action_postprocessing_parity_verified": true,
+  "checkpoint_file_inventory": {
+    "config.json": {
+      "size_bytes": 2109
+    },
+    "model.safetensors": {
+      "size_bytes": 1218047032
+    },
+    "policy_preprocessor.json": {
+      "size_bytes": 1709
+    },
+    "policy_postprocessor.json": {
+      "size_bytes": 660
+    },
+    "policy_preprocessor_step_5_normalizer_processor.safetensors": {
+      "size_bytes": 416
+    },
+    "policy_postprocessor_step_1_unnormalizer_processor.safetensors": {
+      "size_bytes": 416
+    }
+  },
+  "working_inference_source": {
+    "day36_inference": {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py",
+      "sha256": "3f44ab33bb79ebab41bfd58548f137c757c74ef82bfab673482a5fc9428261b3",
+      "total_lines": 673,
+      "matching_lines": 21,
+      "snippets": [
+        "   2: \n   3: Strictly load local checkpoint tensors into the verified meta\n   4: architecture, preprocess one real LIBERO observation, and invoke\n   5: predict_action_chunk() on CPU.\n   6: \n   7: No simulator actions, expert targets, gold reasoning, adapter\n   8: conditioning, optimizer or training.\n   9: \"\"\"\n  10: ",
+        " 172:     \"strict_checkpoint_assignment\": False,\n 173:     \"cpu_preprocessing_executed\": False,\n 174:     \"inference_allowlist_passed\": False,\n 175:     \"predict_action_chunk_invoked\": False,\n 176:     \"policy_action_chunk_generated\": False,\n 177:     \"policy_actions_executed_in_environment\": False,\n 178:     \"dataset_normalization_stats_supplied\": False,\n 179:     \"canonical_tokenizer_identity_verified\": False,\n 180:     \"runtime_task_authenticity_verified\": False,",
+        " 193:     from safetensors.torch import load_file\n 194: \n 195:     from lerobot.policies.smolvla.configuration_smolvla import (\n 196:         SmolVLAConfig,\n 197:     )\n 198:     from lerobot.policies.smolvla.modeling_smolvla import (\n 199:         SmolVLAPolicy,\n 200:     )\n 201:     from lerobot.policies.smolvla.processor_smolvla import (\n 202:         make_smolvla_pre_post_processors,\n 203:     )\n 204:     from src.reasoning.bound_instruction_contract import (\n 205:         read_local_observation_instruction,\n 206:     )\n 207:     from src.reasoning.bound_instruction_tensor_boundary import (\n 208:         build_instruction_tensor_audit,\n 209:         verify_instruction_tensor_audit,\n 210:     )\n 211: \n 212:     torch.set_num_threads(4)\n 213:     torch.manual_seed(7)\n 214: \n 215:     result[\"stage\"] = \"construct_meta_model\"\n 216: \n 217:     config = SmolVLAConfig.from_pretrained(str(checkpoint_dir))\n 218:     config.device = \"cpu\"\n 219:     config.load_vlm_weights = False\n 220: \n 221:     # In-memory substitution; original config remains unchanged.\n 222:     config.vlm_model_name = str(backbone_dir)\n 223: \n 224:     with torch.device(\"meta\"):\n 225:         policy = SmolVLAPolicy(config)\n 226: \n 227:     result[\"stage\"] = \"load_checkpoint\"\n 228: \n 229:     weights = load_file(\n 230:         str(checkpoint_dir / \"model.safetensors\"),",
+        " 234: \n 235:     require(len(weights) == 788, \"Unexpected tensor count\")\n 236: \n 237:     incompatible = policy.load_state_dict(\n 238:         weights,\n 239:         strict=True,\n 240:         assign=True,\n 241:     )\n 242: ",
+        " 260: \n 261:     result[\"stage\"] = \"construct_cpu_preprocessor\"\n 262: \n 263:     preprocessor, _ = make_smolvla_pre_post_processors(\n 264:         config,\n 265:         dataset_stats=None,\n 266:     )\n 267: \n 268:     result[\"stage\"] = \"load_real_libero_observation\"\n 269: \n 270:     source = json.loads(",
+        " 274:         ).read_text(encoding=\"utf-8\")\n 275:     )\n 276: \n 277:     record = read_local_observation_instruction(\n 278:         source[\"source_task_file\"],\n 279:         source[\"source_episode\"],\n 280:         source[\"source_timestep\"],\n 281:     )\n 282:     bundle = build_instruction_tensor_audit(record)\n 283:     checks = verify_instruction_tensor_audit(bundle)\n 284: \n 285:     require(\n 286:         checks[\"record_to_tensor_continuity\"] is True,\n 287:         \"Record/tensor continuity failed\",",
+        " 422:     )\n 423: \n 424:     result[\"inference_allowlist_passed\"] = True\n 425:     result[\"allowed_input_keys\"] = sorted(payload)\n 426:     result[\"language_token_count\"] = int(tokens.shape[1])\n 427:     result[\"source_episode\"] = str(source[\"source_episode\"])\n 428:     result[\"source_timestep\"] = int(source[\"source_timestep\"])\n 429: \n 430:     result[\"stage\"] = \"predict_action_chunk\"\n 431:     result[\"predict_action_chunk_invoked\"] = True\n 432: \n 433:     with torch.inference_mode():\n 434:         action_chunk = policy.predict_action_chunk(payload)\n 435: \n 436:     result[\"stage\"] = \"validate_policy_output\"\n 437: \n 438:     require(\n 439:         isinstance(action_chunk, torch.Tensor),",
+        " 564:     \"strict_checkpoint_assignment\",\n 565:     \"cpu_preprocessing_executed\",\n 566:     \"inference_allowlist_passed\",\n 567:     \"predict_action_chunk_invoked\",\n 568:     \"policy_action_chunk_generated\",\n 569:     \"action_tensor_shape\",\n 570:     \"action_tensor_dtype\",\n 571:     \"action_tensor_device\",\n 572:     \"action_min\",",
+        " 598:     print(\"PASS: actual checkpoint weights loaded\")\n 599:     print(\"PASS: actual CPU preprocessing executed\")\n 600:     print(\"PASS: strict five-tensor input boundary\")\n 601:     print(\"PASS: real SmolVLA predict_action_chunk executed\")\n 602:     print(\"PASS: finite numeric action chunk generated\")\n 603:     print(\"NOTE: no robotic environment action was executed\")\n 604:     print(\"NOTE: task success and action correctness unverified\")\n 605: else:\n 606:     print(\"RESULT: inference pilot did not complete successfully\")"
+      ]
+    },
+    "smolvla_model": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "total_lines": 810,
+      "matching_lines": 3,
+      "snippets": [
+        " 192:     def get_optim_params(self) -> dict:\n 193:         return self.parameters()\n 194: \n 195:     def _get_action_chunk(\n 196:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 197:     ) -> Tensor:\n 198:         # TODO: Check if this for loop is needed.\n 199:         # Context: In fact, self.queues contains only ACTION field, and in inference, we don't have action in the batch\n 200:         # In the case of offline inference, we have the action in the batch",
+        " 222: \n 223:         return actions\n 224: \n 225:     def _prepare_batch(self, batch: dict[str, Tensor]) -> dict[str, Tensor]:\n 226:         if self.config.adapt_to_pi_aloha:\n 227:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])\n 228: \n 229:         return batch\n 230: \n 231:     @torch.no_grad()\n 232:     def predict_action_chunk(\n 233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 234:     ) -> Tensor:\n 235:         self.eval()\n 236: \n 237:         batch = self._prepare_batch(batch)"
+      ]
+    },
+    "smolvla_processor": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/processor_smolvla.py",
+      "sha256": "b28e31c7b97c564edc6ad1aabe451fb59931b406ff7a6ed1fdff9d1af365d7ec",
+      "total_lines": 82,
+      "matching_lines": 5,
+      "snippets": [
+        "  23:     PolicyAction,\n  24:     PolicyProcessorPipeline,\n  25:     TokenizerProcessorStep,\n  26:     make_default_policy_processor_steps,\n  27:     make_policy_processor_pipelines,\n  28: )\n  29: \n  30: from .configuration_smolvla import SmolVLAConfig\n  31: \n  32: \n  33: def make_smolvla_pre_post_processors(\n  34:     config: SmolVLAConfig,\n  35:     dataset_stats: dict[str, dict[str, torch.Tensor]] | None = None,\n  36: ) -> tuple[\n  37:     PolicyProcessorPipeline[dict[str, Any], dict[str, Any]],\n  38:     PolicyProcessorPipeline[PolicyAction, PolicyAction],\n  39: ]:\n  40:     \"\"\"",
+        "  54: \n  55:     Args:\n  56:         config: The configuration object for the SmolVLA policy.\n  57:         dataset_stats: A dictionary of statistics for normalization.\n  58: \n  59:     Returns:\n  60:         A tuple containing the configured pre-processor and post-processor pipelines.\n  61:     \"\"\"\n  62: \n  63:     steps = make_default_policy_processor_steps(config, dataset_stats)\n  64: \n  65:     input_steps = [\n  66:         steps.rename_observations,  # To mimic the same processor as pretrained one\n  67:         steps.add_batch_dim,\n  68:         NewLineTaskProcessorStep(),"
+      ]
+    }
+  },
+  "checkpoint_normalized_model_inference_executed": false,
+  "model_weights_loaded_this_step": false,
+  "robot_actions_executed": false,
+  "action_correctness_verified": false,
+  "libero_task_success_evaluated": false,
+  "canonical_tokenizer_identity_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
