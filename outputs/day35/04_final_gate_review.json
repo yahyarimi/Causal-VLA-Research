@@ -1,0 +1,139 @@
+{
+  "research_day": 35,
+  "reporting_date": "2026-10-22",
+  "closure_recorded_at": "2026-10-22T20:53:52.427498+08:00",
+  "baseline_commit": "79e20c8",
+  "status": "DAY35_EVIDENCE_REVIEW_PASSED",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "block_commits": {
+    "block1": "5a84bcf",
+    "block2": "1f9e4e9",
+    "block3": "79e20c8"
+  },
+  "checkpoint_tensor_count": 788,
+  "checkpoint_declared_elements": 604934176,
+  "checkpoint_dtype_counts": {
+    "BF16": 746,
+    "F32": 42
+  },
+  "checkpoint_header_consistency_tested": true,
+  "recorded_libero_feature_shapes_match_config": true,
+  "local_tokenizer_loaded": true,
+  "local_tokenizer_class": "GPT2Tokenizer",
+  "local_tokenizer_vocab_size": 49280,
+  "diagnostic_task_token_count": 20,
+  "cpu_processor_constructed": true,
+  "cpu_processor_execution_verified": true,
+  "prepared_input_tensor_shapes": {
+    "observation.images.image": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "observation.images.image2": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "observation.state": [
+      1,
+      8
+    ],
+    "observation.language.tokens": [
+      1,
+      20
+    ],
+    "observation.language.attention_mask": [
+      1,
+      20
+    ]
+  },
+  "processor_extra_fields_default_in_test": true,
+  "processor_extra_fields": {
+    "action": {
+      "type": "NoneType",
+      "is_none": true,
+      "contains_data": false
+    },
+    "next.reward": {
+      "type": "float",
+      "is_none": false,
+      "value": 0.0,
+      "contains_data": false
+    },
+    "next.done": {
+      "type": "bool",
+      "is_none": false,
+      "value": false,
+      "contains_data": false
+    },
+    "next.truncated": {
+      "type": "bool",
+      "is_none": false,
+      "value": false,
+      "contains_data": false
+    },
+    "info": {
+      "type": "dict",
+      "is_none": false,
+      "keys": [],
+      "contains_data": false
+    }
+  },
+  "processor_extra_field_origin_fully_traced": false,
+  "extra_fields_consumption_by_policy_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "checkpoint_architecture_compatibility_verified": false,
+  "checkpoint_loaded": false,
+  "model_constructed": false,
+  "full_policy_input_schema_verified": false,
+  "model_memory_feasibility_verified": false,
+  "policy_inference_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "training_readiness": false,
+  "training_performed": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "host_available_memory_bytes_at_block3": 11396882432,
+  "gpu_memory_diagnostic_at_block3": {
+    "status": "PASS",
+    "raw_measurement": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 3760, 11"
+  },
+  "next_research_priorities": [
+    "Trace creation and consumption of default processor fields",
+    "Implement an inference-only observation/task input allowlist",
+    "Verify canonical tokenizer identity or establish an explicit limitation",
+    "Compare local checkpoint keys and shapes with model state_dict",
+    "Measure memory requirements before full model loading",
+    "Attempt controlled unconditioned SmolVLA action inference if feasible",
+    "Keep expert future actions and gold reasoning outside inference",
+    "Independently validate non-oracle reasoning generation",
+    "Resolve live causal provenance and G5/G6/G7 before training"
+  ],
+  "evidence_sha256": {
+    "day34": "978230efdb1b6d34f76e17b96cc8f8174d4e531d3bd2c7932e404297437b2777",
+    "block1": "a044b5e86438b96590e7e16ba106d069c28952f0fb9b1b055d89ecd422c8a952",
+    "block2_initial": "298102302756d5f6fc17999af631ee032177bcaeb8aeb6e01cd14900d0c5cbc2",
+    "block2_assets": "4a4bc3f40d31cef44fe68d217cdf9c6af8b4386ff26d0c260e4fdc5247bcb64c",
+    "block2_final": "4b0a0ade58d91c3f597259a37972bdd2a26b4aaa868108c790365c09b53a68da",
+    "block3": "41cb46412a42e61a5929ae832cf7eb6242f69f43f6cb1b014005d5d02680d4da"
+  }
+}
