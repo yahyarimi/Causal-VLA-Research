@@ -1,0 +1,86 @@
+{
+  "research_day": 31,
+  "reporting_date": "2026-10-22",
+  "closure_execution_recorded_at": "2026-10-22T17:42:59.404290+08:00",
+  "starting_commit": "24ded61",
+  "status": "DAY31_EVIDENCE_REVIEW_PASSED",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "block_commits": {
+    "block1": "ab9b966",
+    "block2": "e788693",
+    "block3": "24ded61"
+  },
+  "research_focus": "diagnostic_runtime_instruction_provenance",
+  "tracked_python_files_inspected": 226,
+  "source_parse_failures": 0,
+  "trust_classes_reviewed": 6,
+  "diagnostic_provenance_contract_implemented": true,
+  "reviewed_adapter_interfaces": [
+    "historical_direct",
+    "inference_guard",
+    "temporal_guard"
+  ],
+  "block2_provenance_tests_passed": 34,
+  "block2_adapter_regression_tests_passed": 3,
+  "block2_total_negative_tests_passed": 37,
+  "block3_provenance_tests_passed": 27,
+  "block3_cuda_adapter_tests_passed": 17,
+  "block3_total_negative_tests_passed": 44,
+  "total_negative_tests_passed": 81,
+  "fallback_tests_included_in_block3": 3,
+  "cuda_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "real_libero_train_observations_used": true,
+  "local_instruction_consistency_verified": true,
+  "local_observation_consistency_verified": true,
+  "fresh_hdf5_tensor_continuity_verified": true,
+  "local_episode_timestep_claim_consistency_verified": true,
+  "tested_cuda_forward_hook_registration_attempts": 0,
+  "tested_projection_output_unchanged": true,
+  "tested_projection_parameters_unchanged": true,
+  "tested_adapter_parameters_unchanged": true,
+  "tested_parameter_gradients_absent": true,
+  "original_dataset_authenticated": false,
+  "external_instruction_origin_authenticated": false,
+  "runtime_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "dynamic_code_replacement_resistance_verified": false,
+  "full_smolvla_integration_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_smolvla_loaded_in_day31": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "remaining_requirements": [
+    "Independently verify original dataset acquisition",
+    "Establish a trusted runtime instruction acquisition channel",
+    "Authenticate instruction origin outside caller-controlled metadata",
+    "Bind authenticated instructions to live episode and timestep",
+    "Verify a non-oracle inference-time reasoning generator",
+    "Review remaining unguarded or dynamic adapter integration paths",
+    "Verify full SmolVLA inference integration",
+    "Evaluate actual task performance and reasoning-action faithfulness",
+    "Complete independent G5/G6/G7 gate requirements"
+  ],
+  "source_evidence_sha256": {
+    "day30": "1f5376eca93b17af7d811d6e2f3269b6b711d229d1ce69202b87e216f899b23f",
+    "block1": "17985d2deabbb855634158cf6f3cf2c0e49fe8db36abc332ce12c6bcc9f5b032",
+    "block2": "8f45e9cb086fc6ef225cb84c0c40fe11aa37ab7f5ee5a395513c4990f3d1f358",
+    "block3": "e55bab60c99da78dea8efce086eec72f6f01cb3b963b7097b9c5735c3ff08f2f"
+  },
+  "implementation_sha256": {
+    "src/reasoning/runtime_instruction_provenance.py": "8881d0cc6944e5db7315ea9f3edaa355f191a8bb2b0cea28420afcf27861729e",
+    "src/reasoning/adapter_authorization.py": "5ace97a1bacdc6b145a1a4536a7ba42dccc33b05c19187aa256f87bf36b1f74d"
+  }
+}
