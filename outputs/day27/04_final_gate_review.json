@@ -1,0 +1,63 @@
+{
+  "research_day": 27,
+  "research_date": "2026-10-25",
+  "starting_commit": "a7d1751",
+  "status": "DAY27_EVIDENCE_REVIEW_PASSED",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "observation_source_inventory_verified": true,
+  "local_libero_reader_verified": true,
+  "actual_local_dataset_observation_read": true,
+  "selected_split": "train",
+  "selected_episode": "demo_0",
+  "selected_timestep": 19,
+  "reader_negative_tests_passed": 12,
+  "local_source_reread_consistent": true,
+  "source_to_tensor_continuity_verified": true,
+  "continuity_negative_tests_passed": 14,
+  "gpu_adapter_guard_negative_tests_passed": 4,
+  "gpu_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "guarded_interface_denied_tested_requests": true,
+  "tested_projection_and_adapter_integrity_verified": true,
+  "original_dataset_authenticated": false,
+  "physical_capture_time_verified": false,
+  "runtime_task_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_integration_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_smolvla_loaded_in_day27": false,
+  "native_action_loss_used_in_day27": false,
+  "learned_checkpoint_verified_in_day27": false,
+  "remaining_requirements": [
+    "Establish independent source and acquisition provenance",
+    "Verify runtime task-instruction provenance",
+    "Review dataset file-substitution and filesystem race risks",
+    "Validate source-to-policy-input continuity at actual inference",
+    "Implement a legitimate non-oracle reasoning generator",
+    "Audit all adapter-hook bypass paths and global enforcement",
+    "Verify genuinely learned checkpoint and training pipeline",
+    "Complete outstanding G5, G6, and G7 requirements"
+  ],
+  "gates": {
+    "G1": "VERIFIED_WITH_PREVIOUS_SCOPE",
+    "G2": "VERIFIED_FOR_TEN_REFERENCE_ANNOTATIONS_ONLY",
+    "G3": "VERIFIED",
+    "G4": "VERIFIED",
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "source_sha256": {
+    "outputs/day27/01_observation_source_audit.json": "a8287c3b4baace1b6695de51f7153e55fa0e456f014e6c3ee95ceeda01f96c68",
+    "outputs/day27/02_libero_observation_reader_verification.json": "ddd7c73636d249a8590a707618ca9c512f2b8786a3aa755eb9b6b13cd7f63d4c",
+    "outputs/day27/03_tensor_continuity_gpu.json": "1d8be76d58c4b6633a2377d8c30be35f255922209609bb947a442fe0f07a6395",
+    "outputs/day26/04_final_gate_review.json": "6bc5b0c0abd8ef910ed25d8dad9bb85a67063725f541bbd49e7fb5a69595a2d2"
+  }
+}
