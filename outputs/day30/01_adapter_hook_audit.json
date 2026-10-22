@@ -1,0 +1,211 @@
+{
+  "research_day": 30,
+  "block": 1,
+  "execution_recorded_at": "2026-10-22T16:50:18.319080+08:00",
+  "baseline_commit": "2bcb40d",
+  "status": "ADAPTER_HOOK_STATIC_AUDIT_PASSED",
+  "audit_method": "Python AST static source inspection",
+  "source_files_inspected": 222,
+  "parse_failures": [],
+  "call_site_counts": {
+    "register_forward_hook": 1,
+    "inject_reasoning_at_state_projection": 15,
+    "guarded_inference_adapter_injection": 1,
+    "guarded_temporal_adapter_injection": 4
+  },
+  "matching_call_sites": [
+    {
+      "file": "src/reasoning/learned_state_adapter.py",
+      "line": 130,
+      "call": "state_projection.register_forward_hook",
+      "category": "register_forward_hook",
+      "source_line": "handle = state_projection.register_forward_hook(conditioning_hook)"
+    },
+    {
+      "file": "experiments/day13/03_test_learned_reasoning_adapter.py",
+      "line": 67,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/03_test_learned_reasoning_adapter.py",
+      "line": 87,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/03_test_learned_reasoning_adapter.py",
+      "line": 125,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/03_test_learned_reasoning_adapter.py",
+      "line": 140,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/04_independent_adapter_audit.py",
+      "line": 126,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/04_independent_adapter_audit.py",
+      "line": 139,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/04_independent_adapter_audit.py",
+      "line": 152,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/04_independent_adapter_audit.py",
+      "line": 173,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/04_independent_adapter_audit.py",
+      "line": 232,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day13/04_independent_adapter_audit.py",
+      "line": 240,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day14/03_zero_adapter_real_integration.py",
+      "line": 356,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day14/06_real_fixed_probe_inference.py",
+      "line": 408,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day23/04_verify_real_projection_gradient.py",
+      "line": 192,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day23/05_native_loss_adapter_gradient.py",
+      "line": 312,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day23/06_native_loss_full_weight_integrity.py",
+      "line": 390,
+      "call": "inject_reasoning_at_state_projection",
+      "category": "inject_reasoning_at_state_projection",
+      "source_line": "with inject_reasoning_at_state_projection("
+    },
+    {
+      "file": "experiments/day25/03_verify_gpu_adapter_guard.py",
+      "line": 155,
+      "call": "guarded_inference_adapter_injection",
+      "category": "guarded_inference_adapter_injection",
+      "source_line": "with guarded_inference_adapter_injection("
+    },
+    {
+      "file": "experiments/day26/03_verify_gpu_temporal_guard.py",
+      "line": 182,
+      "call": "guarded_temporal_adapter_injection",
+      "category": "guarded_temporal_adapter_injection",
+      "source_line": "with guarded_temporal_adapter_injection("
+    },
+    {
+      "file": "experiments/day27/03_verify_tensor_continuity_gpu.py",
+      "line": 466,
+      "call": "guarded_temporal_adapter_injection",
+      "category": "guarded_temporal_adapter_injection",
+      "source_line": "with guarded_temporal_adapter_injection("
+    },
+    {
+      "file": "experiments/day28/03_verify_bound_tensor_gpu.py",
+      "line": 532,
+      "call": "guarded_temporal_adapter_injection",
+      "category": "guarded_temporal_adapter_injection",
+      "source_line": "with guarded_temporal_adapter_injection("
+    },
+    {
+      "file": "experiments/day29/03_verify_instruction_tensor_gpu.py",
+      "line": 605,
+      "call": "guarded_temporal_adapter_injection",
+      "category": "guarded_temporal_adapter_injection",
+      "source_line": "with guarded_temporal_adapter_injection("
+    }
+  ],
+  "direct_forward_hook_registrations": 1,
+  "temporal_guard_call_sites": 4,
+  "direct_injection_function_call_sites": 15,
+  "direct_injection_entry_point": "inject_reasoning_at_state_projection",
+  "direct_injection_source": "src/reasoning/learned_state_adapter.py",
+  "hook_cleanup_finally_detected": true,
+  "hook_remove_call_detected": true,
+  "direct_function_permission_raise_detected": false,
+  "potential_guard_bypass_requires_testing": true,
+  "actual_guard_bypass_demonstrated": false,
+  "global_hook_inventory_proven_complete": false,
+  "global_adapter_enforcement_verified": false,
+  "runtime_instruction_authenticated": false,
+  "original_dataset_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_smolvla_loaded": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "core_source_sha256": {
+    "src/reasoning/learned_state_adapter.py": "324a7541c83eae857370d167fcdad3496c7bce1b4546698a562606fb436eb135",
+    "src/reasoning/inference_adapter_guard.py": "26bd4525cc52c23af27f1395b84bf13aeceb55327a2cbbfc7e11706dbb3f9376",
+    "src/reasoning/temporal_adapter_guard.py": "cd21de6a0ee60ee538b617d748bf8fcd953c36e58ab4fa22e3375ec531dc7c5e",
+    "src/reasoning/inference_source_boundary.py": "4d1450d653fb76c1937380e05fdbe89053addbf762a697f915a04d33642d0e84",
+    "src/reasoning/temporal_provenance.py": "26efa522a67088ad2214ff862cbebad11788b434ee5e4c0077e2e49b433fd06c",
+    "experiments/day23/05_native_loss_adapter_gradient.py": "f11315c8253a2a73440d337d3b6bbfa857c931d9a062ebe274e1f52a9efd8e44"
+  },
+  "next_requirements": [
+    "Verify whether direct injection can be invoked without guard authorization",
+    "Inspect imports and aliases of the direct injection function",
+    "Define one centralized adapter authorization boundary",
+    "Preserve fail-closed behavior for untrusted reasoning IDs",
+    "Reject unauthenticated runtime task instructions",
+    "Verify hook removal during exceptions and rejected requests",
+    "Check that rejected requests cannot mutate model parameters",
+    "Check that diagnostic-only inputs never authorize inference",
+    "Avoid claiming global enforcement before integration tests",
+    "Keep G5/G6/G7 unverified until independent gate evidence exists"
+  ]
+}
