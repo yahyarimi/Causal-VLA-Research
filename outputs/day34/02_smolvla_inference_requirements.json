@@ -1,0 +1,205 @@
+{
+  "research_day": 34,
+  "block": 2,
+  "execution_recorded_at": "2026-10-22T19:31:46.158870+08:00",
+  "baseline_commit": "4e36552",
+  "status": "SMOLVLA_INFERENCE_REQUIREMENTS_AUDIT_PASSED",
+  "audit_method": "static_policy_AST_offline_symbol_imports_and_local_candidate_file_inventory",
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot",
+  "lerobot_version": "0.6.1",
+  "source_module_details": {
+    "configuration": {
+      "relative_path": "policies/smolvla/configuration_smolvla.py",
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "source_lines": 159
+    },
+    "policy": {
+      "relative_path": "policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "source_lines": 810
+    },
+    "processor": {
+      "relative_path": "policies/smolvla/processor_smolvla.py",
+      "sha256": "b28e31c7b97c564edc6ad1aabe451fb59931b406ff7a6ed1fdff9d1af365d7ec",
+      "source_lines": 82
+    },
+    "expert": {
+      "relative_path": "policies/smolvla/smolvlm_with_expert.py",
+      "sha256": "996d3b0c713c0ed42b383aa2cf89b2e6f9868e337747c480a64adaecdc1073cf",
+      "source_lines": 560
+    },
+    "pretrained": {
+      "relative_path": "policies/pretrained.py",
+      "sha256": "09274e852673cd5d3b45d21d1c669ff5c200a29466b5eb64b5ac0dbad8d4b5ca",
+      "source_lines": 542
+    }
+  },
+  "smolvla_configuration_fields": [
+    "n_obs_steps",
+    "chunk_size",
+    "n_action_steps",
+    "normalization_mapping",
+    "max_state_dim",
+    "max_action_dim",
+    "resize_imgs_with_padding",
+    "empty_cameras",
+    "adapt_to_pi_aloha",
+    "use_delta_joint_actions_aloha",
+    "tokenizer_max_length",
+    "num_steps",
+    "use_cache",
+    "freeze_vision_encoder",
+    "train_expert_only",
+    "train_state_proj",
+    "optimizer_lr",
+    "optimizer_betas",
+    "optimizer_eps",
+    "optimizer_weight_decay",
+    "optimizer_grad_clip_norm",
+    "scheduler_warmup_steps",
+    "scheduler_decay_steps",
+    "scheduler_decay_lr",
+    "vlm_model_name",
+    "load_vlm_weights",
+    "add_image_special_tokens",
+    "attention_mode",
+    "prefix_length",
+    "pad_language_to",
+    "num_expert_layers",
+    "num_vlm_layers",
+    "self_attn_every_n_layers",
+    "expert_width_multiplier",
+    "min_period",
+    "max_period",
+    "rtc_config",
+    "compile_model",
+    "compile_mode"
+  ],
+  "smolvla_configuration_field_count": 39,
+  "processor_steps_identified": [
+    "rename_observations",
+    "add_batch_dim",
+    "NewLineTaskProcessorStep",
+    "TokenizerProcessorStep",
+    "to_device",
+    "normalize",
+    "unnormalize",
+    "to_cpu"
+  ],
+  "offline_import_probe_count": 4,
+  "offline_imports_successful": 4,
+  "offline_import_results": {
+    "SmolVLAConfig": {
+      "success": true,
+      "module": "lerobot.policies.smolvla.configuration_smolvla",
+      "symbol": "SmolVLAConfig",
+      "symbol_type": "_ProtocolMeta"
+    },
+    "SmolVLAPolicy": {
+      "success": true,
+      "module": "lerobot.policies.smolvla.modeling_smolvla",
+      "symbol": "SmolVLAPolicy",
+      "symbol_type": "ABCMeta"
+    },
+    "SmolVLMWithExpertModel": {
+      "success": true,
+      "module": "lerobot.policies.smolvla.smolvlm_with_expert",
+      "symbol": "SmolVLMWithExpertModel",
+      "symbol_type": "type"
+    },
+    "SmolVLA processor factory": {
+      "success": true,
+      "module": "lerobot.policies.smolvla.processor_smolvla",
+      "symbol": "make_smolvla_pre_post_processors",
+      "symbol_type": "function"
+    }
+  },
+  "offline_flags_used": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1"
+  },
+  "candidate_checkpoint_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "candidate_cpu_processor_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_cpu_processors",
+  "candidate_weight_files": {
+    "smolvla_model": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/model.safetensors",
+      "size_bytes": 1218047032,
+      "exists": true,
+      "symlink": false,
+      "contents_validated": false,
+      "load_compatibility_verified": false
+    },
+    "smolvla_normalizer": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "size_bytes": 416,
+      "exists": true,
+      "symlink": false,
+      "contents_validated": false,
+      "load_compatibility_verified": false
+    },
+    "smolvla_unnormalizer": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+      "size_bytes": 416,
+      "exists": true,
+      "symlink": false,
+      "contents_validated": false,
+      "load_compatibility_verified": false
+    },
+    "cpu_normalizer": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_cpu_processors/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "size_bytes": 416,
+      "exists": true,
+      "symlink": false,
+      "contents_validated": false,
+      "load_compatibility_verified": false
+    },
+    "cpu_unnormalizer": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_cpu_processors/policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+      "size_bytes": 416,
+      "exists": true,
+      "symlink": false,
+      "contents_validated": false,
+      "load_compatibility_verified": false
+    }
+  },
+  "candidate_weight_file_count": 5,
+  "real_policy_input_schema_verified": false,
+  "policy_input_methods_identified": [
+    "__init__",
+    "forward",
+    "predict_action_chunk",
+    "prepare_images",
+    "prepare_state",
+    "select_action"
+  ],
+  "smolvla_source_available": true,
+  "smolvla_offline_imports_verified": true,
+  "candidate_checkpoint_files_present": true,
+  "checkpoint_format_verified": false,
+  "checkpoint_completeness_verified": false,
+  "checkpoint_load_compatibility_verified": false,
+  "policy_instantiated": false,
+  "processor_constructed": false,
+  "processor_executed": false,
+  "full_policy_forward_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "runtime_instruction_authenticated": false,
+  "full_smolvla_integration_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "prior_block1_sha256": "77f9d68a8408c9058cde67c55f8844a5eacc217478a3449aacfef48a48469063",
+  "audit_script_sha256": "9c2e9150c46fc4b7741b0f0d90f79808e5696f2c0b3ffe75134e26e06c89bced"
+}
