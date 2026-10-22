@@ -1,0 +1,264 @@
+{
+  "research_day": 34,
+  "block": 1,
+  "execution_recorded_at": "2026-10-22T19:23:09.574619+08:00",
+  "baseline_commit": "c0ecde9",
+  "status": "LOCAL_SMOLVLA_SOURCE_AUDIT_PASSED",
+  "environment": {
+    "python_executable": "/home/abbayahayya/miniconda3/envs/smolvla_local/bin/python",
+    "python_version": "3.12.13",
+    "conda_environment": "smolvla_local",
+    "versions": {
+      "torch": "2.11.0",
+      "transformers": "5.5.4",
+      "lerobot": "0.6.1"
+    }
+  },
+  "lerobot_editable_installation": true,
+  "lerobot_editable_source_url": "file:///home/abbayahayya/msc_thesis/third_party/lerobot",
+  "lerobot_source_root": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot",
+  "distribution_metadata_file_count": 28,
+  "smolvla_metadata_path_matches": 0,
+  "installed_python_files_inspected": 490,
+  "source_scan_truncated": false,
+  "smolvla_related_python_files": 14,
+  "smolvla_named_class_count": 3,
+  "smolvla_named_classes": [
+    {
+      "file": "policies/smolvla/configuration_smolvla.py",
+      "name": "SmolVLAConfig",
+      "line": 26
+    },
+    {
+      "file": "policies/smolvla/modeling_smolvla.py",
+      "name": "SmolVLAPolicy",
+      "line": 142
+    },
+    {
+      "file": "policies/smolvla/smolvlm_with_expert.py",
+      "name": "SmolVLMWithExpertModel",
+      "line": 74
+    }
+  ],
+  "smolvla_candidate_source_inventory": [
+    {
+      "relative_path": "async_inference/constants.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "6ff4bac2a25eff10bc3e0b97d07c07a515ad70530336fdbacd4fe9a0364b0ee9",
+      "parse_success": true
+    },
+    {
+      "relative_path": "async_inference/helpers.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "1457c5bb556b4f10225a9c94ac95553bd53c7b51665f1c918e15bb2acb0ac24e",
+      "parse_success": true
+    },
+    {
+      "relative_path": "configs/parser.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "fa7d1e6b0feda639576e5449970dd049752d1d835a739e228d052667dbf4e20e",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/__init__.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "dc713295a2cab5b0ddf3909d3b59d138761358079fb651cbfae74c64d9894e4b",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/pretrained.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "09274e852673cd5d3b45d21d1c669ff5c200a29466b5eb64b5ac0dbad8d4b5ca",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/common/flow_matching.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "cddf14a9114b82c74de52ca30367acc5e0726a3c005b29bcf4eea2c1b126ce59",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/common/vla_utils.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "4480fbc90da0f181dab02ac2863567a157c9b2c7d51024945a695a2c8dbbadf8",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/smolvla/__init__.py",
+      "path_match": true,
+      "source_match": true,
+      "sha256": "0fcc03a2c5f20c656f26b34986a130e1a32899819e0cd68e4b4a5bd58781d0a4",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/smolvla/configuration_smolvla.py",
+      "path_match": true,
+      "source_match": true,
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/smolvla/modeling_smolvla.py",
+      "path_match": true,
+      "source_match": true,
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/smolvla/processor_smolvla.py",
+      "path_match": true,
+      "source_match": true,
+      "sha256": "b28e31c7b97c564edc6ad1aabe451fb59931b406ff7a6ed1fdff9d1af365d7ec",
+      "parse_success": true
+    },
+    {
+      "relative_path": "policies/smolvla/smolvlm_with_expert.py",
+      "path_match": true,
+      "source_match": true,
+      "sha256": "996d3b0c713c0ed42b383aa2cf89b2e6f9868e337747c480a64adaecdc1073cf",
+      "parse_success": true
+    },
+    {
+      "relative_path": "processor/newline_task_processor.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "68ac6cabc262507bd1fd97471b07305d8129d2a826431293026cf83198ec0a5a",
+      "parse_success": true
+    },
+    {
+      "relative_path": "scripts/lerobot_rollout.py",
+      "path_match": false,
+      "source_match": true,
+      "sha256": "40a01fbd77b651e13b4adc6a4a3ef7c89e1a37b3a928adbd60b5363627ddb075",
+      "parse_success": true
+    }
+  ],
+  "key_module_interfaces": {
+    "configuration": {
+      "relative_path": "policies/smolvla/configuration_smolvla.py",
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "expected_definition": "SmolVLAConfig",
+      "methods": [
+        "__post_init__",
+        "validate_features",
+        "get_optimizer_preset",
+        "get_scheduler_preset",
+        "observation_delta_indices",
+        "action_delta_indices",
+        "reward_delta_indices"
+      ]
+    },
+    "policy": {
+      "relative_path": "policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "expected_definition": "SmolVLAPolicy",
+      "methods": [
+        "supports_rtc",
+        "__init__",
+        "reset",
+        "init_rtc_processor",
+        "get_optim_params",
+        "_get_action_chunk",
+        "_prepare_batch",
+        "predict_action_chunk",
+        "select_action",
+        "_check_get_actions_condition",
+        "_rtc_enabled",
+        "forward",
+        "prepare_images",
+        "_pi_aloha_decode_state",
+        "_pi_aloha_encode_actions",
+        "_pi_aloha_encode_actions_inv",
+        "prepare_state",
+        "prepare_action",
+        "_get_default_peft_targets",
+        "_validate_peft_config"
+      ]
+    },
+    "processor": {
+      "relative_path": "policies/smolvla/processor_smolvla.py",
+      "sha256": "b28e31c7b97c564edc6ad1aabe451fb59931b406ff7a6ed1fdff9d1af365d7ec",
+      "expected_definition": "make_smolvla_pre_post_processors",
+      "methods": []
+    },
+    "vlm_expert": {
+      "relative_path": "policies/smolvla/smolvlm_with_expert.py",
+      "sha256": "996d3b0c713c0ed42b383aa2cf89b2e6f9868e337747c480a64adaecdc1073cf",
+      "expected_definition": "SmolVLMWithExpertModel",
+      "methods": [
+        "__init__",
+        "get_vlm_model",
+        "set_requires_grad",
+        "train",
+        "embed_image",
+        "embed_language_tokens",
+        "forward_attn_layer",
+        "forward_cross_attn_layer",
+        "get_model_layers",
+        "forward",
+        "get_attention_interface",
+        "eager_attention_forward"
+      ]
+    },
+    "pretrained": {
+      "relative_path": "policies/pretrained.py",
+      "sha256": "09274e852673cd5d3b45d21d1c669ff5c200a29466b5eb64b5ac0dbad8d4b5ca",
+      "expected_definition": "PreTrainedPolicy",
+      "methods": [
+        "__init__",
+        "__init_subclass__",
+        "save_pretrained",
+        "_save_pretrained",
+        "from_pretrained",
+        "_load_as_safetensor",
+        "get_optim_params",
+        "reset",
+        "supports_rtc",
+        "forward",
+        "predict_action_chunk",
+        "select_action",
+        "push_model_to_hub",
+        "generate_model_card",
+        "wrap_with_peft",
+        "_get_default_peft_targets",
+        "_validate_peft_config",
+        "_preprocess_peft_cli_overrides",
+        "_build_peft_config",
+        "_apply_peft_cli_overrides"
+      ]
+    }
+  },
+  "smolvla_source_available": true,
+  "package_metadata_was_incomplete_for_editable_source": true,
+  "source_definitions_prove_importability": false,
+  "actual_smolvla_import_verified": false,
+  "checkpoint_availability_verified": false,
+  "checkpoint_loaded": false,
+  "processor_execution_verified": false,
+  "full_policy_forward_verified": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "full_smolvla_integration_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "training_readiness": false,
+  "training_performed": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "optimizer_steps": 0,
+  "prior_day33_evidence_sha256": "fe516479101d3d2b13039ca2367b3431366b4a4425a686ab6e241ae6a626a8d8",
+  "audit_script_sha256": "eb531906f3fd435f7024f4752af2bba29a4c4ba00e3dbc63fc6ce58345504f4e"
+}
