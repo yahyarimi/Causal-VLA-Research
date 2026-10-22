@@ -1,0 +1,60 @@
+{
+  "research_day": 35,
+  "block": 2,
+  "substep": "offline_tokenizer_asset_discovery",
+  "recorded_at": "2026-10-22T20:35:34.893441+08:00",
+  "baseline_commit": "5a84bcf",
+  "status": "OFFLINE_TOKENIZER_ASSET_AUDIT_COMPLETED",
+  "expected_model_id": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+  "cache_directory_name": "models--HuggingFaceTB--SmolVLM2-500M-Instruct",
+  "roots_inspected": [
+    "/home/abbayahayya/msc_thesis/checkpoints",
+    "/home/abbayahayya/msc_thesis/third_party",
+    "/home/abbayahayya/.cache/huggingface"
+  ],
+  "entries_inspected": 2843,
+  "scan_truncated": false,
+  "candidate_asset_directories": {
+    "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets": [
+      "added_tokens.json",
+      "merges.txt",
+      "special_tokens_map.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "vocab.json"
+    ]
+  },
+  "tokenizer_processor_source_findings": [
+    {
+      "file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/__init__.py",
+      "defines_tokenizer_step": false,
+      "from_pretrained_call_lines": []
+    },
+    {
+      "file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/tokenizer_processor.py",
+      "defines_tokenizer_step": true,
+      "from_pretrained_call_lines": [
+        388,
+        111,
+        379
+      ]
+    }
+  ],
+  "tokenizer_import_verified": false,
+  "processor_construction_verified": false,
+  "processor_execution_verified": false,
+  "checkpoint_loaded": false,
+  "policy_inference_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "runtime_instruction_authenticated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_steps": 0,
+  "training_readiness": false,
+  "training_performed": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

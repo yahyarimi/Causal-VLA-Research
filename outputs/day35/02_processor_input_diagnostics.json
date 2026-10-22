@@ -1,0 +1,100 @@
+{
+  "research_day": 35,
+  "block": 2,
+  "baseline_commit": "5a84bcf",
+  "recorded_at": "2026-10-22T20:32:45.493229+08:00",
+  "status": "PROCESSOR_DIAGNOSTIC_COMPLETED",
+  "offline_execution": true,
+  "cpu_only_requested": true,
+  "checkpoint_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "results": {
+    "config": {
+      "status": "PASS",
+      "policy_type": "smolvla",
+      "device": "cpu",
+      "max_state_dim": 32,
+      "max_action_dim": 32,
+      "n_obs_steps": 1
+    },
+    "tokenizer": {
+      "status": "FAILED",
+      "error_type": "OSError",
+      "message": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+    },
+    "processor_factory": {
+      "status": "FAILED",
+      "error_type": "OSError",
+      "message": "We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.\nCheck your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'."
+    },
+    "libero_observation": {
+      "status": "PASS",
+      "source": "recorded LIBERO-Spatial TRAIN",
+      "episode": "demo_0",
+      "timestep": 19,
+      "batched_source_shapes": {
+        "observation.images.image": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "observation.images.image2": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "observation.state": [
+          1,
+          8
+        ]
+      },
+      "processor_input_shapes": {
+        "observation.images.image": [
+          3,
+          256,
+          256
+        ],
+        "observation.images.image2": [
+          3,
+          256,
+          256
+        ],
+        "observation.state": [
+          8
+        ]
+      },
+      "task_source": "diagnostic recorded-task text",
+      "runtime_task_authenticity_verified": false,
+      "expert_future_actions_included": false,
+      "gold_reasoning_included": false
+    },
+    "processor_execution": {
+      "status": "NOT_TESTED"
+    },
+    "policy_constructed": false,
+    "checkpoint_loaded": false,
+    "policy_forward_executed": false,
+    "policy_actions_generated": false,
+    "adapter_conditioning_authorized": false,
+    "optimizer_steps": 0
+  },
+  "checkpoint_model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "policy_actions_generated": false,
+  "processor_execution_verified": false,
+  "complete_policy_input_schema_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_steps": 0,
+  "training_readiness": false,
+  "training_performed": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

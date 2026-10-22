@@ -1,0 +1,167 @@
+{
+  "research_day": 35,
+  "block": 2,
+  "substep": "local_tokenizer_processor_execution",
+  "baseline_commit": "5a84bcf",
+  "recorded_at": "2026-10-22T20:38:41.887130+08:00",
+  "status": "LOCAL_TOKENIZER_PROCESSOR_DIAGNOSTIC_COMPLETED",
+  "local_tokenizer_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets",
+  "results": {
+    "tokenizer_metadata": {
+      "status": "PASS",
+      "required_model_id": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+      "tokenizer_class_declared": "GPT2Tokenizer",
+      "name_or_path_declared": null,
+      "original_name_or_path_declared": null,
+      "identity_verified": false,
+      "tokenizer_config_keys": [
+        "add_prefix_space",
+        "added_tokens_decoder",
+        "additional_special_tokens",
+        "bos_token",
+        "chat_template",
+        "clean_up_tokenization_spaces",
+        "end_of_utterance_token",
+        "eos_token",
+        "extra_special_tokens",
+        "fake_image_token",
+        "global_image_token",
+        "image_token",
+        "legacy",
+        "model_max_length",
+        "pad_token",
+        "processor_class",
+        "tokenizer_class",
+        "truncation_side",
+        "unk_token",
+        "vocab_size"
+      ],
+      "tokenizer_json_sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a"
+    },
+    "tokenizer_load": {
+      "status": "PASS",
+      "tokenizer_class": "GPT2Tokenizer",
+      "vocabulary_size": 49280,
+      "token_count": 20,
+      "has_attention_mask": true,
+      "local_assets_used": true,
+      "correct_original_tokenizer_provenance_verified": false
+    },
+    "processor_factory": {
+      "status": "PASS",
+      "preprocessor_type": "DataProcessorPipeline",
+      "postprocessor_type": "DataProcessorPipeline",
+      "original_vlm_model_name": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+      "temporary_tokenizer_path_used": true,
+      "dataset_stats_supplied": false
+    },
+    "libero_input": {
+      "status": "PASS",
+      "source_episode": "demo_0",
+      "source_timestep": 19,
+      "observation_shapes": {
+        "observation.images.image": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "observation.images.image2": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "observation.state": [
+          1,
+          8
+        ]
+      },
+      "tensor_continuity_verified": true,
+      "task_provenance": "diagnostic recorded-task text",
+      "live_task_authenticity_verified": false,
+      "gold_reasoning_included": false,
+      "expert_future_actions_included": false
+    },
+    "processor_execution": {
+      "status": "PASS",
+      "output_keys": [
+        "action",
+        "info",
+        "next.done",
+        "next.reward",
+        "next.truncated",
+        "observation.images.image",
+        "observation.images.image2",
+        "observation.language.attention_mask",
+        "observation.language.tokens",
+        "observation.state",
+        "task"
+      ],
+      "tensor_shapes": {
+        "observation.images.image": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "observation.images.image2": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "observation.state": [
+          1,
+          8
+        ],
+        "observation.language.tokens": [
+          1,
+          20
+        ],
+        "observation.language.attention_mask": [
+          1,
+          20
+        ]
+      },
+      "tensor_dtypes": {
+        "observation.images.image": "torch.float32",
+        "observation.images.image2": "torch.float32",
+        "observation.state": "torch.float32",
+        "observation.language.tokens": "torch.int64",
+        "observation.language.attention_mask": "torch.bool"
+      },
+      "all_output_tensors_on_cpu": true,
+      "complete_smolvla_input_schema_verified": false,
+      "task_authenticity_verified": false
+    },
+    "checkpoint_config_modified_on_disk": false,
+    "policy_constructed": false,
+    "model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "policy_actions_generated": false,
+    "adapter_conditioning_authorized": false,
+    "optimizer_steps": 0
+  },
+  "tokenizer_loading_verified": true,
+  "processor_construction_verified": true,
+  "processor_execution_verified": true,
+  "original_tokenizer_provenance_verified": false,
+  "complete_policy_input_schema_verified": false,
+  "model_checkpoint_loaded": false,
+  "policy_inference_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_input_verified": false,
+  "runtime_instruction_authenticated": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "training_readiness": false,
+  "training_performed": false,
+  "optimizer_steps": 0,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
