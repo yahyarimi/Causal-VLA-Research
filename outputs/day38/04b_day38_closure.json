@@ -1,0 +1,103 @@
+{
+  "research_day": 38,
+  "status": "DAY38_ALL_FOUR_BLOCKS_CLOSED",
+  "baseline_commit": "14d57b7",
+  "recorded_at": "2026-10-23T07:27:58.157261+08:00",
+  "blocks_closed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "integrated_evidence_sha256": "38776603a89a1b33ff54efdad05b9df951d01e58f4f0d5e2d66a10edc340cd6d",
+  "block_closing_commits": {
+    "block1": "e506194",
+    "block2": "31f7b7d",
+    "block3": "14d57b7"
+  },
+  "scientific_findings": {
+    "recorded_action_contract": true,
+    "offline_controller_scaling": true,
+    "offline_gripper_sign_semantics": true,
+    "saved_action_boundary_violations": true,
+    "local_camera_mapping": true,
+    "local_state_composition": true,
+    "synthetic_image_preprocessing_parity": true,
+    "recorded_reconstruction_asset_descriptors": true,
+    "bddl_reference_discrepancy_documented": true
+  },
+  "next_stage_prerequisites": [
+    {
+      "priority": 1,
+      "topic": "BDDL and initialization provenance",
+      "current_status": "UNVERIFIED",
+      "required_evidence": "Establish the provenance and relationship of the recorded BDDL references; investigate recorded model_file and init_state without assuming equivalence.",
+      "source": "outputs/day38/03g_reconstruction_assets_audit.json",
+      "rollout_authorized": false
+    },
+    {
+      "priority": 2,
+      "topic": "Environment dependency compatibility",
+      "current_status": "UNVERIFIED",
+      "required_evidence": "Determine a reproducible isolated environment configuration and its dependency constraints before any simulator execution.",
+      "source": "outputs/day38/03h_rollout_prerequisites_closure.json",
+      "rollout_authorized": false
+    },
+    {
+      "priority": 3,
+      "topic": "Camera and state runtime continuity",
+      "current_status": "LOCAL_FIXTURE_VERIFIED_ONLY",
+      "required_evidence": "Verify that a future live environment exposes the same camera identities, orientation, state semantics and timing as the local recorded-observation bridge.",
+      "source": "outputs/day38/03e_observation_construction_verification.json",
+      "rollout_authorized": false
+    },
+    {
+      "priority": 4,
+      "topic": "Model-to-controller action calibration",
+      "current_status": "UNVERIFIED",
+      "required_evidence": "Define and validate controller-input handling for out-of-bounds gripper values and verify action semantics before runtime use.",
+      "source": "outputs/day38/02d_action_boundary_diagnostic.json",
+      "rollout_authorized": false
+    },
+    {
+      "priority": 5,
+      "topic": "Checkpoint provenance and language inputs",
+      "current_status": "UNVERIFIED",
+      "required_evidence": "Investigate tokenizer identity, original training-data conventions and instruction authentication without introducing oracles.",
+      "source": "outputs/day38/03h_rollout_prerequisites_closure.json",
+      "rollout_authorized": false
+    },
+    {
+      "priority": 6,
+      "topic": "Causal reasoning-action research gates",
+      "current_status": "G5_G6_G7_UNVERIFIED",
+      "required_evidence": "Establish non-oracle reasoning, enforcement and adapter evidence before any training readiness promotion.",
+      "source": "outputs/day38/03h_rollout_prerequisites_closure.json",
+      "rollout_authorized": false
+    }
+  ],
+  "day39_first_priority": "BDDL and initialization provenance",
+  "decision": {
+    "continue_offline_reproducibility_work": true,
+    "integrated_runtime_compatibility_verified": false,
+    "exact_environment_reconstruction_verified": false,
+    "controller_calibration_verified": false,
+    "runtime_action_adapter_authorized": false,
+    "live_rollout_authorized": false,
+    "libero_task_success_evaluated": false,
+    "adapter_conditioning_authorized": false,
+    "training_readiness": false
+  },
+  "rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "adapter_conditioning_authorized": false,
+  "training_readiness": false,
+  "optimizer_steps": 0,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
