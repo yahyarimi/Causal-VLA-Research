@@ -1,0 +1,320 @@
+{
+  "research_day": 34,
+  "block": 3,
+  "execution_recorded_at": "2026-10-22T19:37:21.911143+08:00",
+  "baseline_commit": "968dc1a",
+  "status": "CHECKPOINT_CUDA_PREFLIGHT_AUDIT_COMPLETED",
+  "checkpoint_header_reports": {
+    "smolvla_model": {
+      "file_size_bytes": 1218047032,
+      "header_size_bytes": 114928,
+      "header_sha256": "a29961e0eddb59562ae91632088caba2b15a07364e27b8bb64fefb0bd25b3b74",
+      "tensor_count": 788,
+      "dtype_counts": {
+        "F32": 42,
+        "BF16": 746
+      },
+      "top_level_prefix_counts": {
+        "model": 788
+      },
+      "unsupported_dtypes": [],
+      "overlapping_byte_ranges": 0,
+      "shape_byte_mismatches": 0,
+      "all_offsets_within_file": true,
+      "tensor_payload_loaded": false,
+      "checkpoint_model_compatibility_verified": false,
+      "header_valid_in_tested_scope": true
+    },
+    "smolvla_normalizer": {
+      "file_size_bytes": 416,
+      "header_size_bytes": 288,
+      "header_sha256": "845de730f54add7a74b2e2156521e6669eac9ff71e2a706ca30a118003d1a418",
+      "tensor_count": 4,
+      "dtype_counts": {
+        "F32": 4
+      },
+      "top_level_prefix_counts": {
+        "action": 2,
+        "observation": 2
+      },
+      "unsupported_dtypes": [],
+      "overlapping_byte_ranges": 0,
+      "shape_byte_mismatches": 0,
+      "all_offsets_within_file": true,
+      "tensor_payload_loaded": false,
+      "checkpoint_model_compatibility_verified": false,
+      "header_valid_in_tested_scope": true
+    },
+    "smolvla_unnormalizer": {
+      "file_size_bytes": 416,
+      "header_size_bytes": 288,
+      "header_sha256": "845de730f54add7a74b2e2156521e6669eac9ff71e2a706ca30a118003d1a418",
+      "tensor_count": 4,
+      "dtype_counts": {
+        "F32": 4
+      },
+      "top_level_prefix_counts": {
+        "action": 2,
+        "observation": 2
+      },
+      "unsupported_dtypes": [],
+      "overlapping_byte_ranges": 0,
+      "shape_byte_mismatches": 0,
+      "all_offsets_within_file": true,
+      "tensor_payload_loaded": false,
+      "checkpoint_model_compatibility_verified": false,
+      "header_valid_in_tested_scope": true
+    },
+    "cpu_normalizer": {
+      "file_size_bytes": 416,
+      "header_size_bytes": 288,
+      "header_sha256": "845de730f54add7a74b2e2156521e6669eac9ff71e2a706ca30a118003d1a418",
+      "tensor_count": 4,
+      "dtype_counts": {
+        "F32": 4
+      },
+      "top_level_prefix_counts": {
+        "action": 2,
+        "observation": 2
+      },
+      "unsupported_dtypes": [],
+      "overlapping_byte_ranges": 0,
+      "shape_byte_mismatches": 0,
+      "all_offsets_within_file": true,
+      "tensor_payload_loaded": false,
+      "checkpoint_model_compatibility_verified": false,
+      "header_valid_in_tested_scope": true
+    },
+    "cpu_unnormalizer": {
+      "file_size_bytes": 416,
+      "header_size_bytes": 288,
+      "header_sha256": "845de730f54add7a74b2e2156521e6669eac9ff71e2a706ca30a118003d1a418",
+      "tensor_count": 4,
+      "dtype_counts": {
+        "F32": 4
+      },
+      "top_level_prefix_counts": {
+        "action": 2,
+        "observation": 2
+      },
+      "unsupported_dtypes": [],
+      "overlapping_byte_ranges": 0,
+      "shape_byte_mismatches": 0,
+      "all_offsets_within_file": true,
+      "tensor_payload_loaded": false,
+      "checkpoint_model_compatibility_verified": false,
+      "header_valid_in_tested_scope": true
+    }
+  },
+  "checkpoint_configuration_reports": {
+    "smolvla_checkpoint": {
+      "immediate_file_names": [
+        "config.json",
+        "model.safetensors",
+        "policy_postprocessor.json",
+        "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+        "policy_preprocessor.json",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors"
+      ],
+      "json_configurations": [
+        {
+          "filename": "config.json",
+          "parsed": true,
+          "top_level_keys": [
+            "adapt_to_pi_aloha",
+            "add_image_special_tokens",
+            "attention_mode",
+            "chunk_size",
+            "device",
+            "empty_cameras",
+            "expert_width_multiplier",
+            "freeze_vision_encoder",
+            "input_features",
+            "license",
+            "load_vlm_weights",
+            "max_action_dim",
+            "max_period",
+            "max_state_dim",
+            "min_period",
+            "n_action_steps",
+            "n_obs_steps",
+            "normalization_mapping",
+            "num_expert_layers",
+            "num_steps",
+            "num_vlm_layers",
+            "optimizer_betas",
+            "optimizer_eps",
+            "optimizer_grad_clip_norm",
+            "optimizer_lr",
+            "optimizer_weight_decay",
+            "output_features",
+            "pad_language_to",
+            "prefix_length",
+            "private",
+            "push_to_hub",
+            "repo_id",
+            "resize_imgs_with_padding",
+            "scheduler_decay_lr",
+            "scheduler_decay_steps",
+            "scheduler_warmup_steps",
+            "self_attn_every_n_layers",
+            "tags",
+            "tokenizer_max_length",
+            "train_expert_only",
+            "train_state_proj",
+            "type",
+            "use_amp",
+            "use_cache",
+            "use_delta_joint_actions_aloha",
+            "vlm_model_name"
+          ]
+        },
+        {
+          "filename": "policy_postprocessor.json",
+          "parsed": true,
+          "top_level_keys": [
+            "name",
+            "steps"
+          ]
+        },
+        {
+          "filename": "policy_preprocessor.json",
+          "parsed": true,
+          "top_level_keys": [
+            "name",
+            "steps"
+          ]
+        }
+      ]
+    },
+    "cpu_processor": {
+      "immediate_file_names": [
+        "policy_postprocessor.json",
+        "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+        "policy_preprocessor.json",
+        "policy_preprocessor_step_5_normalizer_processor.safetensors"
+      ],
+      "json_configurations": [
+        {
+          "filename": "policy_postprocessor.json",
+          "parsed": true,
+          "top_level_keys": [
+            "name",
+            "steps"
+          ]
+        },
+        {
+          "filename": "policy_preprocessor.json",
+          "parsed": true,
+          "top_level_keys": [
+            "name",
+            "steps"
+          ]
+        }
+      ]
+    }
+  },
+  "policy_static_batch_access": {
+    "prepare_images": {
+      "direct_literal_batch_keys": [],
+      "method_calls": [
+        "append",
+        "bool",
+        "keys",
+        "ones",
+        "ones_like",
+        "zeros_like"
+      ]
+    },
+    "prepare_state": {
+      "direct_literal_batch_keys": [],
+      "method_calls": []
+    },
+    "predict_action_chunk": {
+      "direct_literal_batch_keys": [],
+      "method_calls": [
+        "_get_action_chunk",
+        "_prepare_batch",
+        "eval",
+        "no_grad"
+      ]
+    },
+    "select_action": {
+      "direct_literal_batch_keys": [],
+      "method_calls": [
+        "_check_get_actions_condition",
+        "_get_action_chunk",
+        "_prepare_batch",
+        "_rtc_enabled",
+        "eval",
+        "extend",
+        "no_grad",
+        "popleft",
+        "transpose"
+      ]
+    },
+    "forward": {
+      "direct_literal_batch_keys": [],
+      "method_calls": [
+        "_pi_aloha_decode_state",
+        "_pi_aloha_encode_actions_inv",
+        "clamp_min",
+        "clone",
+        "forward",
+        "get",
+        "item",
+        "mean",
+        "prepare_action",
+        "prepare_images",
+        "prepare_state",
+        "sum",
+        "unsqueeze"
+      ]
+    }
+  },
+  "cuda_gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cuda_total_memory_bytes": 3953393664,
+  "cuda_free_memory_before_probe_bytes": 3860529152,
+  "cuda_free_memory_after_probe_bytes": 3858432000,
+  "real_libero_observation_shapes": {
+    "observation.images.image": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "observation.images.image2": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "observation.state": [
+      1,
+      8
+    ]
+  },
+  "real_libero_tensor_continuity_verified": true,
+  "no_checkpoint_tensor_payloads_loaded": true,
+  "checkpoint_load_compatibility_verified": false,
+  "checkpoint_architecture_compatibility_verified": false,
+  "processor_execution_verified": false,
+  "full_policy_input_schema_verified": false,
+  "full_smolvla_forward_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "runtime_instruction_authenticated": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
