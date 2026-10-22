@@ -1,0 +1,56 @@
+{
+  "research_day": 28,
+  "block": 1,
+  "catchup_reporting_date": "2026-10-13",
+  "execution_recorded_at": "2026-10-22T14:45:14.469829+08:00",
+  "baseline_commit": "0652c40",
+  "status": "SOURCE_SECURITY_AUDIT_PASSED",
+  "controlled_libero_reader_identified": true,
+  "source_risk_findings": {
+    "hdf5_open_uses_pathname": true,
+    "separate_path_metadata_checks_present": true,
+    "file_descriptor_binding_verified": false,
+    "filesystem_substitution_eliminated": false,
+    "concurrent_modification_eliminated": false,
+    "source_substitution_exploit_demonstrated": false
+  },
+  "offline_annotation_instruction_identified": true,
+  "observed_data_attribute_names": [
+    "bddl_file_name",
+    "env_args",
+    "env_name",
+    "macros_image_convention",
+    "num_demos",
+    "problem_info",
+    "tag",
+    "total"
+  ],
+  "observed_episode_attribute_names": [
+    "init_state",
+    "model_file",
+    "num_samples"
+  ],
+  "hdf5_attribute_values_authenticated": false,
+  "dataset_instruction_provenance_verified": false,
+  "runtime_instruction_provenance_verified": false,
+  "original_dataset_authenticated": false,
+  "physical_capture_time_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "file_substitution_attack_performed": false,
+  "dataset_payloads_loaded_in_closure": false,
+  "full_smolvla_loaded": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "g5_status": "UNVERIFIED",
+  "g6_status": "UNVERIFIED",
+  "g7_status": "UNVERIFIED",
+  "training_readiness": false,
+  "source_sha256": {
+    "src/reasoning/libero_observation_reader.py": "e4c77ff2a62618110357360ba5eddb73392c8e8e51d6deb14fd706e9b60744bb",
+    "src/reasoning/libero_tensor_bridge.py": "25454f72edffed15983f035d1948bf3ba2d5542fc96321e98fde9b4b762ade20",
+    "experiments/day23/05_native_loss_adapter_gradient.py": "f11315c8253a2a73440d337d3b6bbfa857c931d9a062ebe274e1f52a9efd8e44",
+    "outputs/day27/04_final_gate_review.json": "e1652787bd933d16d6357994b94275e6a3239d1ea00bc94a2b51281ea3024519"
+  }
+}
