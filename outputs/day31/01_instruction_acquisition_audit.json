@@ -1,0 +1,228 @@
+{
+  "research_day": 31,
+  "block": 1,
+  "execution_recorded_at": "2026-10-22T17:24:54.471810+08:00",
+  "baseline_commit": "bb1de85",
+  "status": "INSTRUCTION_ACQUISITION_AUDIT_PASSED",
+  "method": "tracked Python AST/text audit and real HDF5 reread",
+  "tracked_python_files_inspected": 226,
+  "source_parse_failures": [],
+  "source_reference_counts": {
+    "task_instruction": 39,
+    "problem_info": 52,
+    "language_instruction": 52,
+    "instruction_source": 5,
+    "read_bound_train_sample": 24,
+    "runtime_instruction_authenticated": 29,
+    "policy_instruction_authorized": 7,
+    "read_local_observation_instruction": 12,
+    "metadata_source": 3
+  },
+  "source_reference_examples": [
+    {
+      "file": "experiments/day08/06_export_libero_observation.py",
+      "line": 270,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day08/06_export_libero_observation.py",
+      "line": 305,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day08/07_first_smolvla_inference.py",
+      "line": 264,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day09/04_smolvla_cpu_server.py",
+      "line": 195,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day09/05_policy_bridge_preflight.py",
+      "line": 400,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day09/06_short_closed_loop_rollout.py",
+      "line": 223,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day09/07_fixed_noise_control_test.py",
+      "line": 247,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day10/01_export_multistate_libero_observations.py",
+      "line": 364,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "line": 305,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "line": 206,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day10/05_multistate_seeded_closed_loop.py",
+      "line": 772,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "line": 509,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day12/02_multiseed_reasoning_inference.py",
+      "line": 463,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/01_real_checkpoint_baseline.py",
+      "line": 130,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/02_verify_real_checkpoint_baseline.py",
+      "line": 70,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/03_zero_adapter_real_integration.py",
+      "line": 130,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/04_verify_zero_adapter_integration.py",
+      "line": 73,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/06_real_fixed_probe_inference.py",
+      "line": 191,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/07_verify_real_fixed_probe.py",
+      "line": 102,
+      "terms": [
+        "task_instruction"
+      ]
+    },
+    {
+      "file": "experiments/day14/08_crossblock_evidence_audit.py",
+      "line": 123,
+      "terms": [
+        "task_instruction"
+      ]
+    }
+  ],
+  "source_task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "source_episode": "demo_0",
+  "source_timestep": 19,
+  "split": "train",
+  "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+  "observation_sha256": "662a1a56f025b46d3299dc1ec3867547004ba80bdf05252e269e8cdbcce65a19",
+  "local_binding_sha256": "d193ac853f2946b32e81b70dc7098eb1c0d1562aa02c4be9cbad68ae3b61ebe8",
+  "local_instruction_consistency": true,
+  "local_observation_consistency": true,
+  "trust_levels": [
+    {
+      "level": "L0",
+      "source": "caller_supplied_text",
+      "interpretation": "No independent provenance",
+      "runtime_authenticated": false
+    },
+    {
+      "level": "L1",
+      "source": "local_hdf5_metadata",
+      "interpretation": "Local consistency only",
+      "runtime_authenticated": false
+    },
+    {
+      "level": "L2",
+      "source": "offline_approved_annotation",
+      "interpretation": "Reference agreement, not runtime authentication",
+      "runtime_authenticated": false
+    },
+    {
+      "level": "L3",
+      "source": "externally_authenticated_source",
+      "interpretation": "Required evidence not established",
+      "runtime_authenticated": false
+    },
+    {
+      "level": "L4",
+      "source": "current_runtime_instruction",
+      "interpretation": "Runtime origin not authenticated",
+      "runtime_authenticated": false
+    },
+    {
+      "level": "L5",
+      "source": "authorized_reasoning_conditioning",
+      "interpretation": "Denied under current policy",
+      "runtime_authenticated": false
+    }
+  ],
+  "external_acquisition_evidence_verified": false,
+  "original_dataset_authenticated": false,
+  "independent_instruction_origin_verified": false,
+  "runtime_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "runtime_dataflow_inventory_proven_complete": false,
+  "full_smolvla_loaded": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
