@@ -1,0 +1,197 @@
+{
+  "research_day": 35,
+  "block": 3,
+  "execution_recorded_at": "2026-10-22T20:46:17.832808+08:00",
+  "baseline_commit": "1f9e4e9",
+  "status": "INFERENCE_BOUNDARY_AUDIT_COMPLETED",
+  "policy_source_path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+  "policy_source_sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+  "static_policy_input_access": {
+    "prepare_images": {
+      "direct_batch_subscripts": [
+        "batch[f'{key}_padding_mask']",
+        "batch[key]"
+      ],
+      "batch_get_calls": [],
+      "relevant_identifiers": [
+        "batch",
+        "images",
+        "img_masks",
+        "mask"
+      ]
+    },
+    "prepare_state": {
+      "direct_batch_subscripts": [
+        "batch[OBS_STATE]"
+      ],
+      "batch_get_calls": [],
+      "relevant_identifiers": [
+        "OBS_STATE",
+        "batch",
+        "state"
+      ]
+    },
+    "predict_action_chunk": {
+      "direct_batch_subscripts": [],
+      "batch_get_calls": [],
+      "relevant_identifiers": [
+        "ACTION",
+        "ActionSelectKwargs",
+        "actions",
+        "batch"
+      ]
+    },
+    "select_action": {
+      "direct_batch_subscripts": [],
+      "batch_get_calls": [],
+      "relevant_identifiers": [
+        "ACTION",
+        "ActionSelectKwargs",
+        "actions",
+        "batch"
+      ]
+    },
+    "forward": {
+      "direct_batch_subscripts": [
+        "batch[ACTION]",
+        "batch[OBS_STATE]",
+        "batch[f'{OBS_LANGUAGE_ATTENTION_MASK}']",
+        "batch[f'{OBS_LANGUAGE_TOKENS}']"
+      ],
+      "batch_get_calls": [
+        "batch.get('action_is_pad')"
+      ],
+      "relevant_identifiers": [
+        "ACTION",
+        "OBS_LANGUAGE_ATTENTION_MASK",
+        "OBS_LANGUAGE_TOKENS",
+        "OBS_STATE",
+        "actions",
+        "actions_is_pad",
+        "batch",
+        "images",
+        "img_masks",
+        "lang_masks",
+        "lang_tokens",
+        "original_action_dim",
+        "state"
+      ]
+    }
+  },
+  "source_reference_matches": [
+    {
+      "file": "policies/tdmpc/modeling_tdmpc.py",
+      "line": 406,
+      "excerpt": "* ~batch[\"next.reward_is_pad\"]"
+    },
+    {
+      "file": "policies/tdmpc/modeling_tdmpc.py",
+      "line": 427,
+      "excerpt": "* ~batch[\"next.reward_is_pad\"]"
+    }
+  ],
+  "source_files_inspected": 169,
+  "cpu_processor_diagnostic": {
+    "status": "CPU_OUTPUT_PROVENANCE_DIAGNOSTIC_COMPLETED",
+    "supplied_input_keys": [
+      "observation.images.image",
+      "observation.images.image2",
+      "observation.state",
+      "task"
+    ],
+    "processor_output_keys": [
+      "action",
+      "info",
+      "next.done",
+      "next.reward",
+      "next.truncated",
+      "observation.images.image",
+      "observation.images.image2",
+      "observation.language.attention_mask",
+      "observation.language.tokens",
+      "observation.state",
+      "task"
+    ],
+    "additional_output_keys": [
+      "action",
+      "info",
+      "next.done",
+      "next.reward",
+      "next.truncated"
+    ],
+    "additional_output_summaries": {
+      "action": {
+        "type": "NoneType",
+        "is_none": true,
+        "contains_data": false
+      },
+      "next.reward": {
+        "type": "float",
+        "is_none": false,
+        "value": 0.0,
+        "contains_data": false
+      },
+      "next.done": {
+        "type": "bool",
+        "is_none": false,
+        "value": false,
+        "contains_data": false
+      },
+      "next.truncated": {
+        "type": "bool",
+        "is_none": false,
+        "value": false,
+        "contains_data": false
+      },
+      "info": {
+        "type": "dict",
+        "is_none": false,
+        "keys": [],
+        "contains_data": false
+      }
+    },
+    "extra_keys_supplied_as_input": [],
+    "local_tokenizer_substitution": true,
+    "original_model_id": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+    "dataset_stats_supplied": false,
+    "record_to_tensor_continuity": true,
+    "policy_constructed": false,
+    "checkpoint_loaded": false,
+    "policy_forward_executed": false,
+    "optimizer_steps": 0
+  },
+  "extra_fields_origin_fully_traced": false,
+  "extra_fields_in_source_input": false,
+  "extra_fields_consumption_by_policy_verified": false,
+  "host_memory_bytes": {
+    "MemTotal": 15916871680,
+    "MemAvailable": 11396882432,
+    "SwapFree": 4294963200
+  },
+  "gpu_memory": {
+    "status": "PASS",
+    "raw_measurement": "NVIDIA GeForce RTX 3050 Laptop GPU, 4096, 3760, 11"
+  },
+  "model_memory_feasibility_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "checkpoint_architecture_compatibility_verified": false,
+  "model_constructed": false,
+  "checkpoint_loaded": false,
+  "policy_inference_executed": false,
+  "policy_actions_generated": false,
+  "full_policy_input_schema_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
