@@ -1,0 +1,247 @@
+{
+  "research_day": 36,
+  "block": 1,
+  "baseline_commit": "71ca382",
+  "execution_recorded_at": "2026-10-22T21:11:13.721340+08:00",
+  "status": "LOCAL_INFERENCE_BOUNDARY_TEST_PASSED",
+  "cpu_test": {
+    "status": "INFERENCE_ALLOWLIST_CPU_TEST_PASSED",
+    "source": "recorded LIBERO-Spatial TRAIN observation",
+    "episode": "demo_0",
+    "timestep": 19,
+    "source_observation_shapes": {
+      "observation.images.image": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "observation.images.image2": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "observation.state": [
+        1,
+        8
+      ]
+    },
+    "source_tensor_continuity_verified": true,
+    "original_task_authenticity_verified": false,
+    "canonical_tokenizer_identity_verified": false,
+    "local_tokenizer_substitution_used": true,
+    "original_model_id": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+    "preprocessor_executed": true,
+    "source_task_nonempty_verified": true,
+    "processed_task_metadata_type": "list",
+    "processed_task_metadata_is_none": false,
+    "processed_task_metadata_preview": "['pick up the black bowl between the plate and the ramekin and place it on the plate\\n']",
+    "processed_task_metadata_excluded": true,
+    "original_processor_output_keys": [
+      "action",
+      "info",
+      "next.done",
+      "next.reward",
+      "next.truncated",
+      "observation.images.image",
+      "observation.images.image2",
+      "observation.language.attention_mask",
+      "observation.language.tokens",
+      "observation.state",
+      "task"
+    ],
+    "allowlisted_inference_keys": [
+      "observation.images.image",
+      "observation.images.image2",
+      "observation.language.attention_mask",
+      "observation.language.tokens",
+      "observation.state"
+    ],
+    "allowlisted_tensor_shapes": {
+      "observation.images.image": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "observation.images.image2": [
+        1,
+        3,
+        256,
+        256
+      ],
+      "observation.state": [
+        1,
+        8
+      ],
+      "observation.language.tokens": [
+        1,
+        20
+      ],
+      "observation.language.attention_mask": [
+        1,
+        20
+      ]
+    },
+    "allowlisted_tensor_dtypes": {
+      "observation.images.image": "torch.float32",
+      "observation.images.image2": "torch.float32",
+      "observation.state": "torch.float32",
+      "observation.language.tokens": "torch.int64",
+      "observation.language.attention_mask": "torch.bool"
+    },
+    "default_and_task_fields_excluded": true,
+    "allowed_tensor_values_preserved": true,
+    "negative_tests": [
+      {
+        "name": "gold_reasoning_injection",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "future_expert_actions_injection",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "populated_action_injection",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "populated_reward_injection",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "populated_done_injection",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "missing_robot_state",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "invalid_state_shape",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "invalid_token_dtype",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "TypeError"
+      },
+      {
+        "name": "nonfinite_camera_pixel",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      },
+      {
+        "name": "invalid_attention_mask_shape",
+        "status": "PASS",
+        "rejected": true,
+        "exception": "ValueError"
+      }
+    ],
+    "negative_tests_passed": 10,
+    "test_only_local_boundary": true,
+    "production_enforcement_verified": false,
+    "complete_model_input_schema_verified": false,
+    "model_constructed": false,
+    "checkpoint_loaded": false,
+    "policy_inference_executed": false,
+    "policy_actions_generated": false,
+    "optimizer_steps": 0
+  },
+  "policy_call_path_static_review": {
+    "predict_action_chunk": {
+      "line_number": 232,
+      "self_method_calls": [
+        "_get_action_chunk",
+        "_prepare_batch",
+        "eval"
+      ],
+      "direct_batch_accesses": []
+    },
+    "select_action": {
+      "line_number": 244,
+      "self_method_calls": [
+        "_check_get_actions_condition",
+        "_get_action_chunk",
+        "_prepare_batch",
+        "_rtc_enabled",
+        "eval"
+      ],
+      "direct_batch_accesses": []
+    },
+    "forward": {
+      "line_number": 277,
+      "self_method_calls": [
+        "_pi_aloha_decode_state",
+        "_pi_aloha_encode_actions_inv",
+        "prepare_action",
+        "prepare_images",
+        "prepare_state"
+      ],
+      "direct_batch_accesses": [
+        "batch[ACTION]",
+        "batch[OBS_STATE]",
+        "batch[f'{OBS_LANGUAGE_ATTENTION_MASK}']",
+        "batch[f'{OBS_LANGUAGE_TOKENS}']"
+      ]
+    },
+    "prepare_images": {
+      "line_number": 334,
+      "self_method_calls": [],
+      "direct_batch_accesses": [
+        "batch[f'{key}_padding_mask']",
+        "batch[key]"
+      ]
+    },
+    "prepare_state": {
+      "line_number": 409,
+      "self_method_calls": [],
+      "direct_batch_accesses": [
+        "batch[OBS_STATE]"
+      ]
+    }
+  },
+  "input_allowlist_verified_in_isolated_test": true,
+  "injected_oracle_fields_rejected_in_test": true,
+  "negative_tests_passed": 10,
+  "global_policy_input_enforcement_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "complete_model_input_schema_verified": false,
+  "checkpoint_architecture_compatibility_verified": false,
+  "checkpoint_loaded": false,
+  "model_constructed": false,
+  "full_smolvla_inference_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
