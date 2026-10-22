@@ -1,0 +1,88 @@
+{
+  "research_day": 38,
+  "block": 2,
+  "status": "DAY38_BLOCK2_CONTROLLER_SEMANTICS_REVIEW_PASSED",
+  "baseline_commit": "e506194",
+  "recorded_at": "2026-10-23T07:01:22.892063+08:00",
+  "source_evidence_sha256": {
+    "discovery": "1074eed6ed0bb763a6c70ce18778006c6e59367034b2cfeb1091939eae775e75",
+    "source_trace": "899d47380a128db6a9cf8c4759bc97444e33a3d38b944f1c75267a2b6c54a75c",
+    "numerical": "6482922b9e08f80aa8f51b0da2a3b8c15ca36582d03af270df88ecbb5a63cb12",
+    "boundary": "df4a24000fd9a63c3d6cf5c751f2efd5ea7b57ebfbe963065da04fd9dc71973a",
+    "timing": "7a434e0a1b3d4d4657c29e91f6a2ddb949c68460e32c5db1bf249c8439cb4eec"
+  },
+  "verified": {
+    "recorded_robot": "Panda",
+    "recorded_controller": "OSC_POSE",
+    "recorded_control_delta": true,
+    "recorded_input_limits": [
+      -1,
+      1
+    ],
+    "recorded_translation_scaling": 0.05,
+    "recorded_orientation_scaling": 0.5,
+    "source_controller_scaling_fixture_passed": true,
+    "panda_gripper_sign_dependence_fixture_passed": true,
+    "panda_gripper_stateful_increment_source_traced": true,
+    "panda_gripper_source_speed": 0.01,
+    "recorded_control_frequency_hz": 20,
+    "installed_simulation_timestep_seconds": 0.002,
+    "nominal_internal_substeps": 25,
+    "gripper_processing_not_policy_step_guarded": true,
+    "saved_prediction_shape": [
+      1,
+      50,
+      7
+    ],
+    "checkpoint_n_action_steps": 1,
+    "action_limit_violations_by_dimension": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22
+    ],
+    "first_selected_gripper_command": -1.0089353322982788,
+    "hypothetically_clipped_first_gripper_command": -1.0,
+    "hypothetical_gripper_signs_preserved": true,
+    "maximum_hypothetical_clipping_change": 0.02162790298461914
+  },
+  "limitations": {
+    "actual_runtime_substep_count_verified": false,
+    "actual_gripper_trajectory_verified": false,
+    "gripper_actuator_response_verified": false,
+    "runtime_controller_compatibility_verified": false,
+    "model_to_controller_calibration_verified": false,
+    "runtime_action_adapter_authorized": false,
+    "bddl_runtime_compatibility_verified": false,
+    "exact_image_preprocessing_provenance_verified": false,
+    "canonical_tokenizer_identity_verified": false,
+    "libero_rollout_executed": false,
+    "libero_task_success_evaluated": false,
+    "non_oracle_reasoning_generator_verified": false,
+    "global_policy_input_enforcement_verified": false,
+    "global_adapter_enforcement_verified": false
+  },
+  "analysis_only": {
+    "source_methods_tested_with_synthetic_fixtures": true,
+    "hypothetical_action_clipping_examined": true,
+    "actual_prediction_file_modified": false,
+    "actual_robot_action_modified": false
+  },
+  "expert_action_values_read": false,
+  "model_weights_loaded_this_block": false,
+  "policy_inference_executed_this_block": false,
+  "simulator_actions_executed": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "research_day": 38,
+  "block": 2,
+  "substep": "offline_controller_action_compatibility",
+  "baseline_commit": "e506194",
+  "recorded_at": "2026-10-23T06:53:08.268042+08:00",
+  "status": "OFFLINE_ACTION_COMPATIBILITY_AUDIT_PASSED",
+  "source_functions": {
+    "scale_action": {
+      "source_path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/controllers/base_controller.py",
+      "source_sha256": "61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332",
+      "class": "Controller",
+      "method": "scale_action",
+      "start_line": 104,
+      "end_line": 123
+    },
+    "panda_format_action": {
+      "source_path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py",
+      "source_sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "class": "PandaGripper",
+      "method": "format_action",
+      "start_line": 43,
+      "end_line": 58
+    }
+  },
+  "scale_function_executed_with_synthetic_fixture": true,
+  "gripper_function_executed_with_synthetic_fixture": true,
+  "recorded_arm_input_range": [
+    -1,
+    1
+  ],
+  "recorded_translation_output_range": [
+    -0.05,
+    0.05
+  ],
+  "recorded_rotation_output_range": [
+    -0.5,
+    0.5
+  ],
+  "gripper_synthetic_speed": 0.01,
+  "gripper_sign_dependence_verified_in_fixture": true,
+  "source_scaling_formula_verified_in_fixture": true,
+  "saved_prediction_shape": [
+    1,
+    50,
+    7
+  ],
+  "out_of_range_count_by_dimension": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    22
+  ],
+  "selected_first_action": [
+    0.32013553380966187,
+    0.3029025197029114,
+    -0.7641485929489136,
+    0.0001543884864076972,
+    -0.035927992314100266,
+    -0.00997152365744114,
+    -1.0089353322982788
+  ],
+  "selected_first_action_out_of_range_by_dimension": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "selected_first_arm_scaled_delta": [
+    0.016006776690483095,
+    0.01514512598514557,
+    -0.03820742964744568,
+    7.71942432038486e-05,
+    -0.017963996157050133,
+    -0.00498576182872057
+  ],
+  "selected_gripper_sign_fixture_update": [
+    0.01,
+    -0.01
+  ],
+  "model_to_controller_adapter_verified": false,
+  "runtime_controller_compatibility_verified": false,
+  "gripper_runtime_physical_behavior_verified": false,
+  "action_execution_authorized": false,
+  "expert_action_values_read": false,
+  "policy_inference_executed": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

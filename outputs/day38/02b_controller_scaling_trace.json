@@ -1,0 +1,563 @@
+{
+  "research_day": 38,
+  "block": 2,
+  "substep": "static_controller_scaling_and_gripper_trace",
+  "baseline_commit": "e506194",
+  "recorded_at": "2026-10-23T06:49:00.117726+08:00",
+  "status": "CONTROLLER_SCALING_SOURCE_TRACE_COMPLETED",
+  "previous_discovery_verified": true,
+  "robosuite_source_root": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite",
+  "source_inspections": {
+    "controller_base": {
+      "label": "controller_base",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/controllers/base_controller.py",
+      "sha256": "61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332",
+      "total_lines": 273,
+      "methods": [
+        {
+          "class_name": "Controller",
+          "method": "run_controller",
+          "start_line": 96,
+          "end_line": 102,
+          "source": "  96:     def run_controller(self):\n  97:         \"\"\"\n  98:         Abstract method that should be implemented in all subclass controllers, and should convert a given action\n  99:         into torques (pre gravity compensation) to be executed on the robot.\n 100:         Additionally, resets the self.new_update flag so that the next self.update call will occur\n 101:         \"\"\"\n 102:         self.new_update = True"
+        },
+        {
+          "class_name": "Controller",
+          "method": "scale_action",
+          "start_line": 104,
+          "end_line": 123,
+          "source": " 104:     def scale_action(self, action):\n 105:         \"\"\"\n 106:         Clips @action to be within self.input_min and self.input_max, and then re-scale the values to be within\n 107:         the range self.output_min and self.output_max\n 108: \n 109:         Args:\n 110:             action (Iterable): Actions to scale\n 111: \n 112:         Returns:\n 113:             np.array: Re-scaled action\n 114:         \"\"\"\n 115: \n 116:         if self.action_scale is None:\n 117:             self.action_scale = abs(self.output_max - self.output_min) / abs(self.input_max - self.input_min)\n 118:             self.action_output_transform = (self.output_max + self.output_min) / 2.0\n 119:             self.action_input_transform = (self.input_max + self.input_min) / 2.0\n 120:         action = np.clip(action, self.input_min, self.input_max)\n 121:         transformed_action = (action - self.action_input_transform) * self.action_scale + self.action_output_transform\n 122: \n 123:         return transformed_action"
+        },
+        {
+          "class_name": "Controller",
+          "method": "update",
+          "start_line": 125,
+          "end_line": 161,
+          "source": " 125:     def update(self, force=False):\n 126:         \"\"\"\n 127:         Updates the state of the robot arm, including end effector pose / orientation / velocity, joint pos/vel,\n 128:         jacobian, and mass matrix. By default, since this is a non-negligible computation, multiple redundant calls\n 129:         will be ignored via the self.new_update attribute flag. However, if the @force flag is set, the update will\n 130:         occur regardless of that state of self.new_update. This base class method of @run_controller resets the\n 131:         self.new_update flag\n 132: \n 133:         Args:\n 134:             force (bool): Whether to force an update to occur or not\n 135:         \"\"\"\n 136: \n 137:         # Only run update if self.new_update or force flag is set\n 138:         if self.new_update or force:\n 139:             self.sim.forward()\n 140: \n 141:             self.ee_pos = np.array(self.sim.data.site_xpos[self.sim.model.site_name2id(self.eef_name)])\n 142:             self.ee_ori_mat = np.array(\n 143:                 self.sim.data.site_xmat[self.sim.model.site_name2id(self.eef_name)].reshape([3, 3])\n 144:             )\n 145:             self.ee_pos_vel = np.array(self.sim.data.get_site_xvelp(self.eef_name))\n 146:             self.ee_ori_vel = np.array(self.sim.data.get_site_xvelr(self.eef_name))\n 147: \n 148:             self.joint_pos = np.array(self.sim.data.qpos[self.qpos_index])\n 149:             self.joint_vel = np.array(self.sim.data.qvel[self.qvel_index])\n 150: \n 151:             self.J_pos = np.array(self.sim.data.get_site_jacp(self.eef_name).reshape((3, -1))[:, self.qvel_index])\n 152:             self.J_ori = np.array(self.sim.data.get_site_jacr(self.eef_name).reshape((3, -1))[:, self.qvel_index])\n 153:             self.J_full = np.array(np.vstack([self.J_pos, self.J_ori]))\n 154: \n 155:             mass_matrix = np.ndarray(shape=(self.sim.model.nv, self.sim.model.nv), dtype=np.float64, order=\"C\")\n 156:             mujoco.mj_fullM(self.sim.model._model, mass_matrix, self.sim.data.qM)\n 157:             mass_matrix = np.reshape(mass_matrix, (len(self.sim.data.qvel), len(self.sim.data.qvel)))\n 158:             self.mass_matrix = mass_matrix[self.qvel_index, :][:, self.qvel_index]\n 159: \n 160:             # Clear self.new_update\n 161:             self.new_update = False"
+        },
+        {
+          "class_name": "Controller",
+          "method": "reset_goal",
+          "start_line": 202,
+          "end_line": 206,
+          "source": " 202:     def reset_goal(self):\n 203:         \"\"\"\n 204:         Resets the goal -- usually by setting to the goal to all zeros, but in some cases may be different (e.g.: OSC)\n 205:         \"\"\"\n 206:         raise NotImplementedError"
+        },
+        {
+          "class_name": "Controller",
+          "method": "control_limits",
+          "start_line": 253,
+          "end_line": 263,
+          "source": " 253:     def control_limits(self):\n 254:         \"\"\"\n 255:         Limits over this controller's action space, which defaults to input min/max\n 256: \n 257:         Returns:\n 258:             2-tuple:\n 259: \n 260:                 - (np.array) minimum action values\n 261:                 - (np.array) maximum action values\n 262:         \"\"\"\n 263:         return self.input_min, self.input_max"
+        }
+      ],
+      "matching_line_count": 13,
+      "matching_lines": [
+        {
+          "line": 50,
+          "text": "self.output_min = None"
+        },
+        {
+          "line": 51,
+          "text": "self.output_max = None"
+        },
+        {
+          "line": 52,
+          "text": "self.input_min = None"
+        },
+        {
+          "line": 53,
+          "text": "self.input_max = None"
+        },
+        {
+          "line": 104,
+          "text": "def scale_action(self, action):"
+        },
+        {
+          "line": 106,
+          "text": "Clips @action to be within self.input_min and self.input_max, and then re-scale the values to be within"
+        },
+        {
+          "line": 107,
+          "text": "the range self.output_min and self.output_max"
+        },
+        {
+          "line": 117,
+          "text": "self.action_scale = abs(self.output_max - self.output_min) / abs(self.input_max - self.input_min)"
+        },
+        {
+          "line": 118,
+          "text": "self.action_output_transform = (self.output_max + self.output_min) / 2.0"
+        },
+        {
+          "line": 119,
+          "text": "self.action_input_transform = (self.input_max + self.input_min) / 2.0"
+        },
+        {
+          "line": 120,
+          "text": "action = np.clip(action, self.input_min, self.input_max)"
+        },
+        {
+          "line": 200,
+          "text": "return np.clip(torques, self.actuator_min, self.actuator_max)"
+        },
+        {
+          "line": 263,
+          "text": "return self.input_min, self.input_max"
+        }
+      ]
+    },
+    "osc_pose": {
+      "label": "osc_pose",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/controllers/osc.py",
+      "sha256": "cfa62a0e719bc53ef0c701efa66f7b3e2272d4fca2150ec73c05bb145eba85cb",
+      "total_lines": 413,
+      "methods": [
+        {
+          "class_name": "OperationalSpaceController",
+          "method": "set_goal",
+          "start_line": 202,
+          "end_line": 276,
+          "source": " 202:     def set_goal(self, action, set_pos=None, set_ori=None):\n 203:         \"\"\"\n 204:         Sets goal based on input @action. If self.impedance_mode is not \"fixed\", then the input will be parsed into the\n 205:         delta values to update the goal position / pose and the kp and/or damping_ratio values to be immediately updated\n 206:         internally before executing the proceeding control loop.\n 207: \n 208:         Note that @action expected to be in the following format, based on impedance mode!\n 209: \n 210:             :Mode `'fixed'`: [joint pos command]\n 211:             :Mode `'variable'`: [damping_ratio values, kp values, joint pos command]\n 212:             :Mode `'variable_kp'`: [kp values, joint pos command]\n 213: \n 214:         Args:\n 215:             action (Iterable): Desired relative joint position goal state\n 216:             set_pos (Iterable): If set, overrides @action and sets the desired absolute eef position goal state\n 217:             set_ori (Iterable): IF set, overrides @action and sets the desired absolute eef orientation goal state\n 218:         \"\"\"\n 219:         # Update state\n 220:         self.update()\n 221: \n 222:         # Parse action based on the impedance mode, and update kp / kd as necessary\n 223:         if self.impedance_mode == \"variable\":\n 224:             damping_ratio, kp, delta = action[:6], action[6:12], action[12:]\n 225:             self.kp = np.clip(kp, self.kp_min, self.kp_max)\n 226:             self.kd = 2 * np.sqrt(self.kp) * np.clip(damping_ratio, self.damping_ratio_min, self.damping_ratio_max)\n 227:         elif self.impedance_mode == \"variable_kp\":\n 228:             kp, delta = action[:6], action[6:]\n 229:             self.kp = np.clip(kp, self.kp_min, self.kp_max)\n 230:             self.kd = 2 * np.sqrt(self.kp)  # critically damped\n 231:         else:  # This is case \"fixed\"\n 232:             delta = action\n 233: \n 234:         # If we're using deltas, interpret actions as such\n 235:         if self.use_delta:\n 236:             if delta is not None:\n 237:                 scaled_delta = self.scale_action(delta)\n 238:                 if not self.use_ori and set_ori is None:\n 239:                     # Set default control for ori since user isn't actively controlling ori\n 240:                     set_ori = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])\n 241:             else:\n 242:                 scaled_delta = []\n 243:         # Else, interpret actions as absolute values\n 244:         else:\n 245:             if set_pos is None:\n 246:                 set_pos = delta[:3]\n 247:             # Set default control for ori if we're only using position control\n 248:             if set_ori is None:\n 249:                 set_ori = (\n 250:                     T.quat2mat(T.axisangle2quat(delta[3:6]))\n 251:                     if self.use_ori\n 252:                     else np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])\n 253:                 )\n 254:             # No scaling of values since these are absolute values\n 255:             scaled_delta = delta\n 256: \n 257:         # We only want to update goal orientation if there is a valid delta ori value OR if we're using absolute ori\n 258:         # use math.isclose instead of numpy because numpy is slow\n 259:         bools = [0.0 if math.isclose(elem, 0.0) else 1.0 for elem in scaled_delta[3:]]\n 260:         if sum(bools) > 0.0 or set_ori is not None:\n 261:             self.goal_ori = set_goal_orientation(\n 262:                 scaled_delta[3:], self.ee_ori_mat, orientation_limit=self.orientation_limits, set_ori=set_ori\n 263:             )\n 264:         self.goal_pos = set_goal_position(\n 265:             scaled_delta[:3], self.ee_pos, position_limit=self.position_limits, set_pos=set_pos\n 266:         )\n 267: \n 268:         if self.interpolator_pos is not None:\n 269:             self.interpolator_pos.set_goal(self.goal_pos)\n 270: \n 271:         if self.interpolator_ori is not None:\n 272:             self.ori_ref = np.array(self.ee_ori_mat)  # reference is the current orientation at start\n 273:             self.interpolator_ori.set_goal(\n 274:                 orientation_error(self.goal_ori, self.ori_ref)\n 275:             )  # goal is the total orientation error\n 276:             self.relative_ori = np.zeros(3)  # relative orientation always starts at 0"
+        },
+        {
+          "class_name": "OperationalSpaceController",
+          "method": "run_controller",
+          "start_line": 278,
+          "end_line": 357,
+          "source": " 278:     def run_controller(self):\n 279:         \"\"\"\n 280:         Calculates the torques required to reach the desired setpoint.\n 281: \n 282:         Executes Operational Space Control (OSC) -- either position only or position and orientation.\n 283: \n 284:         A detailed overview of derivation of OSC equations can be seen at:\n 285:         http://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf\n 286: \n 287:         Returns:\n 288:              np.array: Command torques\n 289:         \"\"\"\n 290:         # Update state\n 291:         self.update()\n 292: \n 293:         desired_pos = None\n 294:         # Only linear interpolator is currently supported\n 295:         if self.interpolator_pos is not None:\n 296:             # Linear case\n 297:             if self.interpolator_pos.order == 1:\n 298:                 desired_pos = self.interpolator_pos.get_interpolated_goal()\n 299:             else:\n 300:                 # Nonlinear case not currently supported\n 301:                 pass\n 302:         else:\n 303:             desired_pos = np.array(self.goal_pos)\n 304: \n 305:         if self.interpolator_ori is not None:\n 306:             # relative orientation based on difference between current ori and ref\n 307:             self.relative_ori = orientation_error(self.ee_ori_mat, self.ori_ref)\n 308: \n 309:             ori_error = self.interpolator_ori.get_interpolated_goal()\n 310:         else:\n 311:             desired_ori = np.array(self.goal_ori)\n 312:             ori_error = orientation_error(desired_ori, self.ee_ori_mat)\n 313: \n 314:         # Compute desired force and torque based on errors\n 315:         position_error = desired_pos - self.ee_pos\n 316:         vel_pos_error = -self.ee_pos_vel\n 317: \n 318:         # F_r = kp * pos_err + kd * vel_err\n 319:         desired_force = np.multiply(np.array(position_error), np.array(self.kp[0:3])) + np.multiply(\n 320:             vel_pos_error, self.kd[0:3]\n 321:         )\n 322: \n 323:         vel_ori_error = -self.ee_ori_vel\n 324: \n 325:         # Tau_r = kp * ori_err + kd * vel_err\n 326:         desired_torque = np.multiply(np.array(ori_error), np.array(self.kp[3:6])) + np.multiply(\n 327:             vel_ori_error, self.kd[3:6]\n 328:         )\n 329: \n 330:         # Compute nullspace matrix (I - Jbar * J) and lambda matrices ((J * M^-1 * J^T)^-1)\n 331:         lambda_full, lambda_pos, lambda_ori, nullspace_matrix = opspace_matrices(\n 332:             self.mass_matrix, self.J_full, self.J_pos, self.J_ori\n 333:         )\n 334: \n 335:         # Decouples desired positional control from orientation control\n 336:         if self.uncoupling:\n 337:             decoupled_force = np.dot(lambda_pos, desired_force)\n 338:             decoupled_torque = np.dot(lambda_ori, desired_torque)\n 339:             decoupled_wrench = np.concatenate([decoupled_force, decoupled_torque])\n 340:         else:\n 341:             desired_wrench = np.concatenate([desired_force, desired_torque])\n 342:             decoupled_wrench = np.dot(lambda_full, desired_wrench)\n 343: \n 344:         # Gamma (without null torques) = J^T * F + gravity compensations\n 345:         self.torques = np.dot(self.J_full.T, decoupled_wrench) + self.torque_compensation\n 346: \n 347:         # Calculate and add nullspace torques (nullspace_matrix^T * Gamma_null) to final torques\n 348:         # Note: Gamma_null = desired nullspace pose torques, assumed to be positional joint control relative\n 349:         #                     to the initial joint positions\n 350:         self.torques += nullspace_torques(\n 351:             self.mass_matrix, nullspace_matrix, self.initial_joint, self.joint_pos, self.joint_vel\n 352:         )\n 353: \n 354:         # Always run superclass call for any cleanups at the end\n 355:         super().run_controller()\n 356: \n 357:         return self.torques"
+        },
+        {
+          "class_name": "OperationalSpaceController",
+          "method": "reset_goal",
+          "start_line": 366,
+          "end_line": 383,
+          "source": " 366:     def reset_goal(self):\n 367:         \"\"\"\n 368:         Resets the goal to the current state of the robot\n 369:         \"\"\"\n 370:         self.goal_ori = np.array(self.ee_ori_mat)\n 371:         self.goal_pos = np.array(self.ee_pos)\n 372: \n 373:         # Also reset interpolators if required\n 374: \n 375:         if self.interpolator_pos is not None:\n 376:             self.interpolator_pos.set_goal(self.goal_pos)\n 377: \n 378:         if self.interpolator_ori is not None:\n 379:             self.ori_ref = np.array(self.ee_ori_mat)  # reference is the current orientation at start\n 380:             self.interpolator_ori.set_goal(\n 381:                 orientation_error(self.goal_ori, self.ori_ref)\n 382:             )  # goal is the total orientation error\n 383:             self.relative_ori = np.zeros(3)  # relative orientation always starts at 0"
+        },
+        {
+          "class_name": "OperationalSpaceController",
+          "method": "control_limits",
+          "start_line": 386,
+          "end_line": 409,
+          "source": " 386:     def control_limits(self):\n 387:         \"\"\"\n 388:         Returns the limits over this controller's action space, overrides the superclass property\n 389:         Returns the following (generalized for both high and low limits), based on the impedance mode:\n 390: \n 391:             :Mode `'fixed'`: [joint pos command]\n 392:             :Mode `'variable'`: [damping_ratio values, kp values, joint pos command]\n 393:             :Mode `'variable_kp'`: [kp values, joint pos command]\n 394: \n 395:         Returns:\n 396:             2-tuple:\n 397: \n 398:                 - (np.array) minimum action values\n 399:                 - (np.array) maximum action values\n 400:         \"\"\"\n 401:         if self.impedance_mode == \"variable\":\n 402:             low = np.concatenate([self.damping_ratio_min, self.kp_min, self.input_min])\n 403:             high = np.concatenate([self.damping_ratio_max, self.kp_max, self.input_max])\n 404:         elif self.impedance_mode == \"variable_kp\":\n 405:             low = np.concatenate([self.kp_min, self.input_min])\n 406:             high = np.concatenate([self.kp_max, self.input_max])\n 407:         else:  # This is case \"fixed\"\n 408:             low, high = self.input_min, self.input_max\n 409:         return low, high"
+        }
+      ],
+      "matching_line_count": 36,
+      "matching_lines": [
+        {
+          "line": 38,
+          "text": "input_max (float or Iterable of float): Maximum above which an inputted action will be clipped. Can be either be"
+        },
+        {
+          "line": 42,
+          "text": "input_min (float or Iterable of float): Minimum below which an inputted action will be clipped. Can be either be"
+        },
+        {
+          "line": 46,
+          "text": "output_max (float or Iterable of float): Maximum which defines upper end of scaling range when scaling an input"
+        },
+        {
+          "line": 50,
+          "text": "output_min (float or Iterable of float): Minimum which defines upper end of scaling range when scaling an input"
+        },
+        {
+          "line": 96,
+          "text": "control_delta (bool): Whether to control the robot using delta or absolute commands (where absolute commands"
+        },
+        {
+          "line": 114,
+          "text": "input_max=1,"
+        },
+        {
+          "line": 115,
+          "text": "input_min=-1,"
+        },
+        {
+          "line": 116,
+          "text": "output_max=(0.05, 0.05, 0.05, 0.5, 0.5, 0.5),"
+        },
+        {
+          "line": 117,
+          "text": "output_min=(-0.05, -0.05, -0.05, -0.5, -0.5, -0.5),"
+        },
+        {
+          "line": 129,
+          "text": "control_delta=True,"
+        },
+        {
+          "line": 144,
+          "text": "self.use_delta = control_delta"
+        },
+        {
+          "line": 151,
+          "text": "self.input_max = self.nums2array(input_max, self.control_dim)"
+        },
+        {
+          "line": 152,
+          "text": "self.input_min = self.nums2array(input_min, self.control_dim)"
+        },
+        {
+          "line": 153,
+          "text": "self.output_max = self.nums2array(output_max, self.control_dim)"
+        },
+        {
+          "line": 154,
+          "text": "self.output_min = self.nums2array(output_min, self.control_dim)"
+        },
+        {
+          "line": 196,
+          "text": "self.goal_ori = np.array(self.initial_ee_ori_mat)"
+        },
+        {
+          "line": 197,
+          "text": "self.goal_pos = np.array(self.initial_ee_pos)"
+        },
+        {
+          "line": 225,
+          "text": "self.kp = np.clip(kp, self.kp_min, self.kp_max)"
+        },
+        {
+          "line": 226,
+          "text": "self.kd = 2 * np.sqrt(self.kp) * np.clip(damping_ratio, self.damping_ratio_min, self.damping_ratio_max)"
+        },
+        {
+          "line": 229,
+          "text": "self.kp = np.clip(kp, self.kp_min, self.kp_max)"
+        },
+        {
+          "line": 237,
+          "text": "scaled_delta = self.scale_action(delta)"
+        },
+        {
+          "line": 261,
+          "text": "self.goal_ori = set_goal_orientation("
+        },
+        {
+          "line": 264,
+          "text": "self.goal_pos = set_goal_position("
+        },
+        {
+          "line": 269,
+          "text": "self.interpolator_pos.set_goal(self.goal_pos)"
+        },
+        {
+          "line": 274,
+          "text": "orientation_error(self.goal_ori, self.ori_ref)"
+        },
+        {
+          "line": 303,
+          "text": "desired_pos = np.array(self.goal_pos)"
+        },
+        {
+          "line": 311,
+          "text": "desired_ori = np.array(self.goal_ori)"
+        },
+        {
+          "line": 370,
+          "text": "self.goal_ori = np.array(self.ee_ori_mat)"
+        },
+        {
+          "line": 371,
+          "text": "self.goal_pos = np.array(self.ee_pos)"
+        },
+        {
+          "line": 376,
+          "text": "self.interpolator_pos.set_goal(self.goal_pos)"
+        },
+        {
+          "line": 381,
+          "text": "orientation_error(self.goal_ori, self.ori_ref)"
+        },
+        {
+          "line": 402,
+          "text": "low = np.concatenate([self.damping_ratio_min, self.kp_min, self.input_min])"
+        },
+        {
+          "line": 403,
+          "text": "high = np.concatenate([self.damping_ratio_max, self.kp_max, self.input_max])"
+        },
+        {
+          "line": 405,
+          "text": "low = np.concatenate([self.kp_min, self.input_min])"
+        },
+        {
+          "line": 406,
+          "text": "high = np.concatenate([self.kp_max, self.input_max])"
+        },
+        {
+          "line": 408,
+          "text": "low, high = self.input_min, self.input_max"
+        }
+      ]
+    },
+    "panda_gripper": {
+      "label": "panda_gripper",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py",
+      "sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "total_lines": 66,
+      "methods": [
+        {
+          "class_name": "PandaGripperBase",
+          "method": "format_action",
+          "start_line": 21,
+          "end_line": 22,
+          "source": "  21:     def format_action(self, action):\n  22:         return action"
+        },
+        {
+          "class_name": "PandaGripper",
+          "method": "format_action",
+          "start_line": 43,
+          "end_line": 58,
+          "source": "  43:     def format_action(self, action):\n  44:         \"\"\"\n  45:         Maps continuous action into binary output\n  46:         -1 => open, 1 => closed\n  47: \n  48:         Args:\n  49:             action (np.array): gripper-specific action\n  50: \n  51:         Raises:\n  52:             AssertionError: [Invalid action dimension size]\n  53:         \"\"\"\n  54:         assert len(action) == self.dof\n  55:         self.current_action = np.clip(\n  56:             self.current_action + np.array([-1.0, 1.0]) * self.speed * np.sign(action), -1.0, 1.0\n  57:         )\n  58:         return self.current_action"
+        }
+      ],
+      "matching_line_count": 4,
+      "matching_lines": [
+        {
+          "line": 21,
+          "text": "def format_action(self, action):"
+        },
+        {
+          "line": 43,
+          "text": "def format_action(self, action):"
+        },
+        {
+          "line": 55,
+          "text": "self.current_action = np.clip("
+        },
+        {
+          "line": 56,
+          "text": "self.current_action + np.array([-1.0, 1.0]) * self.speed * np.sign(action), -1.0, 1.0"
+        }
+      ]
+    },
+    "gripper_base": {
+      "label": "gripper_base",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/grippers/gripper_model.py",
+      "sha256": "0543b5a9e1d8b41e21880d8445c5d8fbf8535a4ac6fd55c5e70a3b1f323c3735",
+      "total_lines": 161,
+      "methods": [
+        {
+          "class_name": "GripperModel",
+          "method": "format_action",
+          "start_line": 37,
+          "end_line": 43,
+          "source": "  37:     def format_action(self, action):\n  38:         \"\"\"\n  39:         Given (-1,1) abstract control as np-array\n  40:         returns the (-1,1) control signals\n  41:         for underlying actuators as 1-d np array\n  42:         \"\"\"\n  43:         raise NotImplementedError"
+        }
+      ],
+      "matching_line_count": 1,
+      "matching_lines": [
+        {
+          "line": 37,
+          "text": "def format_action(self, action):"
+        }
+      ]
+    },
+    "robot_single_arm": {
+      "label": "robot_single_arm",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/single_arm.py",
+      "sha256": "38237d7b68c876b413f0df811b135ca3b2fb91061c011696baab07db5e87fa14",
+      "total_lines": 460,
+      "methods": [
+        {
+          "class_name": "SingleArm",
+          "method": "control",
+          "start_line": 218,
+          "end_line": 279,
+          "source": " 218:     def control(self, action, policy_step=False):\n 219:         \"\"\"\n 220:         Actuate the robot with the\n 221:         passed joint velocities and gripper control.\n 222: \n 223:         Args:\n 224:             action (np.array): The control to apply to the robot. The first @self.robot_model.dof dimensions should be\n 225:                 the desired normalized joint velocities and if the robot has a gripper, the next @self.gripper.dof\n 226:                 dimensions should be actuation controls for the gripper.\n 227:             policy_step (bool): Whether a new policy step (action) is being taken\n 228: \n 229:         Raises:\n 230:             AssertionError: [Invalid action dimension]\n 231:         \"\"\"\n 232: \n 233:         # clip actions into valid range\n 234:         assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format(\n 235:             self.action_dim, len(action)\n 236:         )\n 237: \n 238:         gripper_action = None\n 239:         if self.has_gripper:\n 240:             gripper_action = action[self.controller.control_dim :]  # all indexes past controller dimension indexes\n 241:             arm_action = action[: self.controller.control_dim]\n 242:         else:\n 243:             arm_action = action\n 244: \n 245:         # Update the controller goal if this is a new policy step\n 246:         if policy_step:\n 247:             self.controller.set_goal(arm_action)\n 248: \n 249:         # Now run the controller for a step\n 250:         torques = self.controller.run_controller()\n 251: \n 252:         # Clip the torques\n 253:         low, high = self.torque_limits\n 254:         self.torques = np.clip(torques, low, high)\n 255: \n 256:         # Get gripper action, if applicable\n 257:         if self.has_gripper:\n 258:             self.grip_action(gripper=self.gripper, gripper_action=gripper_action)\n 259: \n 260:         # Apply joint torque control\n 261:         self.sim.data.ctrl[self._ref_joint_actuator_indexes] = self.torques\n 262: \n 263:         # If this is a policy step, also update buffers holding recent values of interest\n 264:         if policy_step:\n 265:             # Update proprioceptive values\n 266:             self.recent_qpos.push(self._joint_positions)\n 267:             self.recent_actions.push(action)\n 268:             self.recent_torques.push(self.torques)\n 269:             self.recent_ee_forcetorques.push(np.concatenate((self.ee_force, self.ee_torque)))\n 270:             self.recent_ee_pose.push(np.concatenate((self.controller.ee_pos, T.mat2quat(self.controller.ee_ori_mat))))\n 271:             self.recent_ee_vel.push(np.concatenate((self.controller.ee_pos_vel, self.controller.ee_ori_vel)))\n 272: \n 273:             # Estimation of eef acceleration (averaged derivative of recent velocities)\n 274:             self.recent_ee_vel_buffer.push(np.concatenate((self.controller.ee_pos_vel, self.controller.ee_ori_vel)))\n 275:             diffs = np.vstack(\n 276:                 [self.recent_ee_acc.current, self.control_freq * np.diff(self.recent_ee_vel_buffer.buf, axis=0)]\n 277:             )\n 278:             ee_acc = np.array([np.convolve(col, np.ones(10) / 10.0, mode=\"valid\")[0] for col in diffs.transpose()])\n 279:             self.recent_ee_acc.push(ee_acc)"
+        }
+      ],
+      "matching_line_count": 8,
+      "matching_lines": [
+        {
+          "line": 183,
+          "text": "self.gripper.current_action = np.zeros(self.gripper.dof)"
+        },
+        {
+          "line": 225,
+          "text": "the desired normalized joint velocities and if the robot has a gripper, the next @self.gripper.dof"
+        },
+        {
+          "line": 238,
+          "text": "gripper_action = None"
+        },
+        {
+          "line": 240,
+          "text": "gripper_action = action[self.controller.control_dim :]  # all indexes past controller dimension indexes"
+        },
+        {
+          "line": 254,
+          "text": "self.torques = np.clip(torques, low, high)"
+        },
+        {
+          "line": 258,
+          "text": "self.grip_action(gripper=self.gripper, gripper_action=gripper_action)"
+        },
+        {
+          "line": 353,
+          "text": "def action_limits(self):"
+        },
+        {
+          "line": 364,
+          "text": "low, high = ([-1] * self.gripper.dof, [1] * self.gripper.dof) if self.has_gripper else ([], [])"
+        }
+      ]
+    },
+    "robot_base": {
+      "label": "robot_base",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/robot.py",
+      "sha256": "7a3a98eb75b4e7cb1b822a918d0c693d441356279a8e796cfc02eb1fd5963f23",
+      "total_lines": 387,
+      "methods": [
+        {
+          "class_name": "Robot",
+          "method": "control",
+          "start_line": 219,
+          "end_line": 230,
+          "source": " 219:     def control(self, action, policy_step=False):\n 220:         \"\"\"\n 221:         Actuate the robot with the\n 222:         passed joint velocities and gripper control.\n 223: \n 224:         Args:\n 225:             action (np.array): The control to apply to the robot. The first @self.robot_model.dof dimensions should\n 226:                 be the desired normalized joint velocities and if the robot has a gripper, the next @self.gripper.dof\n 227:                 dimensions should be actuation controls for the gripper.\n 228:             policy_step (bool): Whether a new policy step (action) is being taken\n 229:         \"\"\"\n 230:         raise NotImplementedError"
+        }
+      ],
+      "matching_line_count": 3,
+      "matching_lines": [
+        {
+          "line": 226,
+          "text": "be the desired normalized joint velocities and if the robot has a gripper, the next @self.gripper.dof"
+        },
+        {
+          "line": 260,
+          "text": "def action_limits(self):"
+        },
+        {
+          "line": 294,
+          "text": "return self.action_limits[0].shape[0]"
+        }
+      ]
+    },
+    "robot_manipulator": {
+      "label": "robot_manipulator",
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/manipulator.py",
+      "sha256": "d37ff4c00112cfba9bf4b96bf48ad5664422fd824dd4fbcd1eebda650a451b64",
+      "total_lines": 158,
+      "methods": [
+        {
+          "class_name": "Manipulator",
+          "method": "control",
+          "start_line": 13,
+          "end_line": 14,
+          "source": "  13:     def control(self, action, policy_step=False):\n  14:         raise NotImplementedError"
+        },
+        {
+          "class_name": "Manipulator",
+          "method": "grip_action",
+          "start_line": 16,
+          "end_line": 31,
+          "source": "  16:     def grip_action(self, gripper, gripper_action):\n  17:         \"\"\"\n  18:         Executes @gripper_action for specified @gripper\n  19: \n  20:         Args:\n  21:             gripper (GripperModel): Gripper to execute action for\n  22:             gripper_action (float): Value between [-1,1] to send to gripper\n  23:         \"\"\"\n  24:         actuator_idxs = [self.sim.model.actuator_name2id(actuator) for actuator in gripper.actuators]\n  25:         gripper_action_actual = gripper.format_action(gripper_action)\n  26:         # rescale normalized gripper action to control ranges\n  27:         ctrl_range = self.sim.model.actuator_ctrlrange[actuator_idxs]\n  28:         bias = 0.5 * (ctrl_range[:, 1] + ctrl_range[:, 0])\n  29:         weight = 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])\n  30:         applied_gripper_action = bias + weight * gripper_action_actual\n  31:         self.sim.data.ctrl[actuator_idxs] = applied_gripper_action"
+        }
+      ],
+      "matching_line_count": 8,
+      "matching_lines": [
+        {
+          "line": 16,
+          "text": "def grip_action(self, gripper, gripper_action):"
+        },
+        {
+          "line": 18,
+          "text": "Executes @gripper_action for specified @gripper"
+        },
+        {
+          "line": 22,
+          "text": "gripper_action (float): Value between [-1,1] to send to gripper"
+        },
+        {
+          "line": 25,
+          "text": "gripper_action_actual = gripper.format_action(gripper_action)"
+        },
+        {
+          "line": 30,
+          "text": "applied_gripper_action = bias + weight * gripper_action_actual"
+        },
+        {
+          "line": 31,
+          "text": "self.sim.data.ctrl[actuator_idxs] = applied_gripper_action"
+        },
+        {
+          "line": 55,
+          "text": "def action_limits(self):"
+        },
+        {
+          "line": 67,
+          "text": "dof += gripper.dof"
+        }
+      ]
+    }
+  },
+  "recorded_controller": {
+    "type": "OSC_POSE",
+    "input_max": 1,
+    "input_min": -1,
+    "output_max": [
+      0.05,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "output_min": [
+      -0.05,
+      -0.05,
+      -0.05,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "kp": 150,
+    "damping_ratio": 1,
+    "impedance_mode": "fixed",
+    "kp_limits": [
+      0,
+      300
+    ],
+    "damping_ratio_limits": [
+      0,
+      10
+    ],
+    "position_limits": null,
+    "orientation_limits": null,
+    "uncouple_pos_ori": true,
+    "control_delta": true,
+    "interpolation": null,
+    "ramp_ratio": 0.2
+  },
+  "base_scale_action_located": true,
+  "panda_format_action_located": true,
+  "controller_scaling_formula_validated": false,
+  "gripper_polarity_validated": false,
+  "gripper_input_clipping_validated": false,
+  "model_to_controller_calibration_verified": false,
+  "live_runtime_compatibility_verified": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "research_day": 38,
+  "block": 2,
+  "substep": "static_control_timing_and_gripper_frequency",
+  "baseline_commit": "e506194",
+  "recorded_at": "2026-10-23T06:58:25.189303+08:00",
+  "status": "CONTROL_TIMING_SOURCE_AUDIT_COMPLETED",
+  "source_inspections": {
+    "mujoco_step": {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/environments/base.py",
+      "class": "MujocoEnv",
+      "method": "step",
+      "start_line": 364,
+      "end_line": 407,
+      "source": "364:     def step(self, action):\n365:         \"\"\"\n366:         Takes a step in simulation with control command @action.\n367:         Args:\n368:             action (np.array): Action to execute within the environment\n369:         Returns:\n370:             4-tuple:\n371:                 - (OrderedDict) observations from the environment\n372:                 - (float) reward from the environment\n373:                 - (bool) whether the current episode is completed or not\n374:                 - (dict) misc information\n375:         Raises:\n376:             ValueError: [Steps past episode termination]\n377:         \"\"\"\n378:         if self.done:\n379:             raise ValueError(\"executing action in terminated episode\")\n380: \n381:         self.timestep += 1\n382: \n383:         # Since the env.step frequency is slower than the mjsim timestep frequency, the internal controller will output\n384:         # multiple torque commands in between new high level action commands. Therefore, we need to denote via\n385:         # 'policy_step' whether the current step we're taking is simply an internal update of the controller,\n386:         # or an actual policy update\n387:         policy_step = True\n388: \n389:         # Loop through the simulation at the model timestep rate until we're ready to take the next policy step\n390:         # (as defined by the control frequency specified at the environment level)\n391:         for i in range(int(self.control_timestep / self.model_timestep)):\n392:             self.sim.forward()\n393:             self._pre_action(action, policy_step)\n394:             self.sim.step()\n395:             self._update_observables()\n396:             policy_step = False\n397: \n398:         # Note: this is done all at once to avoid floating point inaccuracies\n399:         self.cur_time += self.control_timestep\n400: \n401:         reward, done, info = self._post_action(action)\n402: \n403:         if self.viewer is not None and self.renderer != \"mujoco\":\n404:             self.viewer.update()\n405: \n406:         observations = self.viewer._get_observations() if self.viewer_get_obs else self._get_observations()\n407:         return observations, reward, done, info"
+    },
+    "robot_env_pre_action": {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/environments/robot_env.py",
+      "class": "RobotEnv",
+      "method": "_pre_action",
+      "start_line": 558,
+      "end_line": 584,
+      "source": "558:     def _pre_action(self, action, policy_step=False):\n559:         \"\"\"\n560:         Overrides the superclass method to control the robot(s) within this enviornment using their respective\n561:         controllers using the passed actions and gripper control.\n562: \n563:         Args:\n564:             action (np.array): The control to apply to the robot(s). Note that this should be a flat 1D array that\n565:                 encompasses all actions to be distributed to each robot if there are multiple. For each section of the\n566:                 action space assigned to a single robot, the first @self.robots[i].controller.control_dim dimensions\n567:                 should be the desired controller actions and if the robot has a gripper, the next\n568:                 @self.robots[i].gripper.dof dimensions should be actuation controls for the gripper.\n569:             policy_step (bool): Whether a new policy step (action) is being taken\n570: \n571:         Raises:\n572:             AssertionError: [Invalid action dimension]\n573:         \"\"\"\n574:         # Verify that the action is the correct dimension\n575:         assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format(\n576:             self.action_dim, len(action)\n577:         )\n578: \n579:         # Update robot joints based on controller actions\n580:         cutoff = 0\n581:         for idx, robot in enumerate(self.robots):\n582:             robot_action = action[cutoff : cutoff + robot.action_dim]\n583:             robot.control(robot_action, policy_step=policy_step)\n584:             cutoff += robot.action_dim"
+    },
+    "single_arm_control": {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/single_arm.py",
+      "class": "SingleArm",
+      "method": "control",
+      "start_line": 218,
+      "end_line": 279,
+      "source": "218:     def control(self, action, policy_step=False):\n219:         \"\"\"\n220:         Actuate the robot with the\n221:         passed joint velocities and gripper control.\n222: \n223:         Args:\n224:             action (np.array): The control to apply to the robot. The first @self.robot_model.dof dimensions should be\n225:                 the desired normalized joint velocities and if the robot has a gripper, the next @self.gripper.dof\n226:                 dimensions should be actuation controls for the gripper.\n227:             policy_step (bool): Whether a new policy step (action) is being taken\n228: \n229:         Raises:\n230:             AssertionError: [Invalid action dimension]\n231:         \"\"\"\n232: \n233:         # clip actions into valid range\n234:         assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format(\n235:             self.action_dim, len(action)\n236:         )\n237: \n238:         gripper_action = None\n239:         if self.has_gripper:\n240:             gripper_action = action[self.controller.control_dim :]  # all indexes past controller dimension indexes\n241:             arm_action = action[: self.controller.control_dim]\n242:         else:\n243:             arm_action = action\n244: \n245:         # Update the controller goal if this is a new policy step\n246:         if policy_step:\n247:             self.controller.set_goal(arm_action)\n248: \n249:         # Now run the controller for a step\n250:         torques = self.controller.run_controller()\n251: \n252:         # Clip the torques\n253:         low, high = self.torque_limits\n254:         self.torques = np.clip(torques, low, high)\n255: \n256:         # Get gripper action, if applicable\n257:         if self.has_gripper:\n258:             self.grip_action(gripper=self.gripper, gripper_action=gripper_action)\n259: \n260:         # Apply joint torque control\n261:         self.sim.data.ctrl[self._ref_joint_actuator_indexes] = self.torques\n262: \n263:         # If this is a policy step, also update buffers holding recent values of interest\n264:         if policy_step:\n265:             # Update proprioceptive values\n266:             self.recent_qpos.push(self._joint_positions)\n267:             self.recent_actions.push(action)\n268:             self.recent_torques.push(self.torques)\n269:             self.recent_ee_forcetorques.push(np.concatenate((self.ee_force, self.ee_torque)))\n270:             self.recent_ee_pose.push(np.concatenate((self.controller.ee_pos, T.mat2quat(self.controller.ee_ori_mat))))\n271:             self.recent_ee_vel.push(np.concatenate((self.controller.ee_pos_vel, self.controller.ee_ori_vel)))\n272: \n273:             # Estimation of eef acceleration (averaged derivative of recent velocities)\n274:             self.recent_ee_vel_buffer.push(np.concatenate((self.controller.ee_pos_vel, self.controller.ee_ori_vel)))\n275:             diffs = np.vstack(\n276:                 [self.recent_ee_acc.current, self.control_freq * np.diff(self.recent_ee_vel_buffer.buf, axis=0)]\n277:             )\n278:             ee_acc = np.array([np.convolve(col, np.ones(10) / 10.0, mode=\"valid\")[0] for col in diffs.transpose()])\n279:             self.recent_ee_acc.push(ee_acc)"
+    },
+    "manipulator_grip_action": {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/manipulator.py",
+      "class": "Manipulator",
+      "method": "grip_action",
+      "start_line": 16,
+      "end_line": 31,
+      "source": "16:     def grip_action(self, gripper, gripper_action):\n17:         \"\"\"\n18:         Executes @gripper_action for specified @gripper\n19: \n20:         Args:\n21:             gripper (GripperModel): Gripper to execute action for\n22:             gripper_action (float): Value between [-1,1] to send to gripper\n23:         \"\"\"\n24:         actuator_idxs = [self.sim.model.actuator_name2id(actuator) for actuator in gripper.actuators]\n25:         gripper_action_actual = gripper.format_action(gripper_action)\n26:         # rescale normalized gripper action to control ranges\n27:         ctrl_range = self.sim.model.actuator_ctrlrange[actuator_idxs]\n28:         bias = 0.5 * (ctrl_range[:, 1] + ctrl_range[:, 0])\n29:         weight = 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])\n30:         applied_gripper_action = bias + weight * gripper_action_actual\n31:         self.sim.data.ctrl[actuator_idxs] = applied_gripper_action"
+    },
+    "panda_gripper_format_action": {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py",
+      "class": "PandaGripper",
+      "method": "format_action",
+      "start_line": 43,
+      "end_line": 58,
+      "source": "43:     def format_action(self, action):\n44:         \"\"\"\n45:         Maps continuous action into binary output\n46:         -1 => open, 1 => closed\n47: \n48:         Args:\n49:             action (np.array): gripper-specific action\n50: \n51:         Raises:\n52:             AssertionError: [Invalid action dimension size]\n53:         \"\"\"\n54:         assert len(action) == self.dof\n55:         self.current_action = np.clip(\n56:             self.current_action + np.array([-1.0, 1.0]) * self.speed * np.sign(action), -1.0, 1.0\n57:         )\n58:         return self.current_action"
+    },
+    "panda_gripper_speed": {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py",
+      "class": "PandaGripper",
+      "method": "speed",
+      "start_line": 61,
+      "end_line": 62,
+      "source": "61:     def speed(self):\n62:         return 0.01"
+    },
+    "simulation_timestep_macros": [
+      {
+        "line_number": 11,
+        "text": "SIMULATION_TIMESTEP = 0.002  # Internal simulation timestep (in seconds)"
+      }
+    ]
+  },
+  "recorded_control_frequency_hz": 20,
+  "environment_internal_substep_loop_verified_from_source": true,
+  "robot_dispatch_per_internal_substep_verified_from_source": true,
+  "arm_goal_policy_step_guard_verified_from_source": true,
+  "gripper_dispatch_not_guarded_by_policy_step": true,
+  "stateful_gripper_increment_verified_from_source": true,
+  "gripper_sign_dependence_verified_from_source": true,
+  "panda_gripper_source_speed": 0.01,
+  "actual_runtime_substep_count_verified": false,
+  "actual_runtime_gripper_trajectory_verified": false,
+  "actual_actuator_response_verified": false,
+  "controller_input_adapter_authorized": false,
+  "model_to_controller_calibration_verified": false,
+  "first_selected_gripper_out_of_range": true,
+  "hypothetical_gripper_signs_preserved": true,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

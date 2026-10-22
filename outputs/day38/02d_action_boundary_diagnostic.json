@@ -1,0 +1,492 @@
+{
+  "research_day": 38,
+  "block": 2,
+  "substep": "controller_action_boundary_trace",
+  "baseline_commit": "e506194",
+  "recorded_at": "2026-10-23T06:55:47.145312+08:00",
+  "status": "ACTION_BOUNDARY_DIAGNOSTIC_COMPLETED",
+  "previous_offline_action_audit_verified": true,
+  "robosuite_source_root": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite",
+  "source_inspections": {
+    "robosuite_base_environment": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/environments/base.py",
+      "sha256": "60eab4afd3dc95b4ac4cf0659fb9afe6360161912a4ac6931efe86ce1e1de519",
+      "functions": [
+        {
+          "class_name": "MujocoEnv",
+          "name": "step",
+          "start_line": 364,
+          "end_line": 407,
+          "excerpt": " 364:     def step(self, action):\n 365:         \"\"\"\n 366:         Takes a step in simulation with control command @action.\n 367:         Args:\n 368:             action (np.array): Action to execute within the environment\n 369:         Returns:\n 370:             4-tuple:\n 371:                 - (OrderedDict) observations from the environment\n 372:                 - (float) reward from the environment\n 373:                 - (bool) whether the current episode is completed or not\n 374:                 - (dict) misc information\n 375:         Raises:\n 376:             ValueError: [Steps past episode termination]\n 377:         \"\"\"\n 378:         if self.done:\n 379:             raise ValueError(\"executing action in terminated episode\")\n 380: \n 381:         self.timestep += 1\n 382: \n 383:         # Since the env.step frequency is slower than the mjsim timestep frequency, the internal controller will output\n 384:         # multiple torque commands in between new high level action commands. Therefore, we need to denote via\n 385:         # 'policy_step' whether the current step we're taking is simply an internal update of the controller,\n 386:         # or an actual policy update\n 387:         policy_step = True\n 388: \n 389:         # Loop through the simulation at the model timestep rate until we're ready to take the next policy step\n 390:         # (as defined by the control frequency specified at the environment level)\n 391:         for i in range(int(self.control_timestep / self.model_timestep)):\n 392:             self.sim.forward()\n 393:             self._pre_action(action, policy_step)\n 394:             self.sim.step()\n 395:             self._update_observables()\n 396:             policy_step = False\n 397: \n 398:         # Note: this is done all at once to avoid floating point inaccuracies\n 399:         self.cur_time += self.control_timestep\n 400: \n 401:         reward, done, info = self._post_action(action)\n 402: \n 403:         if self.viewer is not None and self.renderer != \"mujoco\":\n 404:             self.viewer.update()\n 405: \n 406:         observations = self.viewer._get_observations() if self.viewer_get_obs else self._get_observations()\n 407:         return observations, reward, done, info",
+          "decorators": []
+        },
+        {
+          "class_name": "MujocoEnv",
+          "name": "_pre_action",
+          "start_line": 409,
+          "end_line": 416,
+          "excerpt": " 409:     def _pre_action(self, action, policy_step=False):\n 410:         \"\"\"\n 411:         Do any preprocessing before taking an action.\n 412:         Args:\n 413:             action (np.array): Action to execute within the environment\n 414:             policy_step (bool): Whether this current loop is an actual policy step or internal sim update step\n 415:         \"\"\"\n 416:         self.sim.data.ctrl[:] = action",
+          "decorators": []
+        },
+        {
+          "class_name": "MujocoEnv",
+          "name": "_post_action",
+          "start_line": 418,
+          "end_line": 434,
+          "excerpt": " 418:     def _post_action(self, action):\n 419:         \"\"\"\n 420:         Do any housekeeping after taking an action.\n 421:         Args:\n 422:             action (np.array): Action to execute within the environment\n 423:         Returns:\n 424:             3-tuple:\n 425:                 - (float) reward from the environment\n 426:                 - (bool) whether the current episode is completed or not\n 427:                 - (dict) empty dict to be filled with information by subclassed method\n 428:         \"\"\"\n 429:         reward = self.reward(action)\n 430: \n 431:         # done if number of elapsed timesteps is greater than horizon\n 432:         self.done = (self.timestep >= self.horizon) and not self.ignore_done\n 433: \n 434:         return reward, self.done, {}",
+          "decorators": []
+        },
+        {
+          "class_name": "MujocoEnv",
+          "name": "action_dim",
+          "start_line": 731,
+          "end_line": 737,
+          "excerpt": " 731:     def action_dim(self):\n 732:         \"\"\"\n 733:         Size of the action space\n 734:         Returns:\n 735:             int: Action space dimension\n 736:         \"\"\"\n 737:         raise NotImplementedError",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "relevant_line_count": 1,
+      "relevant_lines": [
+        {
+          "line": 731,
+          "text": "def action_dim(self):"
+        }
+      ]
+    },
+    "robosuite_robot_environment": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/environments/robot_env.py",
+      "sha256": "a0b39012c175272a2037a7a66a771d416b905a5a7b847e53c60a0588407398af",
+      "functions": [
+        {
+          "class_name": "RobotEnv",
+          "name": "action_dim",
+          "start_line": 274,
+          "end_line": 281,
+          "excerpt": " 274:     def action_dim(self):\n 275:         \"\"\"\n 276:         Size of the action space\n 277: \n 278:         Returns:\n 279:             int: Action space dimension\n 280:         \"\"\"\n 281:         return self._action_dim",
+          "decorators": [
+            "property"
+          ]
+        },
+        {
+          "class_name": "RobotEnv",
+          "name": "_pre_action",
+          "start_line": 558,
+          "end_line": 584,
+          "excerpt": " 558:     def _pre_action(self, action, policy_step=False):\n 559:         \"\"\"\n 560:         Overrides the superclass method to control the robot(s) within this enviornment using their respective\n 561:         controllers using the passed actions and gripper control.\n 562: \n 563:         Args:\n 564:             action (np.array): The control to apply to the robot(s). Note that this should be a flat 1D array that\n 565:                 encompasses all actions to be distributed to each robot if there are multiple. For each section of the\n 566:                 action space assigned to a single robot, the first @self.robots[i].controller.control_dim dimensions\n 567:                 should be the desired controller actions and if the robot has a gripper, the next\n 568:                 @self.robots[i].gripper.dof dimensions should be actuation controls for the gripper.\n 569:             policy_step (bool): Whether a new policy step (action) is being taken\n 570: \n 571:         Raises:\n 572:             AssertionError: [Invalid action dimension]\n 573:         \"\"\"\n 574:         # Verify that the action is the correct dimension\n 575:         assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format(\n 576:             self.action_dim, len(action)\n 577:         )\n 578: \n 579:         # Update robot joints based on controller actions\n 580:         cutoff = 0\n 581:         for idx, robot in enumerate(self.robots):\n 582:             robot_action = action[cutoff : cutoff + robot.action_dim]\n 583:             robot.control(robot_action, policy_step=policy_step)\n 584:             cutoff += robot.action_dim",
+          "decorators": []
+        }
+      ],
+      "relevant_line_count": 12,
+      "relevant_lines": [
+        {
+          "line": 155,
+          "text": "self._action_dim = None"
+        },
+        {
+          "line": 269,
+          "text": "lo, hi = robot.action_limits"
+        },
+        {
+          "line": 274,
+          "text": "def action_dim(self):"
+        },
+        {
+          "line": 281,
+          "text": "return self._action_dim"
+        },
+        {
+          "line": 516,
+          "text": "self._action_dim = 0"
+        },
+        {
+          "line": 521,
+          "text": "self._action_dim += robot.action_dim"
+        },
+        {
+          "line": 566,
+          "text": "action space assigned to a single robot, the first @self.robots[i].controller.control_dim dimensions"
+        },
+        {
+          "line": 575,
+          "text": "assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format("
+        },
+        {
+          "line": 576,
+          "text": "self.action_dim, len(action)"
+        },
+        {
+          "line": 582,
+          "text": "robot_action = action[cutoff : cutoff + robot.action_dim]"
+        },
+        {
+          "line": 583,
+          "text": "robot.control(robot_action, policy_step=policy_step)"
+        },
+        {
+          "line": 584,
+          "text": "cutoff += robot.action_dim"
+        }
+      ]
+    },
+    "robosuite_single_arm_environment": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/environments/manipulation/single_arm_env.py",
+      "sha256": "a852195738eb01b89539b11fe9bc668f5153febef0313683f566163440d27fe2",
+      "functions": [],
+      "relevant_line_count": 0,
+      "relevant_lines": []
+    },
+    "robosuite_single_arm_robot": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/single_arm.py",
+      "sha256": "38237d7b68c876b413f0df811b135ca3b2fb91061c011696baab07db5e87fa14",
+      "functions": [
+        {
+          "class_name": "SingleArm",
+          "name": "control",
+          "start_line": 218,
+          "end_line": 279,
+          "excerpt": " 218:     def control(self, action, policy_step=False):\n 219:         \"\"\"\n 220:         Actuate the robot with the\n 221:         passed joint velocities and gripper control.\n 222: \n 223:         Args:\n 224:             action (np.array): The control to apply to the robot. The first @self.robot_model.dof dimensions should be\n 225:                 the desired normalized joint velocities and if the robot has a gripper, the next @self.gripper.dof\n 226:                 dimensions should be actuation controls for the gripper.\n 227:             policy_step (bool): Whether a new policy step (action) is being taken\n 228: \n 229:         Raises:\n 230:             AssertionError: [Invalid action dimension]\n 231:         \"\"\"\n 232: \n 233:         # clip actions into valid range\n 234:         assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format(\n 235:             self.action_dim, len(action)\n 236:         )\n 237: \n 238:         gripper_action = None\n 239:         if self.has_gripper:\n 240:             gripper_action = action[self.controller.control_dim :]  # all indexes past controller dimension indexes\n 241:             arm_action = action[: self.controller.control_dim]\n 242:         else:\n 243:             arm_action = action\n 244: \n 245:         # Update the controller goal if this is a new policy step\n 246:         if policy_step:\n 247:             self.controller.set_goal(arm_action)\n 248: \n 249:         # Now run the controller for a step\n 250:         torques = self.controller.run_controller()\n 251: \n 252:         # Clip the torques\n 253:         low, high = self.torque_limits\n 254:         self.torques = np.clip(torques, low, high)\n 255: \n 256:         # Get gripper action, if applicable\n 257:         if self.has_gripper:\n 258:             self.grip_action(gripper=self.gripper, gripper_action=gripper_action)\n 259: \n 260:         # Apply joint torque control\n 261:         self.sim.data.ctrl[self._ref_joint_actuator_indexes] = self.torques\n 262: \n 263:         # If this is a policy step, also update buffers holding recent values of interest\n 264:         if policy_step:\n 265:             # Update proprioceptive values\n 266:             self.recent_qpos.push(self._joint_positions)\n 267:             self.recent_actions.push(action)\n 268:             self.recent_torques.push(self.torques)\n 269:             self.recent_ee_forcetorques.push(np.concatenate((self.ee_force, self.ee_torque)))\n 270:             self.recent_ee_pose.push(np.concatenate((self.controller.ee_pos, T.mat2quat(self.controller.ee_ori_mat))))\n 271:             self.recent_ee_vel.push(np.concatenate((self.controller.ee_pos_vel, self.controller.ee_ori_vel)))\n 272: \n 273:             # Estimation of eef acceleration (averaged derivative of recent velocities)\n 274:             self.recent_ee_vel_buffer.push(np.concatenate((self.controller.ee_pos_vel, self.controller.ee_ori_vel)))\n 275:             diffs = np.vstack(\n 276:                 [self.recent_ee_acc.current, self.control_freq * np.diff(self.recent_ee_vel_buffer.buf, axis=0)]\n 277:             )\n 278:             ee_acc = np.array([np.convolve(col, np.ones(10) / 10.0, mode=\"valid\")[0] for col in diffs.transpose()])\n 279:             self.recent_ee_acc.push(ee_acc)",
+          "decorators": []
+        },
+        {
+          "class_name": "SingleArm",
+          "name": "action_limits",
+          "start_line": 353,
+          "end_line": 369,
+          "excerpt": " 353:     def action_limits(self):\n 354:         \"\"\"\n 355:         Action lower/upper limits per dimension.\n 356: \n 357:         Returns:\n 358:             2-tuple:\n 359: \n 360:                 - (np.array) minimum (low) action values\n 361:                 - (np.array) maximum (high) action values\n 362:         \"\"\"\n 363:         # Action limits based on controller limits\n 364:         low, high = ([-1] * self.gripper.dof, [1] * self.gripper.dof) if self.has_gripper else ([], [])\n 365:         low_c, high_c = self.controller.control_limits\n 366:         low = np.concatenate([low_c, low])\n 367:         high = np.concatenate([high_c, high])\n 368: \n 369:         return low, high",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "relevant_line_count": 8,
+      "relevant_lines": [
+        {
+          "line": 234,
+          "text": "assert len(action) == self.action_dim, \"environment got invalid action dimension -- expected {}, got {}\".format("
+        },
+        {
+          "line": 235,
+          "text": "self.action_dim, len(action)"
+        },
+        {
+          "line": 240,
+          "text": "gripper_action = action[self.controller.control_dim :]  # all indexes past controller dimension indexes"
+        },
+        {
+          "line": 241,
+          "text": "arm_action = action[: self.controller.control_dim]"
+        },
+        {
+          "line": 247,
+          "text": "self.controller.set_goal(arm_action)"
+        },
+        {
+          "line": 254,
+          "text": "self.torques = np.clip(torques, low, high)"
+        },
+        {
+          "line": 258,
+          "text": "self.grip_action(gripper=self.gripper, gripper_action=gripper_action)"
+        },
+        {
+          "line": 353,
+          "text": "def action_limits(self):"
+        }
+      ]
+    },
+    "robosuite_manipulator": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/robots/manipulator.py",
+      "sha256": "d37ff4c00112cfba9bf4b96bf48ad5664422fd824dd4fbcd1eebda650a451b64",
+      "functions": [
+        {
+          "class_name": "Manipulator",
+          "name": "control",
+          "start_line": 13,
+          "end_line": 14,
+          "excerpt": "  13:     def control(self, action, policy_step=False):\n  14:         raise NotImplementedError",
+          "decorators": []
+        },
+        {
+          "class_name": "Manipulator",
+          "name": "grip_action",
+          "start_line": 16,
+          "end_line": 31,
+          "excerpt": "  16:     def grip_action(self, gripper, gripper_action):\n  17:         \"\"\"\n  18:         Executes @gripper_action for specified @gripper\n  19: \n  20:         Args:\n  21:             gripper (GripperModel): Gripper to execute action for\n  22:             gripper_action (float): Value between [-1,1] to send to gripper\n  23:         \"\"\"\n  24:         actuator_idxs = [self.sim.model.actuator_name2id(actuator) for actuator in gripper.actuators]\n  25:         gripper_action_actual = gripper.format_action(gripper_action)\n  26:         # rescale normalized gripper action to control ranges\n  27:         ctrl_range = self.sim.model.actuator_ctrlrange[actuator_idxs]\n  28:         bias = 0.5 * (ctrl_range[:, 1] + ctrl_range[:, 0])\n  29:         weight = 0.5 * (ctrl_range[:, 1] - ctrl_range[:, 0])\n  30:         applied_gripper_action = bias + weight * gripper_action_actual\n  31:         self.sim.data.ctrl[actuator_idxs] = applied_gripper_action",
+          "decorators": []
+        },
+        {
+          "class_name": "Manipulator",
+          "name": "action_limits",
+          "start_line": 55,
+          "end_line": 56,
+          "excerpt": "  55:     def action_limits(self):\n  56:         raise NotImplementedError",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "relevant_line_count": 3,
+      "relevant_lines": [
+        {
+          "line": 16,
+          "text": "def grip_action(self, gripper, gripper_action):"
+        },
+        {
+          "line": 25,
+          "text": "gripper_action_actual = gripper.format_action(gripper_action)"
+        },
+        {
+          "line": 55,
+          "text": "def action_limits(self):"
+        }
+      ]
+    },
+    "robosuite_panda_gripper": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/grippers/panda_gripper.py",
+      "sha256": "a3760a8fc4599fa6f79914304b82466f3c1bda1a945943ca693bb57f00dc59eb",
+      "functions": [
+        {
+          "class_name": "PandaGripperBase",
+          "name": "format_action",
+          "start_line": 21,
+          "end_line": 22,
+          "excerpt": "  21:     def format_action(self, action):\n  22:         return action",
+          "decorators": []
+        },
+        {
+          "class_name": "PandaGripper",
+          "name": "format_action",
+          "start_line": 43,
+          "end_line": 58,
+          "excerpt": "  43:     def format_action(self, action):\n  44:         \"\"\"\n  45:         Maps continuous action into binary output\n  46:         -1 => open, 1 => closed\n  47: \n  48:         Args:\n  49:             action (np.array): gripper-specific action\n  50: \n  51:         Raises:\n  52:             AssertionError: [Invalid action dimension size]\n  53:         \"\"\"\n  54:         assert len(action) == self.dof\n  55:         self.current_action = np.clip(\n  56:             self.current_action + np.array([-1.0, 1.0]) * self.speed * np.sign(action), -1.0, 1.0\n  57:         )\n  58:         return self.current_action",
+          "decorators": []
+        },
+        {
+          "class_name": "PandaGripper",
+          "name": "speed",
+          "start_line": 61,
+          "end_line": 62,
+          "excerpt": "  61:     def speed(self):\n  62:         return 0.01",
+          "decorators": [
+            "property"
+          ]
+        }
+      ],
+      "relevant_line_count": 4,
+      "relevant_lines": [
+        {
+          "line": 21,
+          "text": "def format_action(self, action):"
+        },
+        {
+          "line": 43,
+          "text": "def format_action(self, action):"
+        },
+        {
+          "line": 55,
+          "text": "self.current_action = np.clip("
+        },
+        {
+          "line": 56,
+          "text": "self.current_action + np.array([-1.0, 1.0]) * self.speed * np.sign(action), -1.0, 1.0"
+        }
+      ]
+    },
+    "robosuite_controller_base": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/controllers/base_controller.py",
+      "sha256": "61f99a2daeb4eb6e39bfb996d94c5a5689ef3bc771d030d070193ea56d6a8332",
+      "functions": [
+        {
+          "class_name": "Controller",
+          "name": "scale_action",
+          "start_line": 104,
+          "end_line": 123,
+          "excerpt": " 104:     def scale_action(self, action):\n 105:         \"\"\"\n 106:         Clips @action to be within self.input_min and self.input_max, and then re-scale the values to be within\n 107:         the range self.output_min and self.output_max\n 108: \n 109:         Args:\n 110:             action (Iterable): Actions to scale\n 111: \n 112:         Returns:\n 113:             np.array: Re-scaled action\n 114:         \"\"\"\n 115: \n 116:         if self.action_scale is None:\n 117:             self.action_scale = abs(self.output_max - self.output_min) / abs(self.input_max - self.input_min)\n 118:             self.action_output_transform = (self.output_max + self.output_min) / 2.0\n 119:             self.action_input_transform = (self.input_max + self.input_min) / 2.0\n 120:         action = np.clip(action, self.input_min, self.input_max)\n 121:         transformed_action = (action - self.action_input_transform) * self.action_scale + self.action_output_transform\n 122: \n 123:         return transformed_action",
+          "decorators": []
+        }
+      ],
+      "relevant_line_count": 2,
+      "relevant_lines": [
+        {
+          "line": 120,
+          "text": "action = np.clip(action, self.input_min, self.input_max)"
+        },
+        {
+          "line": 200,
+          "text": "return np.clip(torques, self.actuator_min, self.actuator_max)"
+        }
+      ]
+    },
+    "robosuite_osc": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/controllers/osc.py",
+      "sha256": "cfa62a0e719bc53ef0c701efa66f7b3e2272d4fca2150ec73c05bb145eba85cb",
+      "functions": [
+        {
+          "class_name": "OperationalSpaceController",
+          "name": "set_goal",
+          "start_line": 202,
+          "end_line": 276,
+          "excerpt": " 202:     def set_goal(self, action, set_pos=None, set_ori=None):\n 203:         \"\"\"\n 204:         Sets goal based on input @action. If self.impedance_mode is not \"fixed\", then the input will be parsed into the\n 205:         delta values to update the goal position / pose and the kp and/or damping_ratio values to be immediately updated\n 206:         internally before executing the proceeding control loop.\n 207: \n 208:         Note that @action expected to be in the following format, based on impedance mode!\n 209: \n 210:             :Mode `'fixed'`: [joint pos command]\n 211:             :Mode `'variable'`: [damping_ratio values, kp values, joint pos command]\n 212:             :Mode `'variable_kp'`: [kp values, joint pos command]\n 213: \n 214:         Args:\n 215:             action (Iterable): Desired relative joint position goal state\n 216:             set_pos (Iterable): If set, overrides @action and sets the desired absolute eef position goal state\n 217:             set_ori (Iterable): IF set, overrides @action and sets the desired absolute eef orientation goal state\n 218:         \"\"\"\n 219:         # Update state\n 220:         self.update()\n 221: \n 222:         # Parse action based on the impedance mode, and update kp / kd as necessary\n 223:         if self.impedance_mode == \"variable\":\n 224:             damping_ratio, kp, delta = action[:6], action[6:12], action[12:]\n 225:             self.kp = np.clip(kp, self.kp_min, self.kp_max)\n 226:             self.kd = 2 * np.sqrt(self.kp) * np.clip(damping_ratio, self.damping_ratio_min, self.damping_ratio_max)\n 227:         elif self.impedance_mode == \"variable_kp\":\n 228:             kp, delta = action[:6], action[6:]\n 229:             self.kp = np.clip(kp, self.kp_min, self.kp_max)\n 230:             self.kd = 2 * np.sqrt(self.kp)  # critically damped\n 231:         else:  # This is case \"fixed\"\n 232:             delta = action\n 233: \n 234:         # If we're using deltas, interpret actions as such\n 235:         if self.use_delta:\n 236:             if delta is not None:\n 237:                 scaled_delta = self.scale_action(delta)\n 238:                 if not self.use_ori and set_ori is None:\n 239:                     # Set default control for ori since user isn't actively controlling ori\n 240:                     set_ori = np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])\n 241:             else:\n 242:                 scaled_delta = []\n 243:         # Else, interpret actions as absolute values\n 244:         else:\n 245:             if set_pos is None:\n 246:                 set_pos = delta[:3]\n 247:             # Set default control for ori if we're only using position control\n 248:             if set_ori is None:\n 249:                 set_ori = (\n 250:                     T.quat2mat(T.axisangle2quat(delta[3:6]))\n 251:                     if self.use_ori\n 252:                     else np.array([[0.0, 1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, -1.0]])\n 253:                 )\n 254:             # No scaling of values since these are absolute values\n 255:             scaled_delta = delta\n 256: \n 257:         # We only want to update goal orientation if there is a valid delta ori value OR if we're using absolute ori\n 258:         # use math.isclose instead of numpy because numpy is slow\n 259:         bools = [0.0 if math.isclose(elem, 0.0) else 1.0 for elem in scaled_delta[3:]]\n 260:         if sum(bools) > 0.0 or set_ori is not None:\n 261:             self.goal_ori = set_goal_orientation(\n 262:                 scaled_delta[3:], self.ee_ori_mat, orientation_limit=self.orientation_limits, set_ori=set_ori\n 263:             )\n 264:         self.goal_pos = set_goal_position(\n 265:             scaled_delta[:3], self.ee_pos, position_limit=self.position_limits, set_pos=set_pos\n 266:         )\n 267: \n 268:         if self.interpolator_pos is not None:\n 269:             self.interpolator_pos.set_goal(self.goal_pos)\n 270: \n 271:         if self.interpolator_ori is not None:\n 272:             self.ori_ref = np.array(self.ee_ori_mat)  # reference is the current orientation at start\n 273:             self.interpolator_ori.set_goal(\n 274:                 orientation_error(self.goal_ori, self.ori_ref)\n 275:             )  # goal is the total orientation error\n 276:             self.relative_ori = np.zeros(3)  # relative orientation always starts at 0",
+          "decorators": []
+        }
+      ],
+      "relevant_line_count": 3,
+      "relevant_lines": [
+        {
+          "line": 225,
+          "text": "self.kp = np.clip(kp, self.kp_min, self.kp_max)"
+        },
+        {
+          "line": 226,
+          "text": "self.kd = 2 * np.sqrt(self.kp) * np.clip(damping_ratio, self.damping_ratio_min, self.damping_ratio_max)"
+        },
+        {
+          "line": 229,
+          "text": "self.kp = np.clip(kp, self.kp_min, self.kp_max)"
+        }
+      ]
+    },
+    "libero_environment_wrapper": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+      "functions": [
+        {
+          "class_name": "ControlEnv",
+          "name": "step",
+          "start_line": 87,
+          "end_line": 88,
+          "excerpt": "  87:     def step(self, action):\n  88:         return self.env.step(action)",
+          "decorators": []
+        },
+        {
+          "class_name": "SegmentationRenderEnv",
+          "name": "step",
+          "start_line": 186,
+          "end_line": 187,
+          "excerpt": " 186:     def step(self, action):\n 187:         return self.env.step(action)",
+          "decorators": []
+        }
+      ],
+      "relevant_line_count": 2,
+      "relevant_lines": [
+        {
+          "line": 88,
+          "text": "return self.env.step(action)"
+        },
+        {
+          "line": 187,
+          "text": "return self.env.step(action)"
+        }
+      ]
+    },
+    "libero_environment_domain": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "functions": [
+        {
+          "class_name": "BDDLBaseDomain",
+          "name": "step",
+          "start_line": 800,
+          "end_line": 809,
+          "excerpt": " 800:     def step(self, action):\n 801:         if self.action_dim == 4 and len(action) > 4:\n 802:             # Convert OSC_POSITION action\n 803:             action = np.array(action)\n 804:             action = np.concatenate((action[:3], action[-1:]), axis=-1)\n 805: \n 806:         obs, reward, done, info = super().step(action)\n 807:         done = self._check_success()\n 808: \n 809:         return obs, reward, done, info",
+          "decorators": []
+        },
+        {
+          "class_name": "BDDLBaseDomain",
+          "name": "_pre_action",
+          "start_line": 811,
+          "end_line": 812,
+          "excerpt": " 811:     def _pre_action(self, action, policy_step=False):\n 812:         super()._pre_action(action, policy_step=policy_step)",
+          "decorators": []
+        },
+        {
+          "class_name": "BDDLBaseDomain",
+          "name": "_post_action",
+          "start_line": 814,
+          "end_line": 819,
+          "excerpt": " 814:     def _post_action(self, action):\n 815:         reward, done, info = super()._post_action(action)\n 816: \n 817:         self._post_process()\n 818: \n 819:         return reward, done, info",
+          "decorators": []
+        }
+      ],
+      "relevant_line_count": 2,
+      "relevant_lines": [
+        {
+          "line": 801,
+          "text": "if self.action_dim == 4 and len(action) > 4:"
+        },
+        {
+          "line": 806,
+          "text": "obs, reward, done, info = super().step(action)"
+        }
+      ]
+    }
+  },
+  "action_shape": [
+    1,
+    50,
+    7
+  ],
+  "original_first_prediction": [
+    0.32013553380966187,
+    0.3029025197029114,
+    -0.7641485929489136,
+    0.0001543884864076972,
+    -0.035927992314100266,
+    -0.00997152365744114,
+    -1.0089353322982788
+  ],
+  "hypothetically_bounded_first_prediction": [
+    0.32013553380966187,
+    0.3029025197029114,
+    -0.7641485929489136,
+    0.0001543884864076972,
+    -0.035927992314100266,
+    -0.00997152365744114,
+    -1.0
+  ],
+  "hypothetical_clipping_changes_by_dimension": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    22
+  ],
+  "maximum_hypothetical_absolute_change": 0.02162790298461914,
+  "hypothetical_gripper_signs_preserved": true,
+  "first_selected_action_gripper_out_of_range": true,
+  "controller_input_adapter_authorized": false,
+  "runtime_controller_compatibility_verified": false,
+  "actual_controller_actions_executed": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
