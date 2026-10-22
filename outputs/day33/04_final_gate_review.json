@@ -1,0 +1,113 @@
+{
+  "research_day": 33,
+  "reporting_date": "2026-10-22",
+  "closure_execution_recorded_at": "2026-10-22T18:54:22.348453+08:00",
+  "baseline_commit": "5752ba0",
+  "status": "DAY33_EVIDENCE_REVIEW_PASSED",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "block_commits": {
+    "block1": "7a44601",
+    "block2": "664d6e4",
+    "block3": "5752ba0"
+  },
+  "research_focus": "non_oracle_reasoning_source_and_cuda_feasibility",
+  "tracked_python_files_inspected": 237,
+  "runtime_source_modules_inspected": 30,
+  "experiment_modules_inspected": 207,
+  "source_parse_failures": 0,
+  "diagnostic_reasoning_contract_implemented": true,
+  "block2_reasoning_source_negative_tests": 79,
+  "block2_adapter_regression_tests": 4,
+  "block2_total_negative_tests_passed": 83,
+  "block3_reasoning_source_negative_tests": 79,
+  "block3_cuda_adapter_negative_tests": 19,
+  "block3_total_negative_tests_passed": 98,
+  "total_negative_tests_passed": 181,
+  "repeated_source_tests_included": true,
+  "unique_security_guarantee_count_inferred": false,
+  "source_episode": "demo_0",
+  "source_timestep": 19,
+  "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+  "observation_sha256": "662a1a56f025b46d3299dc1ec3867547004ba80bdf05252e269e8cdbcce65a19",
+  "local_binding_sha256": "d193ac853f2946b32e81b70dc7098eb1c0d1562aa02c4be9cbad68ae3b61ebe8",
+  "policy_tensor_sha256": "48051d6a37e4d6ed903064c58032157362c1ff978442b8eaf8179f3db37d4f70",
+  "cuda_gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "real_libero_train_observations_used": true,
+  "fresh_hdf5_tensor_continuity_verified": true,
+  "cuda_transfer_values_preserved": true,
+  "synthetic_reasoning_ids_used": true,
+  "reasoning_ids_shape": [
+    1,
+    5
+  ],
+  "isolated_adapter_output_shape": [
+    1,
+    960
+  ],
+  "isolated_projection_output_shape": [
+    1,
+    960
+  ],
+  "isolated_cuda_tensor_compatibility_verified": true,
+  "synthetic_reasoning_ids_are_predictions": false,
+  "tested_forward_hook_registration_attempts": 0,
+  "tested_projection_output_unchanged": true,
+  "tested_projection_parameters_unchanged": true,
+  "tested_adapter_parameters_unchanged": true,
+  "lerobot_version": "0.6.1",
+  "smolvla_distribution_metadata_matches": 0,
+  "package_metadata_proves_smolvla_absence": false,
+  "smolvla_import_verified": false,
+  "original_dataset_authenticated": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "generated_reasoning_verified": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "full_smolvla_integration_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "smolvla_checkpoint_loaded": false,
+  "full_smolvla_forward_executed": false,
+  "policy_actions_generated": false,
+  "reasoning_predictions_generated": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "remaining_research_requirements": [
+    "Inspect actual LeRobot package paths and SmolVLA imports",
+    "Determine local SmolVLA checkpoint and processor availability",
+    "Identify real policy observation and task input schemas",
+    "Separate recorded diagnostic instructions from live task instructions",
+    "Build and independently test a non-oracle reasoning generator",
+    "Prove causal availability of generator inputs during inference",
+    "Prevent gold labels and future expert information during inference",
+    "Verify reasoning-state vocabulary and semantic correctness",
+    "Inspect full SmolVLA inference compatibility without bypassing guards",
+    "Define robotic task-success and faithfulness evaluation protocols",
+    "Assess trust and authorization requirements for adapter conditioning",
+    "Independently resolve G5/G6/G7 before training authorization"
+  ],
+  "source_evidence_sha256": {
+    "day32_final": "126e15aea18e617a46519bcc05859d12a8dcad41f2160f5378c60b98a4b546fd",
+    "day33_block1": "40b4c0498572726ac6f66faadfa8695fcaf1ca5237a57bee1b0fe9227fe17195",
+    "day33_block2": "57fc7b3f25976d412fa9a3bec6f600eaacbf0dd5ec6882f9dd96dcafb6fc8a2b",
+    "day33_block3": "d01d988a99b8deabe49c975335f805da38769b9e516af835d7bba9dbd93b1f94"
+  },
+  "implementation_sha256": {
+    "src/reasoning/non_oracle_reasoning_source.py": "c12e31ebf08e547f68bdec432157af97c92ac4a2d57bd241550d732736cfc4bc",
+    "src/reasoning/instruction_acquisition_evidence.py": "c18fff39600a417d723927408674fd267b87d7131259d0443074d171ce1c460f",
+    "src/reasoning/adapter_authorization.py": "5ace97a1bacdc6b145a1a4536a7ba42dccc33b05c19187aa256f87bf36b1f74d"
+  }
+}
