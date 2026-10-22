@@ -1,0 +1,70 @@
+{
+  "research_day": 28,
+  "catchup_reporting_date": "2026-10-13",
+  "execution_recorded_at": "2026-10-22T15:06:08.005229+08:00",
+  "starting_commit": "49dcc03",
+  "status": "DAY28_EVIDENCE_REVIEW_PASSED",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "block_commits": {
+    "block1": "f0e2e80",
+    "block2": "fb4621e",
+    "block3": "49dcc03"
+  },
+  "source_security_audit_verified": true,
+  "descriptor_bound_hdf5_read_verified": true,
+  "train_split_verified": true,
+  "selected_episode": "demo_0",
+  "selected_timestep": 19,
+  "reader_negative_tests_passed": 17,
+  "os_nofollow_symlink_test_passed": true,
+  "source_to_tensor_continuity_verified": true,
+  "continuity_negative_tests_passed": 17,
+  "gpu_adapter_guard_tests_passed": 5,
+  "gpu_device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "tested_parameter_integrity_verified": true,
+  "hdf5_instruction_metadata_identified": true,
+  "hdf5_instruction_matches_offline_annotation": true,
+  "original_dataset_authenticated": false,
+  "physical_capture_time_verified": false,
+  "all_filesystem_races_eliminated": false,
+  "runtime_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_integration_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_smolvla_loaded_in_day28": false,
+  "native_action_loss_used_in_day28": false,
+  "learned_training_performed_in_day28": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G1": "VERIFIED_WITH_PREVIOUS_SCOPE",
+    "G2": "VERIFIED_FOR_TEN_REFERENCE_ANNOTATIONS_ONLY",
+    "G3": "VERIFIED",
+    "G4": "VERIFIED",
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "remaining_requirements": [
+    "Establish independent dataset provenance or a trusted source manifest",
+    "Review dataset root ancestor symlinks and concurrent mutation risks",
+    "Establish trusted runtime task-instruction acquisition",
+    "Validate source-to-model continuity during actual inference",
+    "Implement a legitimate non-oracle reasoning generator",
+    "Audit and close historical adapter-hook bypass paths",
+    "Verify a genuinely learned checkpoint and complete G5",
+    "Complete G6 and G7 before authorizing training"
+  ],
+  "source_evidence_sha256": {
+    "outputs/day28/01_source_security_audit.json": "ef2a19e56dc0ea7c85ad71e34a2e9373e3b774010fc13681566695c02cae6dce",
+    "outputs/day28/02_bound_hdf5_source_verification.json": "c70df5b604eec705b95f7758e00affb9f27fd0c4079193d7c08e15acf4fb7f3e",
+    "outputs/day28/03_bound_tensor_gpu.json": "f54cd2316016c3e1e81cdaac70b0fda04154fb8de2036dd610a4a16518030f37",
+    "outputs/day27/04_final_gate_review.json": "e1652787bd933d16d6357994b94275e6a3239d1ea00bc94a2b51281ea3024519"
+  }
+}
