@@ -1,0 +1,221 @@
+{
+  "research_day": 32,
+  "block": 1,
+  "execution_recorded_at": "2026-10-22T17:57:05.396425+08:00",
+  "baseline_commit": "a94ce4a",
+  "status": "INSTRUCTION_ACQUISITION_EVIDENCE_AUDIT_PASSED",
+  "method": "tracked_source_AST_and_keyword_inventory",
+  "tracked_python_files_inspected": 231,
+  "source_parse_failures": [],
+  "source_indicator_counts": {
+    "dataset_instruction_metadata": 31,
+    "runtime_instruction_claims": 12
+  },
+  "experiment_indicator_counts": {
+    "dataset_instruction_metadata": 84,
+    "runtime_instruction_claims": 51
+  },
+  "external_acquisition_imports": [],
+  "source_examples": [
+    {
+      "file": "experiments/day18/10_build_real_transition_contract.py",
+      "line": 80,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day18/10_build_real_transition_contract.py",
+      "line": 81,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day18/10_build_real_transition_contract.py",
+      "line": 144,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day18/10_build_real_transition_contract.py",
+      "line": 177,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/01_audit_annotation_evidence.py",
+      "line": 208,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/01_audit_annotation_evidence.py",
+      "line": 231,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/01_audit_annotation_evidence.py",
+      "line": 232,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/01_audit_annotation_evidence.py",
+      "line": 263,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/05_build_protocol_validation_pilot.py",
+      "line": 149,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/05_build_protocol_validation_pilot.py",
+      "line": 150,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/05_build_protocol_validation_pilot.py",
+      "line": 279,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/06_verify_and_package_pilot.py",
+      "line": 191,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/06_verify_and_package_pilot.py",
+      "line": 201,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/06_verify_and_package_pilot.py",
+      "line": 202,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day19/06_verify_and_package_pilot.py",
+      "line": 365,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/01_select_real_annotation_set.py",
+      "line": 276,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/01_select_real_annotation_set.py",
+      "line": 287,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/01_select_real_annotation_set.py",
+      "line": 288,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/01_select_real_annotation_set.py",
+      "line": 356,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/01_select_real_annotation_set.py",
+      "line": 388,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/01_select_real_annotation_set.py",
+      "line": 690,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/03_create_candidate_annotations.py",
+      "line": 628,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/03_create_candidate_annotations.py",
+      "line": 629,
+      "category": "dataset_instruction_metadata"
+    },
+    {
+      "file": "experiments/day20/05_build_candidate_review_pack.py",
+      "line": 346,
+      "category": "dataset_instruction_metadata"
+    }
+  ],
+  "trust_classifications": [
+    {
+      "source": "local_hdf5_instruction_metadata",
+      "status": "LOCAL_CONSISTENCY_ONLY",
+      "independently_authenticated": false
+    },
+    {
+      "source": "offline_reference_annotation",
+      "status": "REFERENCE_ONLY",
+      "independently_authenticated": false
+    },
+    {
+      "source": "caller_supplied_instruction",
+      "status": "UNTRUSTED",
+      "independently_authenticated": false
+    },
+    {
+      "source": "external_issuer_identity",
+      "status": "UNVERIFIED",
+      "independently_authenticated": false
+    },
+    {
+      "source": "runtime_session_binding",
+      "status": "UNVERIFIED",
+      "independently_authenticated": false
+    },
+    {
+      "source": "trusted_freshness_and_replay_protection",
+      "status": "UNVERIFIED",
+      "independently_authenticated": false
+    },
+    {
+      "source": "adapter_conditioning",
+      "status": "DENIED",
+      "independently_authenticated": false
+    }
+  ],
+  "future_contract_requirements": [
+    "Explicitly classify external issuer and instruction source claims",
+    "Reject caller-provided verification keys as trust anchors",
+    "Bind instruction identity to exact payload and episode/session",
+    "Reject stale, replayed, substituted and cross-session claims",
+    "Avoid treating self-computed digests as cryptographic attestations",
+    "Keep local HDF5 metadata and offline annotations diagnostic-only",
+    "Do not create simulated authentication success evidence",
+    "Keep adapter authorization separate and deny-by-default",
+    "Require an independently operated acquisition source for future trust",
+    "Retain G5/G6/G7 and training restrictions"
+  ],
+  "inventory_proves_absence_of_other_pathways": false,
+  "local_hdf5_instruction_consistency_previously_verified": true,
+  "independent_dataset_authenticated": false,
+  "external_instruction_origin_authenticated": false,
+  "runtime_instruction_authenticated": false,
+  "trusted_session_binding_verified": false,
+  "trusted_replay_protection_verified": false,
+  "independent_trust_anchor_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "full_smolvla_integration_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_smolvla_loaded": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "source_sha256": {
+    "src/reasoning/libero_bound_source.py": "75f3c85157e8e02ae8c815295cb242fc9486fdf3af80fa74408dc6ec49669232",
+    "src/reasoning/bound_instruction_contract.py": "a7408449d3bc11f5c825baf01c0fc4fb777b6da7bd0eedcf68425013acdd094e",
+    "src/reasoning/runtime_instruction_provenance.py": "8881d0cc6944e5db7315ea9f3edaa355f191a8bb2b0cea28420afcf27861729e",
+    "src/reasoning/bound_instruction_tensor_boundary.py": "9f17afdd20a114e4322b42d4010e475118cf18a4edaf4d440bc7e7335d9b9256",
+    "src/reasoning/inference_source_boundary.py": "4d1450d653fb76c1937380e05fdbe89053addbf762a697f915a04d33642d0e84",
+    "src/reasoning/temporal_provenance.py": "26efa522a67088ad2214ff862cbebad11788b434ee5e4c0077e2e49b433fd06c",
+    "src/reasoning/adapter_authorization.py": "5ace97a1bacdc6b145a1a4536a7ba42dccc33b05c19187aa256f87bf36b1f74d"
+  }
+}
