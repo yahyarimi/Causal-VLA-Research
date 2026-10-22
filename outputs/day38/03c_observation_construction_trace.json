@@ -1,0 +1,416 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "substep": "targeted_observation_construction_source_trace",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:09:41.691375+08:00",
+  "status": "OBSERVATION_CONSTRUCTION_TARGETED_TRACE_COMPLETED",
+  "previous_source_trace_verified": true,
+  "primary_source_inspections": {
+    "day36_observation_inference": {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py",
+      "sha256": "3f44ab33bb79ebab41bfd58548f137c757c74ef82bfab673482a5fc9428261b3",
+      "total_lines": 673,
+      "hit_count": 12,
+      "hit_lines": [
+        5,
+        295,
+        296,
+        297,
+        326,
+        338,
+        339,
+        340,
+        344,
+        345,
+        346,
+        434
+      ],
+      "matching_functions": [],
+      "imports": [
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "datetime"
+          ]
+        },
+        "ast",
+        "json",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "excerpts": [
+        {
+          "start_line": 1,
+          "end_line": 15,
+          "source": "   1: \"\"\"Day 36 Block 3 \u2014 first real unconditioned SmolVLA inference pilot.\n   2: \n   3: Strictly load local checkpoint tensors into the verified meta\n   4: architecture, preprocess one real LIBERO observation, and invoke\n   5: predict_action_chunk() on CPU.\n   6: \n   7: No simulator actions, expert targets, gold reasoning, adapter\n   8: conditioning, optimizer or training.\n   9: \"\"\"\n  10: \n  11: from pathlib import Path\n  12: from datetime import datetime\n  13: import ast\n  14: import json\n  15: import os"
+        },
+        {
+          "start_line": 285,
+          "end_line": 307,
+          "source": " 285:     require(\n 286:         checks[\"record_to_tensor_continuity\"] is True,\n 287:         \"Record/tensor continuity failed\",\n 288:     )\n 289:     require(\n 290:         checks[\"fresh_hdf5_tensor_continuity\"] is True,\n 291:         \"Fresh HDF5 continuity failed\",\n 292:     )\n 293: \n 294:     expected_images = {\n 295:         \"observation.images.image\": [1, 3, 256, 256],\n 296:         \"observation.images.image2\": [1, 3, 256, 256],\n 297:         \"observation.state\": [1, 8],\n 298:     }\n 299: \n 300:     for name, expected_shape in expected_images.items():\n 301:         require(\n 302:             list(bundle.observations[name].shape) == expected_shape,\n 303:             \"LIBERO observation shape mismatch: \" + name,\n 304:         )\n 305: \n 306:     task_text = (\n 307:         \"pick up the black bowl between the plate \""
+        },
+        {
+          "start_line": 316,
+          "end_line": 356,
+          "source": " 316: \n 317:     require(\n 318:         isinstance(batch[\"task\"], str)\n 319:         and bool(batch[\"task\"].strip()),\n 320:         \"Missing original task text\",\n 321:     )\n 322: \n 323:     result[\"stage\"] = \"cpu_preprocessing\"\n 324: \n 325:     with torch.inference_mode():\n 326:         prepared = preprocessor(batch)\n 327: \n 328:     result[\"cpu_preprocessing_executed\"] = True\n 329: \n 330:     require(\n 331:         isinstance(prepared, dict),\n 332:         \"Processor output is not a dictionary\",\n 333:     )\n 334: \n 335:     result[\"stage\"] = \"validate_observation_only_allowlist\"\n 336: \n 337:     expected_shapes = {\n 338:         \"observation.images.image\": [1, 3, 256, 256],\n 339:         \"observation.images.image2\": [1, 3, 256, 256],\n 340:         \"observation.state\": [1, 8],\n 341:     }\n 342: \n 343:     expected_dtypes = {\n 344:         \"observation.images.image\": torch.float32,\n 345:         \"observation.images.image2\": torch.float32,\n 346:         \"observation.state\": torch.float32,\n 347:         \"observation.language.tokens\": torch.int64,\n 348:         \"observation.language.attention_mask\": torch.bool,\n 349:     }\n 350: \n 351:     extra_defaults = {\n 352:         \"action\",\n 353:         \"info\",\n 354:         \"next.done\",\n 355:         \"next.reward\",\n 356:         \"next.truncated\","
+        },
+        {
+          "start_line": 424,
+          "end_line": 444,
+          "source": " 424:     result[\"inference_allowlist_passed\"] = True\n 425:     result[\"allowed_input_keys\"] = sorted(payload)\n 426:     result[\"language_token_count\"] = int(tokens.shape[1])\n 427:     result[\"source_episode\"] = str(source[\"source_episode\"])\n 428:     result[\"source_timestep\"] = int(source[\"source_timestep\"])\n 429: \n 430:     result[\"stage\"] = \"predict_action_chunk\"\n 431:     result[\"predict_action_chunk_invoked\"] = True\n 432: \n 433:     with torch.inference_mode():\n 434:         action_chunk = policy.predict_action_chunk(payload)\n 435: \n 436:     result[\"stage\"] = \"validate_policy_output\"\n 437: \n 438:     require(\n 439:         isinstance(action_chunk, torch.Tensor),\n 440:         \"Policy output was not a tensor: \"\n 441:         + type(action_chunk).__name__,\n 442:     )\n 443: \n 444:     require("
+        }
+      ]
+    },
+    "day37_normalized_inference": {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03b_run_normalized_inference.py",
+      "sha256": "c91052bc5440d494315b96c1b7c2e04b6ad5960d8f72c55b0a1bc28ddabe8cc5",
+      "total_lines": 928,
+      "hit_count": 12,
+      "hit_lines": [
+        410,
+        411,
+        464,
+        465,
+        466,
+        484,
+        496,
+        524,
+        553,
+        557,
+        565,
+        596
+      ],
+      "matching_functions": [],
+      "imports": [
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "datetime"
+          ]
+        },
+        "ast",
+        "json",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "excerpts": [
+        {
+          "start_line": 400,
+          "end_line": 421,
+          "source": " 400: \n 401:     saved_post_stats = load_file(\n 402:         str(\n 403:             checkpoint /\n 404:             \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\"\n 405:         ),\n 406:         device=\"cpu\",\n 407:     )\n 408: \n 409:     expected_stats = {\n 410:         \"observation.state.mean\",\n 411:         \"observation.state.std\",\n 412:         \"action.mean\",\n 413:         \"action.std\",\n 414:     }\n 415: \n 416:     require(\n 417:         set(saved_pre_stats) == expected_stats,\n 418:         \"Unexpected preprocessor statistics keys\",\n 419:     )\n 420: \n 421:     require("
+        },
+        {
+          "start_line": 454,
+          "end_line": 506,
+          "source": " 454:         continuity[\"record_to_tensor_continuity\"] is True,\n 455:         \"Recorded observation continuity failed\",\n 456:     )\n 457: \n 458:     require(\n 459:         continuity[\"fresh_hdf5_tensor_continuity\"] is True,\n 460:         \"Fresh recorded HDF5 continuity failed\",\n 461:     )\n 462: \n 463:     allowed_keys = {\n 464:         \"observation.images.image\",\n 465:         \"observation.images.image2\",\n 466:         \"observation.state\",\n 467:         \"observation.language.tokens\",\n 468:         \"observation.language.attention_mask\",\n 469:     }\n 470: \n 471:     raw_observation = {\n 472:         name: tensor.detach().cpu().squeeze(0)\n 473:         for name, tensor in bundle.observations.items()\n 474:     }\n 475: \n 476:     # Diagnostic task string from the recorded demonstration.\n 477:     # Independent live instruction authentication is not claimed.\n 478:     raw_observation[\"task\"] = (\n 479:         \"pick up the black bowl between the plate \"\n 480:         \"and the ramekin and place it on the plate\"\n 481:     )\n 482: \n 483:     original_state = (\n 484:         bundle.observations[\"observation.state\"]\n 485:         .detach().cpu().float()\n 486:     )\n 487: \n 488:     require(\n 489:         list(original_state.shape) == [1, 8],\n 490:         \"Unexpected raw LIBERO state shape\",\n 491:     )\n 492: \n 493:     result[\"stage\"] = \"execute_saved_preprocessing\"\n 494: \n 495:     with torch.inference_mode():\n 496:         prepared = preprocessor(raw_observation)\n 497: \n 498:     result[\"cpu_preprocessing_executed\"] = True\n 499: \n 500:     require(\n 501:         allowed_keys.issubset(prepared.keys()),\n 502:         \"Missing required policy inputs\",\n 503:     )\n 504: \n 505:     payload = {\n 506:         name: prepared[name]"
+        },
+        {
+          "start_line": 514,
+          "end_line": 534,
+          "source": " 514: \n 515:     require(\n 516:         all(\n 517:             isinstance(value, torch.Tensor)\n 518:             for value in payload.values()\n 519:         ),\n 520:         \"Non-tensor inference input detected\",\n 521:     )\n 522: \n 523:     require(\n 524:         list(payload[\"observation.state\"].shape) == [1, 8],\n 525:         \"Incorrect normalized robot state shape\",\n 526:     )\n 527: \n 528:     require(\n 529:         list(payload[\"observation.language.tokens\"].shape)[0] == 1,\n 530:         \"Incorrect task token batch\",\n 531:     )\n 532: \n 533:     require(\n 534:         not any("
+        },
+        {
+          "start_line": 543,
+          "end_line": 575,
+          "source": " 543:         ),\n 544:         \"Forbidden oracle/target field in inference input\",\n 545:     )\n 546: \n 547:     result[\"input_allowlist_passed\"] = True\n 548:     result[\"allowed_input_keys\"] = sorted(allowed_keys)\n 549: \n 550:     result[\"stage\"] = \"check_state_normalization\"\n 551: \n 552:     state_mean = saved_pre_stats[\n 553:         \"observation.state.mean\"\n 554:     ]\n 555: \n 556:     state_std = saved_pre_stats[\n 557:         \"observation.state.std\"\n 558:     ]\n 559: \n 560:     expected_state = (\n 561:         original_state - state_mean\n 562:     ) / (state_std + 1e-8)\n 563: \n 564:     normalized_state = payload[\n 565:         \"observation.state\"\n 566:     ].detach().cpu().float()\n 567: \n 568:     require(\n 569:         torch.allclose(\n 570:             normalized_state,\n 571:             expected_state,\n 572:             rtol=1e-5,\n 573:             atol=1e-5,\n 574:         ),\n 575:         \"Restored state normalization formula mismatch\","
+        },
+        {
+          "start_line": 586,
+          "end_line": 606,
+          "source": " 586:     result[\"state_normalization_changes_observation\"] = (\n 587:         not torch.equal(\n 588:             normalized_state,\n 589:             original_state,\n 590:         )\n 591:     )\n 592: \n 593:     result[\"stage\"] = \"execute_real_policy\"\n 594: \n 595:     with torch.inference_mode():\n 596:         raw_actions = policy.predict_action_chunk(payload)\n 597: \n 598:     result[\"predict_action_chunk_invoked\"] = True\n 599: \n 600:     require(\n 601:         isinstance(raw_actions, torch.Tensor),\n 602:         \"Policy did not return a tensor\",\n 603:     )\n 604: \n 605:     require(\n 606:         list(raw_actions.shape) == [1, 50, 7],"
+        }
+      ]
+    },
+    "day37_preflight": {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03_preflight_normalized_inference.py",
+      "sha256": "982c858a9b97b60b3cec4f9430a1e387672328c74ee679134d7bda31fef39615",
+      "total_lines": 405,
+      "hit_count": 0,
+      "hit_lines": [],
+      "matching_functions": [],
+      "imports": [
+        {
+          "module": "pathlib",
+          "names": [
+            "Path"
+          ]
+        },
+        {
+          "module": "datetime",
+          "names": [
+            "datetime"
+          ]
+        },
+        {
+          "module": "hashlib",
+          "names": [
+            "sha256"
+          ]
+        },
+        "ast",
+        "json",
+        "subprocess"
+      ],
+      "excerpts": []
+    },
+    "smolvla_model": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "total_lines": 810,
+      "hit_count": 11,
+      "hit_lines": [
+        71,
+        232,
+        352,
+        631,
+        632,
+        668,
+        683,
+        684,
+        707,
+        708,
+        792
+      ],
+      "matching_functions": [
+        {
+          "name": "predict_action_chunk",
+          "start_line": 232,
+          "end_line": 241,
+          "matching_lines": [
+            232
+          ]
+        },
+        {
+          "name": "prepare_images",
+          "start_line": 334,
+          "end_line": 380,
+          "matching_lines": [
+            352
+          ]
+        },
+        {
+          "name": "embed_prefix",
+          "start_line": 552,
+          "end_line": 644,
+          "matching_lines": [
+            631,
+            632
+          ]
+        },
+        {
+          "name": "embed_suffix",
+          "start_line": 646,
+          "end_line": 687,
+          "matching_lines": [
+            668,
+            683,
+            684
+          ]
+        },
+        {
+          "name": "forward",
+          "start_line": 689,
+          "end_line": 724,
+          "matching_lines": [
+            707,
+            708
+          ]
+        },
+        {
+          "name": "denoise_step",
+          "start_line": 775,
+          "end_line": 810,
+          "matching_lines": [
+            792
+          ]
+        }
+      ],
+      "imports": [
+        "math",
+        {
+          "module": "collections",
+          "names": [
+            "deque"
+          ]
+        },
+        {
+          "module": "typing",
+          "names": [
+            "TypedDict",
+            "Unpack"
+          ]
+        },
+        "torch",
+        "torch.nn.functional",
+        {
+          "module": "torch",
+          "names": [
+            "Tensor",
+            "nn"
+          ]
+        },
+        {
+          "module": "lerobot.utils.constants",
+          "names": [
+            "ACTION",
+            "OBS_LANGUAGE_ATTENTION_MASK",
+            "OBS_LANGUAGE_TOKENS",
+            "OBS_STATE"
+          ]
+        },
+        {
+          "module": "lerobot.utils.import_utils",
+          "names": [
+            "require_package"
+          ]
+        },
+        {
+          "module": "common.flow_matching",
+          "names": [
+            "euler_integrate",
+            "sample_noise",
+            "sample_time_beta"
+          ]
+        },
+        {
+          "module": "common.vla_utils",
+          "names": [
+            "create_sinusoidal_pos_embedding",
+            "make_att_2d_masks",
+            "pad_vector",
+            "resize_with_pad"
+          ]
+        },
+        {
+          "module": "pretrained",
+          "names": [
+            "PreTrainedPolicy"
+          ]
+        },
+        {
+          "module": "rtc.modeling_rtc",
+          "names": [
+            "RTCProcessor"
+          ]
+        },
+        {
+          "module": "utils",
+          "names": [
+            "populate_queues"
+          ]
+        },
+        {
+          "module": "configuration_smolvla",
+          "names": [
+            "SmolVLAConfig"
+          ]
+        },
+        {
+          "module": "smolvlm_with_expert",
+          "names": [
+            "SmolVLMWithExpertModel"
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "start_line": 66,
+          "end_line": 76,
+          "source": "  66: from ..common.flow_matching import euler_integrate, sample_noise, sample_time_beta\n  67: from ..common.vla_utils import (\n  68:     create_sinusoidal_pos_embedding,\n  69:     make_att_2d_masks,\n  70:     pad_vector,\n  71:     resize_with_pad,\n  72: )\n  73: from ..pretrained import PreTrainedPolicy\n  74: from ..rtc.modeling_rtc import RTCProcessor\n  75: from ..utils import (\n  76:     populate_queues,"
+        },
+        {
+          "start_line": 227,
+          "end_line": 237,
+          "source": " 227:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])\n 228: \n 229:         return batch\n 230: \n 231:     @torch.no_grad()\n 232:     def predict_action_chunk(\n 233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 234:     ) -> Tensor:\n 235:         self.eval()\n 236: \n 237:         batch = self._prepare_batch(batch)"
+        },
+        {
+          "start_line": 347,
+          "end_line": 357,
+          "source": " 347:         # Preprocess image features present in the batch\n 348:         for key in present_img_keys:\n 349:             img = batch[key][:, -1, :, :, :] if batch[key].ndim == 5 else batch[key]\n 350:             if self.config.resize_imgs_with_padding is not None:\n 351:                 # SmolVLA stores the target as (width, height); the shared helper expects (height, width).\n 352:                 img = resize_with_pad(\n 353:                     img,\n 354:                     self.config.resize_imgs_with_padding[1],\n 355:                     self.config.resize_imgs_with_padding[0],\n 356:                     pad_value=0,\n 357:                 )"
+        },
+        {
+          "start_line": 626,
+          "end_line": 637,
+          "source": " 626:         state_mask = torch.ones(bsize, states_seq_len, dtype=torch.bool, device=device)\n 627:         pad_masks.append(state_mask)\n 628: \n 629:         # Set attention masks so that image and language inputs do not attend to state or actions\n 630:         att_masks += [1] * (states_seq_len)\n 631:         embs = torch.cat(embs, dim=1)\n 632:         pad_masks = torch.cat(pad_masks, dim=1)\n 633:         att_masks = torch.tensor(att_masks, dtype=torch.bool, device=pad_masks.device)\n 634:         att_masks = att_masks[None, :]\n 635: \n 636:         seq_len = pad_masks.shape[1]\n 637:         if seq_len < self.prefix_length:"
+        },
+        {
+          "start_line": 663,
+          "end_line": 673,
+          "source": " 663:             device=device,\n 664:         )\n 665:         time_emb = time_emb.type(dtype=dtype)\n 666: \n 667:         time_emb = time_emb[:, None, :].expand_as(action_emb)\n 668:         action_time_emb = torch.cat([action_emb, time_emb], dim=2)\n 669: \n 670:         action_time_emb = self.action_time_mlp_in(action_time_emb)\n 671:         action_time_emb = F.silu(action_time_emb)  # swish == silu\n 672:         action_time_emb = self.action_time_mlp_out(action_time_emb)\n 673: "
+        },
+        {
+          "start_line": 678,
+          "end_line": 689,
+          "source": " 678:         action_time_mask = torch.ones(bsize, action_time_dim, dtype=torch.bool, device=device)\n 679:         pad_masks.append(action_time_mask)\n 680: \n 681:         # Set attention masks so that image, language and state inputs do not attend to action tokens\n 682:         att_masks += [1] * self.config.chunk_size\n 683:         embs = torch.cat(embs, dim=1)\n 684:         pad_masks = torch.cat(pad_masks, dim=1)\n 685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)\n 686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))\n 687:         return embs, pad_masks, att_masks\n 688: \n 689:     def forward("
+        },
+        {
+          "start_line": 702,
+          "end_line": 713,
+          "source": " 702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(\n 703:             images, img_masks, lang_tokens, lang_masks, state=state\n 704:         )\n 705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)\n 706: \n 707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)\n 708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)\n 709: \n 710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)\n 711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1\n 712:         (_, suffix_out), _ = self.vlm_with_expert.forward(\n 713:             attention_mask=att_2d_masks,"
+        },
+        {
+          "start_line": 787,
+          "end_line": 797,
+          "source": " 787:         prefix_len = prefix_pad_masks.shape[1]\n 788:         prefix_pad_2d_masks = prefix_pad_masks[:, None, :].expand(batch_size, suffix_len, prefix_len)\n 789: \n 790:         suffix_att_2d_masks = make_att_2d_masks(suffix_pad_masks, suffix_att_masks)\n 791: \n 792:         full_att_2d_masks = torch.cat([prefix_pad_2d_masks, suffix_att_2d_masks], dim=2)\n 793:         prefix_offsets = torch.sum(prefix_pad_masks, dim=-1)[:, None]\n 794:         position_ids = prefix_offsets + torch.cumsum(suffix_pad_masks, dim=1) - 1\n 795: \n 796:         outputs_embeds, _ = self.vlm_with_expert.forward(\n 797:             attention_mask=full_att_2d_masks,"
+        }
+      ]
+    }
+  },
+  "research_python_files_inspected": 57,
+  "raw_observation_source_candidates": [],
+  "raw_observation_detailed_sources": [],
+  "resize_with_pad_sources": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/common/vla_utils.py",
+      "sha256": "4480fbc90da0f181dab02ac2863567a157c9b2c7d51024945a695a2c8dbbadf8",
+      "start_line": 219,
+      "end_line": 243,
+      "source": "219: def resize_with_pad(img: torch.Tensor, height: int, width: int, *, pad_value: float) -> torch.Tensor:\n220:     \"\"\"Resize a (b, c, h, w) image without distortion, padding on the LEFT and TOP.\n221: \n222:     This is the smolvla/xvla convention. For the centered-padding openpi variant, see\n223:     :func:`resize_with_pad_torch`. ``pad_value`` is keyword-only on purpose: callers\n224:     historically used different values (0, -1) and must state their choice explicitly.\n225:     \"\"\"\n226:     if img.ndim != 4:\n227:         raise ValueError(f\"(b,c,h,w) expected, but got {img.shape}\")\n228: \n229:     current_height, current_width = img.shape[2:]\n230:     if current_height == height and current_width == width:\n231:         return img\n232: \n233:     ratio = max(current_width / width, current_height / height)\n234:     resized_height = int(current_height / ratio)\n235:     resized_width = int(current_width / ratio)\n236:     resized_img = F.interpolate(\n237:         img, size=(resized_height, resized_width), mode=\"bilinear\", align_corners=False\n238:     )\n239: \n240:     pad_height = max(0, height - resized_height)\n241:     pad_width = max(0, width - resized_width)\n242:     padded_img = F.pad(resized_img, (pad_width, 0, pad_height, 0), value=pad_value)\n243:     return padded_img"
+    }
+  ],
+  "camera_mapping_verified": false,
+  "state_order_verified": false,
+  "exact_image_transform_provenance_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "original_training_provenance_verified": false,
+  "bddl_runtime_compatibility_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "live_rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "expert_action_values_read": false,
+  "observation_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

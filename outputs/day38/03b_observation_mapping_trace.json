@@ -1,0 +1,797 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "substep": "camera_mapping_resize_state_source_trace",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:07:06.687275+08:00",
+  "status": "OBSERVATION_MAPPING_SOURCE_TRACE_COMPLETED",
+  "previous_prerequisites_verified": true,
+  "recorded_dataset_schemas": {
+    "agentview_rgb": [
+      98,
+      128,
+      128,
+      3
+    ],
+    "eye_in_hand_rgb": [
+      98,
+      128,
+      128,
+      3
+    ],
+    "ee_states": [
+      98,
+      6
+    ],
+    "gripper_states": [
+      98,
+      2
+    ],
+    "ee_pos": [
+      98,
+      3
+    ],
+    "ee_ori": [
+      98,
+      3
+    ],
+    "joint_states": [
+      98,
+      7
+    ]
+  },
+  "checkpoint_visual_features": {
+    "observation.images.image": [
+      3,
+      256,
+      256
+    ],
+    "observation.images.image2": [
+      3,
+      256,
+      256
+    ]
+  },
+  "checkpoint_state_shape": [
+    8
+  ],
+  "checkpoint_resize_imgs_with_padding": [
+    512,
+    512
+  ],
+  "checkpoint_empty_cameras": 0,
+  "checkpoint_preprocessor_steps": [
+    {
+      "registry_name": "rename_observations_processor",
+      "config": {
+        "rename_map": {}
+      }
+    },
+    {
+      "registry_name": "to_batch_processor",
+      "config": {}
+    },
+    {
+      "registry_name": "smolvla_new_line_processor",
+      "config": {}
+    },
+    {
+      "registry_name": "tokenizer_processor",
+      "config": {
+        "max_length": 48,
+        "task_key": "task",
+        "padding_side": "right",
+        "padding": "longest",
+        "truncation": true,
+        "tokenizer_name": "HuggingFaceTB/SmolVLM2-500M-Instruct"
+      }
+    },
+    {
+      "registry_name": "device_processor",
+      "config": {
+        "device": "cuda",
+        "float_dtype": null
+      }
+    },
+    {
+      "registry_name": "normalizer_processor",
+      "config": {
+        "eps": 1e-08,
+        "features": {
+          "observation.images.image": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          },
+          "observation.images.image2": {
+            "type": "VISUAL",
+            "shape": [
+              3,
+              256,
+              256
+            ]
+          },
+          "observation.state": {
+            "type": "STATE",
+            "shape": [
+              8
+            ]
+          },
+          "action": {
+            "type": "ACTION",
+            "shape": [
+              7
+            ]
+          }
+        },
+        "norm_map": {
+          "VISUAL": "IDENTITY",
+          "STATE": "MEAN_STD",
+          "ACTION": "MEAN_STD"
+        }
+      },
+      "state_file": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+    }
+  ],
+  "source_inspections": {
+    "day36_initial_real_observation": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py",
+      "sha256": "3f44ab33bb79ebab41bfd58548f137c757c74ef82bfab673482a5fc9428261b3",
+      "matching_line_count": 10,
+      "matches": [
+        {
+          "line": 295,
+          "excerpt": "293: \n294:     expected_images = {\n295:         \"observation.images.image\": [1, 3, 256, 256],\n296:         \"observation.images.image2\": [1, 3, 256, 256],\n297:         \"observation.state\": [1, 8],\n298:     }"
+        },
+        {
+          "line": 296,
+          "excerpt": "294:     expected_images = {\n295:         \"observation.images.image\": [1, 3, 256, 256],\n296:         \"observation.images.image2\": [1, 3, 256, 256],\n297:         \"observation.state\": [1, 8],\n298:     }\n299: "
+        },
+        {
+          "line": 297,
+          "excerpt": "295:         \"observation.images.image\": [1, 3, 256, 256],\n296:         \"observation.images.image2\": [1, 3, 256, 256],\n297:         \"observation.state\": [1, 8],\n298:     }\n299: \n300:     for name, expected_shape in expected_images.items():"
+        },
+        {
+          "line": 326,
+          "excerpt": "324: \n325:     with torch.inference_mode():\n326:         prepared = preprocessor(batch)\n327: \n328:     result[\"cpu_preprocessing_executed\"] = True\n329: "
+        },
+        {
+          "line": 338,
+          "excerpt": "336: \n337:     expected_shapes = {\n338:         \"observation.images.image\": [1, 3, 256, 256],\n339:         \"observation.images.image2\": [1, 3, 256, 256],\n340:         \"observation.state\": [1, 8],\n341:     }"
+        },
+        {
+          "line": 339,
+          "excerpt": "337:     expected_shapes = {\n338:         \"observation.images.image\": [1, 3, 256, 256],\n339:         \"observation.images.image2\": [1, 3, 256, 256],\n340:         \"observation.state\": [1, 8],\n341:     }\n342: "
+        },
+        {
+          "line": 340,
+          "excerpt": "338:         \"observation.images.image\": [1, 3, 256, 256],\n339:         \"observation.images.image2\": [1, 3, 256, 256],\n340:         \"observation.state\": [1, 8],\n341:     }\n342: \n343:     expected_dtypes = {"
+        },
+        {
+          "line": 344,
+          "excerpt": "342: \n343:     expected_dtypes = {\n344:         \"observation.images.image\": torch.float32,\n345:         \"observation.images.image2\": torch.float32,\n346:         \"observation.state\": torch.float32,\n347:         \"observation.language.tokens\": torch.int64,"
+        },
+        {
+          "line": 345,
+          "excerpt": "343:     expected_dtypes = {\n344:         \"observation.images.image\": torch.float32,\n345:         \"observation.images.image2\": torch.float32,\n346:         \"observation.state\": torch.float32,\n347:         \"observation.language.tokens\": torch.int64,\n348:         \"observation.language.attention_mask\": torch.bool,"
+        },
+        {
+          "line": 346,
+          "excerpt": "344:         \"observation.images.image\": torch.float32,\n345:         \"observation.images.image2\": torch.float32,\n346:         \"observation.state\": torch.float32,\n347:         \"observation.language.tokens\": torch.int64,\n348:         \"observation.language.attention_mask\": torch.bool,\n349:     }"
+        }
+      ],
+      "target_methods": []
+    },
+    "day37_saved_processor_inference": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03b_run_normalized_inference.py",
+      "sha256": "c91052bc5440d494315b96c1b7c2e04b6ad5960d8f72c55b0a1bc28ddabe8cc5",
+      "matching_line_count": 40,
+      "matches": [
+        {
+          "line": 1,
+          "excerpt": "1: \"\"\"Day 37 Block 3B \u2014 genuine checkpoint-normalized SmolVLA inference.\n2: \n3: Strictly load pretrained weights, restore checkpoint-packaged\n4: processors, preprocess a recorded LIBERO observation, invoke"
+        },
+        {
+          "line": 25,
+          "excerpt": "23: BASELINE = \"074aa4a\"\n24: \n25: SCRIPT = \"experiments/day37/03b_run_normalized_inference.py\"\n26: OUTPUT = \"outputs/day37/03b_normalized_policy_inference.json\"\n27: \n28: PREFLIGHT_SCRIPT = ("
+        },
+        {
+          "line": 26,
+          "excerpt": "24: \n25: SCRIPT = \"experiments/day37/03b_run_normalized_inference.py\"\n26: OUTPUT = \"outputs/day37/03b_normalized_policy_inference.json\"\n27: \n28: PREFLIGHT_SCRIPT = (\n29:     \"experiments/day37/03_preflight_normalized_inference.py\""
+        },
+        {
+          "line": 29,
+          "excerpt": "27: \n28: PREFLIGHT_SCRIPT = (\n29:     \"experiments/day37/03_preflight_normalized_inference.py\"\n30: )\n31: PREFLIGHT_OUTPUT = (\n32:     \"outputs/day37/03_preflight_normalized_inference.json\""
+        },
+        {
+          "line": 32,
+          "excerpt": "30: )\n31: PREFLIGHT_OUTPUT = (\n32:     \"outputs/day37/03_preflight_normalized_inference.json\"\n33: )\n34: \n35: "
+        },
+        {
+          "line": 68,
+          "excerpt": "66: \n67: \n68: section(\"DAY 37 BLOCK 3B \u2014 REAL NORMALIZED POLICY INFERENCE\")\n69: \n70: require(\n71:     git(\"rev-parse\", \"--short\", \"HEAD\") == BASELINE,"
+        },
+        {
+          "line": 88,
+          "excerpt": "86: require(\n87:     not (ROOT / OUTPUT).exists(),\n88:     \"Refusing to overwrite normalized inference evidence\",\n89: )\n90: \n91: expected_untracked = {"
+        },
+        {
+          "line": 119,
+          "excerpt": "117: require(\n118:     preflight[\"status\"] ==\n119:     \"NORMALIZED_INFERENCE_PREFLIGHT_PASSED\",\n120:     \"Preflight did not complete successfully\",\n121: )\n122: "
+        },
+        {
+          "line": 193,
+          "excerpt": "191:     \"policy_preprocessor.json\",\n192:     \"policy_postprocessor.json\",\n193:     \"policy_preprocessor_step_5_normalizer_processor.safetensors\",\n194:     \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\",\n195: ):\n196:     require("
+        },
+        {
+          "line": 194,
+          "excerpt": "192:     \"policy_postprocessor.json\",\n193:     \"policy_preprocessor_step_5_normalizer_processor.safetensors\",\n194:     \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\",\n195: ):\n196:     require(\n197:         (CHECKPOINT / name).is_file(),"
+        },
+        {
+          "line": 396,
+          "excerpt": "394:         str(\n395:             checkpoint /\n396:             \"policy_preprocessor_step_5_normalizer_processor.safetensors\"\n397:         ),\n398:         device=\"cpu\",\n399:     )"
+        },
+        {
+          "line": 404,
+          "excerpt": "402:         str(\n403:             checkpoint /\n404:             \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\"\n405:         ),\n406:         device=\"cpu\",\n407:     )"
+        },
+        {
+          "line": 410,
+          "excerpt": "408: \n409:     expected_stats = {\n410:         \"observation.state.mean\",\n411:         \"observation.state.std\",\n412:         \"action.mean\",\n413:         \"action.std\","
+        },
+        {
+          "line": 411,
+          "excerpt": "409:     expected_stats = {\n410:         \"observation.state.mean\",\n411:         \"observation.state.std\",\n412:         \"action.mean\",\n413:         \"action.std\",\n414:     }"
+        },
+        {
+          "line": 464,
+          "excerpt": "462: \n463:     allowed_keys = {\n464:         \"observation.images.image\",\n465:         \"observation.images.image2\",\n466:         \"observation.state\",\n467:         \"observation.language.tokens\","
+        },
+        {
+          "line": 465,
+          "excerpt": "463:     allowed_keys = {\n464:         \"observation.images.image\",\n465:         \"observation.images.image2\",\n466:         \"observation.state\",\n467:         \"observation.language.tokens\",\n468:         \"observation.language.attention_mask\","
+        },
+        {
+          "line": 466,
+          "excerpt": "464:         \"observation.images.image\",\n465:         \"observation.images.image2\",\n466:         \"observation.state\",\n467:         \"observation.language.tokens\",\n468:         \"observation.language.attention_mask\",\n469:     }"
+        },
+        {
+          "line": 484,
+          "excerpt": "482: \n483:     original_state = (\n484:         bundle.observations[\"observation.state\"]\n485:         .detach().cpu().float()\n486:     )\n487: "
+        },
+        {
+          "line": 496,
+          "excerpt": "494: \n495:     with torch.inference_mode():\n496:         prepared = preprocessor(raw_observation)\n497: \n498:     result[\"cpu_preprocessing_executed\"] = True\n499: "
+        },
+        {
+          "line": 524,
+          "excerpt": "522: \n523:     require(\n524:         list(payload[\"observation.state\"].shape) == [1, 8],\n525:         \"Incorrect normalized robot state shape\",\n526:     )\n527: "
+        },
+        {
+          "line": 525,
+          "excerpt": "523:     require(\n524:         list(payload[\"observation.state\"].shape) == [1, 8],\n525:         \"Incorrect normalized robot state shape\",\n526:     )\n527: \n528:     require("
+        },
+        {
+          "line": 553,
+          "excerpt": "551: \n552:     state_mean = saved_pre_stats[\n553:         \"observation.state.mean\"\n554:     ]\n555: \n556:     state_std = saved_pre_stats["
+        },
+        {
+          "line": 557,
+          "excerpt": "555: \n556:     state_std = saved_pre_stats[\n557:         \"observation.state.std\"\n558:     ]\n559: \n560:     expected_state = ("
+        },
+        {
+          "line": 564,
+          "excerpt": "562:     ) / (state_std + 1e-8)\n563: \n564:     normalized_state = payload[\n565:         \"observation.state\"\n566:     ].detach().cpu().float()\n567: "
+        },
+        {
+          "line": 565,
+          "excerpt": "563: \n564:     normalized_state = payload[\n565:         \"observation.state\"\n566:     ].detach().cpu().float()\n567: \n568:     require("
+        },
+        {
+          "line": 570,
+          "excerpt": "568:     require(\n569:         torch.allclose(\n570:             normalized_state,\n571:             expected_state,\n572:             rtol=1e-5,\n573:             atol=1e-5,"
+        },
+        {
+          "line": 582,
+          "excerpt": "580:     result[\"state_normalization_max_abs_error\"] = float(\n581:         (\n582:             normalized_state - expected_state\n583:         ).abs().max().item()\n584:     )\n585: "
+        },
+        {
+          "line": 588,
+          "excerpt": "586:     result[\"state_normalization_changes_observation\"] = (\n587:         not torch.equal(\n588:             normalized_state,\n589:             original_state,\n590:         )\n591:     )"
+        },
+        {
+          "line": 717,
+          "excerpt": "715: \n716:     result[\"stage\"] = \"completed\"\n717:     result[\"status\"] = \"REAL_CHECKPOINT_NORMALIZED_INFERENCE_PASSED\"\n718: \n719: except Exception as error:\n720:     result[\"status\"] = \"NORMALIZED_INFERENCE_DIAGNOSTIC_FAILED\""
+        },
+        {
+          "line": 720,
+          "excerpt": "718: \n719: except Exception as error:\n720:     result[\"status\"] = \"NORMALIZED_INFERENCE_DIAGNOSTIC_FAILED\"\n721:     result[\"error_type\"] = type(error).__name__\n722:     result[\"error_message\"] = str(error)[:1200]\n723:     result[\"traceback_tail\"] = traceback.format_exc()[-1800:]"
+        },
+        {
+          "line": 730,
+          "excerpt": "728: \n729: print(\n730:     \"DAY37_REAL_NORMALIZED_INFERENCE_RESULT=\"\n731:     + json.dumps(result),\n732:     flush=True,\n733: )"
+        },
+        {
+          "line": 769,
+          "excerpt": "767:     )\n768: \n769:     marker = \"DAY37_REAL_NORMALIZED_INFERENCE_RESULT=\"\n770: \n771:     lines = [\n772:         line[len(marker):]"
+        },
+        {
+          "line": 781,
+          "excerpt": "779:     else:\n780:         result = {\n781:             \"status\": \"NORMALIZED_INFERENCE_SUBPROCESS_FAILED\",\n782:             \"returncode\": completed.returncode,\n783:             \"stderr_tail\": completed.stderr[-1800:],\n784:             \"stdout_tail\": completed.stdout[-700:],"
+        },
+        {
+          "line": 789,
+          "excerpt": "787: except subprocess.TimeoutExpired:\n788:     result = {\n789:         \"status\": \"NORMALIZED_INFERENCE_SUBPROCESS_TIMEOUT\",\n790:         \"timeout_seconds\": 300,\n791:     }\n792: "
+        },
+        {
+          "line": 837,
+          "excerpt": "835: success = (\n836:     result[\"status\"] ==\n837:     \"REAL_CHECKPOINT_NORMALIZED_INFERENCE_PASSED\"\n838: )\n839: \n840: print("
+        },
+        {
+          "line": 841,
+          "excerpt": "839: \n840: print(\n841:     \"Real checkpoint-normalized SmolVLA inference:\",\n842:     \"VERIFIED IN PILOT\" if success else \"NOT YET VERIFIED\",\n843: )\n844: "
+        },
+        {
+          "line": 870,
+          "excerpt": "868:     \"research_day\": 37,\n869:     \"block\": 3,\n870:     \"substep\": \"real_checkpoint_normalized_cpu_inference\",\n871:     \"baseline_commit\": BASELINE,\n872:     \"execution_recorded_at\":\n873:         datetime.now().astimezone().isoformat(),"
+        },
+        {
+          "line": 874,
+          "excerpt": "872:     \"execution_recorded_at\":\n873:         datetime.now().astimezone().isoformat(),\n874:     \"status\": \"NORMALIZED_INFERENCE_PILOT_RECORDED\",\n875:     \"runtime_result\": result,\n876:     \"genuine_normalized_policy_inference_verified\": success,\n877:     \"saved_processor_restoration_verified_in_pilot\": ("
+        },
+        {
+          "line": 876,
+          "excerpt": "874:     \"status\": \"NORMALIZED_INFERENCE_PILOT_RECORDED\",\n875:     \"runtime_result\": result,\n876:     \"genuine_normalized_policy_inference_verified\": success,\n877:     \"saved_processor_restoration_verified_in_pilot\": (\n878:         success\n879:         and result.get(\"serialized_preprocessor_restored\") is True"
+        },
+        {
+          "line": 921,
+          "excerpt": "919: )\n920: \n921: print(\"PASS: Block 3 normalized inference evidence saved\")\n922: print(\"PASS: prior experiments and checkpoint unchanged\")\n923: print(\"PASS: no simulator or robot action executed\")\n924: print(\"PASS: no optimizer or training performed\")"
+        }
+      ],
+      "target_methods": []
+    },
+    "day37_preprocessor_parity": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02f_verify_restored_processor_parity.py",
+      "sha256": "c2bc11726bf023d7044bd14d72ae93373f9c8ff7376b694022a489ac834d605a",
+      "matching_line_count": 13,
+      "matches": [
+        {
+          "line": 249,
+          "excerpt": "247:             \"TokenizerProcessorStep\",\n248:             \"DeviceProcessorStep\",\n249:             \"NormalizerProcessorStep\",\n250:         ],\n251:         \"Unexpected restored preprocessor stages\",\n252:     )"
+        },
+        {
+          "line": 257,
+          "excerpt": "255:         result[\"restored_postprocessor_stages\"] == [\n256:             \"DeviceProcessorStep\",\n257:             \"UnnormalizerProcessorStep\",\n258:         ],\n259:         \"Unexpected restored postprocessor stages\",\n260:     )"
+        },
+        {
+          "line": 267,
+          "excerpt": "265:         str(\n266:             checkpoint /\n267:             \"policy_preprocessor_step_5_normalizer_processor.safetensors\"\n268:         ),\n269:         device=\"cpu\",\n270:     )"
+        },
+        {
+          "line": 274,
+          "excerpt": "272:     require(\n273:         set(saved) == {\n274:             \"observation.state.mean\",\n275:             \"observation.state.std\",\n276:             \"action.mean\",\n277:             \"action.std\","
+        },
+        {
+          "line": 275,
+          "excerpt": "273:         set(saved) == {\n274:             \"observation.state.mean\",\n275:             \"observation.state.std\",\n276:             \"action.mean\",\n277:             \"action.std\",\n278:         },"
+        },
+        {
+          "line": 352,
+          "excerpt": "350:     result[\"preprocessor_saved_statistics\"] = verify_stats(\n351:         restored_pre,\n352:         \"NormalizerProcessorStep\",\n353:     )\n354: \n355:     result[\"postprocessor_saved_statistics\"] = verify_stats("
+        },
+        {
+          "line": 357,
+          "excerpt": "355:     result[\"postprocessor_saved_statistics\"] = verify_stats(\n356:         restored_post,\n357:         \"UnnormalizerProcessorStep\",\n358:     )\n359: \n360:     result[\"restored_statistics_exactly_match_checkpoint\"] = True"
+        },
+        {
+          "line": 369,
+          "excerpt": "367: \n368:     statistics = {\n369:         \"observation.state\": {\n370:             \"mean\": saved[\"observation.state.mean\"],\n371:             \"std\": saved[\"observation.state.std\"],\n372:         },"
+        },
+        {
+          "line": 370,
+          "excerpt": "368:     statistics = {\n369:         \"observation.state\": {\n370:             \"mean\": saved[\"observation.state.mean\"],\n371:             \"std\": saved[\"observation.state.std\"],\n372:         },\n373:         \"action\": {"
+        },
+        {
+          "line": 371,
+          "excerpt": "369:         \"observation.state\": {\n370:             \"mean\": saved[\"observation.state.mean\"],\n371:             \"std\": saved[\"observation.state.std\"],\n372:         },\n373:         \"action\": {\n374:             \"mean\": saved[\"action.mean\"],"
+        },
+        {
+          "line": 446,
+          "excerpt": "444: \n445:     required = {\n446:         \"observation.images.image\",\n447:         \"observation.images.image2\",\n448:         \"observation.state\",\n449:         \"observation.language.tokens\","
+        },
+        {
+          "line": 447,
+          "excerpt": "445:     required = {\n446:         \"observation.images.image\",\n447:         \"observation.images.image2\",\n448:         \"observation.state\",\n449:         \"observation.language.tokens\",\n450:         \"observation.language.attention_mask\","
+        },
+        {
+          "line": 448,
+          "excerpt": "446:         \"observation.images.image\",\n447:         \"observation.images.image2\",\n448:         \"observation.state\",\n449:         \"observation.language.tokens\",\n450:         \"observation.language.attention_mask\",\n451:     }"
+        }
+      ],
+      "target_methods": []
+    },
+    "day37_inference_preflight": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03_preflight_normalized_inference.py",
+      "sha256": "982c858a9b97b60b3cec4f9430a1e387672328c74ee679134d7bda31fef39615",
+      "matching_line_count": 10,
+      "matches": [
+        {
+          "line": 1,
+          "excerpt": "1: \"\"\"Day 37 Block 3 \u2014 preflight for checkpoint-normalized inference.\n2: \n3: Read-only source and evidence audit. Identifies the exact\n4: successful Day 36 inference implementation and the verified"
+        },
+        {
+          "line": 22,
+          "excerpt": "20: BASELINE = \"074aa4a\"\n21: \n22: SCRIPT = \"experiments/day37/03_preflight_normalized_inference.py\"\n23: OUTPUT = \"outputs/day37/03_preflight_normalized_inference.json\"\n24: \n25: DAY36_SCRIPT = ("
+        },
+        {
+          "line": 23,
+          "excerpt": "21: \n22: SCRIPT = \"experiments/day37/03_preflight_normalized_inference.py\"\n23: OUTPUT = \"outputs/day37/03_preflight_normalized_inference.json\"\n24: \n25: DAY36_SCRIPT = (\n26:     \"experiments/day36/03b_probe_unconditioned_inference.py\""
+        },
+        {
+          "line": 111,
+          "excerpt": "109: \n110: \n111: section(\"DAY 37 BLOCK 3 \u2014 NORMALIZED INFERENCE PREFLIGHT\")\n112: \n113: require(\n114:     git(\"rev-parse\", \"--short\", \"HEAD\") == BASELINE,"
+        },
+        {
+          "line": 217,
+          "excerpt": "215:     \"policy_preprocessor.json\",\n216:     \"policy_postprocessor.json\",\n217:     \"policy_preprocessor_step_5_normalizer_processor.safetensors\",\n218:     \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\",\n219: ]\n220: "
+        },
+        {
+          "line": 218,
+          "excerpt": "216:     \"policy_postprocessor.json\",\n217:     \"policy_preprocessor_step_5_normalizer_processor.safetensors\",\n218:     \"policy_postprocessor_step_1_unnormalizer_processor.safetensors\",\n219: ]\n220: \n221: checkpoint_inventory = {}"
+        },
+        {
+          "line": 339,
+          "excerpt": "337: print(\"Checkpoint-associated postprocessing: VERIFIED IN TEST\")\n338: print(\"Previous unconditioned inference: VERIFIED\")\n339: print(\"Combined normalized model inference: NOT YET EXECUTED\")\n340: print(\"Canonical tokenizer identity: UNVERIFIED\")\n341: print(\"LIBERO action calibration: UNVERIFIED\")\n342: print(\"Robot task success: NOT EVALUATED\")"
+        },
+        {
+          "line": 356,
+          "excerpt": "354:     \"research_day\": 37,\n355:     \"block\": 3,\n356:     \"substep\": \"normalized_inference_preflight\",\n357:     \"baseline_commit\": BASELINE,\n358:     \"execution_recorded_at\":\n359:         datetime.now().astimezone().isoformat(),"
+        },
+        {
+          "line": 360,
+          "excerpt": "358:     \"execution_recorded_at\":\n359:         datetime.now().astimezone().isoformat(),\n360:     \"status\": \"NORMALIZED_INFERENCE_PREFLIGHT_PASSED\",\n361:     \"previous_checkpoint_weight_loading_verified\": True,\n362:     \"previous_real_unconditioned_inference_verified\": True,\n363:     \"saved_preprocessing_parity_verified\": True,"
+        },
+        {
+          "line": 367,
+          "excerpt": "365:     \"checkpoint_file_inventory\": checkpoint_inventory,\n366:     \"working_inference_source\": source_evidence,\n367:     \"checkpoint_normalized_model_inference_executed\": False,\n368:     \"model_weights_loaded_this_step\": False,\n369:     \"robot_actions_executed\": False,\n370:     \"action_correctness_verified\": False,"
+        }
+      ],
+      "target_methods": []
+    },
+    "smolvla_model": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "matching_line_count": 33,
+      "matches": [
+        {
+          "line": 71,
+          "excerpt": "69:     make_att_2d_masks,\n70:     pad_vector,\n71:     resize_with_pad,\n72: )\n73: from ..pretrained import PreTrainedPolicy\n74: from ..rtc.modeling_rtc import RTCProcessor"
+        },
+        {
+          "line": 88,
+          "excerpt": "86: \n87: \n88: def normalize(x, min_val, max_val):\n89:     return (x - min_val) / (max_val - min_val)\n90: \n91: "
+        },
+        {
+          "line": 92,
+          "excerpt": "90: \n91: \n92: def unnormalize(x, min_val, max_val):\n93:     return x * (max_val - min_val) + min_val\n94: \n95: "
+        },
+        {
+          "line": 109,
+          "excerpt": "107:     # These values are coming from the Aloha code:\n108:     # PUPPET_GRIPPER_POSITION_OPEN, PUPPET_GRIPPER_POSITION_CLOSED\n109:     value = unnormalize(value, min_val=0.01844, max_val=0.05800)\n110: \n111:     # This is the inverse of the angular to linear transformation inside the Interbotix code.\n112:     def linear_to_radian(linear_position, arm_length, horn_radius):"
+        },
+        {
+          "line": 119,
+          "excerpt": "117:     value = linear_to_radian(value, arm_length=0.036, horn_radius=0.022)\n118: \n119:     # Normalize to [0, 1].\n120:     # The values 0.4 and 1.5 were measured on an actual Trossen robot.\n121:     return normalize(value, min_val=0.4, max_val=1.5)\n122: "
+        },
+        {
+          "line": 121,
+          "excerpt": "119:     # Normalize to [0, 1].\n120:     # The values 0.4 and 1.5 were measured on an actual Trossen robot.\n121:     return normalize(value, min_val=0.4, max_val=1.5)\n122: \n123: \n124: def aloha_gripper_from_angular(value):"
+        },
+        {
+          "line": 129,
+          "excerpt": "127: \n128:     # The values 0.4 and 1.5 were measured on an actual Trossen robot.\n129:     value = unnormalize(value, min_val=0.4, max_val=1.5)\n130: \n131:     # These values are coming from the Aloha code:\n132:     # PUPPET_GRIPPER_JOINT_OPEN, PUPPET_GRIPPER_JOINT_CLOSE"
+        },
+        {
+          "line": 133,
+          "excerpt": "131:     # These values are coming from the Aloha code:\n132:     # PUPPET_GRIPPER_JOINT_OPEN, PUPPET_GRIPPER_JOINT_CLOSE\n133:     return normalize(value, min_val=-0.6213, max_val=1.4910)\n134: \n135: \n136: def aloha_gripper_from_angular_inv(value):"
+        },
+        {
+          "line": 138,
+          "excerpt": "136: def aloha_gripper_from_angular_inv(value):\n137:     # Directly inverts the gripper_from_angular function.\n138:     value = unnormalize(value, min_val=-0.6213, max_val=1.4910)\n139:     return normalize(value, min_val=0.4, max_val=1.5)\n140: \n141: "
+        },
+        {
+          "line": 139,
+          "excerpt": "137:     # Directly inverts the gripper_from_angular function.\n138:     value = unnormalize(value, min_val=-0.6213, max_val=1.4910)\n139:     return normalize(value, min_val=0.4, max_val=1.5)\n140: \n141: \n142: class SmolVLAPolicy(PreTrainedPolicy):"
+        },
+        {
+          "line": 207,
+          "excerpt": "205:                 batch[k] = torch.stack(list(self._queues[k]), dim=1)\n206: \n207:         images, img_masks = self.prepare_images(batch)\n208:         state = self.prepare_state(batch)\n209:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n210:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]"
+        },
+        {
+          "line": 208,
+          "excerpt": "206: \n207:         images, img_masks = self.prepare_images(batch)\n208:         state = self.prepare_state(batch)\n209:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n210:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]\n211: "
+        },
+        {
+          "line": 266,
+          "excerpt": "264: \n265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue\n266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.\n267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])\n268: \n269:         return self._queues[ACTION].popleft()"
+        },
+        {
+          "line": 267,
+          "excerpt": "265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue\n266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.\n267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])\n268: \n269:         return self._queues[ACTION].popleft()\n270: "
+        },
+        {
+          "line": 294,
+          "excerpt": "292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])\n293: \n294:         images, img_masks = self.prepare_images(batch)\n295:         state = self.prepare_state(batch)\n296:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n297:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]"
+        },
+        {
+          "line": 295,
+          "excerpt": "293: \n294:         images, img_masks = self.prepare_images(batch)\n295:         state = self.prepare_state(batch)\n296:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n297:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]\n298:         actions = self.prepare_action(batch)"
+        },
+        {
+          "line": 334,
+          "excerpt": "332:             return loss, loss_dict\n333: \n334:     def prepare_images(self, batch):\n335:         \"\"\"Apply SmolVLA preprocessing to the images, like resizing to 224x224 and padding to keep aspect ratio, and\n336:         convert pixel range from [0.0, 1.0] to [-1.0, 1.0] as requested by SigLIP.\n337:         \"\"\""
+        },
+        {
+          "line": 350,
+          "excerpt": "348:         for key in present_img_keys:\n349:             img = batch[key][:, -1, :, :, :] if batch[key].ndim == 5 else batch[key]\n350:             if self.config.resize_imgs_with_padding is not None:\n351:                 # SmolVLA stores the target as (width, height); the shared helper expects (height, width).\n352:                 img = resize_with_pad(\n353:                     img,"
+        },
+        {
+          "line": 352,
+          "excerpt": "350:             if self.config.resize_imgs_with_padding is not None:\n351:                 # SmolVLA stores the target as (width, height); the shared helper expects (height, width).\n352:                 img = resize_with_pad(\n353:                     img,\n354:                     self.config.resize_imgs_with_padding[1],\n355:                     self.config.resize_imgs_with_padding[0],"
+        },
+        {
+          "line": 354,
+          "excerpt": "352:                 img = resize_with_pad(\n353:                     img,\n354:                     self.config.resize_imgs_with_padding[1],\n355:                     self.config.resize_imgs_with_padding[0],\n356:                     pad_value=0,\n357:                 )"
+        },
+        {
+          "line": 355,
+          "excerpt": "353:                     img,\n354:                     self.config.resize_imgs_with_padding[1],\n355:                     self.config.resize_imgs_with_padding[0],\n356:                     pad_value=0,\n357:                 )\n358: "
+        },
+        {
+          "line": 359,
+          "excerpt": "357:                 )\n358: \n359:             # Normalize from range [0,1] to [-1,1] as expacted by siglip\n360:             img = img * 2.0 - 1.0\n361: \n362:             bsize = img.shape[0]"
+        },
+        {
+          "line": 409,
+          "excerpt": "407:         return actions\n408: \n409:     def prepare_state(self, batch):\n410:         \"\"\"Pad state\"\"\"\n411:         state = batch[OBS_STATE][:, -1, :] if batch[OBS_STATE].ndim > 2 else batch[OBS_STATE]\n412:         state = pad_vector(state, self.config.max_state_dim)"
+        },
+        {
+          "line": 583,
+          "excerpt": "581:             img_emb = img_emb\n582: \n583:             # Normalize image embeddings\n584:             img_emb_dim = img_emb.shape[-1]\n585:             img_emb = img_emb * torch.tensor(img_emb_dim**0.5, dtype=img_emb.dtype, device=img_emb.device)\n586: "
+        },
+        {
+          "line": 609,
+          "excerpt": "607:                 att_masks += [0] * (image_end_mask.shape[1])\n608:         lang_emb = self.vlm_with_expert.embed_language_tokens(lang_tokens)\n609:         # Normalize language embeddings\n610:         lang_emb_dim = lang_emb.shape[-1]\n611:         lang_emb = lang_emb * math.sqrt(lang_emb_dim)\n612: "
+        },
+        {
+          "line": 631,
+          "excerpt": "629:         # Set attention masks so that image and language inputs do not attend to state or actions\n630:         att_masks += [1] * (states_seq_len)\n631:         embs = torch.cat(embs, dim=1)\n632:         pad_masks = torch.cat(pad_masks, dim=1)\n633:         att_masks = torch.tensor(att_masks, dtype=torch.bool, device=pad_masks.device)\n634:         att_masks = att_masks[None, :]"
+        },
+        {
+          "line": 632,
+          "excerpt": "630:         att_masks += [1] * (states_seq_len)\n631:         embs = torch.cat(embs, dim=1)\n632:         pad_masks = torch.cat(pad_masks, dim=1)\n633:         att_masks = torch.tensor(att_masks, dtype=torch.bool, device=pad_masks.device)\n634:         att_masks = att_masks[None, :]\n635: "
+        },
+        {
+          "line": 668,
+          "excerpt": "666: \n667:         time_emb = time_emb[:, None, :].expand_as(action_emb)\n668:         action_time_emb = torch.cat([action_emb, time_emb], dim=2)\n669: \n670:         action_time_emb = self.action_time_mlp_in(action_time_emb)\n671:         action_time_emb = F.silu(action_time_emb)  # swish == silu"
+        },
+        {
+          "line": 683,
+          "excerpt": "681:         # Set attention masks so that image, language and state inputs do not attend to action tokens\n682:         att_masks += [1] * self.config.chunk_size\n683:         embs = torch.cat(embs, dim=1)\n684:         pad_masks = torch.cat(pad_masks, dim=1)\n685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)\n686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))"
+        },
+        {
+          "line": 684,
+          "excerpt": "682:         att_masks += [1] * self.config.chunk_size\n683:         embs = torch.cat(embs, dim=1)\n684:         pad_masks = torch.cat(pad_masks, dim=1)\n685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)\n686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))\n687:         return embs, pad_masks, att_masks"
+        },
+        {
+          "line": 707,
+          "excerpt": "705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)\n706: \n707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)\n708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)\n709: \n710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)"
+        },
+        {
+          "line": 708,
+          "excerpt": "706: \n707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)\n708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)\n709: \n710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)\n711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1"
+        },
+        {
+          "line": 792,
+          "excerpt": "790:         suffix_att_2d_masks = make_att_2d_masks(suffix_pad_masks, suffix_att_masks)\n791: \n792:         full_att_2d_masks = torch.cat([prefix_pad_2d_masks, suffix_att_2d_masks], dim=2)\n793:         prefix_offsets = torch.sum(prefix_pad_masks, dim=-1)[:, None]\n794:         position_ids = prefix_offsets + torch.cumsum(suffix_pad_masks, dim=1) - 1\n795: "
+        }
+      ],
+      "target_methods": [
+        {
+          "name": "forward",
+          "start_line": 277,
+          "end_line": 332,
+          "excerpt": "277:     def forward(\n278:         self, batch: dict[str, Tensor], noise=None, time=None, reduction: str = \"mean\"\n279:     ) -> dict[str, Tensor]:\n280:         \"\"\"Do a full training forward pass to compute the loss.\n281: \n282:         Args:\n283:             batch: Training batch containing observations and actions.\n284:             noise: Optional noise tensor for flow matching.\n285:             time: Optional time tensor for flow matching.\n286:             reduction: How to reduce the loss. Options:\n287:                 - \"mean\": Return scalar mean loss (default, backward compatible)\n288:                 - \"none\": Return per-sample losses of shape (batch_size,) for RA-BC weighting\n289:         \"\"\"\n290:         if self.config.adapt_to_pi_aloha:\n291:             batch[OBS_STATE] = self._pi_aloha_decode_state(batch[OBS_STATE])\n292:             batch[ACTION] = self._pi_aloha_encode_actions_inv(batch[ACTION])\n293: \n294:         images, img_masks = self.prepare_images(batch)\n295:         state = self.prepare_state(batch)\n296:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n297:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]\n298:         actions = self.prepare_action(batch)\n299:         actions_is_pad = batch.get(\"action_is_pad\")\n300:         loss_dict = {}\n301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)\n302:         original_action_dim = self.config.action_feature.shape[0]\n303:         losses = losses[:, :, :original_action_dim]\n304:         loss_dict[\"losses_after_forward\"] = losses.clone().mean().item()\n305: \n306:         if actions_is_pad is not None:\n307:             in_episode_bound = ~actions_is_pad\n308:             losses = losses * in_episode_bound.unsqueeze(-1)\n309:             loss_dict[\"losses_after_in_ep_bound\"] = losses.clone().mean().item()\n310: \n311:         # Remove padding\n312:         losses = losses[:, :, : self.config.max_action_dim]\n313:         loss_dict[\"losses_after_rm_padding\"] = losses.clone().mean().item()\n314: \n315:         if reduction == \"none\":\n316:             # Return per-sample losses (B,) by averaging over valid (time, action) entries\n317:             if actions_is_pad is None:\n318:                 per_sample_loss = losses.mean(dim=(1, 2))\n319:             else:\n320:                 num_valid = ((~actions_is_pad).sum(dim=1) * losses.shape[-1]).clamp_min(1)\n321:                 per_sample_loss = losses.sum(dim=(1, 2)) / num_valid\n322:             loss_dict[\"loss\"] = per_sample_loss.mean().item()\n323:             return per_sample_loss, loss_dict\n324:         else:\n325:             # Default: return scalar mean loss over valid (time, action) entries\n326:             if actions_is_pad is None:\n327:                 loss = losses.mean()\n328:             else:\n329:                 num_valid = ((~actions_is_pad).sum() * losses.shape[-1]).clamp_min(1)\n330:                 loss = losses.sum() / num_valid\n331:             loss_dict[\"loss\"] = loss.item()\n332:             return loss, loss_dict"
+        },
+        {
+          "name": "prepare_images",
+          "start_line": 334,
+          "end_line": 380,
+          "excerpt": "334:     def prepare_images(self, batch):\n335:         \"\"\"Apply SmolVLA preprocessing to the images, like resizing to 224x224 and padding to keep aspect ratio, and\n336:         convert pixel range from [0.0, 1.0] to [-1.0, 1.0] as requested by SigLIP.\n337:         \"\"\"\n338:         images = []\n339:         img_masks = []\n340:         present_img_keys = [key for key in self.config.image_features if key in batch]\n341:         missing_img_keys = [key for key in self.config.image_features if key not in batch]\n342: \n343:         if len(present_img_keys) == 0:\n344:             raise ValueError(\n345:                 f\"All image features are missing from the batch. At least one expected. (batch: {batch.keys()}) (image_features:{self.config.image_features})\"\n346:             )\n347:         # Preprocess image features present in the batch\n348:         for key in present_img_keys:\n349:             img = batch[key][:, -1, :, :, :] if batch[key].ndim == 5 else batch[key]\n350:             if self.config.resize_imgs_with_padding is not None:\n351:                 # SmolVLA stores the target as (width, height); the shared helper expects (height, width).\n352:                 img = resize_with_pad(\n353:                     img,\n354:                     self.config.resize_imgs_with_padding[1],\n355:                     self.config.resize_imgs_with_padding[0],\n356:                     pad_value=0,\n357:                 )\n358: \n359:             # Normalize from range [0,1] to [-1,1] as expacted by siglip\n360:             img = img * 2.0 - 1.0\n361: \n362:             bsize = img.shape[0]\n363:             device = img.device\n364:             if f\"{key}_padding_mask\" in batch:\n365:                 mask = batch[f\"{key}_padding_mask\"].bool()\n366:             else:\n367:                 mask = torch.ones(bsize, dtype=torch.bool, device=device)\n368:             images.append(img)\n369:             img_masks.append(mask)\n370: \n371:         # Create image features not present in the batch\n372:         # as fully 0 padded images.\n373:         for num_empty_cameras in range(len(missing_img_keys)):\n374:             if num_empty_cameras >= self.config.empty_cameras:\n375:                 break\n376:             img = torch.ones_like(img) * -1\n377:             mask = torch.zeros_like(mask)\n378:             images.append(img)\n379:             img_masks.append(mask)\n380:         return images, img_masks"
+        },
+        {
+          "name": "prepare_state",
+          "start_line": 409,
+          "end_line": 413,
+          "excerpt": "409:     def prepare_state(self, batch):\n410:         \"\"\"Pad state\"\"\"\n411:         state = batch[OBS_STATE][:, -1, :] if batch[OBS_STATE].ndim > 2 else batch[OBS_STATE]\n412:         state = pad_vector(state, self.config.max_state_dim)\n413:         return state"
+        },
+        {
+          "name": "forward",
+          "start_line": 689,
+          "end_line": 724,
+          "excerpt": "689:     def forward(\n690:         self, images, img_masks, lang_tokens, lang_masks, state, actions, noise=None, time=None\n691:     ) -> Tensor:\n692:         \"\"\"Do a full training forward pass and compute the loss (batch_size x num_steps x num_motors)\"\"\"\n693:         if noise is None:\n694:             noise = self.sample_noise(actions.shape, actions.device)\n695: \n696:         if time is None:\n697:             time = self.sample_time(actions.shape[0], actions.device)\n698: \n699:         time_expanded = time[:, None, None]\n700:         x_t = time_expanded * noise + (1 - time_expanded) * actions\n701:         u_t = noise - actions\n702:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(\n703:             images, img_masks, lang_tokens, lang_masks, state=state\n704:         )\n705:         suffix_embs, suffix_pad_masks, suffix_att_masks = self.embed_suffix(x_t, time)\n706: \n707:         pad_masks = torch.cat([prefix_pad_masks, suffix_pad_masks], dim=1)\n708:         att_masks = torch.cat([prefix_att_masks, suffix_att_masks], dim=1)\n709: \n710:         att_2d_masks = make_att_2d_masks(pad_masks, att_masks)\n711:         position_ids = torch.cumsum(pad_masks, dim=1) - 1\n712:         (_, suffix_out), _ = self.vlm_with_expert.forward(\n713:             attention_mask=att_2d_masks,\n714:             position_ids=position_ids,\n715:             past_key_values=None,\n716:             inputs_embeds=[prefix_embs, suffix_embs],\n717:             use_cache=False,\n718:         )\n719:         suffix_out = suffix_out[:, -self.config.chunk_size :]\n720:         # Original openpi code, upcast attention output\n721:         suffix_out = suffix_out.to(dtype=torch.float32)\n722:         v_t = self.action_out_proj(suffix_out)\n723:         losses = F.mse_loss(u_t, v_t, reduction=\"none\")\n724:         return losses"
+        }
+      ]
+    },
+    "smolvla_configuration": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/configuration_smolvla.py",
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "matching_line_count": 1,
+      "matches": [
+        {
+          "line": 45,
+          "excerpt": "43: \n44:     # Image preprocessing\n45:     resize_imgs_with_padding: tuple[int, int] = (512, 512)\n46: \n47:     # Add empty images. Used by smolvla_aloha_sim which adds the empty\n48:     # left and right wrist cameras in addition to the top camera."
+        }
+      ],
+      "target_methods": []
+    },
+    "libero_dataset_creation": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_dataset.py",
+      "sha256": "6ff09687a6ca8cb5df16b828cce2326467099da2b4dd6e5af557644d3e60f37f",
+      "matching_line_count": 27,
+      "matches": [
+        {
+          "line": 92,
+          "excerpt": "90:         camera_depths=args.use_depth,\n91:         camera_names=[\n92:             \"robot0_eye_in_hand\",\n93:             \"agentview\",\n94:         ],\n95:         reward_shaping=True,"
+        },
+        {
+          "line": 93,
+          "excerpt": "91:         camera_names=[\n92:             \"robot0_eye_in_hand\",\n93:             \"agentview\",\n94:         ],\n95:         reward_shaping=True,\n96:         control_freq=20,"
+        },
+        {
+          "line": 157,
+          "excerpt": "155:         model_xml = env.sim.model.get_xml()\n156: \n157:         ee_states = []\n158:         gripper_states = []\n159:         joint_states = []\n160:         robot_states = []"
+        },
+        {
+          "line": 158,
+          "excerpt": "156: \n157:         ee_states = []\n158:         gripper_states = []\n159:         joint_states = []\n160:         robot_states = []\n161: "
+        },
+        {
+          "line": 162,
+          "excerpt": "160:         robot_states = []\n161: \n162:         agentview_images = []\n163:         eye_in_hand_images = []\n164: \n165:         agentview_depths = []"
+        },
+        {
+          "line": 163,
+          "excerpt": "161: \n162:         agentview_images = []\n163:         eye_in_hand_images = []\n164: \n165:         agentview_depths = []\n166:         eye_in_hand_depths = []"
+        },
+        {
+          "line": 165,
+          "excerpt": "163:         eye_in_hand_images = []\n164: \n165:         agentview_depths = []\n166:         eye_in_hand_depths = []\n167: \n168:         agentview_seg = {0: [], 1: [], 2: [], 3: [], 4: []}"
+        },
+        {
+          "line": 166,
+          "excerpt": "164: \n165:         agentview_depths = []\n166:         eye_in_hand_depths = []\n167: \n168:         agentview_seg = {0: [], 1: [], 2: [], 3: [], 4: []}\n169: "
+        },
+        {
+          "line": 168,
+          "excerpt": "166:         eye_in_hand_depths = []\n167: \n168:         agentview_seg = {0: [], 1: [], 2: [], 3: [], 4: []}\n169: \n170:         rewards = []\n171:         dones = []"
+        },
+        {
+          "line": 199,
+          "excerpt": "197:             if not args.no_proprio:\n198:                 if \"robot0_gripper_qpos\" in obs:\n199:                     gripper_states.append(obs[\"robot0_gripper_qpos\"])\n200: \n201:                 joint_states.append(obs[\"robot0_joint_pos\"])\n202: "
+        },
+        {
+          "line": 203,
+          "excerpt": "201:                 joint_states.append(obs[\"robot0_joint_pos\"])\n202: \n203:                 ee_states.append(\n204:                     np.hstack(\n205:                         (\n206:                             obs[\"robot0_eef_pos\"],"
+        },
+        {
+          "line": 217,
+          "excerpt": "215: \n216:                 if args.use_depth:\n217:                     agentview_depths.append(obs[\"agentview_depth\"])\n218:                     eye_in_hand_depths.append(obs[\"robot0_eye_in_hand_depth\"])\n219: \n220:                 agentview_images.append(obs[\"agentview_image\"])"
+        },
+        {
+          "line": 218,
+          "excerpt": "216:                 if args.use_depth:\n217:                     agentview_depths.append(obs[\"agentview_depth\"])\n218:                     eye_in_hand_depths.append(obs[\"robot0_eye_in_hand_depth\"])\n219: \n220:                 agentview_images.append(obs[\"agentview_image\"])\n221:                 eye_in_hand_images.append(obs[\"robot0_eye_in_hand_image\"])"
+        },
+        {
+          "line": 220,
+          "excerpt": "218:                     eye_in_hand_depths.append(obs[\"robot0_eye_in_hand_depth\"])\n219: \n220:                 agentview_images.append(obs[\"agentview_image\"])\n221:                 eye_in_hand_images.append(obs[\"robot0_eye_in_hand_image\"])\n222:             else:\n223:                 env.render()"
+        },
+        {
+          "line": 221,
+          "excerpt": "219: \n220:                 agentview_images.append(obs[\"agentview_image\"])\n221:                 eye_in_hand_images.append(obs[\"robot0_eye_in_hand_image\"])\n222:             else:\n223:                 env.render()\n224: "
+        },
+        {
+          "line": 232,
+          "excerpt": "230:         rewards = np.zeros(len(actions)).astype(np.uint8)\n231:         rewards[-1] = 1\n232:         print(len(actions), len(agentview_images))\n233:         assert len(actions) == len(agentview_images)\n234:         print(len(actions))\n235: "
+        },
+        {
+          "line": 233,
+          "excerpt": "231:         rewards[-1] = 1\n232:         print(len(actions), len(agentview_images))\n233:         assert len(actions) == len(agentview_images)\n234:         print(len(actions))\n235: \n236:         ep_data_grp = grp.create_group(f\"demo_{i}\")"
+        },
+        {
+          "line": 241,
+          "excerpt": "239:         if not args.no_proprio:\n240:             obs_grp.create_dataset(\n241:                 \"gripper_states\", data=np.stack(gripper_states, axis=0)\n242:             )\n243:             obs_grp.create_dataset(\"joint_states\", data=np.stack(joint_states, axis=0))\n244:             obs_grp.create_dataset(\"ee_states\", data=np.stack(ee_states, axis=0))"
+        },
+        {
+          "line": 244,
+          "excerpt": "242:             )\n243:             obs_grp.create_dataset(\"joint_states\", data=np.stack(joint_states, axis=0))\n244:             obs_grp.create_dataset(\"ee_states\", data=np.stack(ee_states, axis=0))\n245:             obs_grp.create_dataset(\"ee_pos\", data=np.stack(ee_states, axis=0)[:, :3])\n246:             obs_grp.create_dataset(\"ee_ori\", data=np.stack(ee_states, axis=0)[:, 3:])\n247: "
+        },
+        {
+          "line": 245,
+          "excerpt": "243:             obs_grp.create_dataset(\"joint_states\", data=np.stack(joint_states, axis=0))\n244:             obs_grp.create_dataset(\"ee_states\", data=np.stack(ee_states, axis=0))\n245:             obs_grp.create_dataset(\"ee_pos\", data=np.stack(ee_states, axis=0)[:, :3])\n246:             obs_grp.create_dataset(\"ee_ori\", data=np.stack(ee_states, axis=0)[:, 3:])\n247: \n248:         obs_grp.create_dataset(\"agentview_rgb\", data=np.stack(agentview_images, axis=0))"
+        },
+        {
+          "line": 246,
+          "excerpt": "244:             obs_grp.create_dataset(\"ee_states\", data=np.stack(ee_states, axis=0))\n245:             obs_grp.create_dataset(\"ee_pos\", data=np.stack(ee_states, axis=0)[:, :3])\n246:             obs_grp.create_dataset(\"ee_ori\", data=np.stack(ee_states, axis=0)[:, 3:])\n247: \n248:         obs_grp.create_dataset(\"agentview_rgb\", data=np.stack(agentview_images, axis=0))\n249:         obs_grp.create_dataset("
+        },
+        {
+          "line": 248,
+          "excerpt": "246:             obs_grp.create_dataset(\"ee_ori\", data=np.stack(ee_states, axis=0)[:, 3:])\n247: \n248:         obs_grp.create_dataset(\"agentview_rgb\", data=np.stack(agentview_images, axis=0))\n249:         obs_grp.create_dataset(\n250:             \"eye_in_hand_rgb\", data=np.stack(eye_in_hand_images, axis=0)\n251:         )"
+        },
+        {
+          "line": 250,
+          "excerpt": "248:         obs_grp.create_dataset(\"agentview_rgb\", data=np.stack(agentview_images, axis=0))\n249:         obs_grp.create_dataset(\n250:             \"eye_in_hand_rgb\", data=np.stack(eye_in_hand_images, axis=0)\n251:         )\n252:         if args.use_depth:\n253:             obs_grp.create_dataset("
+        },
+        {
+          "line": 254,
+          "excerpt": "252:         if args.use_depth:\n253:             obs_grp.create_dataset(\n254:                 \"agentview_depth\", data=np.stack(agentview_depths, axis=0)\n255:             )\n256:             obs_grp.create_dataset(\n257:                 \"eye_in_hand_depth\", data=np.stack(eye_in_hand_depths, axis=0)"
+        },
+        {
+          "line": 257,
+          "excerpt": "255:             )\n256:             obs_grp.create_dataset(\n257:                 \"eye_in_hand_depth\", data=np.stack(eye_in_hand_depths, axis=0)\n258:             )\n259: \n260:         ep_data_grp.create_dataset(\"actions\", data=actions)"
+        },
+        {
+          "line": 265,
+          "excerpt": "263:         ep_data_grp.create_dataset(\"rewards\", data=rewards)\n264:         ep_data_grp.create_dataset(\"dones\", data=dones)\n265:         ep_data_grp.attrs[\"num_samples\"] = len(agentview_images)\n266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]\n268:         total_len += len(agentview_images)"
+        },
+        {
+          "line": 268,
+          "excerpt": "266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]\n268:         total_len += len(agentview_images)\n269: \n270:     grp.attrs[\"num_demos\"] = len(demos)\n271:     grp.attrs[\"total\"] = total_len"
+        }
+      ],
+      "target_methods": []
+    }
+  },
+  "original_hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "recorded_episode": "demo_0",
+  "recorded_timestep": 19,
+  "camera_to_policy_mapping_verified": false,
+  "image_resize_provenance_verified": false,
+  "state_composition_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "bddl_runtime_compatibility_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "live_rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "observation_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

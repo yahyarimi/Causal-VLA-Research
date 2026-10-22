@@ -1,0 +1,208 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "substep": "bddl_provenance_and_reconstruction",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:17:26.606437+08:00",
+  "status": "BDDL_PROVENANCE_STATIC_AUDIT_COMPLETED",
+  "previous_local_observation_parity_verified": true,
+  "original_hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "recorded_episode": "demo_0",
+  "recorded_action_shape": [
+    98,
+    7
+  ],
+  "recorded_environment": {
+    "env_name": "Libero_Tabletop_Manipulation",
+    "problem_name": "libero_tabletop_manipulation",
+    "controller_type": "OSC_POSE",
+    "control_frequency": 20,
+    "camera_names": [
+      "robot0_eye_in_hand",
+      "agentview"
+    ]
+  },
+  "metadata_references": {
+    "hdf5_data_bddl_file_name": {
+      "reference": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "basename": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "resolved": true,
+      "matches": [
+        {
+          "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+          "sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+          "bytes": 3035
+        }
+      ]
+    },
+    "env_args_bddl_file": {
+      "reference": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "basename": "pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "resolved": false,
+      "matches": []
+    },
+    "env_kwargs_bddl_file_name": {
+      "reference": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "basename": "pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "resolved": false,
+      "matches": []
+    }
+  },
+  "recorded_bddl_references_identical": false,
+  "available_bddl_definition": {
+    "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+    "sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+    "line_count": 135,
+    "headers": [
+      {
+        "line": 1,
+        "text": "(define (problem LIBERO_Tabletop_Manipulation)"
+      },
+      {
+        "line": 2,
+        "text": "(:domain robosuite)"
+      },
+      {
+        "line": 109,
+        "text": "(:objects"
+      },
+      {
+        "line": 121,
+        "text": "(:init"
+      },
+      {
+        "line": 131,
+        "text": "(:goal"
+      }
+    ]
+  },
+  "alternate_bddl_basename": "pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+  "exact_alternate_file_matches": [],
+  "related_filename_candidates": [
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl"
+  ],
+  "environment_source_inspections": {
+    "environment_wrapper": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+      "matching_lines": [
+        8,
+        15,
+        44,
+        45,
+        49,
+        53,
+        56,
+        57
+      ],
+      "excerpts": [
+        "5: \n6: from robosuite.utils.errors import RandomizationError\n7: \n8: import libero.libero.envs.bddl_utils as BDDLUtils\n9: from libero.libero.envs import *\n10: \n11: \n12: class ControlEnv:",
+        "12: class ControlEnv:\n13:     def __init__(\n14:         self,\n15:         bddl_file_name,\n16:         robots=[\"Panda\"],\n17:         controller=\"OSC_POSE\",\n18:         gripper_types=\"default\",\n19:         initialization_noise=None,",
+        "41:         **kwargs,\n42:     ):\n43:         assert os.path.exists(\n44:             bddl_file_name\n45:         ), f\"[error] {bddl_file_name} does not exist!\"\n46: \n47:         controller_configs = suite.load_controller_config(default_controller=controller)\n48: ",
+        "42:     ):\n43:         assert os.path.exists(\n44:             bddl_file_name\n45:         ), f\"[error] {bddl_file_name} does not exist!\"\n46: \n47:         controller_configs = suite.load_controller_config(default_controller=controller)\n48: \n49:         problem_info = BDDLUtils.get_problem_info(bddl_file_name)",
+        "46: \n47:         controller_configs = suite.load_controller_config(default_controller=controller)\n48: \n49:         problem_info = BDDLUtils.get_problem_info(bddl_file_name)\n50:         # Check if we're using a multi-armed environment and use env_configuration argument if so\n51: \n52:         # Create environment\n53:         self.problem_name = problem_info[\"problem_name\"]",
+        "50:         # Check if we're using a multi-armed environment and use env_configuration argument if so\n51: \n52:         # Create environment\n53:         self.problem_name = problem_info[\"problem_name\"]\n54:         self.domain_name = problem_info[\"domain_name\"]\n55:         self.language_instruction = problem_info[\"language_instruction\"]\n56:         self.env = TASK_MAPPING[self.problem_name](\n57:             bddl_file_name,",
+        "53:         self.problem_name = problem_info[\"problem_name\"]\n54:         self.domain_name = problem_info[\"domain_name\"]\n55:         self.language_instruction = problem_info[\"language_instruction\"]\n56:         self.env = TASK_MAPPING[self.problem_name](\n57:             bddl_file_name,\n58:             robots=robots,\n59:             controller_configs=controller_configs,\n60:             gripper_types=gripper_types,",
+        "54:         self.domain_name = problem_info[\"domain_name\"]\n55:         self.language_instruction = problem_info[\"language_instruction\"]\n56:         self.env = TASK_MAPPING[self.problem_name](\n57:             bddl_file_name,\n58:             robots=robots,\n59:             controller_configs=controller_configs,\n60:             gripper_types=gripper_types,\n61:             initialization_noise=initialization_noise,"
+      ]
+    },
+    "environment_domain": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "matching_lines": [
+        15,
+        44,
+        124,
+        125,
+        129,
+        191,
+        194,
+        574,
+        620
+      ],
+      "excerpts": [
+        "12: \n13: import mujoco\n14: \n15: import libero.libero.envs.bddl_utils as BDDLUtils\n16: from libero.libero.envs.robots import *\n17: from libero.libero.envs.utils import *\n18: from libero.libero.envs.object_states import *\n19: from libero.libero.envs.objects import *",
+        "41: \n42:     def __init__(\n43:         self,\n44:         bddl_file_name,\n45:         robots,\n46:         env_configuration=\"default\",\n47:         controller_configs=None,\n48:         gripper_types=\"default\",",
+        "121: \n122:         self.custom_asset_dir = os.path.abspath(os.path.join(DIR_PATH, \"../assets\"))\n123: \n124:         self.bddl_file_name = bddl_file_name\n125:         self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)\n126: \n127:         self.obj_of_interest = self.parsed_problem[\"obj_of_interest\"]\n128: ",
+        "122:         self.custom_asset_dir = os.path.abspath(os.path.join(DIR_PATH, \"../assets\"))\n123: \n124:         self.bddl_file_name = bddl_file_name\n125:         self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)\n126: \n127:         self.obj_of_interest = self.parsed_problem[\"obj_of_interest\"]\n128: \n129:         self._assert_problem_name()",
+        "126: \n127:         self.obj_of_interest = self.parsed_problem[\"obj_of_interest\"]\n128: \n129:         self._assert_problem_name()\n130: \n131:         self._arena_type = arena_type\n132:         self._arena_xml = os.path.join(self.custom_asset_dir, scene_xml)\n133:         self._arena_properties = scene_properties",
+        "188: \n189:         return reward\n190: \n191:     def _assert_problem_name(self):\n192:         \"\"\"Implement this to make sure the loaded bddl file has the correct problem name specification.\"\"\"\n193:         assert (\n194:             self.parsed_problem[\"problem_name\"] == self.__class__.__name__.lower()\n195:         ), \"Problem name mismatched\"",
+        "191:     def _assert_problem_name(self):\n192:         \"\"\"Implement this to make sure the loaded bddl file has the correct problem name specification.\"\"\"\n193:         assert (\n194:             self.parsed_problem[\"problem_name\"] == self.__class__.__name__.lower()\n195:         ), \"Problem name mismatched\"\n196: \n197:     def _load_fixtures_in_arena(self, mujoco_arena):\n198:         \"\"\"",
+        "571: \n572:         regions = self.parsed_problem[\"regions\"]\n573:         initial_state = self.parsed_problem[\"initial_state\"]\n574:         problem_name = self.parsed_problem[\"problem_name\"]\n575: \n576:         conditioned_initial_place_state_on_sites = []\n577:         conditioned_initial_place_state_on_objects = []\n578:         conditioned_initial_place_state_in_objects = []",
+        "617:                 else:\n618:                     # This is to place movable objects.\n619:                     region_sampler = get_region_samplers(\n620:                         problem_name, mapping_inv[target_name]\n621:                     )(\n622:                         object_name,\n623:                         self.objects_dict[object_name],\n624:                         x_ranges=x_ranges,"
+      ]
+    },
+    "dataset_creation": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_dataset.py",
+      "sha256": "6ff09687a6ca8cb5df16b828cce2326467099da2b4dd6e5af557644d3e60f37f",
+      "matching_lines": [
+        59,
+        65,
+        67,
+        68,
+        70,
+        85,
+        102,
+        103,
+        104,
+        106,
+        113,
+        114
+      ],
+      "excerpts": [
+        "56: \n57:     problem_info = json.loads(f[\"data\"].attrs[\"problem_info\"])\n58:     problem_info[\"domain_name\"]\n59:     problem_name = problem_info[\"problem_name\"]\n60:     language_instruction = problem_info[\"language_instruction\"]\n61: \n62:     # list of all demonstrations episodes\n63:     demos = list(f[\"data\"].keys())",
+        "62:     # list of all demonstrations episodes\n63:     demos = list(f[\"data\"].keys())\n64: \n65:     bddl_file_name = f[\"data\"].attrs[\"bddl_file_name\"]\n66: \n67:     bddl_file_dir = os.path.dirname(bddl_file_name)\n68:     replace_bddl_prefix = \"/\".join(bddl_file_dir.split(\"bddl_files/\")[:-1] + \"bddl_files\")\n69: ",
+        "64: \n65:     bddl_file_name = f[\"data\"].attrs[\"bddl_file_name\"]\n66: \n67:     bddl_file_dir = os.path.dirname(bddl_file_name)\n68:     replace_bddl_prefix = \"/\".join(bddl_file_dir.split(\"bddl_files/\")[:-1] + \"bddl_files\")\n69: \n70:     hdf5_path = os.path.join(get_libero_path(\"datasets\"), bddl_file_dir.split(\"bddl_files/\")[-1].replace(\".bddl\", \"_demo.hdf5\"))\n71: ",
+        "65:     bddl_file_name = f[\"data\"].attrs[\"bddl_file_name\"]\n66: \n67:     bddl_file_dir = os.path.dirname(bddl_file_name)\n68:     replace_bddl_prefix = \"/\".join(bddl_file_dir.split(\"bddl_files/\")[:-1] + \"bddl_files\")\n69: \n70:     hdf5_path = os.path.join(get_libero_path(\"datasets\"), bddl_file_dir.split(\"bddl_files/\")[-1].replace(\".bddl\", \"_demo.hdf5\"))\n71: \n72:     output_parent_dir = Path(hdf5_path).parent",
+        "67:     bddl_file_dir = os.path.dirname(bddl_file_name)\n68:     replace_bddl_prefix = \"/\".join(bddl_file_dir.split(\"bddl_files/\")[:-1] + \"bddl_files\")\n69: \n70:     hdf5_path = os.path.join(get_libero_path(\"datasets\"), bddl_file_dir.split(\"bddl_files/\")[-1].replace(\".bddl\", \"_demo.hdf5\"))\n71: \n72:     output_parent_dir = Path(hdf5_path).parent\n73:     output_parent_dir.mkdir(parents=True, exist_ok=True)\n74: ",
+        "82: \n83:     libero_utils.update_env_kwargs(\n84:         env_kwargs,\n85:         bddl_file_name=bddl_file_name,\n86:         has_renderer=not args.use_camera_obs,\n87:         has_offscreen_renderer=args.use_camera_obs,\n88:         ignore_done=True,\n89:         use_camera_obs=args.use_camera_obs,",
+        "99:         camera_segmentations=None,\n100:     )\n101: \n102:     grp.attrs[\"bddl_file_name\"] = bddl_file_name\n103:     grp.attrs[\"bddl_file_content\"] = open(bddl_file_name, \"r\").read()\n104:     print(grp.attrs[\"bddl_file_content\"])\n105: \n106:     env = TASK_MAPPING[problem_name](",
+        "100:     )\n101: \n102:     grp.attrs[\"bddl_file_name\"] = bddl_file_name\n103:     grp.attrs[\"bddl_file_content\"] = open(bddl_file_name, \"r\").read()\n104:     print(grp.attrs[\"bddl_file_content\"])\n105: \n106:     env = TASK_MAPPING[problem_name](\n107:         **env_kwargs,",
+        "101: \n102:     grp.attrs[\"bddl_file_name\"] = bddl_file_name\n103:     grp.attrs[\"bddl_file_content\"] = open(bddl_file_name, \"r\").read()\n104:     print(grp.attrs[\"bddl_file_content\"])\n105: \n106:     env = TASK_MAPPING[problem_name](\n107:         **env_kwargs,\n108:     )",
+        "103:     grp.attrs[\"bddl_file_content\"] = open(bddl_file_name, \"r\").read()\n104:     print(grp.attrs[\"bddl_file_content\"])\n105: \n106:     env = TASK_MAPPING[problem_name](\n107:         **env_kwargs,\n108:     )\n109: \n110:     env_args = {"
+      ]
+    }
+  },
+  "episode_attribute_names": [
+    "init_state",
+    "model_file",
+    "num_samples"
+  ],
+  "bddl_task_equivalence_verified": false,
+  "original_environment_initialization_verified": false,
+  "bddl_runtime_compatibility_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "original_training_preprocessing_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "live_rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "observation_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

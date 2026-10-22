@@ -1,0 +1,1472 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "substep": "original_observation_bundle_producer_discovery",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:12:09.253377+08:00",
+  "status": "OBSERVATION_BUNDLE_PRODUCER_DISCOVERY_COMPLETED",
+  "previous_source_trace_verified": true,
+  "entrypoint_inspections": {
+    "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py": {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py",
+      "sha256": "3f44ab33bb79ebab41bfd58548f137c757c74ef82bfab673482a5fc9428261b3",
+      "imports": [
+        "from pathlib import Path",
+        "from datetime import datetime",
+        "ast",
+        "json",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "hit_lines": [
+        278,
+        279,
+        280,
+        282,
+        302,
+        313,
+        427,
+        428
+      ],
+      "excerpts": [
+        " 266:     )\n 267: \n 268:     result[\"stage\"] = \"load_real_libero_observation\"\n 269: \n 270:     source = json.loads(\n 271:         (\n 272:             root /\n 273:             \"outputs/day31/01_instruction_acquisition_audit.json\"\n 274:         ).read_text(encoding=\"utf-8\")\n 275:     )\n 276: \n 277:     record = read_local_observation_instruction(\n 278:         source[\"source_task_file\"],\n 279:         source[\"source_episode\"],\n 280:         source[\"source_timestep\"],\n 281:     )\n 282:     bundle = build_instruction_tensor_audit(record)\n 283:     checks = verify_instruction_tensor_audit(bundle)\n 284: \n 285:     require(\n 286:         checks[\"record_to_tensor_continuity\"] is True,\n 287:         \"Record/tensor continuity failed\",\n 288:     )\n 289:     require(\n 290:         checks[\"fresh_hdf5_tensor_continuity\"] is True,\n 291:         \"Fresh HDF5 continuity failed\",\n 292:     )\n 293: \n 294:     expected_images = {\n 295:         \"observation.images.image\": [1, 3, 256, 256],\n 296:         \"observation.images.image2\": [1, 3, 256, 256],\n 297:         \"observation.state\": [1, 8],\n 298:     }\n 299: \n 300:     for name, expected_shape in expected_images.items():\n 301:         require(\n 302:             list(bundle.observations[name].shape) == expected_shape,\n 303:             \"LIBERO observation shape mismatch: \" + name,\n 304:         )\n 305: \n 306:     task_text = (\n 307:         \"pick up the black bowl between the plate \"\n 308:         \"and the ramekin and place it on the plate\"\n 309:     )\n 310: \n 311:     batch = {\n 312:         key: value.detach().cpu().squeeze(0)\n 313:         for key, value in bundle.observations.items()\n 314:     }\n 315:     batch[\"task\"] = task_text\n 316: \n 317:     require(\n 318:         isinstance(batch[\"task\"], str)\n 319:         and bool(batch[\"task\"].strip()),\n 320:         \"Missing original task text\",\n 321:     )\n 322: \n 323:     result[\"stage\"] = \"cpu_preprocessing\"\n 324: \n 325:     with torch.inference_mode():",
+        " 415:     require(\n 416:         mask.shape == tokens.shape,\n 417:         \"Language mask dimensions do not match\",\n 418:     )\n 419:     require(\n 420:         set(payload) == set(expected_dtypes),\n 421:         \"An unapproved field entered inference payload\",\n 422:     )\n 423: \n 424:     result[\"inference_allowlist_passed\"] = True\n 425:     result[\"allowed_input_keys\"] = sorted(payload)\n 426:     result[\"language_token_count\"] = int(tokens.shape[1])\n 427:     result[\"source_episode\"] = str(source[\"source_episode\"])\n 428:     result[\"source_timestep\"] = int(source[\"source_timestep\"])\n 429: \n 430:     result[\"stage\"] = \"predict_action_chunk\"\n 431:     result[\"predict_action_chunk_invoked\"] = True\n 432: \n 433:     with torch.inference_mode():\n 434:         action_chunk = policy.predict_action_chunk(payload)\n 435: \n 436:     result[\"stage\"] = \"validate_policy_output\"\n 437: \n 438:     require(\n 439:         isinstance(action_chunk, torch.Tensor),\n 440:         \"Policy output was not a tensor: \""
+      ]
+    },
+    "/home/abbayahayya/msc_thesis/project/experiments/day37/03b_run_normalized_inference.py": {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03b_run_normalized_inference.py",
+      "sha256": "c91052bc5440d494315b96c1b7c2e04b6ad5960d8f72c55b0a1bc28ddabe8cc5",
+      "imports": [
+        "from pathlib import Path",
+        "from datetime import datetime",
+        "ast",
+        "json",
+        "os",
+        "subprocess",
+        "sys"
+      ],
+      "hit_lines": [
+        445,
+        446,
+        447,
+        450,
+        473,
+        484
+      ],
+      "excerpts": [
+        " 433:         )\n 434: \n 435:     result[\"stage\"] = \"load_recorded_libero_observation\"\n 436: \n 437:     source = json.loads(\n 438:         (\n 439:             root /\n 440:             \"outputs/day31/01_instruction_acquisition_audit.json\"\n 441:         ).read_text(encoding=\"utf-8\")\n 442:     )\n 443: \n 444:     record = read_local_observation_instruction(\n 445:         source[\"source_task_file\"],\n 446:         source[\"source_episode\"],\n 447:         source[\"source_timestep\"],\n 448:     )\n 449: \n 450:     bundle = build_instruction_tensor_audit(record)\n 451:     continuity = verify_instruction_tensor_audit(bundle)\n 452: \n 453:     require(\n 454:         continuity[\"record_to_tensor_continuity\"] is True,\n 455:         \"Recorded observation continuity failed\",\n 456:     )\n 457: \n 458:     require(\n 459:         continuity[\"fresh_hdf5_tensor_continuity\"] is True,\n 460:         \"Fresh recorded HDF5 continuity failed\",\n 461:     )\n 462: \n 463:     allowed_keys = {\n 464:         \"observation.images.image\",\n 465:         \"observation.images.image2\",\n 466:         \"observation.state\",\n 467:         \"observation.language.tokens\",\n 468:         \"observation.language.attention_mask\",\n 469:     }\n 470: \n 471:     raw_observation = {\n 472:         name: tensor.detach().cpu().squeeze(0)\n 473:         for name, tensor in bundle.observations.items()\n 474:     }\n 475: \n 476:     # Diagnostic task string from the recorded demonstration.\n 477:     # Independent live instruction authentication is not claimed.\n 478:     raw_observation[\"task\"] = (\n 479:         \"pick up the black bowl between the plate \"\n 480:         \"and the ramekin and place it on the plate\"\n 481:     )\n 482: \n 483:     original_state = (\n 484:         bundle.observations[\"observation.state\"]\n 485:         .detach().cpu().float()\n 486:     )\n 487: \n 488:     require(\n 489:         list(original_state.shape) == [1, 8],\n 490:         \"Unexpected raw LIBERO state shape\",\n 491:     )\n 492: \n 493:     result[\"stage\"] = \"execute_saved_preprocessing\"\n 494: \n 495:     with torch.inference_mode():\n 496:         prepared = preprocessor(raw_observation)"
+      ]
+    }
+  },
+  "project_python_files_scanned": 299,
+  "source_candidates": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/03d_locate_observation_bundle_producer.py",
+      "score": 113,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states",
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "bundle=",
+        "observation_bundle",
+        "load_observation",
+        "build_observation",
+        "prepare_observation",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": [
+        "interpolate(",
+        ".resize(",
+        "resize_with_pad",
+        "image.resampling",
+        "image.bilinear",
+        ".permute(",
+        ".transpose(",
+        "torch.cat(",
+        "np.concatenate(",
+        "np.hstack(",
+        "torch.from_numpy(",
+        "torch.as_tensor(",
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/03c_trace_observation_construction.py",
+      "score": 63,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states",
+        "agentview_image"
+      ],
+      "bundle_markers": [
+        "load_observation",
+        "build_observation"
+      ],
+      "transform_markers": [
+        "interpolate(",
+        "resize_with_pad",
+        "torch.cat(",
+        "np.concatenate(",
+        "np.hstack("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/bound_tensor_continuity.py",
+      "score": 50,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [
+        "bundle.observations",
+        "build_observation"
+      ],
+      "transform_markers": [
+        "np.concatenate(",
+        "torch.from_numpy("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/libero_tensor_bridge.py",
+      "score": 48,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [
+        "prepare_observation"
+      ],
+      "transform_markers": [
+        "interpolate(",
+        ".permute(",
+        "np.concatenate(",
+        "torch.from_numpy("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day22/09_real_smolvla_native_reasoning_forward.py",
+      "score": 45,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "interpolate(",
+        ".permute(",
+        "np.concatenate(",
+        "torch.from_numpy(",
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day23/05_native_loss_adapter_gradient.py",
+      "score": 44,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "interpolate(",
+        ".permute(",
+        "np.concatenate(",
+        "torch.from_numpy("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day23/06_native_loss_full_weight_integrity.py",
+      "score": 44,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "interpolate(",
+        ".permute(",
+        "np.concatenate(",
+        "torch.from_numpy("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day19/06_verify_and_package_pilot.py",
+      "score": 42,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        ".resize(",
+        "image.resampling"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day18/07_audit_real_episodes.py",
+      "score": 41,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "np.concatenate("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day26/01_close_temporal_provenance_audit.py",
+      "score": 41,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.from_numpy("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/03b_trace_observation_mapping.py",
+      "score": 41,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "resize_with_pad"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day18/09_close_block2.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day18/10_build_real_transition_contract.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day18/11_verify_real_transition_contract.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day19/01_audit_annotation_evidence.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day19/03_define_five_field_protocol.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day19/05_build_protocol_validation_pilot.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day20/01_select_real_annotation_set.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day27/01_close_observation_source_audit.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day27/02_verify_libero_observation_reader.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day28/02_verify_bound_hdf5_source.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day29/02_verify_instruction_contract.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/bound_instruction_contract.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/libero_bound_source.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/libero_observation_reader.py",
+      "score": 40,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb",
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day20/05_build_candidate_review_pack.py",
+      "score": 22,
+      "raw_markers": [
+        "agentview_rgb",
+        "eye_in_hand_rgb"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        ".resize(",
+        "image.resampling"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02f_verify_restored_processor_parity.py",
+      "score": 21,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": [
+        "torch.as_tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day02/04_render_scene.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day07/03_verify_smolvla_observations.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/06_export_libero_observation.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/03_execute_first_learned_action.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/05_policy_bridge_preflight.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/06_short_closed_loop_rollout.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/01_export_multistate_libero_observations.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/05_multistate_seeded_closed_loop.py",
+      "score": 20,
+      "raw_markers": [
+        "eye_in_hand_image",
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day20/02_verify_block1_annotation_selection.py",
+      "score": 20,
+      "raw_markers": [
+        "ee_states",
+        "gripper_states"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day31/03_verify_cuda_instruction_provenance.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day32/03_verify_cuda_instruction_acquisition.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day33/03_verify_cuda_reasoning_feasibility.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day34/03_audit_checkpoint_cuda_preflight.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day35/02_test_processor_inputs.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day35/02c_verify_local_tokenizer_processor.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day35/03_audit_inference_boundary.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/01_test_inference_input_boundary.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02c_test_checkpoint_statistics.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02d_restore_saved_processors.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03b_run_normalized_inference.py",
+      "score": 20,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day28/03_verify_bound_tensor_gpu.py",
+      "score": 16,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day29/03_verify_instruction_tensor_gpu.py",
+      "score": 16,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day30/03_verify_cuda_adapter_authorization.py",
+      "score": 16,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "bundle =",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/04_multistate_reasoning_sensitivity.py",
+      "score": 14,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [
+        "load_observation"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/06_multistate_matched_surface_controls.py",
+      "score": 14,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [
+        "load_observation"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/02_multiseed_reasoning_inference.py",
+      "score": 14,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [
+        "load_observation"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/03_zero_adapter_real_integration.py",
+      "score": 12,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.from_numpy(",
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/06_real_fixed_probe_inference.py",
+      "score": 12,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.from_numpy(",
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day27/03_verify_tensor_continuity_gpu.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle =",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day31/01_close_instruction_acquisition_audit.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day31/02_verify_runtime_instruction_provenance.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day32/02_verify_instruction_acquisition_contract.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day33/02_verify_non_oracle_reasoning_source.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02_trace_normalization_statistics.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/01c_verify_recorded_controller.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/01d_resolve_recorded_hdf5.py",
+      "score": 12,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_task_file",
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day08/07_first_smolvla_inference.py",
+      "score": 11,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/01_real_checkpoint_baseline.py",
+      "score": 11,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.from_numpy("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/04_verify_zero_adapter_integration.py",
+      "score": 11,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/07_verify_real_fixed_probe.py",
+      "score": 11,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": [
+        "torch.tensor("
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day02/05_first_rollout.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day03/02_inspect_openvla_inputs.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/04_smolvla_cpu_server.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day09/07_fixed_noise_control_test.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/02_compare_state00_reproducibility.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/03_multistate_fixed_noise_baseline.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day10/04_smolvla_seeded_cpu_server.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02_reasoning_tokenization_audit.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02a_reasoning_tokenization_audit_v1.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/02c_reasoning_tokenization_audit_v2.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/03_reasoning_conditioned_smolvla_inference.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05_paraphrase_candidate_audit.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day11/05b_extended_paraphrase_audit.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/01_audit_archived_evidence.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day12/03_verify_and_aggregate_multiseed.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/02_verify_real_checkpoint_baseline.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day14/08_crossblock_evidence_audit.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day17/04_generate_libero_feasibility_audit.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day17/05_verify_libero_feasibility_audit.py",
+      "score": 10,
+      "raw_markers": [
+        "agentview_image"
+      ],
+      "bundle_markers": [],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day21/03_create_episode_level_split.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day27/04_close_day27.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day28/04_close_day28.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day30/04_close_day30.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day31/04_close_day31.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day32/03_close_cuda_instruction_acquisition.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day32/04_close_day32.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day33/03_close_cuda_reasoning_feasibility.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day33/04_close_day33.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode",
+        "source_timestep"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/bound_instruction_tensor_boundary.py",
+      "score": 8,
+      "raw_markers": [],
+      "bundle_markers": [
+        "bundle.observations",
+        "build_observation"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day21/01_audit_episode_inventory_and_split_constraints.py",
+      "score": 4,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_episode"
+      ],
+      "transform_markers": []
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day21/05_run_exhaustive_leakage_audit.py",
+      "score": 4,
+      "raw_markers": [],
+      "bundle_markers": [
+        "source_timestep"
+      ],
+      "transform_markers": []
+    }
+  ],
+  "detailed_source_inspections": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/03d_locate_observation_bundle_producer.py",
+      "sha256": "ec3e1a202d7cfd43babd26782f3661760db88b1626b7c832238d941c8adfcdf3",
+      "hit_lines": [
+        19,
+        20,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        305,
+        407,
+        412
+      ],
+      "excerpts": [
+        "   9: from datetime import datetime\n  10: from hashlib import sha256\n  11: import ast\n  12: import json\n  13: import os\n  14: import subprocess\n  15: \n  16: ROOT = Path(__file__).resolve().parents[2]\n  17: BASELINE = \"31f7b7d\"\n  18: \n  19: SCRIPT = \"experiments/day38/03d_locate_observation_bundle_producer.py\"\n  20: OUTPUT = \"outputs/day38/03d_observation_bundle_producer.json\"\n  21: \n  22: EXISTING = {\n  23:     \"experiments/day38/03_audit_rollout_prerequisites.py\",\n  24:     \"experiments/day38/03b_trace_observation_mapping.py\",\n  25:     \"experiments/day38/03c_trace_observation_construction.py\",\n  26:     \"outputs/day38/03_rollout_prerequisites_audit.json\",\n  27:     \"outputs/day38/03b_observation_mapping_trace.json\",\n  28:     \"outputs/day38/03c_observation_construction_trace.json\",\n  29: }\n  30: \n  31: ENTRYPOINTS = [\n  32:     ROOT / \"experiments/day36/03b_probe_unconditioned_inference.py\",\n  33:     ROOT / \"experiments/day37/03b_run_normalized_inference.py\",\n  34: ]\n  35: \n  36: RAW_MARKERS = [\n  37:     \"agentview_rgb\",\n  38:     \"eye_in_hand_rgb\",\n  39:     \"ee_states\",\n  40:     \"gripper_states\",\n  41:     \"eye_in_hand_image\",\n  42:     \"agentview_image\",\n  43: ]\n  44: \n  45: BUNDLE_MARKERS = [\n  46:     \"bundle.observations\",\n  47:     \"bundle =\",\n  48:     \"bundle=\",\n  49:     \"observation_bundle\",\n  50:     \"load_observation\",\n  51:     \"build_observation\",\n  52:     \"prepare_observation\",\n  53:     \"source_task_file\",\n  54:     \"source_episode\",\n  55:     \"source_timestep\",\n  56: ]\n  57: \n  58: TRANSFORM_MARKERS = [\n  59:     \"interpolate(\",\n  60:     \".resize(\",\n  61:     \"resize_with_pad\",\n  62:     \"image.resampling\","
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day38/03c_trace_observation_construction.py",
+      "sha256": "ac1287b477db823f626cc73f48950e3aab26ea0cd11b35ef148b24700ae29eba",
+      "hit_lines": [
+        5,
+        46,
+        47,
+        48,
+        49,
+        51,
+        57,
+        58,
+        61,
+        62,
+        63,
+        66,
+        67,
+        342,
+        386,
+        404,
+        424,
+        445
+      ],
+      "excerpts": [
+        "   1: \"\"\"Day 38 Block 3C: targeted observation-construction trace.\n   2: \n   3: Find exact source references for recorded camera mapping,\n   4: eight-dimensional state assembly, external image resizing,\n   5: and model-internal resize_with_pad.\n   6: \n   7: Static inspection only. No HDF5 values, model loading,\n   8: simulator imports, adapter activation, or training.\n   9: \"\"\"\n  10: \n  11: from pathlib import Path\n  12: from datetime import datetime\n  13: from hashlib import sha256\n  14: import ast\n  15: import json",
+        "  36:         ROOT / \"experiments/day36/03b_probe_unconditioned_inference.py\",\n  37:     \"day37_normalized_inference\":\n  38:         ROOT / \"experiments/day37/03b_run_normalized_inference.py\",\n  39:     \"day37_preflight\":\n  40:         ROOT / \"experiments/day37/03_preflight_normalized_inference.py\",\n  41:     \"smolvla_model\":\n  42:         LEROBOT / \"policies/smolvla/modeling_smolvla.py\",\n  43: }\n  44: \n  45: RAW_MARKERS = (\n  46:     \"agentview_rgb\",\n  47:     \"eye_in_hand_rgb\",\n  48:     \"ee_states\",\n  49:     \"gripper_states\",\n  50:     \"robot0_eye_in_hand\",\n  51:     \"agentview_image\",\n  52: )\n  53: \n  54: PIPELINE_MARKERS = (\n  55:     \"observation.images.image\",\n  56:     \"observation.state\",\n  57:     \"resize_with_pad\",\n  58:     \"interpolate(\",\n  59:     \"resize(\",\n  60:     \"fromarray(\",\n  61:     \"torch.cat(\",\n  62:     \"np.concatenate(\",\n  63:     \"np.hstack(\",\n  64:     \"runpy.\",\n  65:     \"importlib.\",\n  66:     \"load_observation\",\n  67:     \"build_observation\",\n  68:     \"make_observation\",\n  69:     \"prepared_batch\",\n  70:     \"preprocessor(\",\n  71:     \"predict_action_chunk(\",\n  72: )\n  73: \n  74: MARKERS = RAW_MARKERS + PIPELINE_MARKERS\n  75: \n  76: \n  77: def require(test, reason):",
+        " 332: \n 333: raw_detailed = []\n 334: \n 335: for item in raw_source_matches[:5]:\n 336:     path = Path(item[\"path\"])\n 337:     result = inspect(\n 338:         path, RAW_MARKERS + (\n 339:             \"observation.images.image\",\n 340:             \"observation.state\",\n 341:             \"resize(\",\n 342:             \"interpolate(\",\n 343:         ),\n 344:         context=12,\n 345:         limit=14,\n 346:     )\n 347:     raw_detailed.append(result)\n 348: \n 349:     print(\"\\nRAW OBSERVATION SOURCE:\", path.relative_to(ROOT))\n 350:     print(\"Markers:\", item[\"markers\"])\n 351:     print(\"Matching functions:\")\n 352:     for fn in result[\"matching_functions\"][:12]:",
+        " 376:         if not path.is_file():\n 377:             continue\n 378:         if path.stat().st_size > 300000:\n 379:             continue\n 380: \n 381:         content = path.read_text(\n 382:             encoding=\"utf-8\", errors=\"replace\"\n 383:         )\n 384: \n 385:         if re.search(\n 386:             r\"^\\s*def\\s+resize_with_pad\\s*\\(\",\n 387:             content,\n 388:             flags=re.MULTILINE,\n 389:         ):\n 390:             resize_candidates.append(path)\n 391: \n 392: resize_inspections = []\n 393: \n 394: for path in resize_candidates[:5]:\n 395:     content = path.read_text(\n 396:         encoding=\"utf-8\", errors=\"replace\""
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/bound_tensor_continuity.py",
+      "sha256": "1df180031fa05ef5358a3aaaeb18b5f6f81f77e7cc9dea53d25760eb4ef5bbd5",
+      "hit_lines": [
+        47,
+        50,
+        51,
+        52,
+        64,
+        67,
+        70,
+        94,
+        130,
+        156
+      ],
+      "excerpts": [
+        "  37: \n  38: @dataclass(frozen=True)\n  39: class BoundTensorBundle:\n  40:     observations: dict[str, torch.Tensor]\n  41:     source_receipt: BoundReadReceipt\n  42:     metadata_sha256: str\n  43:     tensor_sha256: str\n  44:     preprocessing: str = PREPROCESSING\n  45: \n  46: \n  47: def _build_observation_tensors(source):\n  48:     obs = source.observations\n  49: \n  50:     state_np = np.concatenate([\n  51:         np.array(obs.ee_states, copy=True),\n  52:         np.array(obs.gripper_states, copy=True),\n  53:     ]).astype(np.float32)\n  54: \n  55:     if state_np.shape != (8,):\n  56:         raise ValueError(\"Invalid robot state\")\n  57: \n  58:     if not np.isfinite(state_np).all():\n  59:         raise ValueError(\"Nonfinite robot state\")\n  60: \n  61:     with torch.no_grad():\n  62:         tensors = {\n  63:             \"observation.images.image\":\n  64:                 _prepare_camera(obs.agentview_rgb),\n  65: \n  66:             \"observation.images.image2\":\n  67:                 _prepare_camera(obs.eye_in_hand_rgb),\n  68: \n  69:             \"observation.state\":\n  70:                 torch.from_numpy(state_np)\n  71:                 .unsqueeze(0)\n  72:                 .contiguous(),\n  73:         }\n  74: \n  75:     if set(tensors) != OBSERVATION_KEYS:\n  76:         raise ValueError(\"Unexpected observation fields\")\n  77: \n  78:     return tensors\n  79: \n  80: ",
+        "  84:     timestep,\n  85: ):\n  86:     \"\"\"Return only current observations and diagnostic receipts.\"\"\"\n  87: \n  88:     source = read_bound_train_sample(\n  89:         task_file,\n  90:         episode_id,\n  91:         timestep,\n  92:     )\n  93: \n  94:     tensors = _build_observation_tensors(source)\n  95: \n  96:     return BoundTensorBundle(\n  97:         observations=tensors,\n  98:         source_receipt=source.receipt,\n  99:         metadata_sha256=(\n 100:             source.metadata_audit.problem_info_sha256\n 101:         ),\n 102:         tensor_sha256=tensor_fingerprint(tensors),\n 103:     )\n 104: ",
+        " 120:     if bundle.preprocessing != PREPROCESSING:\n 121:         raise ValueError(\"Unexpected preprocessing contract\")\n 122: \n 123:     if (\n 124:         not isinstance(bundle.metadata_sha256, str)\n 125:         or len(bundle.metadata_sha256) != 64\n 126:     ):\n 127:         raise ValueError(\"Invalid metadata fingerprint\")\n 128: \n 129:     observed_hash = tensor_fingerprint(\n 130:         bundle.observations\n 131:     )\n 132: \n 133:     if observed_hash != bundle.tensor_sha256:\n 134:         raise ValueError(\"Tensor fingerprint mismatch\")\n 135: \n 136:     receipt = bundle.source_receipt\n 137: \n 138:     reference = read_bound_policy_observations(\n 139:         receipt.task_file,\n 140:         receipt.episode_id,",
+        " 146: \n 147:     if reference.metadata_sha256 != bundle.metadata_sha256:\n 148:         raise ValueError(\"Local metadata fingerprint mismatch\")\n 149: \n 150:     if reference.tensor_sha256 != bundle.tensor_sha256:\n 151:         raise ValueError(\"Source-to-tensor fingerprint mismatch\")\n 152: \n 153:     for key in OBSERVATION_KEYS:\n 154:         if not torch.equal(\n 155:             reference.observations[key],\n 156:             bundle.observations[key],\n 157:         ):\n 158:             raise ValueError(\n 159:                 \"Observation differs from local source: \" + key\n 160:             )\n 161: \n 162:     return {\n 163:         \"descriptor_bound_reread_consistent\": True,\n 164:         \"tensor_preprocessing_consistent\": True,\n 165:         \"metadata_fingerprint_consistent\": True,\n 166:         \"original_dataset_authenticated\": False,"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/src/reasoning/libero_tensor_bridge.py",
+      "sha256": "25454f72edffed15983f035d1948bf3ba2d5542fc96321e98fde9b4b762ade20",
+      "hit_lines": [
+        57,
+        58,
+        64,
+        74,
+        79,
+        80,
+        84,
+        85,
+        86,
+        95,
+        97,
+        99,
+        163
+      ],
+      "excerpts": [
+        "  47:         or image.shape != (128, 128, 3)\n  48:         or image.dtype != np.uint8\n  49:     ):\n  50:         raise ValueError(\"Invalid source camera array\")\n  51: \n  52:     # Copy before constructing tensors: the source reader returns\n  53:     # read-only diagnostic arrays.\n  54:     copied = np.array(image, copy=True)\n  55: \n  56:     x = (\n  57:         torch.from_numpy(copied)\n  58:         .permute(2, 0, 1)\n  59:         .unsqueeze(0)\n  60:         .float()\n  61:         / 255.0\n  62:     )\n  63: \n  64:     x = F.interpolate(\n  65:         x,\n  66:         size=(256, 256),\n  67:         mode=\"bilinear\",\n  68:         align_corners=False,\n  69:     )\n  70: \n  71:     return torch.flip(x, dims=[2, 3]).contiguous()\n  72: \n  73: \n  74: def _prepare_observations(source):\n  75:     if not isinstance(source, CurrentObservation):\n  76:         raise TypeError(\"Expected controlled-reader observation\")\n  77: \n  78:     if (\n  79:         source.ee_states.shape != (6,)\n  80:         or source.gripper_states.shape != (2,)\n  81:     ):\n  82:         raise ValueError(\"Invalid robot-state arrays\")\n  83: \n  84:     state_np = np.concatenate([\n  85:         np.array(source.ee_states, copy=True),\n  86:         np.array(source.gripper_states, copy=True),\n  87:     ]).astype(np.float32)\n  88: \n  89:     if not np.isfinite(state_np).all():\n  90:         raise ValueError(\"Nonfinite robot state\")\n  91: \n  92:     with torch.no_grad():\n  93:         return {\n  94:             \"observation.images.image\":\n  95:                 _prepare_camera(source.agentview_rgb),\n  96:             \"observation.images.image2\":\n  97:                 _prepare_camera(source.eye_in_hand_rgb),\n  98:             \"observation.state\":\n  99:                 torch.from_numpy(state_np)\n 100:                 .unsqueeze(0)\n 101:                 .contiguous(),\n 102:         }\n 103: \n 104: \n 105: def tensor_fingerprint(observations):\n 106:     if not isinstance(observations, dict):\n 107:         raise TypeError(\"Observations must be a dictionary\")\n 108: \n 109:     if set(observations) != OBSERVATION_KEYS:",
+        " 153:     timestep,\n 154: ):\n 155:     \"\"\"Construct a fresh diagnostic bundle directly from the reader.\"\"\"\n 156: \n 157:     source = read_train_observation(\n 158:         task_file,\n 159:         episode_id,\n 160:         timestep,\n 161:     )\n 162: \n 163:     tensors = _prepare_observations(source)\n 164: \n 165:     return LocalPolicyTensorBundle(\n 166:         policy_observations=tensors,\n 167:         source_receipt=source.receipt,\n 168:         tensor_sha256=tensor_fingerprint(tensors),\n 169:     )\n 170: \n 171: \n 172: def verify_local_tensor_continuity(bundle):\n 173:     \"\"\"Re-read the local dataset and compare the actual tensors."
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day22/09_real_smolvla_native_reasoning_forward.py",
+      "sha256": "3d31c94033a013240e32c13503ff6607944f15fd87d9723bfb8058dd695d1f11",
+      "hit_lines": [
+        294,
+        299,
+        313,
+        314,
+        319,
+        352,
+        353,
+        368,
+        369,
+        378,
+        383,
+        385,
+        405,
+        426,
+        427,
+        433,
+        523,
+        535,
+        1110,
+        1121,
+        1134,
+        1151,
+        1168,
+        1185,
+        1202,
+        1219
+      ],
+      "excerpts": [
+        " 284: \n 285:     req(\n 286:         t + chunk_size_expected <= T,\n 287:         (\n 288:             \"selected transition does not provide \"\n 289:             \"a complete 50-step action chunk\"\n 290:         ),\n 291:     )\n 292: \n 293:     agentview_np = (\n 294:         episode[\"obs/agentview_rgb\"][t]\n 295:         .astype(np.uint8)\n 296:     )\n 297: \n 298:     wrist_np = (\n 299:         episode[\"obs/eye_in_hand_rgb\"][t]\n 300:         .astype(np.uint8)\n 301:     )\n 302: \n 303:     ee_pos = (\n 304:         episode[\"obs/ee_pos\"][t]\n 305:         .astype(np.float32)\n 306:     )\n 307: \n 308:     ee_ori = (\n 309:         episode[\"obs/ee_ori\"][t]\n 310:         .astype(np.float32)\n 311:     )\n 312: \n 313:     ee_states = (\n 314:         episode[\"obs/ee_states\"][t]\n 315:         .astype(np.float32)\n 316:     )\n 317: \n 318:     gripper = (\n 319:         episode[\"obs/gripper_states\"][t]\n 320:         .astype(np.float32)\n 321:     )\n 322: \n 323:     action_chunk_np = (\n 324:         episode[\"actions\"][\n 325:             t:\n 326:             t + chunk_size_expected\n 327:         ]\n 328:         .astype(np.float32)\n 329:     )",
+        " 342:     ee_pos.shape == (3,),\n 343:     \"unexpected ee_pos shape\",\n 344: )\n 345: \n 346: req(\n 347:     ee_ori.shape == (3,),\n 348:     \"unexpected ee_ori shape\",\n 349: )\n 350: \n 351: req(\n 352:     ee_states.shape == (6,),\n 353:     \"unexpected ee_states shape\",\n 354: )\n 355: \n 356: req(\n 357:     gripper.shape == (2,),\n 358:     \"unexpected gripper state shape\",\n 359: )\n 360: \n 361: req(\n 362:     action_chunk_np.shape == (50, 7),\n 363:     \"unexpected action chunk shape\",\n 364: )\n 365: \n 366: req(\n 367:     np.allclose(\n 368:         ee_states,\n 369:         np.concatenate(\n 370:             [\n 371:                 ee_pos,\n 372:                 ee_ori,\n 373:             ]\n 374:         ),\n 375:         atol=1e-6,\n 376:     ),\n 377:     (\n 378:         \"ee_states is not equal to \"\n 379:         \"concat(ee_pos, ee_ori)\"\n 380:     ),\n 381: )\n 382: \n 383: state_np = np.concatenate(\n 384:     [\n 385:         ee_states,\n 386:         gripper,\n 387:     ]\n 388: ).astype(np.float32)\n 389: \n 390: req(\n 391:     state_np.shape == (8,),\n 392:     \"constructed state is not 8-D\",\n 393: )\n 394: \n 395: req(\n 396:     np.isfinite(state_np).all(),\n 397:     \"constructed state is nonfinite\",\n 398: )\n 399: \n 400: req(\n 401:     np.isfinite(action_chunk_np).all(),\n 402:     \"expert action chunk is nonfinite\",\n 403: )\n 404: \n 405: print(\"PASS: real ee_states = concat(ee_pos, ee_ori)\")\n 406: print(\"PASS: real state constructed as 6-D ee state + 2-D gripper = 8-D\")\n 407: print(\"PASS: complete real expert action chunk shape = [50,7]\")\n 408: print(\"PASS: no future observation/reward/done loaded\")\n 409: \n 410: # ============================================================\n 411: # 5. Convert stored 128x128 images into the checkpoint's\n 412: #    declared 256x256 observation interface.\n 413: #\n 414: # HDF5 stores 128x128 frames.\n 415: # The checkpoint interface declares 256x256.\n 416: # We apply deterministic bilinear compatibility resizing,\n 417: # then the verified LIBERO 180-degree camera convention.\n 418: #\n 419: # This is a compatibility transformation for G4 loss-path\n 420: # verification, not a claim about exact original dataset\n 421: # image resampling used during pretraining.\n 422: # ============================================================\n 423: \n 424: def prepare_image(array):\n 425:     x = (\n 426:         torch.from_numpy(array)\n 427:         .permute(2, 0, 1)\n 428:         .unsqueeze(0)\n 429:         .float()\n 430:         / 255.0\n 431:     )\n 432: \n 433:     x = F.interpolate(\n 434:         x,\n 435:         size=(256, 256),\n 436:         mode=\"bilinear\",\n 437:         align_corners=False,"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day23/05_native_loss_adapter_gradient.py",
+      "sha256": "f11315c8253a2a73440d337d3b6bbfa857c931d9a062ebe274e1f52a9efd8e44",
+      "hit_lines": [
+        147,
+        148,
+        149,
+        150,
+        155,
+        159,
+        163,
+        164,
+        168,
+        177,
+        179
+      ],
+      "excerpts": [
+        " 137:     section(\"2. LOAD REAL CURRENT-TIME LIBERO INPUTS\")\n 138: \n 139:     with h5py.File(DATA / ann[\"task_file\"], \"r\") as f:\n 140:         episode = f[\"data\"][ann[\"episode_id\"]]\n 141: \n 142:         require(\n 143:             t + 50 <= episode[\"actions\"].shape[0],\n 144:             \"Incomplete expert action chunk\"\n 145:         )\n 146: \n 147:         agentview_np = episode[\"obs/agentview_rgb\"][t].astype(np.uint8)\n 148:         wrist_np = episode[\"obs/eye_in_hand_rgb\"][t].astype(np.uint8)\n 149:         ee_states = episode[\"obs/ee_states\"][t].astype(np.float32)\n 150:         gripper = episode[\"obs/gripper_states\"][t].astype(np.float32)\n 151:         actions = episode[\"actions\"][t:t+50].astype(np.float32)\n 152: \n 153:     require(agentview_np.shape == (128, 128, 3), \"Agentview mismatch\")\n 154:     require(wrist_np.shape == (128, 128, 3), \"Wrist mismatch\")\n 155:     require(ee_states.shape == (6,), \"EE state mismatch\")\n 156:     require(gripper.shape == (2,), \"Gripper state mismatch\")\n 157:     require(actions.shape == (50, 7), \"Expert actions mismatch\")\n 158: \n 159:     state = np.concatenate([ee_states, gripper]).astype(np.float32)\n 160: \n 161:     def prepare_image(array):\n 162:         x = (\n 163:             torch.from_numpy(array)\n 164:             .permute(2, 0, 1)\n 165:             .unsqueeze(0)\n 166:             .float() / 255.0\n 167:         )\n 168:         x = F.interpolate(\n 169:             x, size=(256, 256),\n 170:             mode=\"bilinear\", align_corners=False\n 171:         )\n 172:         return torch.flip(x, dims=[2, 3]).contiguous()\n 173: \n 174:     raw = {\n 175:         \"observation.images.image\": prepare_image(agentview_np),\n 176:         \"observation.images.image2\": prepare_image(wrist_np),\n 177:         \"observation.state\": torch.from_numpy(state).unsqueeze(0),\n 178:         \"task\": [ann[\"language_instruction\"]],\n 179:         \"action\": torch.from_numpy(actions).unsqueeze(0),\n 180:     }\n 181: \n 182:     print(\"PASS: real current-time observation prepared\", flush=True)\n 183:     print(\"PASS: expert action chunk [50,7]\", flush=True)\n 184:     print(\"PASS: no future observation/reward/done loaded\", flush=True)\n 185: \n 186:     section(\"3. LOAD VERIFIED OFFLINE CONFIGURATION\")\n 187: \n 188:     config = PreTrainedConfig.from_pretrained(\n 189:         str(CHECKPOINT), local_files_only=True"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day23/06_native_loss_full_weight_integrity.py",
+      "sha256": "acbb9a5ba8d8710967fed697388d4a760e8624a402f9e0d631036b5ace7b0b48",
+      "hit_lines": [
+        198,
+        199,
+        200,
+        201,
+        206,
+        210,
+        214,
+        215,
+        219,
+        228,
+        230
+      ],
+      "excerpts": [
+        " 188:     section(\"2. LOAD REAL CURRENT-TIME LIBERO INPUTS\")\n 189: \n 190:     with h5py.File(DATA / ann[\"task_file\"], \"r\") as f:\n 191:         episode = f[\"data\"][ann[\"episode_id\"]]\n 192: \n 193:         require(\n 194:             t + 50 <= episode[\"actions\"].shape[0],\n 195:             \"Incomplete expert action chunk\"\n 196:         )\n 197: \n 198:         agentview_np = episode[\"obs/agentview_rgb\"][t].astype(np.uint8)\n 199:         wrist_np = episode[\"obs/eye_in_hand_rgb\"][t].astype(np.uint8)\n 200:         ee_states = episode[\"obs/ee_states\"][t].astype(np.float32)\n 201:         gripper = episode[\"obs/gripper_states\"][t].astype(np.float32)\n 202:         actions = episode[\"actions\"][t:t+50].astype(np.float32)\n 203: \n 204:     require(agentview_np.shape == (128, 128, 3), \"Agentview mismatch\")\n 205:     require(wrist_np.shape == (128, 128, 3), \"Wrist mismatch\")\n 206:     require(ee_states.shape == (6,), \"EE state mismatch\")\n 207:     require(gripper.shape == (2,), \"Gripper state mismatch\")\n 208:     require(actions.shape == (50, 7), \"Expert actions mismatch\")\n 209: \n 210:     state = np.concatenate([ee_states, gripper]).astype(np.float32)\n 211: \n 212:     def prepare_image(array):\n 213:         x = (\n 214:             torch.from_numpy(array)\n 215:             .permute(2, 0, 1)\n 216:             .unsqueeze(0)\n 217:             .float() / 255.0\n 218:         )\n 219:         x = F.interpolate(\n 220:             x, size=(256, 256),\n 221:             mode=\"bilinear\", align_corners=False\n 222:         )\n 223:         return torch.flip(x, dims=[2, 3]).contiguous()\n 224: \n 225:     raw = {\n 226:         \"observation.images.image\": prepare_image(agentview_np),\n 227:         \"observation.images.image2\": prepare_image(wrist_np),\n 228:         \"observation.state\": torch.from_numpy(state).unsqueeze(0),\n 229:         \"task\": [ann[\"language_instruction\"]],\n 230:         \"action\": torch.from_numpy(actions).unsqueeze(0),\n 231:     }\n 232: \n 233:     print(\"PASS: real current-time observation prepared\", flush=True)\n 234:     print(\"PASS: expert action chunk [50,7]\", flush=True)\n 235:     print(\"PASS: no future observation/reward/done loaded\", flush=True)\n 236: \n 237:     section(\"3. LOAD VERIFIED OFFLINE CONFIGURATION\")\n 238: \n 239:     config = PreTrainedConfig.from_pretrained(\n 240:         str(CHECKPOINT), local_files_only=True"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day19/06_verify_and_package_pilot.py",
+      "sha256": "6b2aa0a2365856ddeebb2762ccbf3f84e9d6203f52ac294627e2d9380aeea7a4",
+      "hit_lines": [
+        34,
+        35,
+        250,
+        256,
+        262,
+        268,
+        480,
+        482
+      ],
+      "excerpts": [
+        "  24: \n  25: REVIEW_PAGES = PILOT / \"review_pages\"\n  26: REVIEW_PDF = PILOT / \"day19_block3_pilot_review.pdf\"\n  27: \n  28: EXPECTED_HEAD = \"ec0ce25\"\n  29: FIELDS = [\"q\", \"e\", \"rho\", \"u\", \"g\"]\n  30: \n  31: NUMERIC_KEYS = [\n  32:     \"ee_pos\",\n  33:     \"ee_ori\",\n  34:     \"ee_states\",\n  35:     \"gripper_states\",\n  36:     \"joint_states\",\n  37: ]\n  38: \n  39: def req(cond, msg):\n  40:     if not cond:\n  41:         raise RuntimeError(msg)\n  42: \n  43: def git(*args):\n  44:     return subprocess.check_output(\n  45:         [\"git\", *args]",
+        " 240:             int(g[\"dones\"][t])\n 241:             == p[\"outcome\"][\"done_t\"],\n 242:             \"done mismatch\"\n 243:         )\n 244: \n 245:         image_pairs = [\n 246:             (\n 247:                 \"agentview_t\",\n 248:                 p[\"current_observation_t\"]\n 249:                 [\"images\"][\"agentview\"][\"path\"],\n 250:                 g[\"obs\"][\"agentview_rgb\"][t]\n 251:             ),\n 252:             (\n 253:                 \"eye_in_hand_t\",\n 254:                 p[\"current_observation_t\"]\n 255:                 [\"images\"][\"eye_in_hand\"][\"path\"],\n 256:                 g[\"obs\"][\"eye_in_hand_rgb\"][t]\n 257:             ),\n 258:             (\n 259:                 \"agentview_t_plus_1\",\n 260:                 p[\"next_observation_t_plus_1\"]\n 261:                 [\"images\"][\"agentview\"][\"path\"],\n 262:                 g[\"obs\"][\"agentview_rgb\"][t1]\n 263:             ),\n 264:             (\n 265:                 \"eye_in_hand_t_plus_1\",\n 266:                 p[\"next_observation_t_plus_1\"]\n 267:                 [\"images\"][\"eye_in_hand\"][\"path\"],\n 268:                 g[\"obs\"][\"eye_in_hand_rgb\"][t1]\n 269:             ),\n 270:         ]\n 271: \n 272:         for name, image_path, source_arr in image_pairs:\n 273:             image_path = Path(image_path)\n 274: \n 275:             req(\n 276:                 image_path.exists(),\n 277:                 f\"missing image: {image_path}\"\n 278:             )",
+        " 470:         ):\n 471:             draw.text(\n 472:                 (x, y + 90),\n 473:                 label,\n 474:                 fill=\"black\",\n 475:                 font=font\n 476:             )\n 477: \n 478:             im = Image.open(image_path).convert(\"RGB\")\n 479: \n 480:             im = im.resize(\n 481:                 (320, 320),\n 482:                 Image.Resampling.NEAREST\n 483:             )\n 484: \n 485:             page.paste(\n 486:                 im,\n 487:                 (x, y + 115)\n 488:             )\n 489: \n 490:         draw.text(\n 491:             (45, y + 455),\n 492:             \"Protocol review targets: q | e | rho | u(gripper inside u) | g\","
+      ]
+    }
+  ],
+  "camera_mapping_verified": false,
+  "state_order_verified": false,
+  "external_image_resize_verified": false,
+  "canonical_training_preprocessing_verified": false,
+  "bddl_runtime_compatibility_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "expert_action_values_read": false,
+  "observation_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

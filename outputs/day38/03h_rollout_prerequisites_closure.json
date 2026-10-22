@@ -1,0 +1,74 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "status": "DAY38_BLOCK3_PREREQUISITES_REVIEW_PASSED",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:23:15.508036+08:00",
+  "source_evidence_sha256": {
+    "03": "31562745af2ba020b13288eb0a84110dc1e418be0859ab14ae04504a304941d3",
+    "03b": "28c4425418bcb40d488c0f858ae9ae46f6a2bdaa4588569e276baf541ca13e1a",
+    "03c": "fe6e9f19e80090f3049c5e3679c1e8ef044f54461de48d6c16cfb19f16e073d0",
+    "03d": "7f33e88990b6268c50f0d0fa512b5d8f7b5a0b51b0241dd9a0b46da9143b4008",
+    "03e": "db5f4bd9d57b240374dea579a6240081f9924de753a477a195571e118f7f6e67",
+    "03f": "96666d2f4b6feed70d846eb059d84007ca97f49968c5f793b43416ccfba6e1fb",
+    "03g": "a2733188d9508a8fedba335ee6770b14e0ce57a49a368a4d94173a2cec339a5f"
+  },
+  "verified": {
+    "local_observation_construction": true,
+    "camera_mapping": {
+      "observation.images.image": "agentview_rgb",
+      "observation.images.image2": "eye_in_hand_rgb"
+    },
+    "state_order": [
+      "ee_states[0:6]",
+      "gripper_states[0:2]"
+    ],
+    "external_image_resize": [
+      256,
+      256
+    ],
+    "external_camera_flip_180_degrees": true,
+    "source_bound_tensor_parity": true,
+    "model_internal_resize_target": [
+      512,
+      512
+    ],
+    "recorded_initial_state_descriptor_shape": [
+      92
+    ],
+    "recorded_initial_state_descriptor_dtype": "float64",
+    "recorded_model_file_attribute_present": true,
+    "available_hdf5_bddl": true,
+    "bddl_reference_discrepancy": true,
+    "exact_alternate_bddl_found": false
+  },
+  "unverified": {
+    "original_training_image_provenance": true,
+    "canonical_tokenizer_identity": true,
+    "exact_bddl_task_equivalence": true,
+    "exact_environment_reconstruction": true,
+    "live_initial_state_restoration": true,
+    "live_controller_compatibility": true,
+    "model_to_controller_calibration": true,
+    "non_oracle_reasoning_generator": true,
+    "global_policy_input_enforcement": true,
+    "global_adapter_enforcement": true
+  },
+  "rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "expert_action_values_read": false,
+  "initial_state_values_read": false,
+  "model_xml_content_read": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

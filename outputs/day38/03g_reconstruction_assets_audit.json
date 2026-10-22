@@ -1,0 +1,85 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "substep": "reconstruction_attribute_and_bddl_structure",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:20:37.439149+08:00",
+  "status": "RECONSTRUCTION_ASSET_DESCRIPTORS_AUDITED",
+  "previous_bddl_evidence_verified": true,
+  "original_hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "episode": "demo_0",
+  "episode_attribute_descriptors": {
+    "init_state": {
+      "shape": [
+        92
+      ],
+      "dtype": "float64",
+      "storage_size_bytes": 736,
+      "content_read": false
+    },
+    "model_file": {
+      "shape": [],
+      "dtype": "object",
+      "storage_size_bytes": 16,
+      "content_read": false
+    },
+    "num_samples": {
+      "shape": [],
+      "dtype": "int64",
+      "storage_size_bytes": 8,
+      "content_read": false
+    }
+  },
+  "available_bddl_file": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+  "available_bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "available_bddl_section_lines": {
+    ":language": [
+      3
+    ],
+    ":objects": [
+      109
+    ],
+    ":init": [
+      121
+    ],
+    ":goal": [
+      131
+    ],
+    ":regions": [
+      4
+    ],
+    ":fixtures": [
+      103
+    ],
+    ":movable_objects": []
+  },
+  "exact_alternate_bddl_present": false,
+  "initial_state_values_read": false,
+  "model_xml_content_read": false,
+  "observation_values_read": false,
+  "expert_action_values_read": false,
+  "bddl_task_equivalence_verified": false,
+  "original_environment_reconstruction_verified": false,
+  "runtime_controller_compatibility_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "live_rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

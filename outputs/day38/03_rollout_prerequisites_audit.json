@@ -1,0 +1,2191 @@
+{
+  "research_day": 38,
+  "block": 3,
+  "substep": "environment_dataset_preprocessing_prerequisites",
+  "baseline_commit": "31f7b7d",
+  "recorded_at": "2026-10-23T07:04:40.353729+08:00",
+  "status": "ROLLOUT_PREREQUISITES_STATIC_AUDIT_COMPLETED",
+  "block1_closed": true,
+  "block2_closed": true,
+  "conda_environments": {
+    "smolvla_local": {
+      "environment": "smolvla_local",
+      "prefix": "/home/abbayahayya/miniconda3/envs/smolvla_local",
+      "exists": true,
+      "python_executable_exists": true,
+      "site_packages": [
+        "/home/abbayahayya/miniconda3/envs/smolvla_local/lib/python3.1/site-packages",
+        "/home/abbayahayya/miniconda3/envs/smolvla_local/lib/python3.12/site-packages"
+      ],
+      "dependencies": {
+        "lerobot": {
+          "distribution": "lerobot",
+          "version": "0.6.1"
+        },
+        "pillow": {
+          "distribution": "pillow",
+          "version": "12.3.0"
+        },
+        "h5py": {
+          "distribution": "h5py",
+          "version": "3.16.0"
+        },
+        "torch": {
+          "distribution": "torch",
+          "version": "2.11.0"
+        },
+        "transformers": {
+          "distribution": "transformers",
+          "version": "5.5.4"
+        },
+        "accelerate": {
+          "distribution": "accelerate",
+          "version": "1.15.0"
+        },
+        "safetensors": {
+          "distribution": "safetensors",
+          "version": "0.8.0"
+        },
+        "numpy": {
+          "distribution": "numpy",
+          "version": "2.2.6"
+        }
+      },
+      "robosuite_package_paths": []
+    },
+    "causal_vla": {
+      "environment": "causal_vla",
+      "prefix": "/home/abbayahayya/miniconda3/envs/causal_vla",
+      "exists": true,
+      "python_executable_exists": true,
+      "site_packages": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.1/site-packages",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages"
+      ],
+      "dependencies": {
+        "opencv-python": {
+          "distribution": "opencv-python",
+          "version": "4.10.0.84"
+        },
+        "bddl": {
+          "distribution": "bddl",
+          "version": "3.6.0"
+        },
+        "pillow": {
+          "distribution": "pillow",
+          "version": "12.3.0"
+        },
+        "h5py": {
+          "distribution": "h5py",
+          "version": "3.16.0"
+        },
+        "numpy": {
+          "distribution": "numpy",
+          "version": "1.26.4"
+        },
+        "accelerate": {
+          "distribution": "accelerate",
+          "version": "1.15.0"
+        },
+        "safetensors": {
+          "distribution": "safetensors",
+          "version": "0.8.0"
+        },
+        "robosuite": {
+          "distribution": "robosuite",
+          "version": "1.4.1"
+        },
+        "gym": {
+          "distribution": "gym",
+          "version": "0.26.2"
+        },
+        "mujoco": {
+          "distribution": "mujoco",
+          "version": "2.3.7"
+        },
+        "transformers": {
+          "distribution": "transformers",
+          "version": "4.40.1"
+        },
+        "torch": {
+          "distribution": "torch",
+          "version": "2.2.0+cu121"
+        },
+        "libero": {
+          "distribution": "libero",
+          "version": "0.1.0"
+        }
+      },
+      "robosuite_package_paths": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.1/site-packages/robosuite",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite"
+      ]
+    }
+  },
+  "recorded_hdf5_observations": {
+    "hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "episode": "demo_0",
+    "timestep": 19,
+    "dataset_schemas": {
+      "agentview_rgb": {
+        "shape": [
+          98,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8",
+        "compression": null,
+        "values_read": false
+      },
+      "ee_ori": {
+        "shape": [
+          98,
+          3
+        ],
+        "dtype": "float64",
+        "compression": null,
+        "values_read": false
+      },
+      "ee_pos": {
+        "shape": [
+          98,
+          3
+        ],
+        "dtype": "float64",
+        "compression": null,
+        "values_read": false
+      },
+      "ee_states": {
+        "shape": [
+          98,
+          6
+        ],
+        "dtype": "float64",
+        "compression": null,
+        "values_read": false
+      },
+      "eye_in_hand_rgb": {
+        "shape": [
+          98,
+          128,
+          128,
+          3
+        ],
+        "dtype": "uint8",
+        "compression": null,
+        "values_read": false
+      },
+      "gripper_states": {
+        "shape": [
+          98,
+          2
+        ],
+        "dtype": "float64",
+        "compression": null,
+        "values_read": false
+      },
+      "joint_states": {
+        "shape": [
+          98,
+          7
+        ],
+        "dtype": "float64",
+        "compression": null,
+        "values_read": false
+      }
+    },
+    "observations_group_found": true,
+    "expert_action_values_read": false,
+    "observation_values_read": false
+  },
+  "bddl_checks": {
+    "hdf5_data_bddl_file_name": {
+      "original_reference": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "matches": [
+        {
+          "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+          "sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+          "size_bytes": 3035
+        }
+      ],
+      "resolved": true
+    },
+    "env_args_bddl_file": {
+      "original_reference": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "matches": [],
+      "resolved": false
+    },
+    "env_kwargs_bddl_file_name": {
+      "original_reference": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "matches": [],
+      "resolved": false
+    }
+  },
+  "checkpoint_manifests": {
+    "config": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/config.json",
+      "sha256": "e346a63094732ea28e05b08302a218306cf6541960b663a3cb4b6948e4efe6e0",
+      "top_level_keys": [
+        "adapt_to_pi_aloha",
+        "add_image_special_tokens",
+        "attention_mode",
+        "chunk_size",
+        "device",
+        "empty_cameras",
+        "expert_width_multiplier",
+        "freeze_vision_encoder",
+        "input_features",
+        "license",
+        "load_vlm_weights",
+        "max_action_dim",
+        "max_period",
+        "max_state_dim",
+        "min_period",
+        "n_action_steps",
+        "n_obs_steps",
+        "normalization_mapping",
+        "num_expert_layers",
+        "num_steps",
+        "num_vlm_layers",
+        "optimizer_betas",
+        "optimizer_eps",
+        "optimizer_grad_clip_norm",
+        "optimizer_lr",
+        "optimizer_weight_decay",
+        "output_features",
+        "pad_language_to",
+        "prefix_length",
+        "private",
+        "push_to_hub",
+        "repo_id",
+        "resize_imgs_with_padding",
+        "scheduler_decay_lr",
+        "scheduler_decay_steps",
+        "scheduler_warmup_steps",
+        "self_attn_every_n_layers",
+        "tags",
+        "tokenizer_max_length",
+        "train_expert_only",
+        "train_state_proj",
+        "type",
+        "use_amp",
+        "use_cache",
+        "use_delta_joint_actions_aloha",
+        "vlm_model_name"
+      ]
+    },
+    "preprocessor": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_preprocessor.json",
+      "sha256": "29267ff4423fcce93bbd76ad0f386905f9de5d267ca13379a5795a514a81b7a9",
+      "top_level_keys": [
+        "name",
+        "steps"
+      ]
+    },
+    "postprocessor": {
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_postprocessor.json",
+      "sha256": "ad2d22405cb63be4932c4a4d9a69bc9953df02a01235c5f420b679dbe6bfe7c5",
+      "top_level_keys": [
+        "name",
+        "steps"
+      ]
+    }
+  },
+  "model_visual_features": {
+    "observation.images.image": [
+      3,
+      256,
+      256
+    ],
+    "observation.images.image2": [
+      3,
+      256,
+      256
+    ]
+  },
+  "preprocessing_source_candidates": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day31/02_verify_runtime_instruction_provenance.py",
+      "sha256": "f532fd0bcb21de8c7daee142e00f0945e320cb46b51086bbfd38e08a123d02cc",
+      "matching_lines": [
+        {
+          "line": 606,
+          "text": "\"observation.images.image\": torch.zeros(1, 3, 8, 8),"
+        },
+        {
+          "line": 607,
+          "text": "\"observation.images.image2\": torch.zeros(1, 3, 8, 8),"
+        }
+      ],
+      "match_count": 2
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day31/03_verify_cuda_instruction_provenance.py",
+      "sha256": "b3af6382d747cd2bb0d5ce8332a6130772d033992076156e41634c70c7ee562d",
+      "matching_lines": [
+        {
+          "line": 399,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 400,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 417,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 418,
+          "text": "\"observation.images.image2\","
+        }
+      ],
+      "match_count": 4
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/01_close_inference_input_boundary.py",
+      "sha256": "82da40bd4c7b3b5d28aceb8cec73cb25b4342464f9da49cee3aca3dcbea97cf6",
+      "matching_lines": [
+        {
+          "line": 25,
+          "text": "\"observation.images.image\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 26,
+          "text": "\"observation.images.image2\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 33,
+          "text": "\"observation.images.image\": \"torch.float32\","
+        },
+        {
+          "line": 34,
+          "text": "\"observation.images.image2\": \"torch.float32\","
+        },
+        {
+          "line": 49,
+          "text": "\"nonfinite_camera_pixel\","
+        },
+        {
+          "line": 229,
+          "text": "test[\"preprocessor_executed\"] is True,"
+        },
+        {
+          "line": 238,
+          "text": "print(\"PASS: original task validated before preprocessing\")"
+        },
+        {
+          "line": 239,
+          "text": "print(\"PASS: actual CPU preprocessing executed\")"
+        },
+        {
+          "line": 411,
+          "text": "\"canonical_tokenizer_identity_verified\","
+        },
+        {
+          "line": 465,
+          "text": "boundary using actual SmolVLA CPU preprocessing of a"
+        },
+        {
+          "line": 477,
+          "text": "- Two RGB camera observations"
+        },
+        {
+          "line": 487,
+          "text": "preprocessing."
+        },
+        {
+          "line": 529,
+          "text": "9. Nonfinite camera pixel."
+        },
+        {
+          "line": 567,
+          "text": "- CPU preprocessing: **EXECUTED**"
+        },
+        {
+          "line": 571,
+          "text": "- Canonical tokenizer identity: **UNVERIFIED**"
+        },
+        {
+          "line": 684,
+          "text": "print(\"Actual CPU preprocessing: PASSED\")"
+        }
+      ],
+      "match_count": 16
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/01_test_inference_input_boundary.py",
+      "sha256": "11c99ecae125764d47afe23050abc9dccce201083eefdc1683e1e3c2bfd318a0",
+      "matching_lines": [
+        {
+          "line": 28,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 29,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 148,
+          "text": "(asset_dir / \"tokenizer.json\").is_file(),"
+        },
+        {
+          "line": 149,
+          "text": "\"Local tokenizer unavailable\","
+        },
+        {
+          "line": 155,
+          "text": "print(\"PASS: local tokenizer assets available\")"
+        },
+        {
+          "line": 189,
+          "text": "\"observation.images.image\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 190,
+          "text": "\"observation.images.image2\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 195,
+          "text": "\"observation.images.image\": torch.float32,"
+        },
+        {
+          "line": 196,
+          "text": "\"observation.images.image2\": torch.float32,"
+        },
+        {
+          "line": 221,
+          "text": "preprocessor, _ = make_smolvla_pre_post_processors("
+        },
+        {
+          "line": 270,
+          "text": "processed = preprocessor(batch)"
+        },
+        {
+          "line": 321,
+          "text": "# The original task was validated before preprocessing."
+        },
+        {
+          "line": 460,
+          "text": "injected[\"observation.images.image\"] = ("
+        },
+        {
+          "line": 461,
+          "text": "processed[\"observation.images.image\"].clone()"
+        },
+        {
+          "line": 463,
+          "text": "injected[\"observation.images.image\"][0, 0, 0, 0] = float(\"nan\")"
+        },
+        {
+          "line": 465,
+          "text": "expect_rejection(\"nonfinite_camera_pixel\", injected)"
+        },
+        {
+          "line": 497,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        },
+        {
+          "line": 498,
+          "text": "\"local_tokenizer_substitution_used\": True,"
+        },
+        {
+          "line": 500,
+          "text": "\"preprocessor_executed\": True,"
+        },
+        {
+          "line": 549,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 607,
+          "text": "print(\"PASS: original task instruction validated before preprocessing\")"
+        },
+        {
+          "line": 608,
+          "text": "print(\"PASS: actual CPU preprocessing executed\")"
+        },
+        {
+          "line": 745,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 23
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/02_close_meta_checkpoint_compatibility.py",
+      "sha256": "d76de50ebfdde4d7f9b651073a87648cf8af09257cfb8e17010655c01ab0dc92",
+      "matching_lines": [
+        {
+          "line": 448,
+          "text": "\"canonical_tokenizer_identity_verified\","
+        },
+        {
+          "line": 479,
+          "text": "print(\"PASS: canonical tokenizer identity UNVERIFIED\")"
+        },
+        {
+          "line": 564,
+          "text": "- Canonical tokenizer identity: UNVERIFIED"
+        }
+      ],
+      "match_count": 3
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/02_test_meta_checkpoint_compatibility.py",
+      "sha256": "c2c6e61ca5ff1b5106ac076c48933ece7f4a560ce9a8aa96210ecfb6b71d2d07",
+      "matching_lines": [
+        {
+          "line": 378,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 607,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 2
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03_close_real_inference.py",
+      "sha256": "3d984fd4a27a1d21cda76cd2c250731efc3327abb29972e69b5cb2b73be77c74",
+      "matching_lines": [
+        {
+          "line": 352,
+          "text": "\"cpu_preprocessing_executed\","
+        },
+        {
+          "line": 378,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 379,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 460,
+          "text": "\"canonical_tokenizer_identity_verified\","
+        },
+        {
+          "line": 492,
+          "text": "print(\"PASS: canonical tokenizer provenance UNVERIFIED\")"
+        },
+        {
+          "line": 569,
+          "text": "4. Executed the existing CPU preprocessing pipeline."
+        },
+        {
+          "line": 602,
+          "text": "- Two RGB camera observations."
+        },
+        {
+          "line": 614,
+          "text": "The local tokenizer was used, but its exact canonical"
+        },
+        {
+          "line": 618,
+          "text": "to the preprocessing/postprocessing factory."
+        },
+        {
+          "line": 649,
+          "text": "| Canonical tokenizer provenance | UNVERIFIED |"
+        },
+        {
+          "line": 666,
+          "text": "1. Verify tokenizer and dataset normalization assumptions."
+        },
+        {
+          "line": 784,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        }
+      ],
+      "match_count": 12
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03_test_real_checkpoint_loading.py",
+      "sha256": "155e7d7a5ad07d6dc28dabfb1a6a0cd4df0879ac11535d25cc7ed2af6474e5b2",
+      "matching_lines": [
+        {
+          "line": 395,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 530,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 2
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/03b_probe_unconditioned_inference.py",
+      "sha256": "3f44ab33bb79ebab41bfd58548f137c757c74ef82bfab673482a5fc9428261b3",
+      "matching_lines": [
+        {
+          "line": 4,
+          "text": "architecture, preprocess one real LIBERO observation, and invoke"
+        },
+        {
+          "line": 131,
+          "text": "(backbone_dir / \"tokenizer.json\").is_file(),"
+        },
+        {
+          "line": 132,
+          "text": "\"Local tokenizer unavailable\","
+        },
+        {
+          "line": 173,
+          "text": "\"cpu_preprocessing_executed\": False,"
+        },
+        {
+          "line": 179,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        },
+        {
+          "line": 261,
+          "text": "result[\"stage\"] = \"construct_cpu_preprocessor\""
+        },
+        {
+          "line": 263,
+          "text": "preprocessor, _ = make_smolvla_pre_post_processors("
+        },
+        {
+          "line": 295,
+          "text": "\"observation.images.image\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 296,
+          "text": "\"observation.images.image2\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 323,
+          "text": "result[\"stage\"] = \"cpu_preprocessing\""
+        },
+        {
+          "line": 326,
+          "text": "prepared = preprocessor(batch)"
+        },
+        {
+          "line": 328,
+          "text": "result[\"cpu_preprocessing_executed\"] = True"
+        },
+        {
+          "line": 338,
+          "text": "\"observation.images.image\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 339,
+          "text": "\"observation.images.image2\": [1, 3, 256, 256],"
+        },
+        {
+          "line": 344,
+          "text": "\"observation.images.image\": torch.float32,"
+        },
+        {
+          "line": 345,
+          "text": "\"observation.images.image2\": torch.float32,"
+        },
+        {
+          "line": 502,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 565,
+          "text": "\"cpu_preprocessing_executed\","
+        },
+        {
+          "line": 599,
+          "text": "print(\"PASS: actual CPU preprocessing executed\")"
+        },
+        {
+          "line": 611,
+          "text": "print(\"Canonical tokenizer provenance: UNVERIFIED\")"
+        },
+        {
+          "line": 637,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 21
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day36/04_close_day36.py",
+      "sha256": "c581c951721c90afcb85691edef59530dca53761766bb74cd5445ee9372f79cb",
+      "matching_lines": [
+        {
+          "line": 38,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 39,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 305,
+          "text": "print(\"PASS: actual LIBERO observation CPU preprocessing\")"
+        },
+        {
+          "line": 456,
+          "text": "\"cpu_preprocessing_executed\","
+        },
+        {
+          "line": 543,
+          "text": "\"canonical_tokenizer_identity_verified\","
+        },
+        {
+          "line": 574,
+          "text": "print(\"PASS: canonical tokenizer identity UNVERIFIED\")"
+        },
+        {
+          "line": 626,
+          "text": "\"Verify canonical tokenizer identity and task-tokenization assumptions\","
+        },
+        {
+          "line": 681,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        },
+        {
+          "line": 723,
+          "text": "Progress from verified SmolVLA observation preprocessing"
+        },
+        {
+          "line": 740,
+          "text": "Day 35 established successful local tokenizer loading,"
+        },
+        {
+          "line": 741,
+          "text": "CPU observation preprocessing, checkpoint metadata"
+        },
+        {
+          "line": 754,
+          "text": "executed CPU SmolVLA preprocessing."
+        },
+        {
+          "line": 769,
+          "text": "The original instruction was checked before preprocessing,"
+        },
+        {
+          "line": 841,
+          "text": "4. Applied the real SmolVLA CPU preprocessor."
+        },
+        {
+          "line": 887,
+          "text": "**Real observation preprocessing \u2192 local inference input"
+        },
+        {
+          "line": 899,
+          "text": "- Canonical tokenizer identity remains UNVERIFIED."
+        },
+        {
+          "line": 931,
+          "text": "| Canonical tokenizer identity | UNVERIFIED |"
+        },
+        {
+          "line": 950,
+          "text": "1. Verify tokenizer provenance and normalization assets."
+        },
+        {
+          "line": 990,
+          "text": "CPU preprocessing and verified a local strict"
+        },
+        {
+          "line": 1025,
+          "text": "- Canonical tokenizer provenance: UNVERIFIED"
+        },
+        {
+          "line": 1083,
+          "text": "Day 36 successfully advanced from preprocessing"
+        },
+        {
+          "line": 1092,
+          "text": "- Canonical tokenizer identity: UNVERIFIED"
+        },
+        {
+          "line": 1112,
+          "text": "Investigate normalization, tokenizer identity,"
+        },
+        {
+          "line": 1226,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        }
+      ],
+      "match_count": 24
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/01_audit_tokenizer_normalization.py",
+      "sha256": "b1c6c906431267380e49ab9c9e5b81bea643f237e781ab514307408cae4b15cd",
+      "matching_lines": [
+        {
+          "line": 1,
+          "text": "\"\"\"Day 37 Block 1: tokenizer and normalization investigation."
+        },
+        {
+          "line": 3,
+          "text": "Inspect local tokenizer provenance, normalization configuration,"
+        },
+        {
+          "line": 24,
+          "text": "SCRIPT = \"experiments/day37/01_audit_tokenizer_normalization.py\""
+        },
+        {
+          "line": 25,
+          "text": "OUTPUT = \"outputs/day37/01_tokenizer_normalization_audit.json\""
+        },
+        {
+          "line": 28,
+          "text": "TOKENIZER_DIR = ROOT.parent / \"checkpoints/smolvlm_backbone_assets\""
+        },
+        {
+          "line": 86,
+          "text": "section(\"DAY 37 BLOCK 1 \u2014 TOKENIZER AND NORMALIZATION AUDIT\")"
+        },
+        {
+          "line": 156,
+          "text": "section(\"1. INSPECT LOCAL TOKENIZER AND CONFIGURATION ASSETS\")"
+        },
+        {
+          "line": 163,
+          "text": "(TOKENIZER_DIR / \"tokenizer.json\").is_file(),"
+        },
+        {
+          "line": 164,
+          "text": "\"Local tokenizer.json missing\","
+        },
+        {
+          "line": 167,
+          "text": "(TOKENIZER_DIR / \"config.json\").is_file(),"
+        },
+        {
+          "line": 189,
+          "text": "\"tokenizer.json\","
+        },
+        {
+          "line": 190,
+          "text": "\"tokenizer_config.json\","
+        },
+        {
+          "line": 196,
+          "text": "\"preprocessor_config.json\","
+        },
+        {
+          "line": 199,
+          "text": "path = TOKENIZER_DIR / name"
+        },
+        {
+          "line": 219,
+          "text": "tokenizer_metadata = {}"
+        },
+        {
+          "line": 222,
+          "text": "\"tokenizer_config.json\","
+        },
+        {
+          "line": 225,
+          "text": "path = TOKENIZER_DIR / name"
+        },
+        {
+          "line": 232,
+          "text": "\"tokenizer_class\","
+        },
+        {
+          "line": 242,
+          "text": "tokenizer_metadata[name] = {"
+        },
+        {
+          "line": 321,
+          "text": "TOKENIZER_DIR,"
+        },
+        {
+          "line": 452,
+          "text": "\"tokenizer_loaded\": False,"
+        },
+        {
+          "line": 487,
+          "text": "from transformers import GPT2Tokenizer"
+        },
+        {
+          "line": 496,
+          "text": "tokenizer = GPT2Tokenizer.from_pretrained("
+        },
+        {
+          "line": 506,
+          "text": "encoded = tokenizer("
+        },
+        {
+          "line": 511,
+          "text": "result[\"tokenizer_loaded\"] = True"
+        },
+        {
+          "line": 512,
+          "text": "result[\"tokenizer_class\"] = type(tokenizer).__name__"
+        },
+        {
+          "line": 513,
+          "text": "result[\"tokenizer_vocab_size\"] = len(tokenizer)"
+        },
+        {
+          "line": 516,
+          "text": "result[\"tokenizer_special_ids\"] = {"
+        },
+        {
+          "line": 517,
+          "text": "\"bos\": tokenizer.bos_token_id,"
+        },
+        {
+          "line": 518,
+          "text": "\"eos\": tokenizer.eos_token_id,"
+        },
+        {
+          "line": 519,
+          "text": "\"pad\": tokenizer.pad_token_id,"
+        },
+        {
+          "line": 520,
+          "text": "\"unk\": tokenizer.unk_token_id,"
+        },
+        {
+          "line": 543,
+          "text": "result[\"preprocessor\"] = describe(pre)"
+        },
+        {
+          "line": 634,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 646,
+          "text": "str(TOKENIZER_DIR),"
+        }
+      ],
+      "match_count": 51
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/01_close_tokenizer_normalization.py",
+      "sha256": "901423acd82a32e7c965daaf3c1a434c77a8a8de0834c326a9ec26fe869692f4",
+      "matching_lines": [
+        {
+          "line": 3,
+          "text": "Verify tokenizer, normalization, and typed postprocessor"
+        },
+        {
+          "line": 20,
+          "text": "AUDIT_SCRIPT = \"experiments/day37/01_audit_tokenizer_normalization.py\""
+        },
+        {
+          "line": 22,
+          "text": "CLOSE_SCRIPT = \"experiments/day37/01_close_tokenizer_normalization.py\""
+        },
+        {
+          "line": 24,
+          "text": "AUDIT_JSON = \"outputs/day37/01_tokenizer_normalization_audit.json\""
+        },
+        {
+          "line": 27,
+          "text": "NOTE = \"notes/day37_block1_tokenizer_normalization.md\""
+        },
+        {
+          "line": 182,
+          "text": "section(\"2. VERIFY INITIAL TOKENIZER/NORMALIZATION AUDIT\")"
+        },
+        {
+          "line": 196,
+          "text": "\"TOKENIZER_NORMALIZATION_DIAGNOSTIC_COMPLETED\","
+        },
+        {
+          "line": 200,
+          "text": "assets = audit[\"tokenizer_asset_fingerprints\"]"
+        },
+        {
+          "line": 204,
+          "text": "\"tokenizer.json\","
+        },
+        {
+          "line": 205,
+          "text": "\"tokenizer_config.json\","
+        },
+        {
+          "line": 211,
+          "text": "\"Missing local tokenizer asset: \" + filename"
+        },
+        {
+          "line": 222,
+          "text": "\"Tokenizer asset changed: \" + filename"
+        },
+        {
+          "line": 239,
+          "text": "initial_dynamic[\"tokenizer_loaded\"] is True,"
+        },
+        {
+          "line": 240,
+          "text": "\"Tokenizer loading did not pass\""
+        },
+        {
+          "line": 247,
+          "text": "initial_dynamic[\"tokenizer_vocab_size\"] == 49280,"
+        },
+        {
+          "line": 248,
+          "text": "\"Unexpected tokenizer vocabulary\""
+        },
+        {
+          "line": 268,
+          "text": "print(\"PASS: local tokenizer asset fingerprints\")"
+        },
+        {
+          "line": 269,
+          "text": "print(\"PASS: local tokenizer vocabulary of 49,280\")"
+        },
+        {
+          "line": 399,
+          "text": "\"Unexpected tokenizer sequence relationship\""
+        },
+        {
+          "line": 405,
+          "text": "print(\"NOTE: canonical tokenizer identity still unverified\")"
+        },
+        {
+          "line": 442,
+          "text": "probe[\"canonical_tokenizer_identity_verified\"] is False,"
+        },
+        {
+          "line": 443,
+          "text": "\"Tokenizer provenance prematurely verified\""
+        },
+        {
+          "line": 456,
+          "text": "print(\"PASS: canonical tokenizer identity UNVERIFIED\")"
+        },
+        {
+          "line": 477,
+          "text": "note = f\"\"\"# Day 37 Block 1 \u2014 Tokenizer and Normalization Validation"
+        },
+        {
+          "line": 485,
+          "text": "Investigate the tokenizer, state normalization and"
+        },
+        {
+          "line": 491,
+          "text": "## 1. Local Tokenizer Assets"
+        },
+        {
+          "line": 493,
+          "text": "Local tokenizer files were inventoried and fingerprinted"
+        },
+        {
+          "line": 500,
+          "text": "The local GPT2Tokenizer loaded with a vocabulary"
+        },
+        {
+          "line": 503,
+          "text": "The tokenizer's canonical pretrained identity"
+        },
+        {
+          "line": 581,
+          "text": "## 6. Tokenizer Newline Test"
+        },
+        {
+          "line": 589,
+          "text": "the tested local tokenizer pipeline."
+        },
+        {
+          "line": 610,
+          "text": "- Canonical tokenizer identity: UNVERIFIED"
+        },
+        {
+          "line": 701,
+          "text": "\"Day 37 Block 1: validate tokenizer and action normalization\","
+        },
+        {
+          "line": 738,
+          "text": "print(\"Local tokenizer assets: FINGERPRINTED\")"
+        },
+        {
+          "line": 739,
+          "text": "print(\"Tokenizer newline behavior: VERIFIED IN TEST\")"
+        }
+      ],
+      "match_count": 36
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/01b_test_typed_postprocessor.py",
+      "sha256": "0ad60056c3fac3df5332db8bf7b034c85f7602e8aaa7ba5500146087a385e091",
+      "matching_lines": [
+        {
+          "line": 80,
+          "text": "\"?? experiments/day37/01_audit_tokenizer_normalization.py\","
+        },
+        {
+          "line": 81,
+          "text": "\"?? outputs/day37/01_tokenizer_normalization_audit.json\","
+        },
+        {
+          "line": 103,
+          "text": "\"outputs/day37/01_tokenizer_normalization_audit.json\""
+        },
+        {
+          "line": 109,
+          "text": "\"TOKENIZER_NORMALIZATION_DIAGNOSTIC_COMPLETED\","
+        },
+        {
+          "line": 159,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        },
+        {
+          "line": 179,
+          "text": "from transformers import GPT2Tokenizer"
+        },
+        {
+          "line": 217,
+          "text": "result[\"preprocessor_steps\"] = ["
+        },
+        {
+          "line": 362,
+          "text": "result[\"stage\"] = \"tokenizer_newline_probe\""
+        },
+        {
+          "line": 364,
+          "text": "tokenizer = GPT2Tokenizer.from_pretrained("
+        },
+        {
+          "line": 374,
+          "text": "ids_plain = tokenizer("
+        },
+        {
+          "line": 379,
+          "text": "ids_newline = tokenizer("
+        },
+        {
+          "line": 413,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 513,
+          "text": "print(\"\\nTokenizer newline test:\")"
+        },
+        {
+          "line": 528,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 550,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 15
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02_close_normalization_research.py",
+      "sha256": "9dc5c05ebd6f1110da4c2418bd1d95120b1aa4c30dd9c19446a7eeb5ea9c4cb9",
+      "matching_lines": [
+        {
+          "line": 240,
+          "text": "\"preprocessor_tensors\""
+        },
+        {
+          "line": 342,
+          "text": "failed_type[\"preprocessor_restored\"] is True"
+        },
+        {
+          "line": 365,
+          "text": "for part in (\"preprocessor\", \"postprocessor\"):"
+        },
+        {
+          "line": 389,
+          "text": "\"Restored preprocessing parity not established\","
+        },
+        {
+          "line": 407,
+          "text": "print(\"PASS: five-tensor preprocessor parity preserved\")"
+        },
+        {
+          "line": 422,
+          "text": "\"Earlier preprocessing parity lost\","
+        },
+        {
+          "line": 509,
+          "text": "post[\"canonical_tokenizer_identity_verified\"] is False,"
+        },
+        {
+          "line": 510,
+          "text": "\"Canonical tokenizer identity prematurely promoted\","
+        },
+        {
+          "line": 525,
+          "text": "print(\"Preprocessor numerical parity: VERIFIED IN TEST\")"
+        },
+        {
+          "line": 529,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 579,
+          "text": "- `policy_preprocessor.json`"
+        },
+        {
+          "line": 581,
+          "text": "- `policy_preprocessor_step_5_normalizer_processor.safetensors`"
+        },
+        {
+          "line": 587,
+          "text": "The original preprocessor manifest targets CUDA and the"
+        },
+        {
+          "line": 591,
+          "text": "and local-tokenizer-path overrides."
+        },
+        {
+          "line": 605,
+          "text": "the preprocessor and postprocessor Safetensors files."
+        },
+        {
+          "line": 621,
+          "text": "A CPU-reconstructed preprocessor using the saved statistics"
+        },
+        {
+          "line": 636,
+          "text": "The serialized preprocessor and postprocessor both loaded."
+        },
+        {
+          "line": 652,
+          "text": "## 6. Restored Preprocessor Numerical Parity"
+        },
+        {
+          "line": 654,
+          "text": "The serialized preprocessor was executed on the recorded"
+        },
+        {
+          "line": 660,
+          "text": "- observation.images.image: [1,3,256,256]"
+        },
+        {
+          "line": 661,
+          "text": "- observation.images.image2: [1,3,256,256]"
+        },
+        {
+          "line": 693,
+          "text": "the checkpoint-associated preprocessing and action"
+        },
+        {
+          "line": 701,
+          "text": "can be reconstructed, that the canonical tokenizer has been"
+        },
+        {
+          "line": 706,
+          "text": "checkpoint's saved preprocessing and postprocessing"
+        },
+        {
+          "line": 717,
+          "text": "| Real-observation preprocessing parity | VERIFIED IN TEST |"
+        },
+        {
+          "line": 720,
+          "text": "| Canonical tokenizer identity | UNVERIFIED |"
+        },
+        {
+          "line": 847,
+          "text": "print(\"Restored/factory preprocessing parity: VERIFIED\")"
+        },
+        {
+          "line": 853,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        }
+      ],
+      "match_count": 28
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02_trace_normalization_statistics.py",
+      "sha256": "7c5a7f4485340166fac3dba33ffff635aabb71a0e944c7481c3c05d1f86b9cf2",
+      "matching_lines": [
+        {
+          "line": 628,
+          "text": "result[\"preprocessor\"] = inspect_steps(pre)"
+        },
+        {
+          "line": 649,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 691,
+          "text": "for pipeline_name in (\"preprocessor\", \"postprocessor\"):"
+        }
+      ],
+      "match_count": 3
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02b_inspect_checkpoint_processor_assets.py",
+      "sha256": "b631a0a28e73557b146a984443891320b9fa011756f33f8c33b530704cf78d86",
+      "matching_lines": [
+        {
+          "line": 26,
+          "text": "\"preprocessor_config\": \"policy_preprocessor.json\","
+        },
+        {
+          "line": 28,
+          "text": "\"preprocessor_tensors\":"
+        },
+        {
+          "line": 29,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\","
+        },
+        {
+          "line": 181,
+          "text": "\"preprocessor_config\","
+        },
+        {
+          "line": 232,
+          "text": "\"preprocessor_tensors\","
+        },
+        {
+          "line": 289,
+          "text": "# preprocessor and postprocessor statistics."
+        },
+        {
+          "line": 323,
+          "text": "pre = loaded_small_tensors[\"preprocessor_tensors\"]"
+        },
+        {
+          "line": 366,
+          "text": "set(tensor_records[\"preprocessor_tensors\"][\"tensors\"])"
+        },
+        {
+          "line": 372,
+          "text": "- set(tensor_records[\"preprocessor_tensors\"][\"tensors\"])"
+        },
+        {
+          "line": 375,
+          "text": "print(\"Preprocessor-only tensor names:\", pre_only[:30])"
+        },
+        {
+          "line": 442,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 468,
+          "text": "\"preprocessor_only_keys\": pre_only,"
+        },
+        {
+          "line": 476,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 13
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02c_test_checkpoint_statistics.py",
+      "sha256": "9aca9ff808191df296256a2feee2476aa793fa8533a58faa78bb1ee262c089d7",
+      "matching_lines": [
+        {
+          "line": 157,
+          "text": "\"preprocessor_config\""
+        },
+        {
+          "line": 177,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\","
+        },
+        {
+          "line": 178,
+          "text": "\"Preprocessor statistics filename mismatch\","
+        },
+        {
+          "line": 239,
+          "text": "\"preprocessor_executed\": False,"
+        },
+        {
+          "line": 280,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 299,
+          "text": "\"Unexpected preprocessor statistics keys\","
+        },
+        {
+          "line": 360,
+          "text": "# Use existing local tokenizer assets, without changing"
+        },
+        {
+          "line": 378,
+          "text": "result[\"factory_preprocessor_steps\"] = ["
+        },
+        {
+          "line": 433,
+          "text": "result[\"stage\"] = \"execute_preprocessors\""
+        },
+        {
+          "line": 477,
+          "text": "result[\"preprocessor_executed\"] = True"
+        },
+        {
+          "line": 635,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 689,
+          "text": "\"preprocessor_executed\","
+        },
+        {
+          "line": 697,
+          "text": "if \"factory_preprocessor_steps\" in result:"
+        },
+        {
+          "line": 699,
+          "text": "\"Factory preprocessor stages:\","
+        },
+        {
+          "line": 700,
+          "text": "result[\"factory_preprocessor_steps\"],"
+        },
+        {
+          "line": 739,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 760,
+          "text": "\"saved_preprocessor_manifest_verified\": True,"
+        },
+        {
+          "line": 765,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 777,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 19
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02d_restore_saved_processors.py",
+      "sha256": "0068c25d843dd587e4e708d154b23418e97c30ed7002abb4b14a917202135bf4",
+      "matching_lines": [
+        {
+          "line": 183,
+          "text": "\"preprocessor_restored\": False,"
+        },
+        {
+          "line": 186,
+          "text": "\"restored_preprocessing_executed\": False,"
+        },
+        {
+          "line": 188,
+          "text": "\"preprocessor_parity_verified\": False,"
+        },
+        {
+          "line": 235,
+          "text": "\"tokenizer_processor\": {"
+        },
+        {
+          "line": 236,
+          "text": "\"tokenizer_name\": str(backbone),"
+        },
+        {
+          "line": 247,
+          "text": "\"preprocessor\": {"
+        },
+        {
+          "line": 249,
+          "text": "\"tokenizer_directory\": str(backbone),"
+        },
+        {
+          "line": 256,
+          "text": "result[\"stage\"] = \"restore_saved_preprocessor\""
+        },
+        {
+          "line": 260,
+          "text": "config_filename=\"policy_preprocessor.json\","
+        },
+        {
+          "line": 265,
+          "text": "result[\"preprocessor_restored\"] = True"
+        },
+        {
+          "line": 278,
+          "text": "result[\"restored_preprocessor_stages\"] = ["
+        },
+        {
+          "line": 289,
+          "text": "\"TokenizerProcessorStep\","
+        },
+        {
+          "line": 300,
+          "text": "result[\"restored_preprocessor_stages\"] =="
+        },
+        {
+          "line": 302,
+          "text": "\"Restored preprocessor stage order unexpected\","
+        },
+        {
+          "line": 316,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 384,
+          "text": "result[\"restored_preprocessor_stats\"] = verify_step_stats("
+        },
+        {
+          "line": 422,
+          "text": "result[\"factory_preprocessor_stages\"] = ["
+        },
+        {
+          "line": 467,
+          "text": "result[\"stage\"] = \"compare_real_observation_preprocessing\""
+        },
+        {
+          "line": 473,
+          "text": "result[\"restored_preprocessing_executed\"] = True"
+        },
+        {
+          "line": 478,
+          "text": "\"Preprocessor output is not a dictionary\","
+        },
+        {
+          "line": 482,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 483,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 536,
+          "text": "result[\"preprocessor_tensor_comparisons\"] = ("
+        },
+        {
+          "line": 539,
+          "text": "result[\"preprocessor_parity_verified\"] = True"
+        },
+        {
+          "line": 641,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 693,
+          "text": "\"preprocessor_restored\","
+        },
+        {
+          "line": 696,
+          "text": "\"restored_preprocessing_executed\","
+        },
+        {
+          "line": 698,
+          "text": "\"preprocessor_parity_verified\","
+        },
+        {
+          "line": 704,
+          "text": "if \"restored_preprocessor_stages\" in result:"
+        },
+        {
+          "line": 706,
+          "text": "\"Restored preprocessor stages:\","
+        },
+        {
+          "line": 707,
+          "text": "result[\"restored_preprocessor_stages\"],"
+        },
+        {
+          "line": 717,
+          "text": "\"preprocessor_tensor_comparisons\", {}"
+        },
+        {
+          "line": 766,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 793,
+          "text": "\"restored_factory_preprocessing_parity_verified\": ("
+        },
+        {
+          "line": 794,
+          "text": "passed and result.get(\"preprocessor_parity_verified\") is True"
+        }
+      ],
+      "match_count": 37
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02e_diagnose_restored_stats.py",
+      "sha256": "5a298a733654182d2c2d75b2ff024981119005bdf2d376da12ac1ef02b9e7f0f",
+      "matching_lines": [
+        {
+          "line": 57,
+          "text": "assert previous[\"runtime_result\"][\"preprocessor_restored\"] is True"
+        },
+        {
+          "line": 70,
+          "text": "os.environ[\"TOKENIZERS_PARALLELISM\"] = \"false\""
+        },
+        {
+          "line": 89,
+          "text": "config_filename=\"policy_preprocessor.json\","
+        },
+        {
+          "line": 93,
+          "text": "\"tokenizer_processor\": {"
+        },
+        {
+          "line": 94,
+          "text": "\"tokenizer_name\": str(BACKBONE)"
+        },
+        {
+          "line": 111,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 116,
+          "text": "result[\"restored_preprocessor_stages\"] = ["
+        },
+        {
+          "line": 131,
+          "text": "(\"preprocessor\", pre, \"NormalizerProcessorStep\"),"
+        },
+        {
+          "line": 245,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 9
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02f_verify_restored_processor_parity.py",
+      "sha256": "c2bc11726bf023d7044bd14d72ae93373f9c8ff7376b694022a489ac834d605a",
+      "matching_lines": [
+        {
+          "line": 167,
+          "text": "\"serialized_preprocessor_restored\": False,"
+        },
+        {
+          "line": 170,
+          "text": "\"restored_preprocessor_executed\": False,"
+        },
+        {
+          "line": 212,
+          "text": "config_filename=\"policy_preprocessor.json\","
+        },
+        {
+          "line": 216,
+          "text": "\"tokenizer_processor\": {"
+        },
+        {
+          "line": 217,
+          "text": "\"tokenizer_name\": str(backbone)"
+        },
+        {
+          "line": 222,
+          "text": "result[\"serialized_preprocessor_restored\"] = True"
+        },
+        {
+          "line": 235,
+          "text": "result[\"restored_preprocessor_stages\"] = ["
+        },
+        {
+          "line": 243,
+          "text": "result[\"restored_preprocessor_stages\"] == ["
+        },
+        {
+          "line": 247,
+          "text": "\"TokenizerProcessorStep\","
+        },
+        {
+          "line": 251,
+          "text": "\"Unexpected restored preprocessor stages\","
+        },
+        {
+          "line": 267,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 350,
+          "text": "result[\"preprocessor_saved_statistics\"] = verify_stats("
+        },
+        {
+          "line": 386,
+          "text": "result[\"factory_preprocessor_stages\"] = ["
+        },
+        {
+          "line": 433,
+          "text": "result[\"stage\"] = \"execute_restored_preprocessor\""
+        },
+        {
+          "line": 438,
+          "text": "result[\"restored_preprocessor_executed\"] = True"
+        },
+        {
+          "line": 440,
+          "text": "result[\"stage\"] = \"execute_factory_preprocessor\""
+        },
+        {
+          "line": 446,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 447,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 493,
+          "text": "result[\"preprocessor_tensor_comparisons\"] = comparisons"
+        },
+        {
+          "line": 630,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 682,
+          "text": "\"serialized_preprocessor_restored\","
+        },
+        {
+          "line": 685,
+          "text": "\"restored_preprocessor_executed\","
+        },
+        {
+          "line": 693,
+          "text": "print(\"\\nPREPROCESSOR TENSOR COMPARISONS\")"
+        },
+        {
+          "line": 696,
+          "text": "\"preprocessor_tensor_comparisons\", {}"
+        },
+        {
+          "line": 738,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 776,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 26
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/02g_verify_postprocessor_contract.py",
+      "sha256": "4f917457c5c633b5e73cbb7b7619d4fbe78b6aa96f48bf79861a70b9c853e44b",
+      "matching_lines": [
+        {
+          "line": 135,
+          "text": "print(\"PASS: all five preprocessor tensor outputs matched exactly\")"
+        },
+        {
+          "line": 415,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 502,
+          "text": "print(\"Saved preprocessor input parity: PREVIOUSLY VERIFIED\")"
+        },
+        {
+          "line": 531,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 4
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03_close_normalized_inference.py",
+      "sha256": "8f39bf3346c3ed6b60cab68e5850648a1f947f3ed20a1d3f8eeb7bcc7e480e49",
+      "matching_lines": [
+        {
+          "line": 210,
+          "text": "\"saved_preprocessing_parity_verified\","
+        },
+        {
+          "line": 285,
+          "text": "\"serialized_preprocessor_restored\","
+        },
+        {
+          "line": 287,
+          "text": "\"cpu_preprocessing_executed\","
+        },
+        {
+          "line": 312,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 313,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 333,
+          "text": "print(\"PASS: saved checkpoint preprocessor restored\")"
+        },
+        {
+          "line": 464,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 656,
+          "text": "\"canonical_tokenizer_identity_verified\","
+        },
+        {
+          "line": 739,
+          "text": "\"preprocessor\": digest(saved_pre_stats_path),"
+        },
+        {
+          "line": 748,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        },
+        {
+          "line": 787,
+          "text": "saved preprocessing and postprocessing pipelines."
+        },
+        {
+          "line": 804,
+          "text": "3. Restored the serialized preprocessor."
+        },
+        {
+          "line": 886,
+          "text": "- Canonical tokenizer identity: UNVERIFIED"
+        },
+        {
+          "line": 1018,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        }
+      ],
+      "match_count": 14
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03_preflight_normalized_inference.py",
+      "sha256": "982c858a9b97b60b3cec4f9430a1e387672328c74ee679134d7bda31fef39615",
+      "matching_lines": [
+        {
+          "line": 198,
+          "text": "\"Five-tensor preprocessing parity not verified\","
+        },
+        {
+          "line": 215,
+          "text": "\"policy_preprocessor.json\","
+        },
+        {
+          "line": 217,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\","
+        },
+        {
+          "line": 237,
+          "text": "print(\"PASS: restored preprocessor five-tensor parity\")"
+        },
+        {
+          "line": 336,
+          "text": "print(\"Checkpoint-associated preprocessing: VERIFIED IN TEST\")"
+        },
+        {
+          "line": 340,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 363,
+          "text": "\"saved_preprocessing_parity_verified\": True,"
+        },
+        {
+          "line": 372,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 8
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/03b_run_normalized_inference.py",
+      "sha256": "c91052bc5440d494315b96c1b7c2e04b6ad5960d8f72c55b0a1bc28ddabe8cc5",
+      "matching_lines": [
+        {
+          "line": 4,
+          "text": "processors, preprocess a recorded LIBERO observation, invoke"
+        },
+        {
+          "line": 131,
+          "text": "\"saved_preprocessing_parity_verified\","
+        },
+        {
+          "line": 191,
+          "text": "\"policy_preprocessor.json\","
+        },
+        {
+          "line": 193,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\","
+        },
+        {
+          "line": 202,
+          "text": "(BACKBONE / \"tokenizer.json\").is_file(),"
+        },
+        {
+          "line": 203,
+          "text": "\"Local tokenizer assets missing\","
+        },
+        {
+          "line": 208,
+          "text": "print(\"PASS: local tokenizer assets present\")"
+        },
+        {
+          "line": 231,
+          "text": "\"serialized_preprocessor_restored\": False,"
+        },
+        {
+          "line": 233,
+          "text": "\"cpu_preprocessing_executed\": False,"
+        },
+        {
+          "line": 358,
+          "text": "result[\"stage\"] = \"restore_saved_preprocessor\""
+        },
+        {
+          "line": 360,
+          "text": "preprocessor = DataProcessorPipeline.from_pretrained("
+        },
+        {
+          "line": 362,
+          "text": "config_filename=\"policy_preprocessor.json\","
+        },
+        {
+          "line": 368,
+          "text": "\"tokenizer_processor\": {"
+        },
+        {
+          "line": 369,
+          "text": "\"tokenizer_name\": str(backbone),"
+        },
+        {
+          "line": 374,
+          "text": "result[\"serialized_preprocessor_restored\"] = True"
+        },
+        {
+          "line": 396,
+          "text": "\"policy_preprocessor_step_5_normalizer_processor.safetensors\""
+        },
+        {
+          "line": 418,
+          "text": "\"Unexpected preprocessor statistics keys\","
+        },
+        {
+          "line": 464,
+          "text": "\"observation.images.image\","
+        },
+        {
+          "line": 465,
+          "text": "\"observation.images.image2\","
+        },
+        {
+          "line": 493,
+          "text": "result[\"stage\"] = \"execute_saved_preprocessing\""
+        },
+        {
+          "line": 496,
+          "text": "prepared = preprocessor(raw_observation)"
+        },
+        {
+          "line": 498,
+          "text": "result[\"cpu_preprocessing_executed\"] = True"
+        },
+        {
+          "line": 745,
+          "text": "\"TOKENIZERS_PARALLELISM\": \"false\","
+        },
+        {
+          "line": 799,
+          "text": "\"serialized_preprocessor_restored\","
+        },
+        {
+          "line": 801,
+          "text": "\"cpu_preprocessing_executed\","
+        },
+        {
+          "line": 854,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 879,
+          "text": "and result.get(\"serialized_preprocessor_restored\") is True"
+        },
+        {
+          "line": 892,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        }
+      ],
+      "match_count": 28
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/project/experiments/day37/04_close_day37.py",
+      "sha256": "8f62732aa8d2320c3a05b8f389c2cca397e27b09c2a527399e856b187d6a1c3b",
+      "matching_lines": [
+        {
+          "line": 30,
+          "text": "\"block1\": \"outputs/day37/01_tokenizer_normalization_audit.json\","
+        },
+        {
+          "line": 255,
+          "text": "section(\"2. VERIFY BLOCK 1 \u2014 TOKENIZER AND NORMALIZATION\")"
+        },
+        {
+          "line": 259,
+          "text": "== \"TOKENIZER_NORMALIZATION_DIAGNOSTIC_COMPLETED\","
+        },
+        {
+          "line": 305,
+          "text": "print(\"PASS: local tokenizer assets inspected\")"
+        },
+        {
+          "line": 326,
+          "text": "\"preprocessor_tensors\""
+        },
+        {
+          "line": 388,
+          "text": "\"Saved preprocessing parity unverified\","
+        },
+        {
+          "line": 407,
+          "text": "print(\"PASS: restored preprocessing numerical parity\")"
+        },
+        {
+          "line": 578,
+          "text": "b3_inference[\"canonical_tokenizer_identity_verified\"]"
+        },
+        {
+          "line": 580,
+          "text": "\"Tokenizer identity prematurely promoted\","
+        },
+        {
+          "line": 598,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        },
+        {
+          "line": 664,
+          "text": "\"local_tokenizer_assets_fingerprinted\": True,"
+        },
+        {
+          "line": 669,
+          "text": "\"restored_preprocessor_numerical_parity_verified\": True,"
+        },
+        {
+          "line": 686,
+          "text": "\"canonical_tokenizer_identity_verified\": False,"
+        },
+        {
+          "line": 736,
+          "text": "Validate the SmolVLA checkpoint's actual preprocessing and"
+        },
+        {
+          "line": 746,
+          "text": "## 2. Block 1 \u2014 Tokenizer and Normalization Audit"
+        },
+        {
+          "line": 750,
+          "text": "Inspected the local tokenizer configuration and the"
+        },
+        {
+          "line": 771,
+          "text": "The local tokenizer's canonical pretrained provenance"
+        },
+        {
+          "line": 780,
+          "text": "- `policy_preprocessor.json`"
+        },
+        {
+          "line": 782,
+          "text": "- `policy_preprocessor_step_5_normalizer_processor.safetensors`"
+        },
+        {
+          "line": 795,
+          "text": "between the saved preprocessor and postprocessor."
+        },
+        {
+          "line": 803,
+          "text": "with offline CPU/local-tokenizer overrides."
+        },
+        {
+          "line": 820,
+          "text": "- Both RGB camera tensors."
+        },
+        {
+          "line": 839,
+          "text": "2. Restored the saved checkpoint preprocessor."
+        },
+        {
+          "line": 896,
+          "text": "preprocessing \u2192 normalized SmolVLA model input \u2192"
+        },
+        {
+          "line": 910,
+          "text": "- Canonical tokenizer identity: UNVERIFIED"
+        },
+        {
+          "line": 985,
+          "text": "Validated the checkpoint-specific preprocessing and"
+        },
+        {
+          "line": 999,
+          "text": "preprocessor, postprocessor, and normalization tensors."
+        },
+        {
+          "line": 1032,
+          "text": "checkpoint's saved preprocessing and postprocessing"
+        },
+        {
+          "line": 1044,
+          "text": "Action units, controller compatibility, tokenizer"
+        },
+        {
+          "line": 1085,
+          "text": "1. Tokenizer and normalization audit."
+        },
+        {
+          "line": 1096,
+          "text": "- Preprocessor output parity: VERIFIED IN TEST"
+        },
+        {
+          "line": 1108,
+          "text": "- Canonical tokenizer identity: UNVERIFIED"
+        },
+        {
+          "line": 1264,
+          "text": "print(\"Canonical tokenizer identity: UNVERIFIED\")"
+        }
+      ],
+      "match_count": 33
+    }
+  ],
+  "tokenizer_asset_presence": {
+    "tokenizer.json": {
+      "exists": true,
+      "sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a"
+    },
+    "tokenizer_config.json": {
+      "exists": true,
+      "sha256": "dd9ce2ab89a3dd881bd9378f1a79b943a064b9275a7e1706d5b7b47b68977913"
+    },
+    "special_tokens_map.json": {
+      "exists": true,
+      "sha256": "2dfea2a426162316ff1567c82bc6d36d9690cd9f90455f075c77daca78b45c60"
+    },
+    "config.json": {
+      "exists": true,
+      "sha256": "ea6bc1237e96247f6258de3e202e2e62b93d6f386dc47e7b36b5588bf3a15e17"
+    },
+    "preprocessor_config.json": {
+      "exists": true,
+      "sha256": "149e315d9410368e5491455bb06e0f763426e9e56cca731c13b24404a29b6374"
+    }
+  },
+  "controller_runtime_compatibility_verified": false,
+  "exact_image_transform_provenance_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "original_training_provenance_verified": false,
+  "bddl_runtime_compatibility_verified": false,
+  "camera_mapping_verified": false,
+  "live_rollout_authorized": false,
+  "action_adapter_authorized": false,
+  "model_to_controller_calibration_verified": false,
+  "expert_action_values_read": false,
+  "observation_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
