@@ -1,0 +1,424 @@
+{
+  "research_day": 33,
+  "block": 1,
+  "execution_recorded_at": "2026-10-22T18:30:15.511708+08:00",
+  "baseline_commit": "907477c",
+  "status": "NON_ORACLE_INFERENCE_SOURCE_AUDIT_PASSED",
+  "method": "read_only_tracked_source_AST_and_keyword_audit",
+  "tracked_python_files_inspected": 237,
+  "runtime_source_files_inspected": 30,
+  "experiment_files_inspected": 207,
+  "source_parse_failures": [],
+  "source_indicator_counts": {
+    "reasoning_ids": 26,
+    "reasoning_generation": 2,
+    "oracle_reference_indicators": 8,
+    "expert_action_indicators": 0,
+    "future_information_indicators": 0,
+    "policy_inference_indicators": 0,
+    "adapter_integration_indicators": 19,
+    "instruction_boundary_indicators": 16
+  },
+  "experiment_indicator_counts": {
+    "reasoning_ids": 128,
+    "reasoning_generation": 37,
+    "oracle_reference_indicators": 92,
+    "expert_action_indicators": 77,
+    "future_information_indicators": 60,
+    "policy_inference_indicators": 134,
+    "adapter_integration_indicators": 153,
+    "instruction_boundary_indicators": 87
+  },
+  "source_indicator_examples": {
+    "reasoning_ids": [
+      {
+        "file": "src/reasoning/adapter_authorization.py",
+        "line": 32,
+        "text": "reasoning_ids=None,"
+      },
+      {
+        "file": "src/reasoning/adapter_authorization.py",
+        "line": 50,
+        "text": "reasoning_ids is not None"
+      },
+      {
+        "file": "src/reasoning/adapter_authorization.py",
+        "line": 51,
+        "text": "and not isinstance(reasoning_ids, torch.Tensor)"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 31,
+        "text": "reasoning_ids=None,"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 44,
+        "text": "reasoning_ids=reasoning_ids,"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 52,
+        "text": "reasoning_ids=reasoning_ids,"
+      },
+      {
+        "file": "src/reasoning/inference_source_boundary.py",
+        "line": 32,
+        "text": "reasoning_ids: None"
+      },
+      {
+        "file": "src/reasoning/inference_source_boundary.py",
+        "line": 119,
+        "text": "reasoning_ids=None,"
+      },
+      {
+        "file": "src/reasoning/inference_source_boundary.py",
+        "line": 125,
+        "text": "def require_reasoning_conditioning(cls, batch, reasoning_ids=None):"
+      },
+      {
+        "file": "src/reasoning/inference_source_boundary.py",
+        "line": 128,
+        "text": "if reasoning_ids is not None:"
+      },
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 65,
+        "text": "def forward(self, reasoning_ids: torch.Tensor) -> torch.Tensor:"
+      },
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 66,
+        "text": "if reasoning_ids.ndim != 2 or reasoning_ids.shape[1] != 5:"
+      }
+    ],
+    "reasoning_generation": [
+      {
+        "file": "src/reasoning/bound_instruction_contract.py",
+        "line": 269,
+        "text": "\"non_oracle_reasoning_generator_verified\": False,"
+      },
+      {
+        "file": "src/reasoning/bound_instruction_tensor_boundary.py",
+        "line": 155,
+        "text": "\"non_oracle_reasoning_generator_verified\": False,"
+      }
+    ],
+    "oracle_reference_indicators": [
+      {
+        "file": "src/reasoning/bound_instruction_contract.py",
+        "line": 269,
+        "text": "\"non_oracle_reasoning_generator_verified\": False,"
+      },
+      {
+        "file": "src/reasoning/bound_instruction_tensor_boundary.py",
+        "line": 155,
+        "text": "\"non_oracle_reasoning_generator_verified\": False,"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 58,
+        "text": "offline_gold_reasoning: object | None = None"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 75,
+        "text": "non_oracle_reasoning_source_verified: bool"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 133,
+        "text": "if claim.offline_gold_reasoning is not None:"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 175,
+        "text": "non_oracle_reasoning_source_verified=False,"
+      },
+      {
+        "file": "src/reasoning/runtime_instruction_provenance.py",
+        "line": 44,
+        "text": "reasoning_labels: object | None = None"
+      },
+      {
+        "file": "src/reasoning/runtime_instruction_provenance.py",
+        "line": 160,
+        "text": "if claim.reasoning_labels is not None:"
+      }
+    ],
+    "expert_action_indicators": [],
+    "future_information_indicators": [],
+    "policy_inference_indicators": [],
+    "adapter_integration_indicators": [
+      {
+        "file": "src/reasoning/adapter_authorization.py",
+        "line": 17,
+        "text": "class AdapterAuthorizationBoundary:"
+      },
+      {
+        "file": "src/reasoning/adapter_authorization.py",
+        "line": 34,
+        "text": "if entrypoint not in AdapterAuthorizationBoundary.ENTRYPOINTS:"
+      },
+      {
+        "file": "src/reasoning/fixed_probe_adapter.py",
+        "line": 12,
+        "text": "from src.reasoning.learned_state_adapter import ReasoningStateAdapter"
+      },
+      {
+        "file": "src/reasoning/fixed_probe_adapter.py",
+        "line": 32,
+        "text": "adapter = ReasoningStateAdapter("
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 12,
+        "text": "AdapterAuthorizationBoundary,"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 21,
+        "text": "ReasoningStateAdapter,"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 36,
+        "text": "if not isinstance(adapter, ReasoningStateAdapter):"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 37,
+        "text": "raise TypeError(\"Expected ReasoningStateAdapter\")"
+      },
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 40,
+        "text": "AdapterAuthorizationBoundary.require_authorized_injection("
+      },
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 22,
+        "text": "AdapterAuthorizationBoundary,"
+      },
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 26,
+        "text": "class ReasoningStateAdapter(nn.Module):"
+      },
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 93,
+        "text": "def inject_reasoning_at_state_projection("
+      }
+    ],
+    "instruction_boundary_indicators": [
+      {
+        "file": "src/reasoning/bound_instruction_contract.py",
+        "line": 128,
+        "text": "metadata.runtime_instruction_authenticated,"
+      },
+      {
+        "file": "src/reasoning/bound_instruction_contract.py",
+        "line": 268,
+        "text": "\"runtime_instruction_authenticated\": False,"
+      },
+      {
+        "file": "src/reasoning/bound_instruction_contract.py",
+        "line": 274,
+        "text": "def require_authenticated_runtime_instruction(record):"
+      },
+      {
+        "file": "src/reasoning/bound_instruction_tensor_boundary.py",
+        "line": 154,
+        "text": "\"runtime_instruction_authenticated\": False,"
+      },
+      {
+        "file": "src/reasoning/bound_tensor_continuity.py",
+        "line": 168,
+        "text": "\"runtime_instruction_authenticated\": False,"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 73,
+        "text": "runtime_instruction_authenticated: bool"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 96,
+        "text": "def audit_untrusted_acquisition_claim(record, claim):"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 155,
+        "text": "result.runtime_instruction_authenticated is not False"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 173,
+        "text": "runtime_instruction_authenticated=False,"
+      },
+      {
+        "file": "src/reasoning/instruction_acquisition_evidence.py",
+        "line": 184,
+        "text": "audit_untrusted_acquisition_claim(record, claim)"
+      },
+      {
+        "file": "src/reasoning/libero_bound_source.py",
+        "line": 66,
+        "text": "runtime_instruction_authenticated: bool = False"
+      },
+      {
+        "file": "src/reasoning/runtime_instruction_provenance.py",
+        "line": 54,
+        "text": "runtime_instruction_authenticated: bool"
+      }
+    ]
+  },
+  "static_source_call_sites": {
+    "generate": [],
+    "predict_reasoning": [],
+    "register_forward_hook": [
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 149,
+        "expression": "state_projection.register_forward_hook"
+      }
+    ],
+    "generate_reasoning": [],
+    "from_pretrained": [],
+    "predict_action_chunk": [],
+    "guarded_temporal_adapter_injection": [],
+    "require_authorized_injection": [
+      {
+        "file": "src/reasoning/inference_adapter_guard.py",
+        "line": 40,
+        "expression": "AdapterAuthorizationBoundary.require_authorized_injection"
+      },
+      {
+        "file": "src/reasoning/learned_state_adapter.py",
+        "line": 108,
+        "expression": "AdapterAuthorizationBoundary.require_authorized_injection"
+      },
+      {
+        "file": "src/reasoning/temporal_adapter_guard.py",
+        "line": 38,
+        "expression": "AdapterAuthorizationBoundary.require_authorized_injection"
+      }
+    ],
+    "select_action": [],
+    "inject_reasoning_at_state_projection": [],
+    "guarded_inference_adapter_injection": []
+  },
+  "priority_module_definitions": {
+    "src/reasoning/learned_state_adapter.py": [
+      "ReasoningStateAdapter",
+      "inject_reasoning_at_state_projection"
+    ],
+    "src/reasoning/inference_source_boundary.py": [
+      "ReasoningSourceDecision",
+      "InferenceSourceBoundary"
+    ],
+    "src/reasoning/inference_adapter_guard.py": [
+      "guarded_inference_adapter_injection"
+    ],
+    "src/reasoning/temporal_provenance.py": [
+      "ClaimedInputStamp",
+      "TemporalAuditDecision",
+      "TemporalProvenanceBoundary"
+    ],
+    "src/reasoning/temporal_adapter_guard.py": [
+      "guarded_temporal_adapter_injection"
+    ],
+    "src/reasoning/adapter_authorization.py": [
+      "AdapterAuthorizationBoundary"
+    ],
+    "src/reasoning/runtime_instruction_provenance.py": [
+      "LocalInstructionProvenanceClaim",
+      "InstructionProvenanceDecision",
+      "_require_local_record",
+      "build_local_diagnostic_claim",
+      "audit_local_instruction_claim",
+      "require_authenticated_runtime_instruction"
+    ],
+    "src/reasoning/instruction_acquisition_evidence.py": [
+      "InstructionAcquisitionClaim",
+      "AcquisitionEvidenceDecision",
+      "build_untrusted_local_acquisition_claim",
+      "audit_untrusted_acquisition_claim",
+      "require_authenticated_instruction_acquisition"
+    ],
+    "src/reasoning/bound_instruction_contract.py": [
+      "LocalObservationInstructionRecord",
+      "_fingerprint_binding",
+      "_observation_arrays",
+      "_require_local_metadata",
+      "_require_local_receipt",
+      "read_local_observation_instruction",
+      "verify_local_observation_instruction",
+      "require_authenticated_runtime_instruction"
+    ],
+    "src/reasoning/bound_instruction_tensor_boundary.py": [
+      "InstructionTensorAudit",
+      "build_instruction_tensor_audit",
+      "verify_instruction_tensor_audit",
+      "require_authorized_reasoning_input"
+    ]
+  },
+  "policy_component_definitions_reviewed": [
+    "src/causal/reasoning_schema.py",
+    "src/causal_vla/reasoning_loss.py",
+    "src/policies/openvla_policy.py",
+    "src/policies/vla_policy_interface.py"
+  ],
+  "installed_distribution_metadata": {
+    "torch": "2.11.0",
+    "transformers": "5.5.4",
+    "lerobot": "0.6.1"
+  },
+  "future_contract_requirements": [
+    "Identify genuine inference-time observation interfaces",
+    "Identify task-instruction provenance requirements",
+    "Distinguish prototype reasoning IDs from generated outputs",
+    "Specify a verifiable non-oracle reasoning source",
+    "Exclude offline reasoning labels during inference",
+    "Exclude expert actions and future observations",
+    "Verify temporal availability of reasoning inputs",
+    "Verify reasoning tensor shape, vocabulary, dtype, device",
+    "Inspect installed SmolVLA policy interfaces",
+    "Preserve independent adapter authorization",
+    "Define measurable reasoning-action faithfulness evaluation",
+    "Preserve G5/G6/G7 and zero-training restrictions"
+  ],
+  "reasoning_prototypes_present": true,
+  "inference_guard_interfaces_present": true,
+  "keyword_matches_prove_oracle_leakage": false,
+  "static_inventory_proves_absence_of_other_paths": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "runtime_instruction_authenticated": false,
+  "full_smolvla_integration_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "full_smolvla_loaded": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "source_sha256": {
+    "src/reasoning/learned_state_adapter.py": "03cb436009c52e275d004025f131f6af18ab1d656fd8dae99c67d97b7dbe8ae7",
+    "src/reasoning/inference_source_boundary.py": "4d1450d653fb76c1937380e05fdbe89053addbf762a697f915a04d33642d0e84",
+    "src/reasoning/inference_adapter_guard.py": "a980583e4bca0115b9913d15579b64973a4e0f5bd1983918b610dfd8c042334a",
+    "src/reasoning/temporal_provenance.py": "26efa522a67088ad2214ff862cbebad11788b434ee5e4c0077e2e49b433fd06c",
+    "src/reasoning/temporal_adapter_guard.py": "b16f77bf8e152d295db633923b39d5454f16e28cac264575d5d0d4ce45fc980c",
+    "src/reasoning/adapter_authorization.py": "5ace97a1bacdc6b145a1a4536a7ba42dccc33b05c19187aa256f87bf36b1f74d",
+    "src/reasoning/runtime_instruction_provenance.py": "8881d0cc6944e5db7315ea9f3edaa355f191a8bb2b0cea28420afcf27861729e",
+    "src/reasoning/instruction_acquisition_evidence.py": "c18fff39600a417d723927408674fd267b87d7131259d0443074d171ce1c460f",
+    "src/reasoning/bound_instruction_contract.py": "a7408449d3bc11f5c825baf01c0fc4fb777b6da7bd0eedcf68425013acdd094e",
+    "src/reasoning/bound_instruction_tensor_boundary.py": "9f17afdd20a114e4322b42d4010e475118cf18a4edaf4d440bc7e7335d9b9256"
+  }
+}
