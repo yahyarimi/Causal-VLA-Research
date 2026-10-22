@@ -1,0 +1,129 @@
+{
+  "research_day": 37,
+  "block": 1,
+  "substep": "typed_postprocessor_probe",
+  "baseline_commit": "9a65a1b",
+  "execution_recorded_at": "2026-10-22T21:55:24.296987+08:00",
+  "status": "TYPED_POSTPROCESSOR_PROBE_RECORDED",
+  "previous_audit_completed": true,
+  "runtime_result": {
+    "status": "TYPED_POSTPROCESSOR_DIAGNOSTIC_COMPLETED",
+    "actual_checkpoint_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "synthetic_statistics_used_only_for_diagnostic": true,
+    "authentic_training_stats_verified": false,
+    "canonical_tokenizer_identity_verified": false,
+    "action_calibration_verified": false,
+    "optimizer_steps": 0,
+    "stage": "completed",
+    "policy_action_symbol": "<class 'torch.Tensor'>",
+    "policy_action_is_tensor_alias": true,
+    "configured_mapping": {
+      "VISUAL": "NormalizationMode.IDENTITY",
+      "STATE": "NormalizationMode.MEAN_STD",
+      "ACTION": "NormalizationMode.MEAN_STD"
+    },
+    "preprocessor_steps": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "postprocessor_steps": [
+      "UnnormalizerProcessorStep",
+      "DeviceProcessorStep"
+    ],
+    "postprocessor_stats_status": [
+      {
+        "step": "UnnormalizerProcessorStep",
+        "stats_is_none": false,
+        "stats_keys": []
+      }
+    ],
+    "no_stats_typed_probe": {
+      "status": "PASS",
+      "input_type": "Tensor",
+      "output_type": "Tensor",
+      "output": {
+        "shape": [
+          1,
+          50,
+          7
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "minimum": -1.0,
+        "maximum": 1.0
+      },
+      "unchanged": true,
+      "max_abs_difference": 0.0
+    },
+    "synthetic_stats_probe": {
+      "status": "PASS",
+      "output": {
+        "shape": [
+          1,
+          50,
+          7
+        ],
+        "dtype": "torch.float32",
+        "finite": true,
+        "minimum": -1.0,
+        "maximum": 9.0
+      },
+      "formula_tested": "action * artificial_std + artificial_mean",
+      "max_abs_deviation_from_formula": 0.0,
+      "formula_agrees_within_1e_5": true,
+      "artificial_mean": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "artificial_std": [
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0,
+        2.0
+      ],
+      "not_checkpoint_training_statistics": true
+    },
+    "newline_tokenization": {
+      "plain_token_count": 19,
+      "newline_token_count": 20,
+      "new_line_changes_token_ids": true,
+      "newline_token_sequence_extends_plain": true
+    }
+  },
+  "canonical_dataset_statistics_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "actual_libero_action_scaling_verified": false,
+  "actual_model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "robot_actions_executed": false,
+  "global_policy_input_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_globally_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

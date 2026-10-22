@@ -1,0 +1,351 @@
+{
+  "research_day": 37,
+  "block": 1,
+  "baseline_commit": "9a65a1b",
+  "execution_recorded_at": "2026-10-22T21:51:51.689416+08:00",
+  "status": "TOKENIZER_NORMALIZATION_DIAGNOSTIC_COMPLETED",
+  "original_vlm_identifier": "HuggingFaceTB/SmolVLM2-500M-Instruct",
+  "tokenizer_asset_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets",
+  "tokenizer_asset_fingerprints": {
+    "config.json": {
+      "present": true,
+      "size_bytes": 3767,
+      "sha256": "ea6bc1237e96247f6258de3e202e2e62b93d6f386dc47e7b36b5588bf3a15e17"
+    },
+    "tokenizer.json": {
+      "present": true,
+      "size_bytes": 3548256,
+      "sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a"
+    },
+    "tokenizer_config.json": {
+      "present": true,
+      "size_bytes": 28626,
+      "sha256": "dd9ce2ab89a3dd881bd9378f1a79b943a064b9275a7e1706d5b7b47b68977913"
+    },
+    "special_tokens_map.json": {
+      "present": true,
+      "size_bytes": 868,
+      "sha256": "2dfea2a426162316ff1567c82bc6d36d9690cd9f90455f075c77daca78b45c60"
+    },
+    "added_tokens.json": {
+      "present": true,
+      "size_bytes": 4739,
+      "sha256": "74135b8664b56088c0006f1c8e848d79a8eba003411f72ebf1dc2ee96227be3a"
+    },
+    "vocab.json": {
+      "present": true,
+      "size_bytes": 800662,
+      "sha256": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+    },
+    "merges.txt": {
+      "present": true,
+      "size_bytes": 466391,
+      "sha256": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510"
+    },
+    "processor_config.json": {
+      "present": true,
+      "size_bytes": 67,
+      "sha256": "f3ad45028447b3562b4752be0d5916d6806c1ef589091a469608dcf0faa1737c"
+    },
+    "preprocessor_config.json": {
+      "present": true,
+      "size_bytes": 599,
+      "sha256": "149e315d9410368e5491455bb06e0f763426e9e56cca731c13b24404a29b6374"
+    },
+    "generation_config.json": {
+      "present": true,
+      "size_bytes": 136,
+      "sha256": "34835060c9f0f74d1acb456cc72ca32746d3843d9eb5f578f9cbffac1d2eb840"
+    }
+  },
+  "tokenizer_metadata_excerpts": {
+    "tokenizer_config.json": {
+      "tokenizer_class": "'GPT2Tokenizer'",
+      "model_max_length": "8192",
+      "bos_token": "'<|im_start|>'",
+      "eos_token": "'<end_of_utterance>'",
+      "pad_token": "'<|im_end|>'",
+      "unk_token": "'<|endoftext|>'"
+    },
+    "special_tokens_map.json": {
+      "bos_token": "{'content': '<|im_start|>', 'lstrip': False, 'normalized': False, 'rstrip': False, 'single_word': False}",
+      "eos_token": "{'content': '<end_of_utterance>', 'lstrip': False, 'normalized': False, 'rstrip': False, 'single_word': False}",
+      "pad_token": "{'content': '<|im_end|>', 'lstrip': False, 'normalized': False, 'rstrip': False, 'single_word': False}",
+      "unk_token": "{'content': '<|endoftext|>', 'lstrip': False, 'normalized': False, 'rstrip': False, 'single_word': False}"
+    }
+  },
+  "policy_configuration_related_fields": [
+    {
+      "path": "input_features",
+      "value_preview": "{'observation.images.image': {'type': 'VISUAL', 'shape': [3, 256, 256]}, 'observation.images.image2': {'type': 'VISUAL', 'shape': [3, 256, 256]}, 'observation.state': {'type': 'STATE', 'shape': [8]}}"
+    },
+    {
+      "path": "input_features.observation.state",
+      "value_preview": "{'type': 'STATE', 'shape': [8]}"
+    },
+    {
+      "path": "output_features",
+      "value_preview": "{'action': {'type': 'ACTION', 'shape': [7]}}"
+    },
+    {
+      "path": "output_features.action",
+      "value_preview": "{'type': 'ACTION', 'shape': [7]}"
+    },
+    {
+      "path": "n_action_steps",
+      "value_preview": "1"
+    },
+    {
+      "path": "normalization_mapping",
+      "value_preview": "{'VISUAL': 'IDENTITY', 'STATE': 'MEAN_STD', 'ACTION': 'MEAN_STD'}"
+    },
+    {
+      "path": "normalization_mapping.STATE",
+      "value_preview": "'MEAN_STD'"
+    },
+    {
+      "path": "normalization_mapping.ACTION",
+      "value_preview": "'MEAN_STD'"
+    },
+    {
+      "path": "max_state_dim",
+      "value_preview": "32"
+    },
+    {
+      "path": "max_action_dim",
+      "value_preview": "32"
+    },
+    {
+      "path": "use_delta_joint_actions_aloha",
+      "value_preview": "False"
+    },
+    {
+      "path": "train_state_proj",
+      "value_preview": "True"
+    },
+    {
+      "path": "optimizer_grad_clip_norm",
+      "value_preview": "10"
+    }
+  ],
+  "normalization_file_candidates": [],
+  "candidate_search_directories_visited": 40,
+  "candidate_search_truncated": false,
+  "installed_source_audit": {
+    "configuration": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/configuration_smolvla.py",
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "total_lines": 159,
+      "matching_line_count": 5,
+      "matching_lines": [
+        {
+          "line": 17,
+          "text": "from lerobot.configs import FeatureType, NormalizationMode, PolicyFeature, PreTrainedConfig"
+        },
+        {
+          "line": 32,
+          "text": "normalization_mapping: dict[str, NormalizationMode] = field("
+        },
+        {
+          "line": 34,
+          "text": "\"VISUAL\": NormalizationMode.IDENTITY,"
+        },
+        {
+          "line": 35,
+          "text": "\"STATE\": NormalizationMode.MEAN_STD,"
+        },
+        {
+          "line": 36,
+          "text": "\"ACTION\": NormalizationMode.MEAN_STD,"
+        }
+      ]
+    },
+    "processor": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/processor_smolvla.py",
+      "sha256": "b28e31c7b97c564edc6ad1aabe451fb59931b406ff7a6ed1fdff9d1af365d7ec",
+      "total_lines": 82,
+      "matching_line_count": 7,
+      "matching_lines": [
+        {
+          "line": 35,
+          "text": "dataset_stats: dict[str, dict[str, torch.Tensor]] | None = None,"
+        },
+        {
+          "line": 45,
+          "text": "2.  Normalizing input and output features based on dataset statistics."
+        },
+        {
+          "line": 53,
+          "text": "2.  Unnormalizing the output actions to their original scale."
+        },
+        {
+          "line": 57,
+          "text": "dataset_stats: A dictionary of statistics for normalization."
+        },
+        {
+          "line": 63,
+          "text": "steps = make_default_policy_processor_steps(config, dataset_stats)"
+        },
+        {
+          "line": 76,
+          "text": "steps.normalize,"
+        },
+        {
+          "line": 79,
+          "text": "steps.unnormalize,"
+        }
+      ]
+    },
+    "model": {
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "total_lines": 810,
+      "matching_line_count": 13,
+      "matching_lines": [
+        {
+          "line": 63,
+          "text": "from lerobot.utils.constants import ACTION, OBS_LANGUAGE_ATTENTION_MASK, OBS_LANGUAGE_TOKENS, OBS_STATE"
+        },
+        {
+          "line": 88,
+          "text": "def normalize(x, min_val, max_val):"
+        },
+        {
+          "line": 92,
+          "text": "def unnormalize(x, min_val, max_val):"
+        },
+        {
+          "line": 109,
+          "text": "value = unnormalize(value, min_val=0.01844, max_val=0.05800)"
+        },
+        {
+          "line": 119,
+          "text": "# Normalize to [0, 1]."
+        },
+        {
+          "line": 121,
+          "text": "return normalize(value, min_val=0.4, max_val=1.5)"
+        },
+        {
+          "line": 129,
+          "text": "value = unnormalize(value, min_val=0.4, max_val=1.5)"
+        },
+        {
+          "line": 133,
+          "text": "return normalize(value, min_val=-0.6213, max_val=1.4910)"
+        },
+        {
+          "line": 138,
+          "text": "value = unnormalize(value, min_val=-0.6213, max_val=1.4910)"
+        },
+        {
+          "line": 139,
+          "text": "return normalize(value, min_val=0.4, max_val=1.5)"
+        },
+        {
+          "line": 359,
+          "text": "# Normalize from range [0,1] to [-1,1] as expacted by siglip"
+        },
+        {
+          "line": 583,
+          "text": "# Normalize image embeddings"
+        },
+        {
+          "line": 609,
+          "text": "# Normalize language embeddings"
+        }
+      ]
+    }
+  },
+  "dynamic_processor_diagnostic": {
+    "status": "OFFLINE_PROCESSOR_SEMANTICS_AUDIT_COMPLETED",
+    "tokenizer_loaded": true,
+    "processor_factory_constructed": true,
+    "postprocessor_probe_attempted": true,
+    "postprocessor_probe_succeeded": false,
+    "dataset_stats_supplied": false,
+    "model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_action_executed": false,
+    "optimizer_steps": 0,
+    "tokenizer_class": "GPT2Tokenizer",
+    "tokenizer_vocab_size": 49280,
+    "instruction_token_count": 19,
+    "instruction_token_ids": [
+      18188,
+      614,
+      260,
+      2632,
+      12505,
+      826,
+      260,
+      6496,
+      284,
+      260,
+      689,
+      1558,
+      7109,
+      284,
+      1379,
+      357,
+      335,
+      260,
+      6496
+    ],
+    "tokenizer_special_ids": {
+      "bos": 1,
+      "eos": 49279,
+      "pad": 2,
+      "unk": 0
+    },
+    "normalization_mapping_class": "dict",
+    "normalization_mapping_repr": "{'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>, 'STATE': <NormalizationMode.MEAN_STD: 'MEAN_STD'>, 'ACTION': <NormalizationMode.MEAN_STD: 'MEAN_STD'>}",
+    "preprocessor": {
+      "class": "DataProcessorPipeline",
+      "module": "lerobot.processor.pipeline",
+      "repr_preview": "DataProcessorPipeline(name='policy_preprocessor', steps=6: [RenameObservationsProcessorStep, AddBatchDimensionProcessorStep, ..., NormalizerProcessorStep])",
+      "steps": [
+        "RenameObservationsProcessorStep",
+        "AddBatchDimensionProcessorStep",
+        "NewLineTaskProcessorStep",
+        "TokenizerProcessorStep",
+        "DeviceProcessorStep",
+        "NormalizerProcessorStep"
+      ]
+    },
+    "postprocessor": {
+      "class": "DataProcessorPipeline",
+      "module": "lerobot.processor.pipeline",
+      "repr_preview": "DataProcessorPipeline(name='policy_postprocessor', steps=2: [UnnormalizerProcessorStep, DeviceProcessorStep])",
+      "steps": [
+        "UnnormalizerProcessorStep",
+        "DeviceProcessorStep"
+      ]
+    },
+    "postprocessor_probe_error_type": "ValueError",
+    "postprocessor_probe_error": "Action should be a PolicyAction type got <class 'dict'>"
+  },
+  "canonical_tokenizer_identity_verified": false,
+  "checkpoint_dataset_statistics_authenticated": false,
+  "action_scaling_calibration_verified": false,
+  "actual_model_weights_loaded_this_block": false,
+  "policy_inference_executed_this_block": false,
+  "robot_actions_executed": false,
+  "previous_day_cpu_inference_verified": true,
+  "global_policy_input_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_globally_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
