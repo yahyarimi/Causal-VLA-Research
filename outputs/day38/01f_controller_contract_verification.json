@@ -1,0 +1,350 @@
+{
+  "research_day": 38,
+  "block": 1,
+  "substep": "recorded_controller_contract_verification_corrected",
+  "baseline_commit": "f43f61c",
+  "recorded_at": "2026-10-23T06:38:44.461729+08:00",
+  "status": "RECORDED_CONTROLLER_CONTRACT_VERIFIED",
+  "original_hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "recorded_episode": "demo_0",
+  "recorded_timestep": 19,
+  "recorded_action_dataset": {
+    "shape": [
+      98,
+      7
+    ],
+    "dtype": "float64",
+    "values_read": false
+  },
+  "recorded_robot": [
+    "Panda"
+  ],
+  "recorded_controller": {
+    "type": "OSC_POSE",
+    "input_max": 1,
+    "input_min": -1,
+    "output_max": [
+      0.05,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "output_min": [
+      -0.05,
+      -0.05,
+      -0.05,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "kp": 150,
+    "damping_ratio": 1,
+    "impedance_mode": "fixed",
+    "kp_limits": [
+      0,
+      300
+    ],
+    "damping_ratio_limits": [
+      0,
+      10
+    ],
+    "position_limits": null,
+    "orientation_limits": null,
+    "uncouple_pos_ori": true,
+    "control_delta": true,
+    "interpolation": null,
+    "ramp_ratio": 0.2
+  },
+  "recorded_control_frequency": 20,
+  "recorded_problem_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "checkpoint_action_contract": {
+    "chunk_size": 50,
+    "n_action_steps": 1,
+    "action_dimension": 7
+  },
+  "recorded_image_contract": {
+    "recorded_camera_names": [
+      "robot0_eye_in_hand",
+      "agentview"
+    ],
+    "recorded_camera_height": 128,
+    "recorded_camera_width": 128,
+    "checkpoint_image_features": {
+      "observation.images.image": [
+        3,
+        256,
+        256
+      ],
+      "observation.images.image2": [
+        3,
+        256,
+        256
+      ]
+    }
+  },
+  "bddl_references": {
+    "hdf5_data_bddl_file_name": "libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+    "env_args_bddl_file": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+    "env_kwargs_bddl_file_name": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl"
+  },
+  "source_inspections": {
+    "environment_wrapper": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+      "matching_lines": 10,
+      "excerpts": [
+        {
+          "start_line": 15,
+          "end_line": 21,
+          "text": "15:         bddl_file_name,\n16:         robots=[\"Panda\"],\n17:         controller=\"OSC_POSE\",\n18:         gripper_types=\"default\",\n19:         initialization_noise=None,\n20:         use_camera_obs=True,\n21:         has_renderer=False,"
+        },
+        {
+          "start_line": 16,
+          "end_line": 22,
+          "text": "16:         robots=[\"Panda\"],\n17:         controller=\"OSC_POSE\",\n18:         gripper_types=\"default\",\n19:         initialization_noise=None,\n20:         use_camera_obs=True,\n21:         has_renderer=False,\n22:         has_offscreen_renderer=True,"
+        },
+        {
+          "start_line": 25,
+          "end_line": 31,
+          "text": "25:         render_visual_mesh=True,\n26:         render_gpu_device_id=-1,\n27:         control_freq=20,\n28:         horizon=1000,\n29:         ignore_done=False,\n30:         hard_reset=True,\n31:         camera_names=["
+        },
+        {
+          "start_line": 45,
+          "end_line": 51,
+          "text": "45:         ), f\"[error] {bddl_file_name} does not exist!\"\n46: \n47:         controller_configs = suite.load_controller_config(default_controller=controller)\n48: \n49:         problem_info = BDDLUtils.get_problem_info(bddl_file_name)\n50:         # Check if we're using a multi-armed environment and use env_configuration argument if so\n51: "
+        },
+        {
+          "start_line": 57,
+          "end_line": 63,
+          "text": "57:             bddl_file_name,\n58:             robots=robots,\n59:             controller_configs=controller_configs,\n60:             gripper_types=gripper_types,\n61:             initialization_noise=initialization_noise,\n62:             use_camera_obs=use_camera_obs,\n63:             has_renderer=has_renderer,"
+        },
+        {
+          "start_line": 58,
+          "end_line": 64,
+          "text": "58:             robots=robots,\n59:             controller_configs=controller_configs,\n60:             gripper_types=gripper_types,\n61:             initialization_noise=initialization_noise,\n62:             use_camera_obs=use_camera_obs,\n63:             has_renderer=has_renderer,\n64:             has_offscreen_renderer=has_offscreen_renderer,"
+        },
+        {
+          "start_line": 67,
+          "end_line": 73,
+          "text": "67:             render_visual_mesh=render_visual_mesh,\n68:             render_gpu_device_id=render_gpu_device_id,\n69:             control_freq=control_freq,\n70:             horizon=horizon,\n71:             ignore_done=ignore_done,\n72:             hard_reset=hard_reset,\n73:             camera_names=camera_names,"
+        },
+        {
+          "start_line": 86,
+          "end_line": 92,
+          "text": "86: \n87:     def step(self, action):\n88:         return self.env.step(action)\n89: \n90:     def reset(self):\n91:         success = False\n92:         while not success:"
+        },
+        {
+          "start_line": 185,
+          "end_line": 191,
+          "text": "185: \n186:     def step(self, action):\n187:         return self.env.step(action)\n188: \n189:     def reset(self):\n190:         obs = self.env.reset()\n191:         self.segmentation_id_mapping = {}"
+        },
+        {
+          "start_line": 196,
+          "end_line": 202,
+          "text": "196: \n197:         for i, instance_name in enumerate(list(self.env.model.instances_to_ids.keys())):\n198:             if instance_name not in [\"Panda0\", \"RethinkMount0\", \"PandaGripper0\"]:\n199:                 self.segmentation_id_mapping[i] = instance_name\n200: \n201:         self.instance_to_id = {\n202:             v: k + 1 for k, v in self.segmentation_id_mapping.items()"
+        }
+      ]
+    },
+    "environment_domain": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "matching_lines": 21,
+      "excerpts": [
+        {
+          "start_line": 45,
+          "end_line": 51,
+          "text": "45:         robots,\n46:         env_configuration=\"default\",\n47:         controller_configs=None,\n48:         gripper_types=\"default\",\n49:         initialization_noise=\"default\",\n50:         use_latch=False,\n51:         use_camera_obs=True,"
+        },
+        {
+          "start_line": 46,
+          "end_line": 52,
+          "text": "46:         env_configuration=\"default\",\n47:         controller_configs=None,\n48:         gripper_types=\"default\",\n49:         initialization_noise=\"default\",\n50:         use_latch=False,\n51:         use_camera_obs=True,\n52:         use_object_obs=True,"
+        },
+        {
+          "start_line": 61,
+          "end_line": 67,
+          "text": "61:         render_visual_mesh=True,\n62:         render_gpu_device_id=-1,\n63:         control_freq=20,\n64:         horizon=1000,\n65:         ignore_done=False,\n66:         hard_reset=True,\n67:         camera_names=\"agentview\","
+        },
+        {
+          "start_line": 136,
+          "end_line": 142,
+          "text": "136:             robots=robots,\n137:             env_configuration=env_configuration,\n138:             controller_configs=controller_configs,\n139:             mount_types=\"default\",\n140:             gripper_types=gripper_types,\n141:             initialization_noise=initialization_noise,\n142:             use_camera_obs=use_camera_obs,"
+        },
+        {
+          "start_line": 138,
+          "end_line": 144,
+          "text": "138:             controller_configs=controller_configs,\n139:             mount_types=\"default\",\n140:             gripper_types=gripper_types,\n141:             initialization_noise=initialization_noise,\n142:             use_camera_obs=use_camera_obs,\n143:             has_renderer=has_renderer,\n144:             has_offscreen_renderer=has_offscreen_renderer,"
+        },
+        {
+          "start_line": 147,
+          "end_line": 153,
+          "text": "147:             render_visual_mesh=render_visual_mesh,\n148:             render_gpu_device_id=render_gpu_device_id,\n149:             control_freq=control_freq,\n150:             horizon=horizon,\n151:             ignore_done=ignore_done,\n152:             hard_reset=hard_reset,\n153:             camera_names=camera_names,"
+        },
+        {
+          "start_line": 450,
+          "end_line": 456,
+          "text": "450:                     name=name,\n451:                     sensor=s,\n452:                     sampling_rate=self.control_freq,\n453:                 )\n454: \n455:         pf = self.robots[0].robot_model.naming_prefix\n456: "
+        },
+        {
+          "start_line": 456,
+          "end_line": 462,
+          "text": "456: \n457:         @sensor(modality=\"object\")\n458:         def world_pose_in_gripper(obs_cache):\n459:             return (\n460:                 T.pose_inv(\n461:                     T.pose2mat((obs_cache[f\"{pf}eef_pos\"], obs_cache[f\"{pf}eef_quat\"]))\n462:                 )"
+        },
+        {
+          "start_line": 465,
+          "end_line": 471,
+          "text": "465:             )\n466: \n467:         sensors.append(world_pose_in_gripper)\n468:         names.append(\"world_pose_in_gripper\")\n469: \n470:         for (i, obj) in enumerate(self.objects):\n471:             obj_sensors, obj_sensor_names = self._create_obj_sensors("
+        },
+        {
+          "start_line": 466,
+          "end_line": 472,
+          "text": "466: \n467:         sensors.append(world_pose_in_gripper)\n468:         names.append(\"world_pose_in_gripper\")\n469: \n470:         for (i, obj) in enumerate(self.objects):\n471:             obj_sensors, obj_sensor_names = self._create_obj_sensors(\n472:                 obj_name=obj.name, modality=\"object\""
+        },
+        {
+          "start_line": 477,
+          "end_line": 483,
+          "text": "477: \n478:         for name, s in zip(names, sensors):\n479:             if name == \"world_pose_in_gripper\":\n480:                 observables[name] = Observable(\n481:                     name=name,\n482:                     sensor=s,\n483:                     sampling_rate=self.control_freq,"
+        },
+        {
+          "start_line": 481,
+          "end_line": 487,
+          "text": "481:                     name=name,\n482:                     sensor=s,\n483:                     sampling_rate=self.control_freq,\n484:                     enabled=True,\n485:                     active=False,\n486:                 )\n487:             else:"
+        },
+        {
+          "start_line": 487,
+          "end_line": 493,
+          "text": "487:             else:\n488:                 observables[name] = Observable(\n489:                     name=name, sensor=s, sampling_rate=self.control_freq\n490:                 )\n491: \n492:         return observables\n493: "
+        },
+        {
+          "start_line": 527,
+          "end_line": 533,
+          "text": "527:                         f\"{obj_name}_pos\",\n528:                         f\"{obj_name}_quat\",\n529:                         \"world_pose_in_gripper\",\n530:                     ]\n531:                 ]\n532:             ):\n533:                 return np.zeros(3)"
+        },
+        {
+          "start_line": 536,
+          "end_line": 542,
+          "text": "536:             )\n537:             rel_pose = T.pose_in_A_to_pose_in_B(\n538:                 obj_pose, obs_cache[\"world_pose_in_gripper\"]\n539:             )\n540:             rel_pos, rel_quat = T.mat2pose(rel_pose)\n541:             obs_cache[f\"{obj_name}_to_{pf}eef_quat\"] = rel_quat\n542:             return rel_pos"
+        },
+        {
+          "start_line": 788,
+          "end_line": 794,
+          "text": "788:     def visualize(self, vis_settings):\n789:         \"\"\"\n790:         In addition to super call, visualize gripper site proportional to the distance to the drawer handle.\n791: \n792:         Args:\n793:             vis_settings (dict): Visualization keywords mapped to T/F, determining whether that specific\n794:                 component should be visualized. Should have \"grippers\" keyword as well as any other relevant"
+        },
+        {
+          "start_line": 792,
+          "end_line": 798,
+          "text": "792:         Args:\n793:             vis_settings (dict): Visualization keywords mapped to T/F, determining whether that specific\n794:                 component should be visualized. Should have \"grippers\" keyword as well as any other relevant\n795:                 options specified.\n796:         \"\"\"\n797:         # Run superclass method first\n798:         super().visualize(vis_settings=vis_settings)"
+        },
+        {
+          "start_line": 799,
+          "end_line": 805,
+          "text": "799: \n800:     def step(self, action):\n801:         if self.action_dim == 4 and len(action) > 4:\n802:             # Convert OSC_POSITION action\n803:             action = np.array(action)\n804:             action = np.concatenate((action[:3], action[-1:]), axis=-1)\n805: "
+        },
+        {
+          "start_line": 800,
+          "end_line": 806,
+          "text": "800:     def step(self, action):\n801:         if self.action_dim == 4 and len(action) > 4:\n802:             # Convert OSC_POSITION action\n803:             action = np.array(action)\n804:             action = np.concatenate((action[:3], action[-1:]), axis=-1)\n805: \n806:         obs, reward, done, info = super().step(action)"
+        },
+        {
+          "start_line": 802,
+          "end_line": 808,
+          "text": "802:             # Convert OSC_POSITION action\n803:             action = np.array(action)\n804:             action = np.concatenate((action[:3], action[-1:]), axis=-1)\n805: \n806:         obs, reward, done, info = super().step(action)\n807:         done = self._check_success()\n808: "
+        },
+        {
+          "start_line": 826,
+          "end_line": 832,
+          "text": "826:     def get_robot_state_vector(self, obs):\n827:         return np.concatenate(\n828:             [obs[\"robot0_gripper_qpos\"], obs[\"robot0_eef_pos\"], obs[\"robot0_eef_quat\"]]\n829:         )\n830: \n831:     def is_fixture(self, object_name):\n832:         \"\"\""
+        }
+      ]
+    },
+    "panda_robot": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/robots/mounted_panda.py",
+      "sha256": "c89ab36decca6d9fa242021971513960c3ce31aa42735009c73258f397be126c",
+      "matching_lines": 3,
+      "excerpts": [
+        {
+          "start_line": 25,
+          "end_line": 31,
+          "text": "25: \n26:     @property\n27:     def default_gripper(self):\n28:         return \"PandaGripper\"\n29: \n30:     @property\n31:     def default_controller_config(self):"
+        },
+        {
+          "start_line": 26,
+          "end_line": 32,
+          "text": "26:     @property\n27:     def default_gripper(self):\n28:         return \"PandaGripper\"\n29: \n30:     @property\n31:     def default_controller_config(self):\n32:         return \"default_panda\""
+        },
+        {
+          "start_line": 29,
+          "end_line": 35,
+          "text": "29: \n30:     @property\n31:     def default_controller_config(self):\n32:         return \"default_panda\"\n33: \n34:     @property\n35:     def init_qpos(self):"
+        }
+      ]
+    },
+    "dataset_creation": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_dataset.py",
+      "sha256": "6ff09687a6ca8cb5df16b828cce2326467099da2b4dd6e5af557644d3e60f37f",
+      "matching_lines": 6,
+      "excerpts": [
+        {
+          "start_line": 94,
+          "end_line": 100,
+          "text": "94:         ],\n95:         reward_shaping=True,\n96:         control_freq=20,\n97:         camera_heights=128,\n98:         camera_widths=128,\n99:         camera_segmentations=None,\n100:     )"
+        },
+        {
+          "start_line": 156,
+          "end_line": 162,
+          "text": "156: \n157:         ee_states = []\n158:         gripper_states = []\n159:         joint_states = []\n160:         robot_states = []\n161: \n162:         agentview_images = []"
+        },
+        {
+          "start_line": 175,
+          "end_line": 181,
+          "text": "175:         for j, action in enumerate(actions):\n176: \n177:             obs, reward, done, info = env.step(action)\n178: \n179:             if j < num_actions - 1:\n180:                 # ensure that the actions deterministically lead to the same recorded states\n181:                 state_playback = env.sim.get_state().flatten()"
+        },
+        {
+          "start_line": 196,
+          "end_line": 202,
+          "text": "196: \n197:             if not args.no_proprio:\n198:                 if \"robot0_gripper_qpos\" in obs:\n199:                     gripper_states.append(obs[\"robot0_gripper_qpos\"])\n200: \n201:                 joint_states.append(obs[\"robot0_joint_pos\"])\n202: "
+        },
+        {
+          "start_line": 197,
+          "end_line": 203,
+          "text": "197:             if not args.no_proprio:\n198:                 if \"robot0_gripper_qpos\" in obs:\n199:                     gripper_states.append(obs[\"robot0_gripper_qpos\"])\n200: \n201:                 joint_states.append(obs[\"robot0_joint_pos\"])\n202: \n203:                 ee_states.append("
+        },
+        {
+          "start_line": 239,
+          "end_line": 245,
+          "text": "239:         if not args.no_proprio:\n240:             obs_grp.create_dataset(\n241:                 \"gripper_states\", data=np.stack(gripper_states, axis=0)\n242:             )\n243:             obs_grp.create_dataset(\"joint_states\", data=np.stack(joint_states, axis=0))\n244:             obs_grp.create_dataset(\"ee_states\", data=np.stack(ee_states, axis=0))\n245:             obs_grp.create_dataset(\"ee_pos\", data=np.stack(ee_states, axis=0)[:, :3])"
+        }
+      ]
+    }
+  },
+  "recorded_controller_metadata_verified": true,
+  "controller_implementation_verified": false,
+  "gripper_semantics_verified": false,
+  "action_units_verified": false,
+  "controller_clipping_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "simulator_execution_performed": false,
+  "libero_task_success_evaluated": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

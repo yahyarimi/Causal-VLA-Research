@@ -1,0 +1,91 @@
+{
+  "research_day": 38,
+  "block": 1,
+  "status": "DAY38_BLOCK1_SOURCE_METADATA_REVIEW_PASSED",
+  "baseline_commit": "f43f61c",
+  "recorded_at": "2026-10-23T06:42:30.315815+08:00",
+  "source_evidence_sha256": {
+    "initial": "c6a8e9b8c11fb24143b4a8f2cb643146d575e145845baed0b253015496d646be",
+    "trace": "d0014349bd327ed1c644f80c9a61f7f44e3470fab21583ea130cf2f570619f7b",
+    "recovery": "6d9383d7d43707cb9127cb2ab5f94cf529baa5861b4b71ba73b33f7f960ef6dc",
+    "controller": "366c3c971e7c827d47bdadedf52ed995cf09c4914b7dac7bbfdb3e2f384425a6"
+  },
+  "verified": {
+    "smolvla_chunk_size": 50,
+    "smolvla_n_action_steps": 1,
+    "smolvla_action_dimension": 7,
+    "policy_action_queue_source_traced": true,
+    "recorded_episode": "demo_0",
+    "recorded_timestep": 19,
+    "recorded_actions_shape": [
+      98,
+      7
+    ],
+    "recorded_robot": "Panda",
+    "recorded_controller": "OSC_POSE",
+    "recorded_delta_control": true,
+    "controller_input_min": -1,
+    "controller_input_max": 1,
+    "arm_output_min": [
+      -0.05,
+      -0.05,
+      -0.05,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "arm_output_max": [
+      0.05,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "recorded_control_frequency_hz": 20,
+    "recorded_camera_resolution": [
+      128,
+      128
+    ],
+    "checkpoint_image_resolution": [
+      256,
+      256
+    ],
+    "different_bddl_references_observed": true
+  },
+  "limitations": {
+    "simulator_controller_implementation_verified": false,
+    "gripper_command_semantics_verified": false,
+    "action_channel_physical_units_verified": false,
+    "controller_clipping_verified": false,
+    "model_to_controller_calibration_verified": false,
+    "bddl_runtime_compatibility_verified": false,
+    "exact_image_preprocessing_provenance_verified": false,
+    "online_policy_execution_verified": false,
+    "libero_rollout_executed": false,
+    "libero_task_success_evaluated": false,
+    "non_oracle_reasoning_generator_verified": false,
+    "global_policy_input_enforcement_verified": false,
+    "global_adapter_enforcement_verified": false
+  },
+  "diagnostic_history": {
+    "block1c": "Failed: bare HDF5 filename interpreted as full path",
+    "block1d": "Recovered unique original HDF5 path and metadata",
+    "block1e": "Failed: plain BDDL path decoded as JSON",
+    "block1f_initial": "Failed: previous diagnostic omitted from Git allowlist",
+    "block1f_corrected": "Passed: recorded controller metadata and schemas"
+  },
+  "expert_action_values_read": false,
+  "simulator_actions_executed": false,
+  "policy_inference_executed_this_block": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

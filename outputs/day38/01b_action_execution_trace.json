@@ -1,0 +1,3766 @@
+{
+  "research_day": 38,
+  "block": 1,
+  "substep": "action_method_and_simulator_source_trace",
+  "baseline_commit": "f43f61c",
+  "recorded_at": "2026-10-23T06:27:17.201215+08:00",
+  "status": "ACTION_EXECUTION_SOURCE_TRACE_COMPLETED",
+  "previous_audit_verified": true,
+  "checkpoint_action_contract": {
+    "chunk_size": 50,
+    "n_action_steps": 1,
+    "action_dimension": 7
+  },
+  "policy_method_inspections": {
+    "policy": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "methods": [
+        {
+          "name": "__init__",
+          "start_line": 151,
+          "end_line": 168,
+          "source": " 151:     def __init__(\n 152:         self,\n 153:         config: SmolVLAConfig,\n 154:         **kwargs,\n 155:     ):\n 156:         \"\"\"\n 157:         Args:\n 158:             config: Policy configuration class instance or None, in which case the default instantiation of\n 159:                     the configuration class is used.\n 160:         \"\"\"\n 161: \n 162:         require_package(\"transformers\", extra=\"smolvla\")\n 163:         super().__init__(config)\n 164:         config.validate_features()\n 165:         self.config = config\n 166:         self.init_rtc_processor()\n 167:         self.model = VLAFlowMatching(config, rtc_processor=self.rtc_processor)\n 168:         self.reset()"
+        },
+        {
+          "name": "reset",
+          "start_line": 170,
+          "end_line": 174,
+          "source": " 170:     def reset(self):\n 171:         \"\"\"This should be called whenever the environment is reset.\"\"\"\n 172:         self._queues = {\n 173:             ACTION: deque(maxlen=self.config.n_action_steps),\n 174:         }"
+        },
+        {
+          "name": "_get_action_chunk",
+          "start_line": 195,
+          "end_line": 223,
+          "source": " 195:     def _get_action_chunk(\n 196:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 197:     ) -> Tensor:\n 198:         # TODO: Check if this for loop is needed.\n 199:         # Context: In fact, self.queues contains only ACTION field, and in inference, we don't have action in the batch\n 200:         # In the case of offline inference, we have the action in the batch\n 201:         # that why without the k != ACTION check, it will raise an error because we are trying to stack\n 202:         # on an empty container.\n 203:         for k in batch:\n 204:             if k in self._queues and k != ACTION:\n 205:                 batch[k] = torch.stack(list(self._queues[k]), dim=1)\n 206: \n 207:         images, img_masks = self.prepare_images(batch)\n 208:         state = self.prepare_state(batch)\n 209:         lang_tokens = batch[f\"{OBS_LANGUAGE_TOKENS}\"]\n 210:         lang_masks = batch[f\"{OBS_LANGUAGE_ATTENTION_MASK}\"]\n 211: \n 212:         actions = self.model.sample_actions(\n 213:             images, img_masks, lang_tokens, lang_masks, state, noise=noise, **kwargs\n 214:         )\n 215: \n 216:         # Unpad actions\n 217:         original_action_dim = self.config.action_feature.shape[0]\n 218:         actions = actions[:, :, :original_action_dim]\n 219: \n 220:         if self.config.adapt_to_pi_aloha:\n 221:             actions = self._pi_aloha_encode_actions(actions)\n 222: \n 223:         return actions"
+        },
+        {
+          "name": "predict_action_chunk",
+          "start_line": 232,
+          "end_line": 241,
+          "source": " 232:     def predict_action_chunk(\n 233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 234:     ) -> Tensor:\n 235:         self.eval()\n 236: \n 237:         batch = self._prepare_batch(batch)\n 238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])\n 239: \n 240:         actions = self._get_action_chunk(batch, noise, **kwargs)\n 241:         return actions"
+        },
+        {
+          "name": "select_action",
+          "start_line": 244,
+          "end_line": 269,
+          "source": " 244:     def select_action(\n 245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 246:     ) -> Tensor:\n 247:         \"\"\"Select a single action given environment observations.\n 248: \n 249:         This method wraps `select_actions` in order to return one action at a time for execution in the\n 250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the\n 251:         queue is empty.\n 252:         \"\"\"\n 253: \n 254:         assert not self._rtc_enabled(), (\n 255:             \"RTC is not supported for select_action, use it with predict_action_chunk\"\n 256:         )\n 257: \n 258:         self.eval()\n 259:         batch = self._prepare_batch(batch)\n 260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])\n 261: \n 262:         if self._check_get_actions_condition():\n 263:             actions = self._get_action_chunk(batch, noise)\n 264: \n 265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue\n 266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.\n 267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])\n 268: \n 269:         return self._queues[ACTION].popleft()"
+        },
+        {
+          "name": "__init__",
+          "start_line": 492,
+          "end_line": 537,
+          "source": " 492:     def __init__(self, config: SmolVLAConfig, rtc_processor: RTCProcessor | None = None):\n 493:         super().__init__()\n 494:         self.config = config\n 495: \n 496:         self.vlm_with_expert = SmolVLMWithExpertModel(\n 497:             model_id=self.config.vlm_model_name,\n 498:             freeze_vision_encoder=self.config.freeze_vision_encoder,\n 499:             train_expert_only=self.config.train_expert_only,\n 500:             load_vlm_weights=self.config.load_vlm_weights,\n 501:             attention_mode=self.config.attention_mode,\n 502:             num_expert_layers=self.config.num_expert_layers,\n 503:             num_vlm_layers=self.config.num_vlm_layers,\n 504:             self_attn_every_n_layers=self.config.self_attn_every_n_layers,\n 505:             expert_width_multiplier=self.config.expert_width_multiplier,\n 506:             device=self.config.device if self.config.device is not None else \"auto\",\n 507:         )\n 508:         self.state_proj = nn.Linear(\n 509:             self.config.max_state_dim, self.vlm_with_expert.config.text_config.hidden_size\n 510:         )\n 511:         self.action_in_proj = nn.Linear(self.config.max_action_dim, self.vlm_with_expert.expert_hidden_size)\n 512:         self.action_out_proj = nn.Linear(self.vlm_with_expert.expert_hidden_size, self.config.max_action_dim)\n 513: \n 514:         self.action_time_mlp_in = nn.Linear(\n 515:             self.vlm_with_expert.expert_hidden_size * 2, self.vlm_with_expert.expert_hidden_size\n 516:         )\n 517:         self.action_time_mlp_out = nn.Linear(\n 518:             self.vlm_with_expert.expert_hidden_size, self.vlm_with_expert.expert_hidden_size\n 519:         )\n 520: \n 521:         self.set_requires_grad()\n 522:         self.fake_image_token = self.vlm_with_expert.processor.tokenizer.fake_image_token_id\n 523:         self.global_image_token = self.vlm_with_expert.processor.tokenizer.global_image_token_id\n 524:         self.global_image_start_token = torch.tensor(\n 525:             [self.fake_image_token, self.global_image_token], dtype=torch.long\n 526:         )\n 527: \n 528:         self.add_image_special_tokens = self.config.add_image_special_tokens\n 529:         self.image_end_token = torch.tensor([self.fake_image_token], dtype=torch.long)\n 530:         self.prefix_length = self.config.prefix_length\n 531:         self.rtc_processor = rtc_processor\n 532: \n 533:         # Compile model if requested\n 534:         if config.compile_model:\n 535:             torch.set_float32_matmul_precision(\"high\")\n 536:             self.sample_actions = torch.compile(self.sample_actions, mode=config.compile_mode)\n 537:             self.forward = torch.compile(self.forward, mode=config.compile_mode)"
+        }
+      ]
+    },
+    "configuration": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/configuration_smolvla.py",
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "methods": []
+    },
+    "libero_domain": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "methods": [
+        {
+          "name": "__init__",
+          "start_line": 42,
+          "end_line": 160,
+          "source": "  42:     def __init__(\n  43:         self,\n  44:         bddl_file_name,\n  45:         robots,\n  46:         env_configuration=\"default\",\n  47:         controller_configs=None,\n  48:         gripper_types=\"default\",\n  49:         initialization_noise=\"default\",\n  50:         use_latch=False,\n  51:         use_camera_obs=True,\n  52:         use_object_obs=True,\n  53:         reward_scale=1.0,\n  54:         reward_shaping=False,\n  55:         placement_initializer=None,\n  56:         object_property_initializers=None,\n  57:         has_renderer=False,\n  58:         has_offscreen_renderer=True,\n  59:         render_camera=\"frontview\",\n  60:         render_collision_mesh=False,\n  61:         render_visual_mesh=True,\n  62:         render_gpu_device_id=-1,\n  63:         control_freq=20,\n  64:         horizon=1000,\n  65:         ignore_done=False,\n  66:         hard_reset=True,\n  67:         camera_names=\"agentview\",\n  68:         camera_heights=256,\n  69:         camera_widths=256,\n  70:         camera_depths=False,\n  71:         camera_segmentations=None,\n  72:         renderer=\"mujoco\",\n  73:         table_full_size=(1.0, 1.0, 0.05),\n  74:         workspace_offset=(0.0, 0.0, 0.0),\n  75:         arena_type=\"table\",\n  76:         scene_xml=\"scenes/libero_base_style.xml\",\n  77:         scene_properties={},\n  78:         **kwargs,\n  79:     ):\n  80:         t0 = time.time()\n  81:         # settings for table top (hardcoded since it's not an essential part of the environment)\n  82:         self.workspace_offset = workspace_offset\n  83:         # reward configuration\n  84:         self.reward_scale = reward_scale\n  85:         self.reward_shaping = reward_shaping\n  86: \n  87:         # whether to use ground-truth object states\n  88:         self.use_object_obs = use_object_obs\n  89: \n  90:         # object placement initializer\n  91:         self.placement_initializer = placement_initializer\n  92:         self.conditional_placement_initializer = None\n  93:         self.conditional_placement_on_objects_initializer = None\n  94: \n  95:         # object property initializer\n  96: \n  97:         if object_property_initializers is not None:\n  98:             self.object_property_initializers = object_property_initializers\n  99:         else:\n 100:             self.object_property_initializers = list()\n 101: \n 102:         # Keep track of movable objects in the tasks\n 103:         self.objects_dict = {}\n 104:         # Kepp track of fixed objects in the tasks\n 105:         self.fixtures_dict = {}\n 106:         # Keep track of site objects in the tasks. site objects\n 107:         # (instances of SiteObject)\n 108:         self.object_sites_dict = {}\n 109:         # This is a dictionary that stores all the object states\n 110:         # interface for all the objects\n 111:         self.object_states_dict = {}\n 112: \n 113:         # For those that require visual feature changes, update the state every time step to avoid missing state changes. We keep track of this type of objects to make predicate checking more efficient.\n 114:         self.tracking_object_states_change = []\n 115: \n 116:         self.object_sites_dict = {}\n 117: \n 118:         self.objects = []\n 119:         self.fixtures = []\n 120:         # self.custom_material_dict = {}\n 121: \n 122:         self.custom_asset_dir = os.path.abspath(os.path.join(DIR_PATH, \"../assets\"))\n 123: \n 124:         self.bddl_file_name = bddl_file_name\n 125:         self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)\n 126: \n 127:         self.obj_of_interest = self.parsed_problem[\"obj_of_interest\"]\n 128: \n 129:         self._assert_problem_name()\n 130: \n 131:         self._arena_type = arena_type\n 132:         self._arena_xml = os.path.join(self.custom_asset_dir, scene_xml)\n 133:         self._arena_properties = scene_properties\n 134: \n 135:         super().__init__(\n 136:             robots=robots,\n 137:             env_configuration=env_configuration,\n 138:             controller_configs=controller_configs,\n 139:             mount_types=\"default\",\n 140:             gripper_types=gripper_types,\n 141:             initialization_noise=initialization_noise,\n 142:             use_camera_obs=use_camera_obs,\n 143:             has_renderer=has_renderer,\n 144:             has_offscreen_renderer=has_offscreen_renderer,\n 145:             render_camera=render_camera,\n 146:             render_collision_mesh=render_collision_mesh,\n 147:             render_visual_mesh=render_visual_mesh,\n 148:             render_gpu_device_id=render_gpu_device_id,\n 149:             control_freq=control_freq,\n 150:             horizon=horizon,\n 151:             ignore_done=ignore_done,\n 152:             hard_reset=hard_reset,\n 153:             camera_names=camera_names,\n 154:             camera_heights=camera_heights,\n 155:             camera_widths=camera_widths,\n 156:             camera_depths=camera_depths,\n 157:             camera_segmentations=camera_segmentations,\n 158:             renderer=renderer,\n 159:             **kwargs,\n 160:         )"
+        },
+        {
+          "name": "step",
+          "start_line": 800,
+          "end_line": 809,
+          "source": " 800:     def step(self, action):\n 801:         if self.action_dim == 4 and len(action) > 4:\n 802:             # Convert OSC_POSITION action\n 803:             action = np.array(action)\n 804:             action = np.concatenate((action[:3], action[-1:]), axis=-1)\n 805: \n 806:         obs, reward, done, info = super().step(action)\n 807:         done = self._check_success()\n 808: \n 809:         return obs, reward, done, info"
+        }
+      ]
+    }
+  },
+  "base_policy_method_inspection": {
+    "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/pretrained.py",
+    "available": true,
+    "relevant_methods": [
+      {
+        "name": "reset",
+        "start_line": 245,
+        "end_line": 250,
+        "source": " 245:     def reset(self):\n 246:         \"\"\"To be called whenever the environment is reset.\n 247: \n 248:         Does things like clearing caches.\n 249:         \"\"\"\n 250:         raise NotImplementedError"
+      },
+      {
+        "name": "predict_action_chunk",
+        "start_line": 271,
+        "end_line": 277,
+        "source": " 271:     def predict_action_chunk(self, batch: dict[str, Tensor], **kwargs: Unpack[ActionSelectKwargs]) -> Tensor:\n 272:         \"\"\"Returns the action chunk (for action chunking policies) for a given observation, potentially in batch mode.\n 273: \n 274:         Child classes using action chunking should use this method within `select_action` to form the action chunk\n 275:         cached for selection.\n 276:         \"\"\"\n 277:         raise NotImplementedError"
+      },
+      {
+        "name": "select_action",
+        "start_line": 280,
+        "end_line": 286,
+        "source": " 280:     def select_action(self, batch: dict[str, Tensor], **kwargs: Unpack[ActionSelectKwargs]) -> Tensor:\n 281:         \"\"\"Return one action to run in the environment (potentially in batch mode).\n 282: \n 283:         When the model uses a history of observations, or outputs a sequence of actions, this method deals\n 284:         with caching.\n 285:         \"\"\"\n 286:         raise NotImplementedError"
+      }
+    ],
+    "sha256": "09274e852673cd5d3b45d21d1c669ff5c200a29466b5eb64b5ac0dbad8d4b5ca"
+  },
+  "libero_python_files_scanned": 99,
+  "libero_files_with_matching_references": 48,
+  "libero_source_matches": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py",
+      "relative_path": "libero/libero/envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "matching_lines": 41,
+      "distinct_markers": [
+        ".step(action",
+        "action_dim",
+        "control_freq",
+        "controller_config",
+        "controller_configs",
+        "gripper",
+        "osc_position",
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 3,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 6,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.environments.manipulation.single_arm_env import SingleArmEnv"
+        },
+        {
+          "line": 7,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.tasks import ManipulationTask"
+        },
+        {
+          "line": 8,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.placement_samplers import SequentialCompositeSampler"
+        },
+        {
+          "line": 9,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.observables import Observable, sensor"
+        },
+        {
+          "line": 10,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import CustomMaterial"
+        },
+        {
+          "line": 11,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.macros as macros"
+        },
+        {
+          "line": 47,
+          "markers": [
+            "controller_configs",
+            "controller_config"
+          ],
+          "text": "controller_configs=None,"
+        },
+        {
+          "line": 48,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_types=\"default\","
+        },
+        {
+          "line": 63,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=20,"
+        },
+        {
+          "line": 125,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)"
+        },
+        {
+          "line": 138,
+          "markers": [
+            "controller_configs",
+            "controller_config"
+          ],
+          "text": "controller_configs=controller_configs,"
+        },
+        {
+          "line": 140,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_types=gripper_types,"
+        },
+        {
+          "line": 149,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=control_freq,"
+        },
+        {
+          "line": 452,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "sampling_rate=self.control_freq,"
+        },
+        {
+          "line": 458,
+          "markers": [
+            "gripper"
+          ],
+          "text": "def world_pose_in_gripper(obs_cache):"
+        },
+        {
+          "line": 467,
+          "markers": [
+            "gripper"
+          ],
+          "text": "sensors.append(world_pose_in_gripper)"
+        },
+        {
+          "line": 468,
+          "markers": [
+            "gripper"
+          ],
+          "text": "names.append(\"world_pose_in_gripper\")"
+        },
+        {
+          "line": 479,
+          "markers": [
+            "gripper"
+          ],
+          "text": "if name == \"world_pose_in_gripper\":"
+        },
+        {
+          "line": 483,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "sampling_rate=self.control_freq,"
+        },
+        {
+          "line": 489,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "name=name, sensor=s, sampling_rate=self.control_freq"
+        },
+        {
+          "line": 529,
+          "markers": [
+            "gripper"
+          ],
+          "text": "\"world_pose_in_gripper\","
+        },
+        {
+          "line": 538,
+          "markers": [
+            "gripper"
+          ],
+          "text": "obj_pose, obs_cache[\"world_pose_in_gripper\"]"
+        },
+        {
+          "line": 595,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation = regions[region_name][\"yaw_rotation\"]"
+        },
+        {
+          "line": 609,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=yaw_rotation,"
+        },
+        {
+          "line": 610,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 626,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=self.objects_dict[object_name].rotation,"
+        },
+        {
+          "line": 627,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 687,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=self.objects_dict[object_name].rotation,"
+        },
+        {
+          "line": 688,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 704,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=self.objects_dict[object_name].rotation,"
+        },
+        {
+          "line": 705,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 724,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=self.objects_dict[object_name].rotation,"
+        },
+        {
+          "line": 725,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 754,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "# robosuite didn't provide api for this stepping. we manually do this stepping to increase the speed of resetting simulation."
+        },
+        {
+          "line": 790,
+          "markers": [
+            "gripper"
+          ],
+          "text": "In addition to super call, visualize gripper site proportional to the distance to the drawer handle."
+        },
+        {
+          "line": 794,
+          "markers": [
+            "gripper"
+          ],
+          "text": "component should be visualized. Should have \"grippers\" keyword as well as any other relevant"
+        },
+        {
+          "line": 801,
+          "markers": [
+            "action_dim"
+          ],
+          "text": "if self.action_dim == 4 and len(action) > 4:"
+        },
+        {
+          "line": 802,
+          "markers": [
+            "osc_position"
+          ],
+          "text": "# Convert OSC_POSITION action"
+        },
+        {
+          "line": 806,
+          "markers": [
+            ".step(action"
+          ],
+          "text": "obs, reward, done, info = super().step(action)"
+        },
+        {
+          "line": 828,
+          "markers": [
+            "gripper"
+          ],
+          "text": "[obs[\"robot0_gripper_qpos\"], obs[\"robot0_eef_pos\"], obs[\"robot0_eef_quat\"]]"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/libero_100_collect_demonstrations.py",
+      "relative_path": "scripts/libero_100_collect_demonstrations.py",
+      "sha256": "3ba998301c95d29c2d4002c7d5da45b3e3ab4cc93853145d4e9027ace28c7549",
+      "matching_lines": 15,
+      "distinct_markers": [
+        ".step(action",
+        "control_freq",
+        "controller_config",
+        "controller_configs",
+        "env.step(",
+        "osc_pose",
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 2,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "Modified from robosuite example scripts."
+        },
+        {
+          "line": 19,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite as suite"
+        },
+        {
+          "line": 22,
+          "markers": [
+            "controller_config",
+            "robosuite"
+          ],
+          "text": "from robosuite import load_controller_config"
+        },
+        {
+          "line": 23,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.wrappers import DataCollectionWrapper, VisualizationWrapper"
+        },
+        {
+          "line": 24,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.input_utils import input2action"
+        },
+        {
+          "line": 91,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "env.step(action)"
+        },
+        {
+          "line": 242,
+          "markers": [
+            "osc_pose"
+          ],
+          "text": "default=\"OSC_POSE\","
+        },
+        {
+          "line": 243,
+          "markers": [
+            "osc_pose"
+          ],
+          "text": "help=\"Choice of controller. Can be 'IK_POSE' or 'OSC_POSE'\","
+        },
+        {
+          "line": 256,
+          "markers": [
+            "rotation"
+          ],
+          "text": "help=\"How much to scale rotation user inputs\","
+        },
+        {
+          "line": 262,
+          "markers": [
+            "rotation"
+          ],
+          "text": "help=\"How much to scale rotation user inputs\","
+        },
+        {
+          "line": 273,
+          "markers": [
+            "controller_config"
+          ],
+          "text": "controller_config = load_controller_config(default_controller=args.controller)"
+        },
+        {
+          "line": 278,
+          "markers": [
+            "controller_configs",
+            "controller_config"
+          ],
+          "text": "\"controller_configs\": controller_config,"
+        },
+        {
+          "line": 307,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=20,"
+        },
+        {
+          "line": 327,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.devices import Keyboard"
+        },
+        {
+          "line": 336,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.devices import SpaceMouse"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/collect_demonstration.py",
+      "relative_path": "scripts/collect_demonstration.py",
+      "sha256": "b0529ba1526eda5d10cc3db85c74628c95fda7a36ea420cb777bba8c44c4d311",
+      "matching_lines": 14,
+      "distinct_markers": [
+        ".step(action",
+        "control_freq",
+        "controller_config",
+        "controller_configs",
+        "env.step(",
+        "osc_pose",
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 9,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite as suite"
+        },
+        {
+          "line": 12,
+          "markers": [
+            "controller_config",
+            "robosuite"
+          ],
+          "text": "from robosuite import load_controller_config"
+        },
+        {
+          "line": 13,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.wrappers import DataCollectionWrapper, VisualizationWrapper"
+        },
+        {
+          "line": 14,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.input_utils import input2action"
+        },
+        {
+          "line": 81,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "env.step(action)"
+        },
+        {
+          "line": 232,
+          "markers": [
+            "osc_pose"
+          ],
+          "text": "default=\"OSC_POSE\","
+        },
+        {
+          "line": 233,
+          "markers": [
+            "osc_pose"
+          ],
+          "text": "help=\"Choice of controller. Can be 'IK_POSE' or 'OSC_POSE'\","
+        },
+        {
+          "line": 246,
+          "markers": [
+            "rotation"
+          ],
+          "text": "help=\"How much to scale rotation user inputs\","
+        },
+        {
+          "line": 252,
+          "markers": [
+            "rotation"
+          ],
+          "text": "help=\"How much to scale rotation user inputs\","
+        },
+        {
+          "line": 262,
+          "markers": [
+            "controller_config"
+          ],
+          "text": "controller_config = load_controller_config(default_controller=args.controller)"
+        },
+        {
+          "line": 267,
+          "markers": [
+            "controller_configs",
+            "controller_config"
+          ],
+          "text": "\"controller_configs\": controller_config,"
+        },
+        {
+          "line": 290,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=20,"
+        },
+        {
+          "line": 310,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.devices import Keyboard"
+        },
+        {
+          "line": 319,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.devices import SpaceMouse"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py",
+      "relative_path": "libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+      "matching_lines": 12,
+      "distinct_markers": [
+        ".step(action",
+        "control_freq",
+        "controller_config",
+        "controller_configs",
+        "env.step(",
+        "gripper",
+        "osc_pose",
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 3,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite as suite"
+        },
+        {
+          "line": 6,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.errors import RandomizationError"
+        },
+        {
+          "line": 17,
+          "markers": [
+            "osc_pose"
+          ],
+          "text": "controller=\"OSC_POSE\","
+        },
+        {
+          "line": 18,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_types=\"default\","
+        },
+        {
+          "line": 27,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=20,"
+        },
+        {
+          "line": 47,
+          "markers": [
+            "controller_configs",
+            "controller_config"
+          ],
+          "text": "controller_configs = suite.load_controller_config(default_controller=controller)"
+        },
+        {
+          "line": 59,
+          "markers": [
+            "controller_configs",
+            "controller_config"
+          ],
+          "text": "controller_configs=controller_configs,"
+        },
+        {
+          "line": 60,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_types=gripper_types,"
+        },
+        {
+          "line": 69,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=control_freq,"
+        },
+        {
+          "line": 88,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "return self.env.step(action)"
+        },
+        {
+          "line": 187,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "return self.env.step(action)"
+        },
+        {
+          "line": 198,
+          "markers": [
+            "gripper"
+          ],
+          "text": "if instance_name not in [\"Panda0\", \"RethinkMount0\", \"PandaGripper0\"]:"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_dataset.py",
+      "relative_path": "scripts/create_dataset.py",
+      "sha256": "6ff09687a6ca8cb5df16b828cce2326467099da2b4dd6e5af557644d3e60f37f",
+      "matching_lines": 10,
+      "distinct_markers": [
+        ".step(action",
+        "control_freq",
+        "env.step(",
+        "gripper",
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 7,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite"
+        },
+        {
+          "line": 8,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 9,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.macros as macros"
+        },
+        {
+          "line": 15,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils import camera_utils"
+        },
+        {
+          "line": 96,
+          "markers": [
+            "control_freq"
+          ],
+          "text": "control_freq=20,"
+        },
+        {
+          "line": 158,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_states = []"
+        },
+        {
+          "line": 177,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "obs, reward, done, info = env.step(action)"
+        },
+        {
+          "line": 198,
+          "markers": [
+            "gripper"
+          ],
+          "text": "if \"robot0_gripper_qpos\" in obs:"
+        },
+        {
+          "line": 199,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_states.append(obs[\"robot0_gripper_qpos\"])"
+        },
+        {
+          "line": 241,
+          "markers": [
+            "gripper"
+          ],
+          "text": "\"gripper_states\", data=np.stack(gripper_states, axis=0)"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/venv.py",
+      "relative_path": "libero/libero/envs/venv.py",
+      "sha256": "a970353a592190152f313424738b05457f8e10cbafc7303c756b85aa9425d1e7",
+      "matching_lines": 7,
+      "distinct_markers": [
+        ".step(action",
+        "action_space",
+        "env.step("
+      ],
+      "hits": [
+        {
+          "line": 58,
+          "markers": [
+            "action_space"
+          ],
+          "text": "\"action_space\","
+        },
+        {
+          "line": 82,
+          "markers": [
+            "action_space"
+          ],
+          "text": "# self.action_space = self.get_env_attr(\"action_space\")  # noqa: B009"
+        },
+        {
+          "line": 160,
+          "markers": [
+            "action_space"
+          ],
+          "text": "# return self.action_space.seed(seed)  # issue 299"
+        },
+        {
+          "line": 240,
+          "markers": [
+            "env.step("
+          ],
+          "text": "env_return = env.step(data)"
+        },
+        {
+          "line": 324,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "self.result = self.env.step(action)  # type: ignore"
+        },
+        {
+          "line": 618,
+          "markers": [
+            "action_space"
+          ],
+          "text": "``action_space``. However, we would like the attribute lookup to go straight"
+        },
+        {
+          "line": 619,
+          "markers": [
+            "action_space"
+          ],
+          "text": "into the worker (in fact, this vector env's action_space is always None)."
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/robots/mounted_panda.py",
+      "relative_path": "libero/libero/envs/robots/mounted_panda.py",
+      "sha256": "c89ab36decca6d9fa242021971513960c3ce31aa42735009c73258f397be126c",
+      "matching_lines": 5,
+      "distinct_markers": [
+        "controller_config",
+        "gripper",
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 3,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.robots.manipulators.manipulator_model import ManipulatorModel"
+        },
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        },
+        {
+          "line": 27,
+          "markers": [
+            "gripper"
+          ],
+          "text": "def default_gripper(self):"
+        },
+        {
+          "line": 28,
+          "markers": [
+            "gripper"
+          ],
+          "text": "return \"PandaGripper\""
+        },
+        {
+          "line": 31,
+          "markers": [
+            "controller_config"
+          ],
+          "text": "def default_controller_config(self):"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/robots/on_the_ground_panda.py",
+      "relative_path": "libero/libero/envs/robots/on_the_ground_panda.py",
+      "sha256": "7d580aeee632e164f327cf6b1951861bec40cf814cdbe92bcfc469a93e1f9fa8",
+      "matching_lines": 5,
+      "distinct_markers": [
+        "controller_config",
+        "gripper",
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 3,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.robots.manipulators.manipulator_model import ManipulatorModel"
+        },
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        },
+        {
+          "line": 27,
+          "markers": [
+            "gripper"
+          ],
+          "text": "def default_gripper(self):"
+        },
+        {
+          "line": 28,
+          "markers": [
+            "gripper"
+          ],
+          "text": "return \"PandaGripper\""
+        },
+        {
+          "line": 31,
+          "markers": [
+            "controller_config"
+          ],
+          "text": "def default_controller_config(self):"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/regions/base_region_sampler.py",
+      "relative_path": "libero/libero/envs/regions/base_region_sampler.py",
+      "sha256": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+      "matching_lines": 92,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite"
+        },
+        {
+          "line": 8,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.errors import RandomizationError"
+        },
+        {
+          "line": 9,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.placement_samplers import ObjectPositionSampler"
+        },
+        {
+          "line": 10,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.transform_utils import quat_multiply"
+        },
+        {
+          "line": 11,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 22,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation (None or float or Iterable):"
+        },
+        {
+          "line": 23,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`None`: Add uniform random random rotation"
+        },
+        {
+          "line": 24,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`Iterable (a,b)`: Uniformly randomize rotation angle between a and b (in radians)"
+        },
+        {
+          "line": 25,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`value`: Add fixed angle rotation"
+        },
+        {
+          "line": 26,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 44,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=None,"
+        },
+        {
+          "line": 45,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 55,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = rotation"
+        },
+        {
+          "line": 56,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = rotation_axis"
+        },
+        {
+          "line": 102,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 104,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 106,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, collections.abc.Iterable):"
+        },
+        {
+          "line": 108,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 111,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rot_angle = self.rotation"
+        },
+        {
+          "line": 113,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 115,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 117,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 122,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+        },
+        {
+          "line": 123,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis"
+        },
+        {
+          "line": 201,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# random rotation"
+        },
+        {
+          "line": 204,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiply this quat by the object's initial rotation if it has the attribute specified"
+        },
+        {
+          "line": 228,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation (None or float or Iterable):"
+        },
+        {
+          "line": 229,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`None`: Add uniform random random rotation"
+        },
+        {
+          "line": 230,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`Iterable (a,b)`: Uniformly randomize rotation angle between a and b (in radians)"
+        },
+        {
+          "line": 231,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`value`: Add fixed angle rotation"
+        },
+        {
+          "line": 232,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 250,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=None,"
+        },
+        {
+          "line": 251,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 262,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = rotation"
+        },
+        {
+          "line": 263,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = rotation_axis"
+        },
+        {
+          "line": 306,
+          "markers": [
+            "rotation"
+          ],
+          "text": "Add multiple rotation options"
+        },
+        {
+          "line": 310,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 312,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 314,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+        },
+        {
+          "line": 316,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 318,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiple rotations"
+        },
+        {
+          "line": 319,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, dict):"
+        },
+        {
+          "line": 322,
+          "markers": [
+            "robosuite"
+          ],
+          "text": ")  # \\theta=0, in robosuite, quat = (x, y, z), w"
+        },
+        {
+          "line": 323,
+          "markers": [
+            "rotation"
+          ],
+          "text": "for i in range(len(self.rotation.keys())):"
+        },
+        {
+          "line": 324,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 326,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 327,
+          "markers": [
+            "rotation"
+          ],
+          "text": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 330,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 334,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 338,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 347,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rot_angle = self.rotation"
+        },
+        {
+          "line": 350,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 352,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 354,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 359,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+        },
+        {
+          "line": 360,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis"
+        },
+        {
+          "line": 441,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# random rotation"
+        },
+        {
+          "line": 443,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiply this quat by the object's initial rotation if it has the attribute specified"
+        },
+        {
+          "line": 467,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation (None or float or Iterable):"
+        },
+        {
+          "line": 468,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`None`: Add uniform random random rotation"
+        },
+        {
+          "line": 469,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`Iterable (a,b)`: Uniformly randomize rotation angle between a and b (in radians)"
+        },
+        {
+          "line": 470,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`value`: Add fixed angle rotation"
+        },
+        {
+          "line": 471,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 489,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=None,"
+        },
+        {
+          "line": 490,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 503,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=rotation,"
+        },
+        {
+          "line": 504,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=rotation_axis,"
+        },
+        {
+          "line": 513,
+          "markers": [
+            "rotation"
+          ],
+          "text": "Add multiple rotation options"
+        },
+        {
+          "line": 517,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 519,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 521,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+        },
+        {
+          "line": 523,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 525,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiple rotations"
+        },
+        {
+          "line": 526,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, dict):"
+        },
+        {
+          "line": 529,
+          "markers": [
+            "robosuite"
+          ],
+          "text": ")  # \\theta=0, in robosuite, quat = (x, y, z), w"
+        },
+        {
+          "line": 530,
+          "markers": [
+            "rotation"
+          ],
+          "text": "for i in range(len(self.rotation.keys())):"
+        },
+        {
+          "line": 531,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 533,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 534,
+          "markers": [
+            "rotation"
+          ],
+          "text": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 537,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if rotation_axis == \"x\":"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/regions/workspace_region_sampler.py",
+      "relative_path": "libero/libero/envs/regions/workspace_region_sampler.py",
+      "sha256": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+      "matching_lines": 76,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.transform_utils import quat_multiply"
+        },
+        {
+          "line": 14,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=(np.pi / 2, np.pi / 2),"
+        },
+        {
+          "line": 15,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 27,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation,"
+        },
+        {
+          "line": 28,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis,"
+        },
+        {
+          "line": 38,
+          "markers": [
+            "rotation"
+          ],
+          "text": "Add multiple rotation options"
+        },
+        {
+          "line": 42,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 44,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 46,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+        },
+        {
+          "line": 48,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 50,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiple rotations"
+        },
+        {
+          "line": 51,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, dict):"
+        },
+        {
+          "line": 54,
+          "markers": [
+            "robosuite"
+          ],
+          "text": ")  # \\theta=0, in robosuite, quat = (x, y, z), w"
+        },
+        {
+          "line": 55,
+          "markers": [
+            "rotation"
+          ],
+          "text": "for i in range(len(self.rotation.keys())):"
+        },
+        {
+          "line": 56,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 58,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 59,
+          "markers": [
+            "rotation"
+          ],
+          "text": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 62,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 66,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 70,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 79,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rot_angle = self.rotation"
+        },
+        {
+          "line": 82,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 84,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 86,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 91,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+        },
+        {
+          "line": 92,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis"
+        },
+        {
+          "line": 104,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=(np.pi / 2, np.pi / 2),"
+        },
+        {
+          "line": 105,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 117,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation,"
+        },
+        {
+          "line": 118,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis,"
+        },
+        {
+          "line": 128,
+          "markers": [
+            "rotation"
+          ],
+          "text": "Add multiple rotation options"
+        },
+        {
+          "line": 132,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 134,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 136,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+        },
+        {
+          "line": 138,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 140,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiple rotations"
+        },
+        {
+          "line": 141,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, dict):"
+        },
+        {
+          "line": 144,
+          "markers": [
+            "robosuite"
+          ],
+          "text": ")  # \\theta=0, in robosuite, quat = (x, y, z), w"
+        },
+        {
+          "line": 145,
+          "markers": [
+            "rotation"
+          ],
+          "text": "for i in range(len(self.rotation.keys())):"
+        },
+        {
+          "line": 146,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 148,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 149,
+          "markers": [
+            "rotation"
+          ],
+          "text": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 152,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 156,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 160,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 169,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rot_angle = self.rotation"
+        },
+        {
+          "line": 172,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 174,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 176,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 181,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+        },
+        {
+          "line": 182,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis"
+        },
+        {
+          "line": 194,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=(np.pi / 2, np.pi / 2),"
+        },
+        {
+          "line": 195,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 207,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation,"
+        },
+        {
+          "line": 208,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis,"
+        },
+        {
+          "line": 218,
+          "markers": [
+            "rotation"
+          ],
+          "text": "Add multiple rotation options"
+        },
+        {
+          "line": 222,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 224,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 226,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+        },
+        {
+          "line": 228,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 230,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiple rotations"
+        },
+        {
+          "line": 231,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, dict):"
+        },
+        {
+          "line": 234,
+          "markers": [
+            "robosuite"
+          ],
+          "text": ")  # \\theta=0, in robosuite, quat = (x, y, z), w"
+        },
+        {
+          "line": 235,
+          "markers": [
+            "rotation"
+          ],
+          "text": "for i in range(len(self.rotation.keys())):"
+        },
+        {
+          "line": 236,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 238,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 239,
+          "markers": [
+            "rotation"
+          ],
+          "text": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 242,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 246,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 250,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 259,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rot_angle = self.rotation"
+        },
+        {
+          "line": 262,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 264,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 266,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 271,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+        },
+        {
+          "line": 272,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/objects/hope_objects.py",
+      "relative_path": "libero/libero/envs/objects/hope_objects.py",
+      "sha256": "70ee607faf5dca4f69c5db96fbf79080990b7c39a0f08d99b074c67f0acbd62d",
+      "matching_lines": 28,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.objects import MujocoXMLObject"
+        },
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import array_to_string"
+        },
+        {
+          "line": 29,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (np.pi / 2, np.pi / 2)"
+        },
+        {
+          "line": 30,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 39,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"z\""
+        },
+        {
+          "line": 52,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0.0, 0.0)"
+        },
+        {
+          "line": 53,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 66,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0.0, 0.0)"
+        },
+        {
+          "line": 67,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 86,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0.0, 0.0)"
+        },
+        {
+          "line": 87,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 94,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 98,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = None"
+        },
+        {
+          "line": 105,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 109,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = None"
+        },
+        {
+          "line": 116,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 120,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = None"
+        },
+        {
+          "line": 127,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 144,
+          "markers": [
+            "rotation"
+          ],
+          "text": "#         self.rotation={"
+        },
+        {
+          "line": 148,
+          "markers": [
+            "rotation"
+          ],
+          "text": "#         self.rotation_axis= None"
+        },
+        {
+          "line": 155,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 190,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0.0, 0.0)"
+        },
+        {
+          "line": 191,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 205,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 209,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = None"
+        },
+        {
+          "line": 216,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = {"
+        },
+        {
+          "line": 220,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = None"
+        },
+        {
+          "line": 227,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"z\""
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/utils.py",
+      "relative_path": "libero/libero/envs/utils.py",
+      "sha256": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a",
+      "matching_lines": 27,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite"
+        },
+        {
+          "line": 8,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import find_elements, xml_path_completion"
+        },
+        {
+          "line": 9,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.placement_samplers import ObjectPositionSampler"
+        },
+        {
+          "line": 20,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation (None or float or Iterable):"
+        },
+        {
+          "line": 21,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`None`: Add uniform random random rotation"
+        },
+        {
+          "line": 22,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`Iterable (a,b)`: Uniformly randomize rotation angle between a and b (in radians)"
+        },
+        {
+          "line": 23,
+          "markers": [
+            "rotation"
+          ],
+          "text": ":`value`: Add fixed angle rotation"
+        },
+        {
+          "line": 24,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 42,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation=None,"
+        },
+        {
+          "line": 43,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rotation_axis=\"z\","
+        },
+        {
+          "line": 54,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = rotation"
+        },
+        {
+          "line": 55,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = rotation_axis"
+        },
+        {
+          "line": 101,
+          "markers": [
+            "rotation"
+          ],
+          "text": "ValueError: [Invalid rotation axis]"
+        },
+        {
+          "line": 103,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation is None:"
+        },
+        {
+          "line": 105,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif isinstance(self.rotation, collections.Iterable):"
+        },
+        {
+          "line": 107,
+          "markers": [
+            "rotation"
+          ],
+          "text": "high=max(self.rotation), low=min(self.rotation)"
+        },
+        {
+          "line": 110,
+          "markers": [
+            "rotation"
+          ],
+          "text": "rot_angle = self.rotation"
+        },
+        {
+          "line": 113,
+          "markers": [
+            "rotation"
+          ],
+          "text": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 115,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 117,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 122,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+        },
+        {
+          "line": 123,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis"
+        },
+        {
+          "line": 201,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# random rotation"
+        },
+        {
+          "line": 204,
+          "markers": [
+            "rotation"
+          ],
+          "text": "# multiply this quat by the object's initial rotation if it has the attribute specified"
+        },
+        {
+          "line": 233,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "path = os.path.split(robosuite.__file__)[0]"
+        },
+        {
+          "line": 253,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "if \"robosuite\" in old_path_split:"
+        },
+        {
+          "line": 255,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "loc for loc, val in enumerate(old_path_split) if val == \"robosuite\""
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/objects/turbosquid_objects.py",
+      "relative_path": "libero/libero/envs/objects/turbosquid_objects.py",
+      "sha256": "4de4205eabb588600fd9669f6ee6e2ef12e47e13d9b421257215d34f836f9804",
+      "matching_lines": 11,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.objects import MujocoXMLObject"
+        },
+        {
+          "line": 6,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        },
+        {
+          "line": 33,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0, 0)"
+        },
+        {
+          "line": 34,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 58,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0, 0)"
+        },
+        {
+          "line": 59,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"y\""
+        },
+        {
+          "line": 150,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (-np.pi / 2, -np.pi / 4)"
+        },
+        {
+          "line": 162,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (-np.pi / 2, -np.pi / 4)"
+        },
+        {
+          "line": 174,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (-np.pi / 2, -np.pi / 2)"
+        },
+        {
+          "line": 197,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (-np.pi / 2, -np.pi / 2)"
+        },
+        {
+          "line": 209,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (-np.pi / 2, -np.pi / 2)"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_utils.py",
+      "relative_path": "libero/libero/envs/bddl_utils.py",
+      "sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "matching_lines": 6,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 19,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"yaw_rotation\": [0, 0],"
+        },
+        {
+          "line": 33,
+          "markers": [
+            "rotation"
+          ],
+          "text": "elif attribute[0] == \":yaw_rotation\":"
+        },
+        {
+          "line": 36,
+          "markers": [
+            "rotation"
+          ],
+          "text": "region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+        },
+        {
+          "line": 76,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "domain_name = \"robosuite\""
+        },
+        {
+          "line": 87,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "def robosuite_parse_problem(problem_filename):"
+        },
+        {
+          "line": 88,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "domain_name = \"robosuite\""
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/objects/google_scanned_objects.py",
+      "relative_path": "libero/libero/envs/objects/google_scanned_objects.py",
+      "sha256": "626e25dfa8b102f7f7b406ef6a997003f1308b48cf52e7c22762e9eb86a1ec4c",
+      "matching_lines": 6,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.objects import MujocoXMLObject"
+        },
+        {
+          "line": 6,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        },
+        {
+          "line": 33,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (np.pi / 2, np.pi / 2)"
+        },
+        {
+          "line": 34,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 47,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0, 0)"
+        },
+        {
+          "line": 48,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/objects/articulated_objects.py",
+      "relative_path": "libero/libero/envs/objects/articulated_objects.py",
+      "sha256": "f5187b0381d69a2a8736c1dcb646e5fa7c138a42950f92e30c21c2efaed52faa",
+      "matching_lines": 5,
+      "distinct_markers": [
+        "robosuite",
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 6,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.objects import MujocoXMLObject"
+        },
+        {
+          "line": 33,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (np.pi / 4, np.pi / 2)"
+        },
+        {
+          "line": 34,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"x\""
+        },
+        {
+          "line": 232,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation = (0, 0)"
+        },
+        {
+          "line": 233,
+          "markers": [
+            "rotation"
+          ],
+          "text": "self.rotation_axis = \"y\""
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/evaluate.py",
+      "relative_path": "libero/lifelong/evaluate.py",
+      "sha256": "84dea8f168406884e460acd5df9d2dcab5802e297b9a7b4333a5c17fcb24b50f",
+      "matching_lines": 2,
+      "distinct_markers": [
+        ".step(action",
+        "env.step("
+      ],
+      "hits": [
+        {
+          "line": 265,
+          "markers": [
+            "env.step("
+          ],
+          "text": "env.step(np.zeros((env_num, 7)))"
+        },
+        {
+          "line": 273,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "obs, reward, done, info = env.step(actions)"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/metric.py",
+      "relative_path": "libero/lifelong/metric.py",
+      "sha256": "4fe37407f23cd9c1ceb4c93670f308d2fed6d34b2c2139d86123702c849cabcb",
+      "matching_lines": 2,
+      "distinct_markers": [
+        ".step(action",
+        "env.step("
+      ],
+      "hits": [
+        {
+          "line": 122,
+          "markers": [
+            "env.step("
+          ],
+          "text": "obs, _, _, _ = env.step(dummy)"
+        },
+        {
+          "line": 136,
+          "markers": [
+            "env.step(",
+            ".step(action"
+          ],
+          "text": "obs, reward, done, info = env.step(actions)"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/benchmark/mu_creation.py",
+      "relative_path": "libero/libero/benchmark/mu_creation.py",
+      "sha256": "1aca2195e1b5ffb91ff22becb08763a060697584d887dd65fa1bc40ec99558fa",
+      "matching_lines": 15,
+      "distinct_markers": [
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 37,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 99,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 258,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 394,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(0, 0),"
+        },
+        {
+          "line": 467,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 600,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 669,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1309,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1318,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(-np.pi / 2, -np.pi / 4),"
+        },
+        {
+          "line": 1335,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1386,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(-np.pi / 2, -np.pi / 4),"
+        },
+        {
+          "line": 1395,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1471,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1488,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1556,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(0, 0),"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/models/bc_rnn_policy.py",
+      "relative_path": "libero/lifelong/models/bc_rnn_policy.py",
+      "sha256": "c0d12743e4ad31a19747fee526c8493f6b1fbf7e8af39afe93fe0c88a6aa88f3",
+      "matching_lines": 10,
+      "distinct_markers": [
+        "gripper"
+      ],
+      "hits": [
+        {
+          "line": 23,
+          "markers": [
+            "gripper"
+          ],
+          "text": "use_gripper=False,"
+        },
+        {
+          "line": 30,
+          "markers": [
+            "gripper"
+          ],
+          "text": "self.use_gripper = use_gripper"
+        },
+        {
+          "line": 35,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_states_dim = 2"
+        },
+        {
+          "line": 40,
+          "markers": [
+            "gripper"
+          ],
+          "text": "+ int(use_gripper) * gripper_states_dim"
+        },
+        {
+          "line": 49,
+          "markers": [
+            "gripper"
+          ],
+          "text": "(optional) gripper_states: (B, T, 2),"
+        },
+        {
+          "line": 57,
+          "markers": [
+            "gripper"
+          ],
+          "text": "if self.use_gripper:"
+        },
+        {
+          "line": 58,
+          "markers": [
+            "gripper"
+          ],
+          "text": "tensor_list.append(obs_dict[\"gripper_states\"])"
+        },
+        {
+          "line": 114,
+          "markers": [
+            "gripper"
+          ],
+          "text": "### 3. encode extra information (e.g. gripper, joint_state)"
+        },
+        {
+          "line": 117,
+          "markers": [
+            "gripper"
+          ],
+          "text": "use_gripper=cfg.data.use_gripper,"
+        },
+        {
+          "line": 159,
+          "markers": [
+            "gripper"
+          ],
+          "text": "# 2. add joint states, gripper info, etc."
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/models/bc_transformer_policy.py",
+      "relative_path": "libero/lifelong/models/bc_transformer_policy.py",
+      "sha256": "41c98aa445432eca58b31293148dd20b726e95f34d3cfb55f4358e0af63016e9",
+      "matching_lines": 10,
+      "distinct_markers": [
+        "gripper"
+      ],
+      "hits": [
+        {
+          "line": 23,
+          "markers": [
+            "gripper"
+          ],
+          "text": "use_gripper=False,"
+        },
+        {
+          "line": 34,
+          "markers": [
+            "gripper"
+          ],
+          "text": "self.use_gripper = use_gripper"
+        },
+        {
+          "line": 39,
+          "markers": [
+            "gripper"
+          ],
+          "text": "gripper_states_dim = 2"
+        },
+        {
+          "line": 42,
+          "markers": [
+            "gripper"
+          ],
+          "text": "self.num_extra = int(use_joint) + int(use_gripper) + int(use_ee)"
+        },
+        {
+          "line": 46,
+          "markers": [
+            "gripper"
+          ],
+          "text": "+ int(use_gripper) * gripper_states_dim"
+        },
+        {
+          "line": 72,
+          "markers": [
+            "gripper"
+          ],
+          "text": "(gripper_states_dim, self.use_gripper, \"gripper_states\"),"
+        },
+        {
+          "line": 87,
+          "markers": [
+            "gripper"
+          ],
+          "text": "(optional) gripper_states: (B, T, 2),"
+        },
+        {
+          "line": 96,
+          "markers": [
+            "gripper"
+          ],
+          "text": "(self.use_gripper, \"gripper_states\"),"
+        },
+        {
+          "line": 208,
+          "markers": [
+            "gripper"
+          ],
+          "text": "### 3. encode extra information (e.g. gripper, joint_state)"
+        },
+        {
+          "line": 211,
+          "markers": [
+            "gripper"
+          ],
+          "text": "use_gripper=cfg.data.use_gripper,"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/utils.py",
+      "relative_path": "libero/libero/utils/utils.py",
+      "sha256": "30e78e4f05a9ef25d6ccf55e3d7ab5739b39f58c098a9ab91b78fb57919ea6ba",
+      "matching_lines": 5,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 3,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite"
+        },
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import find_elements"
+        },
+        {
+          "line": 26,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "path = os.path.split(robosuite.__file__)[0]"
+        },
+        {
+          "line": 42,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "if \"robosuite\" not in old_path_split:"
+        },
+        {
+          "line": 45,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "loc for loc, val in enumerate(old_path_split) if val == \"robosuite\""
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/objects/target_zones.py",
+      "relative_path": "libero/libero/envs/objects/target_zones.py",
+      "sha256": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+      "matching_lines": 4,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 3,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 7,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.objects import MujocoXMLObject"
+        },
+        {
+          "line": 8,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import ("
+        },
+        {
+          "line": 19,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "# from robosuite.models.objects import BoxObject"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/benchmark_scripts/render_single_task.py",
+      "relative_path": "benchmark_scripts/render_single_task.py",
+      "sha256": "f5ed8575eb40f522f0bf97b7097fb27ff7707f51ffa11393ec73fd2c5a81812a",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "env.step("
+      ],
+      "hits": [
+        {
+          "line": 23,
+          "markers": [
+            "env.step("
+          ],
+          "text": "obs, _, _, _ = env.step([0.0] * 7)"
+        },
+        {
+          "line": 67,
+          "markers": [
+            "env.step("
+          ],
+          "text": "obs, _, _, _ = env.step([0.0] * 7)"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/arenas/coffee_table_arena.py",
+      "relative_path": "libero/libero/envs/arenas/coffee_table_arena.py",
+      "sha256": "a1321848013495e1194c495eecb6c9da36e2260ce64ec636aea6f404e35abc04",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.arenas import Arena"
+        },
+        {
+          "line": 2,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/arenas/empty_arena.py",
+      "relative_path": "libero/libero/envs/arenas/empty_arena.py",
+      "sha256": "1032b22ff518a37dd94609a525291082e1ac7151abc2d509e76b588625437260",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.arenas import Arena"
+        },
+        {
+          "line": 2,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/arenas/kitchen_arena.py",
+      "relative_path": "libero/libero/envs/arenas/kitchen_arena.py",
+      "sha256": "fab3692ad931ce3e910b318626cd3d1f8c67a0100fbdb9fb28b6118fe42ec8f1",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.arenas import Arena"
+        },
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import ("
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/arenas/living_room_arena.py",
+      "relative_path": "libero/libero/envs/arenas/living_room_arena.py",
+      "sha256": "8267ca85d85a4b83815543f1f5405002da81b0462259c1ca45a146b612277581",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.arenas import Arena"
+        },
+        {
+          "line": 2,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import xml_path_completion"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/arenas/study_arena.py",
+      "relative_path": "libero/libero/envs/arenas/study_arena.py",
+      "sha256": "274c663111069f77795151667e962afaa78ab43ea45d206f6b202c8cfba40387",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.arenas import Arena"
+        },
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import ("
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/arenas/table_arena.py",
+      "relative_path": "libero/libero/envs/arenas/table_arena.py",
+      "sha256": "a47a23d3736d35b34b279f90f267f9f3fa2426431a96c8f038d18ed44cc9a834",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.arenas import Arena"
+        },
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import ("
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/objects/site_object.py",
+      "relative_path": "libero/libero/envs/objects/site_object.py",
+      "sha256": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import string_to_array"
+        },
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.utils.transform_utils as transform_utils"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/problems/libero_coffee_table_manipulation.py",
+      "relative_path": "libero/libero/envs/problems/libero_coffee_table_manipulation.py",
+      "sha256": "cd04e469c3e8852421cbec73c92c4bbe135ef8eb0a36c12851eb912101a3cd94",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        },
+        {
+          "line": 200,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "# robosuite's default agentview camera configuration"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/regions/object_property_sampler.py",
+      "relative_path": "libero/libero/envs/regions/object_property_sampler.py",
+      "sha256": "051fbce5a9aadcdf26bd42b447c1b677e610e0e539132807a3ffb578b6feab60",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite"
+        },
+        {
+          "line": 9,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.models.objects import MujocoObject"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/robots/__init__.py",
+      "relative_path": "libero/libero/envs/robots/__init__.py",
+      "sha256": "92d2667dcd9fce0d0ba744bcc317bfc07104136e90f066df04d09cbad5bd489e",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 4,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.robots.single_arm import SingleArm"
+        },
+        {
+          "line": 5,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.robots import ROBOT_CLASS_MAPPING"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/mu_utils.py",
+      "relative_path": "libero/libero/utils/mu_utils.py",
+      "sha256": "98fd321045dc5687722c89a79e64a7a3583b47cbed948aebfac98e3243d18bc9",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 107,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(0.0, 0.0),"
+        },
+        {
+          "line": 123,
+          "markers": [
+            "rotation"
+          ],
+          "text": "\"yaw_rotation\": [yaw_rotation],"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/models/bc_vilt_policy.py",
+      "relative_path": "libero/lifelong/models/bc_vilt_policy.py",
+      "sha256": "a87a8f5bc72d505bbd21d4c87c171632f494e5036c0b79a048e4cf6b6bca1465",
+      "matching_lines": 2,
+      "distinct_markers": [
+        "gripper"
+      ],
+      "hits": [
+        {
+          "line": 97,
+          "markers": [
+            "gripper"
+          ],
+          "text": "### 5. encode extra information (e.g. gripper, joint_state)"
+        },
+        {
+          "line": 100,
+          "markers": [
+            "gripper"
+          ],
+          "text": "use_gripper=cfg.data.use_gripper,"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/benchmark_scripts/check_task_suites.py",
+      "relative_path": "benchmark_scripts/check_task_suites.py",
+      "sha256": "e07c8b3a52e0e025a311357dee34afcf630a944c00abc0c7a6642f2d1ab29f90",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "env.step("
+      ],
+      "hits": [
+        {
+          "line": 29,
+          "markers": [
+            "env.step("
+          ],
+          "text": "#         obs, _, _, _ = env.step([0.] * 7)"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/benchmark_scripts/init_path.py",
+      "relative_path": "benchmark_scripts/init_path.py",
+      "sha256": "aea5f762b0c3676d50e545d9ed0b6f8bdb01d16c25f8d992034db704668656ca",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 7,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "# import robosuite.utils.macros as macros"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/object_states/base_object_states.py",
+      "relative_path": "libero/libero/envs/object_states/base_object_states.py",
+      "sha256": "ca6f53123336b6487bdb4feb02534ddb3a0627a4b847fe89da4460520ef01366",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "import robosuite.utils.transform_utils as transform_utils"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/problems/libero_floor_manipulation.py",
+      "relative_path": "libero/libero/envs/problems/libero_floor_manipulation.py",
+      "sha256": "38fce9925399651977033647525a64c28f50d45a110d72ecf35efa92054e9234",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "relative_path": "libero/libero/envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "sha256": "e5ea541118d19aa120d08ffec655da0f65d2e2a21c2045cd49e7e0a73f695cd3",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/problems/libero_living_room_tabletop_manipulation.py",
+      "relative_path": "libero/libero/envs/problems/libero_living_room_tabletop_manipulation.py",
+      "sha256": "a13bc0a92ff746d572a6d76e09add98dafad70d88928555068728641c6c9de10",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/problems/libero_study_tabletop_manipulation.py",
+      "relative_path": "libero/libero/envs/problems/libero_study_tabletop_manipulation.py",
+      "sha256": "a25d06b4dda1ecd5dbf7083145cc2720639db55c0485ca0983da0202a2e756ca",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/problems/libero_tabletop_manipulation.py",
+      "relative_path": "libero/libero/envs/problems/libero_tabletop_manipulation.py",
+      "sha256": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/bddl_generation_utils.py",
+      "relative_path": "libero/libero/utils/bddl_generation_utils.py",
+      "sha256": "2ff3fe4d5c72358970f6e3a1f38ceabe6098b92949d5fc8b1c209db74085eca8",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 26,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "def __init__(self, func, problem_name=\"\", domain=\"robosuite\"):"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_libero_task_example.py",
+      "relative_path": "scripts/create_libero_task_example.py",
+      "sha256": "0757a9180679d330df0aa881fac5bb4c3fd20365d38d691780381ee18616bf8b",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "rotation"
+      ],
+      "hits": [
+        {
+          "line": 42,
+          "markers": [
+            "rotation"
+          ],
+          "text": "yaw_rotation=(np.pi, np.pi),"
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/setup.py",
+      "relative_path": "setup.py",
+      "sha256": "848de286575e813c0c77cba86aad48de85945d7fce1b163cc13eaa45737c476e",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 23,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "# url=\"https://github.com/ARISE-Initiative/robosuite\","
+        }
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/templates/problem_class_template.py",
+      "relative_path": "templates/problem_class_template.py",
+      "sha256": "3af836092825ece6a8da68aca71b5e834c9518411362a66325e6cf10e006ba5c",
+      "matching_lines": 1,
+      "distinct_markers": [
+        "robosuite"
+      ],
+      "hits": [
+        {
+          "line": 1,
+          "markers": [
+            "robosuite"
+          ],
+          "text": "from robosuite.utils.mjcf_utils import new_site"
+        }
+      ]
+    }
+  ],
+  "action_temporal_execution_verified": false,
+  "physical_action_dimensions_verified": false,
+  "action_units_verified": false,
+  "controller_scaling_verified": false,
+  "runtime_controller_configuration_verified": false,
+  "simulator_or_robot_actions_executed": false,
+  "libero_task_success_evaluated": false,
+  "model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "research_day": 38,
+  "block": 1,
+  "substep": "local_action_contract_source_audit",
+  "baseline_commit": "f43f61c",
+  "recorded_at": "2026-10-23T06:23:20.195702+08:00",
+  "status": "ACTION_CONTRACT_SOURCE_AUDIT_COMPLETED",
+  "day37_normalized_inference_verified": true,
+  "checkpoint_config": {
+    "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/config.json",
+    "sha256": "e346a63094732ea28e05b08302a218306cf6541960b663a3cb4b6948e4efe6e0",
+    "selected_fields": {
+      "type": "smolvla",
+      "chunk_size": 50,
+      "n_action_steps": 1,
+      "max_action_dim": 32,
+      "max_state_dim": 32,
+      "input_features": {
+        "observation.images.image": {
+          "type": "VISUAL",
+          "shape": [
+            3,
+            256,
+            256
+          ]
+        },
+        "observation.images.image2": {
+          "type": "VISUAL",
+          "shape": [
+            3,
+            256,
+            256
+          ]
+        },
+        "observation.state": {
+          "type": "STATE",
+          "shape": [
+            8
+          ]
+        }
+      },
+      "output_features": {
+        "action": {
+          "type": "ACTION",
+          "shape": [
+            7
+          ]
+        }
+      },
+      "normalization_mapping": {
+        "VISUAL": "IDENTITY",
+        "STATE": "MEAN_STD",
+        "ACTION": "MEAN_STD"
+      },
+      "vlm_model_name": "HuggingFaceTB/SmolVLM2-500M-Instruct"
+    }
+  },
+  "checkpoint_processor_manifests": {
+    "preprocessor": {
+      "sha256": "29267ff4423fcce93bbd76ad0f386905f9de5d267ca13379a5795a514a81b7a9",
+      "name": "policy_preprocessor",
+      "steps": [
+        {
+          "registry_name": "rename_observations_processor",
+          "config": {
+            "rename_map": {}
+          },
+          "state_file": null
+        },
+        {
+          "registry_name": "to_batch_processor",
+          "config": {},
+          "state_file": null
+        },
+        {
+          "registry_name": "smolvla_new_line_processor",
+          "config": {},
+          "state_file": null
+        },
+        {
+          "registry_name": "tokenizer_processor",
+          "config": {
+            "max_length": 48,
+            "task_key": "task",
+            "padding_side": "right",
+            "padding": "longest",
+            "truncation": true,
+            "tokenizer_name": "HuggingFaceTB/SmolVLM2-500M-Instruct"
+          },
+          "state_file": null
+        },
+        {
+          "registry_name": "device_processor",
+          "config": {
+            "device": "cuda",
+            "float_dtype": null
+          },
+          "state_file": null
+        },
+        {
+          "registry_name": "normalizer_processor",
+          "config": {
+            "eps": 1e-08,
+            "features": {
+              "observation.images.image": {
+                "type": "VISUAL",
+                "shape": [
+                  3,
+                  256,
+                  256
+                ]
+              },
+              "observation.images.image2": {
+                "type": "VISUAL",
+                "shape": [
+                  3,
+                  256,
+                  256
+                ]
+              },
+              "observation.state": {
+                "type": "STATE",
+                "shape": [
+                  8
+                ]
+              },
+              "action": {
+                "type": "ACTION",
+                "shape": [
+                  7
+                ]
+              }
+            },
+            "norm_map": {
+              "VISUAL": "IDENTITY",
+              "STATE": "MEAN_STD",
+              "ACTION": "MEAN_STD"
+            }
+          },
+          "state_file": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+        }
+      ]
+    },
+    "postprocessor": {
+      "sha256": "ad2d22405cb63be4932c4a4d9a69bc9953df02a01235c5f420b679dbe6bfe7c5",
+      "name": "policy_postprocessor",
+      "steps": [
+        {
+          "registry_name": "device_processor",
+          "config": {
+            "device": "cpu",
+            "float_dtype": null
+          },
+          "state_file": null
+        },
+        {
+          "registry_name": "unnormalizer_processor",
+          "config": {
+            "eps": 1e-08,
+            "features": {
+              "action": {
+                "type": "ACTION",
+                "shape": [
+                  7
+                ]
+              }
+            },
+            "norm_map": {
+              "VISUAL": "IDENTITY",
+              "STATE": "MEAN_STD",
+              "ACTION": "MEAN_STD"
+            }
+          },
+          "state_file": "policy_postprocessor_step_1_unnormalizer_processor.safetensors"
+        }
+      ]
+    }
+  },
+  "policy_source_inspections": {
+    "smolvla_configuration": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/configuration_smolvla.py",
+      "sha256": "2fb637cb428fa2fdf1d114646dcffaf4728216bfe5b7039d5d0cac4857ffc4e0",
+      "total_lines": 159,
+      "matching_line_count": 8,
+      "matching_line_numbers": [
+        29,
+        30,
+        42,
+        51,
+        56,
+        113,
+        116,
+        155
+      ],
+      "excerpts": [
+        {
+          "start_line": 26,
+          "end_line": 36,
+          "text": "  26: class SmolVLAConfig(PreTrainedConfig):\n  27:     # Input / output structure.\n  28:     n_obs_steps: int = 1\n  29:     chunk_size: int = 50\n  30:     n_action_steps: int = 50\n  31: \n  32:     normalization_mapping: dict[str, NormalizationMode] = field(\n  33:         default_factory=lambda: {\n  34:             \"VISUAL\": NormalizationMode.IDENTITY,\n  35:             \"STATE\": NormalizationMode.MEAN_STD,\n  36:             \"ACTION\": NormalizationMode.MEAN_STD,"
+        },
+        {
+          "start_line": 39,
+          "end_line": 62,
+          "text": "  39: \n  40:     # Shorter state and action vectors will be padded\n  41:     max_state_dim: int = 32\n  42:     max_action_dim: int = 32\n  43: \n  44:     # Image preprocessing\n  45:     resize_imgs_with_padding: tuple[int, int] = (512, 512)\n  46: \n  47:     # Add empty images. Used by smolvla_aloha_sim which adds the empty\n  48:     # left and right wrist cameras in addition to the top camera.\n  49:     empty_cameras: int = 0\n  50: \n  51:     # Converts the joint and gripper values from the standard Aloha space to\n  52:     # the space used by the pi internal runtime which was used to train the base model.\n  53:     adapt_to_pi_aloha: bool = False\n  54: \n  55:     # Converts joint dimensions to relative values with respect to the current state before passing to the model.\n  56:     # Gripper dimensions will remain in absolute values.\n  57:     use_delta_joint_actions_aloha: bool = False\n  58: \n  59:     # Tokenizer\n  60:     tokenizer_max_length: int = 48\n  61: \n  62:     # Decoding"
+        },
+        {
+          "start_line": 110,
+          "end_line": 122,
+          "text": " 110:         super().__post_init__()\n 111: \n 112:         \"\"\"Input validation (not exhaustive).\"\"\"\n 113:         if self.n_action_steps > self.chunk_size:\n 114:             raise ValueError(\n 115:                 f\"The chunk size is the upper bound for the number of action steps per model invocation. Got \"\n 116:                 f\"{self.n_action_steps} for `n_action_steps` and {self.chunk_size} for `chunk_size`.\"\n 117:             )\n 118:         if self.use_delta_joint_actions_aloha:\n 119:             raise NotImplementedError(\n 120:                 \"`use_delta_joint_actions_aloha` is used by smolvla for aloha real models. It is not ported yet in LeRobot.\"\n 121:             )\n 122: "
+        },
+        {
+          "start_line": 152,
+          "end_line": 159,
+          "text": " 152: \n 153:     @property\n 154:     def action_delta_indices(self) -> list:\n 155:         return list(range(self.chunk_size))\n 156: \n 157:     @property\n 158:     def reward_delta_indices(self) -> None:\n 159:         return None"
+        }
+      ]
+    },
+    "smolvla_model": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/modeling_smolvla.py",
+      "sha256": "37b1d56f37510732a087cf5c32c05cd15d6234201a3f002f108ec4c53438cc7d",
+      "total_lines": 810,
+      "matching_line_count": 41,
+      "matching_line_numbers": [
+        92,
+        99,
+        102,
+        103,
+        108,
+        109,
+        124,
+        125,
+        129,
+        132,
+        136,
+        137,
+        138,
+        173,
+        195,
+        217,
+        218,
+        232,
+        240,
+        244,
+        255,
+        263,
+        265,
+        266,
+        267,
+        302,
+        303,
+        312,
+        386,
+        388,
+        395,
+        397,
+        404,
+        406,
+        417,
+        511,
+        512,
+        682,
+        719,
+        741,
+        807
+      ],
+      "excerpts": [
+        {
+          "start_line": 89,
+          "end_line": 115,
+          "text": "  89:     return (x - min_val) / (max_val - min_val)\n  90: \n  91: \n  92: def unnormalize(x, min_val, max_val):\n  93:     return x * (max_val - min_val) + min_val\n  94: \n  95: \n  96: def safe_arcsin(value):\n  97:     # This ensures that the input stays within\n  98:     # [\u22121,1] to avoid invalid values for arcsin\n  99:     return torch.arcsin(torch.clamp(value, -1.0, 1.0))\n 100: \n 101: \n 102: def aloha_gripper_to_angular(value):\n 103:     # Aloha transforms the gripper positions into a linear space. The following code\n 104:     # reverses this transformation to be consistent with smolvla which is pretrained in\n 105:     # angular space.\n 106:     #\n 107:     # These values are coming from the Aloha code:\n 108:     # PUPPET_GRIPPER_POSITION_OPEN, PUPPET_GRIPPER_POSITION_CLOSED\n 109:     value = unnormalize(value, min_val=0.01844, max_val=0.05800)\n 110: \n 111:     # This is the inverse of the angular to linear transformation inside the Interbotix code.\n 112:     def linear_to_radian(linear_position, arm_length, horn_radius):\n 113:         value = (horn_radius**2 + linear_position**2 - arm_length**2) / (2 * horn_radius * linear_position)\n 114:         return safe_arcsin(value)\n 115: "
+        },
+        {
+          "start_line": 121,
+          "end_line": 144,
+          "text": " 121:     return normalize(value, min_val=0.4, max_val=1.5)\n 122: \n 123: \n 124: def aloha_gripper_from_angular(value):\n 125:     # Convert from the gripper position used by smolvla to the gripper position that is used by Aloha.\n 126:     # Note that the units are still angular but the range is different.\n 127: \n 128:     # The values 0.4 and 1.5 were measured on an actual Trossen robot.\n 129:     value = unnormalize(value, min_val=0.4, max_val=1.5)\n 130: \n 131:     # These values are coming from the Aloha code:\n 132:     # PUPPET_GRIPPER_JOINT_OPEN, PUPPET_GRIPPER_JOINT_CLOSE\n 133:     return normalize(value, min_val=-0.6213, max_val=1.4910)\n 134: \n 135: \n 136: def aloha_gripper_from_angular_inv(value):\n 137:     # Directly inverts the gripper_from_angular function.\n 138:     value = unnormalize(value, min_val=-0.6213, max_val=1.4910)\n 139:     return normalize(value, min_val=0.4, max_val=1.5)\n 140: \n 141: \n 142: class SmolVLAPolicy(PreTrainedPolicy):\n 143:     \"\"\"Wrapper class around VLAFlowMatching model to train and run inference within LeRobot.\"\"\"\n 144: "
+        },
+        {
+          "start_line": 170,
+          "end_line": 179,
+          "text": " 170:     def reset(self):\n 171:         \"\"\"This should be called whenever the environment is reset.\"\"\"\n 172:         self._queues = {\n 173:             ACTION: deque(maxlen=self.config.n_action_steps),\n 174:         }\n 175: \n 176:     def init_rtc_processor(self):\n 177:         \"\"\"Initialize RTC processor if RTC is enabled in config.\"\"\"\n 178:         self.rtc_processor = None\n 179: "
+        },
+        {
+          "start_line": 192,
+          "end_line": 201,
+          "text": " 192:     def get_optim_params(self) -> dict:\n 193:         return self.parameters()\n 194: \n 195:     def _get_action_chunk(\n 196:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 197:     ) -> Tensor:\n 198:         # TODO: Check if this for loop is needed.\n 199:         # Context: In fact, self.queues contains only ACTION field, and in inference, we don't have action in the batch\n 200:         # In the case of offline inference, we have the action in the batch\n 201:         # that why without the k != ACTION check, it will raise an error because we are trying to stack"
+        },
+        {
+          "start_line": 214,
+          "end_line": 224,
+          "text": " 214:         )\n 215: \n 216:         # Unpad actions\n 217:         original_action_dim = self.config.action_feature.shape[0]\n 218:         actions = actions[:, :, :original_action_dim]\n 219: \n 220:         if self.config.adapt_to_pi_aloha:\n 221:             actions = self._pi_aloha_encode_actions(actions)\n 222: \n 223:         return actions\n 224: "
+        },
+        {
+          "start_line": 229,
+          "end_line": 250,
+          "text": " 229:         return batch\n 230: \n 231:     @torch.no_grad()\n 232:     def predict_action_chunk(\n 233:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 234:     ) -> Tensor:\n 235:         self.eval()\n 236: \n 237:         batch = self._prepare_batch(batch)\n 238:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])\n 239: \n 240:         actions = self._get_action_chunk(batch, noise, **kwargs)\n 241:         return actions\n 242: \n 243:     @torch.no_grad()\n 244:     def select_action(\n 245:         self, batch: dict[str, Tensor], noise: Tensor | None = None, **kwargs: Unpack[ActionSelectKwargs]\n 246:     ) -> Tensor:\n 247:         \"\"\"Select a single action given environment observations.\n 248: \n 249:         This method wraps `select_actions` in order to return one action at a time for execution in the\n 250:         environment. It works by managing the actions in a queue and only calling `select_actions` when the"
+        },
+        {
+          "start_line": 252,
+          "end_line": 273,
+          "text": " 252:         \"\"\"\n 253: \n 254:         assert not self._rtc_enabled(), (\n 255:             \"RTC is not supported for select_action, use it with predict_action_chunk\"\n 256:         )\n 257: \n 258:         self.eval()\n 259:         batch = self._prepare_batch(batch)\n 260:         self._queues = populate_queues(self._queues, batch, exclude_keys=[ACTION])\n 261: \n 262:         if self._check_get_actions_condition():\n 263:             actions = self._get_action_chunk(batch, noise)\n 264: \n 265:             # `self.predict_action_chunk` returns a (batch_size, n_action_steps, action_dim) tensor, but the queue\n 266:             # effectively has shape (n_action_steps, batch_size, *), hence the transpose.\n 267:             self._queues[ACTION].extend(actions.transpose(0, 1)[: self.config.n_action_steps])\n 268: \n 269:         return self._queues[ACTION].popleft()\n 270: \n 271:     def _check_get_actions_condition(self) -> bool:\n 272:         return len(self._queues[ACTION]) == 0\n 273: "
+        },
+        {
+          "start_line": 299,
+          "end_line": 318,
+          "text": " 299:         actions_is_pad = batch.get(\"action_is_pad\")\n 300:         loss_dict = {}\n 301:         losses = self.model.forward(images, img_masks, lang_tokens, lang_masks, state, actions, noise, time)\n 302:         original_action_dim = self.config.action_feature.shape[0]\n 303:         losses = losses[:, :, :original_action_dim]\n 304:         loss_dict[\"losses_after_forward\"] = losses.clone().mean().item()\n 305: \n 306:         if actions_is_pad is not None:\n 307:             in_episode_bound = ~actions_is_pad\n 308:             losses = losses * in_episode_bound.unsqueeze(-1)\n 309:             loss_dict[\"losses_after_in_ep_bound\"] = losses.clone().mean().item()\n 310: \n 311:         # Remove padding\n 312:         losses = losses[:, :, : self.config.max_action_dim]\n 313:         loss_dict[\"losses_after_rm_padding\"] = losses.clone().mean().item()\n 314: \n 315:         if reduction == \"none\":\n 316:             # Return per-sample losses (B,) by averaging over valid (time, action) entries\n 317:             if actions_is_pad is None:\n 318:                 per_sample_loss = losses.mean(dim=(1, 2))"
+        },
+        {
+          "start_line": 383,
+          "end_line": 412,
+          "text": " 383:         # Flip the joints.\n 384:         for motor_idx in [1, 2, 8, 9]:\n 385:             state[:, motor_idx] *= -1\n 386:         # Reverse the gripper transformation that is being applied by the Aloha runtime.\n 387:         for motor_idx in [6, 13]:\n 388:             state[:, motor_idx] = aloha_gripper_to_angular(state[:, motor_idx])\n 389:         return state\n 390: \n 391:     def _pi_aloha_encode_actions(self, actions):\n 392:         # Flip the joints.\n 393:         for motor_idx in [1, 2, 8, 9]:\n 394:             actions[:, :, motor_idx] *= -1\n 395:         # Reverse the gripper transformation that is being applied by the Aloha runtime.\n 396:         for motor_idx in [6, 13]:\n 397:             actions[:, :, motor_idx] = aloha_gripper_from_angular(actions[:, :, motor_idx])\n 398:         return actions\n 399: \n 400:     def _pi_aloha_encode_actions_inv(self, actions):\n 401:         # Flip the joints again.\n 402:         for motor_idx in [1, 2, 8, 9]:\n 403:             actions[:, :, motor_idx] *= -1\n 404:         # Reverse the gripper transformation that is being applied by the Aloha runtime.\n 405:         for motor_idx in [6, 13]:\n 406:             actions[:, :, motor_idx] = aloha_gripper_from_angular_inv(actions[:, :, motor_idx])\n 407:         return actions\n 408: \n 409:     def prepare_state(self, batch):\n 410:         \"\"\"Pad state\"\"\"\n 411:         state = batch[OBS_STATE][:, -1, :] if batch[OBS_STATE].ndim > 2 else batch[OBS_STATE]\n 412:         state = pad_vector(state, self.config.max_state_dim)"
+        },
+        {
+          "start_line": 414,
+          "end_line": 423,
+          "text": " 414: \n 415:     def prepare_action(self, batch):\n 416:         \"\"\"Pad action\"\"\"\n 417:         actions = pad_vector(batch[ACTION], self.config.max_action_dim)\n 418:         return actions\n 419: \n 420:     def _get_default_peft_targets(self) -> dict[str, any]:\n 421:         \"\"\"Return default PEFT target modules for SmolVLA fine-tuning.\"\"\"\n 422:         common_projections = (\n 423:             \"state_proj|action_in_proj|action_out_proj|action_time_mlp_in|action_time_mlp_out\""
+        },
+        {
+          "start_line": 508,
+          "end_line": 518,
+          "text": " 508:         self.state_proj = nn.Linear(\n 509:             self.config.max_state_dim, self.vlm_with_expert.config.text_config.hidden_size\n 510:         )\n 511:         self.action_in_proj = nn.Linear(self.config.max_action_dim, self.vlm_with_expert.expert_hidden_size)\n 512:         self.action_out_proj = nn.Linear(self.vlm_with_expert.expert_hidden_size, self.config.max_action_dim)\n 513: \n 514:         self.action_time_mlp_in = nn.Linear(\n 515:             self.vlm_with_expert.expert_hidden_size * 2, self.vlm_with_expert.expert_hidden_size\n 516:         )\n 517:         self.action_time_mlp_out = nn.Linear(\n 518:             self.vlm_with_expert.expert_hidden_size, self.vlm_with_expert.expert_hidden_size"
+        },
+        {
+          "start_line": 679,
+          "end_line": 688,
+          "text": " 679:         pad_masks.append(action_time_mask)\n 680: \n 681:         # Set attention masks so that image, language and state inputs do not attend to action tokens\n 682:         att_masks += [1] * self.config.chunk_size\n 683:         embs = torch.cat(embs, dim=1)\n 684:         pad_masks = torch.cat(pad_masks, dim=1)\n 685:         att_masks = torch.tensor(att_masks, dtype=embs.dtype, device=embs.device)\n 686:         att_masks = att_masks[None, :].expand(bsize, len(att_masks))\n 687:         return embs, pad_masks, att_masks\n 688: "
+        },
+        {
+          "start_line": 716,
+          "end_line": 725,
+          "text": " 716:             inputs_embeds=[prefix_embs, suffix_embs],\n 717:             use_cache=False,\n 718:         )\n 719:         suffix_out = suffix_out[:, -self.config.chunk_size :]\n 720:         # Original openpi code, upcast attention output\n 721:         suffix_out = suffix_out.to(dtype=torch.float32)\n 722:         v_t = self.action_out_proj(suffix_out)\n 723:         losses = F.mse_loss(u_t, v_t, reduction=\"none\")\n 724:         return losses\n 725: "
+        },
+        {
+          "start_line": 738,
+          "end_line": 747,
+          "text": " 738:         device = state.device\n 739: \n 740:         if noise is None:\n 741:             actions_shape = (bsize, self.config.chunk_size, self.config.max_action_dim)\n 742:             noise = self.sample_noise(actions_shape, device)\n 743: \n 744:         prefix_embs, prefix_pad_masks, prefix_att_masks = self.embed_prefix(\n 745:             images, img_masks, lang_tokens, lang_masks, state=state\n 746:         )\n 747:         prefix_att_2d_masks = make_att_2d_masks(prefix_pad_masks, prefix_att_masks)"
+        },
+        {
+          "start_line": 804,
+          "end_line": 810,
+          "text": " 804:             # Self-attention layers append suffix K/V in place; restore the prefix for the next step.\n 805:             past_key_values.crop(prefix_len)\n 806:         suffix_out = outputs_embeds[1]\n 807:         suffix_out = suffix_out[:, -self.config.chunk_size :]\n 808:         suffix_out = suffix_out.to(dtype=torch.float32)\n 809:         v_t = self.action_out_proj(suffix_out)\n 810:         return v_t"
+        }
+      ]
+    },
+    "smolvla_processor": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/policies/smolvla/processor_smolvla.py",
+      "sha256": "b28e31c7b97c564edc6ad1aabe451fb59931b406ff7a6ed1fdff9d1af365d7ec",
+      "total_lines": 82,
+      "matching_line_count": 2,
+      "matching_line_numbers": [
+        53,
+        79
+      ],
+      "excerpts": [
+        {
+          "start_line": 50,
+          "end_line": 59,
+          "text": "  50: \n  51:     The post-processing pipeline handles the model's output by:\n  52:     1.  Moving data to the CPU.\n  53:     2.  Unnormalizing the output actions to their original scale.\n  54: \n  55:     Args:\n  56:         config: The configuration object for the SmolVLA policy.\n  57:         dataset_stats: A dictionary of statistics for normalization.\n  58: \n  59:     Returns:"
+        },
+        {
+          "start_line": 76,
+          "end_line": 82,
+          "text": "  76:         steps.normalize,\n  77:     ]\n  78:     output_steps = [\n  79:         steps.unnormalize,\n  80:         steps.to_cpu,\n  81:     ]\n  82:     return make_policy_processor_pipelines(input_steps=input_steps, output_steps=output_steps)"
+        }
+      ]
+    },
+    "pipeline_converter": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/converters.py",
+      "sha256": "58631717e8579741db68b670ad76e03fdb8f83b9ed2a86ebbeba5f1cb95658cd",
+      "total_lines": 419,
+      "matching_line_count": 3,
+      "matching_line_numbers": [
+        224,
+        249,
+        279
+      ],
+      "excerpts": [
+        {
+          "start_line": 221,
+          "end_line": 230,
+          "text": " 221:     Convert a raw robot action and observation dictionary into a standardized `EnvTransition`.\n 222: \n 223:     Args:\n 224:         action: The raw action dictionary from a teleoperation device or controller.\n 225:         observation: The raw observation dictionary from the environment.\n 226: \n 227:     Returns:\n 228:         An `EnvTransition` containing the formatted observation.\n 229:     \"\"\"\n 230:     if not isinstance(action_observation, tuple):"
+        },
+        {
+          "start_line": 246,
+          "end_line": 255,
+          "text": " 246:     Convert a raw robot action dictionary into a standardized `EnvTransition`.\n 247: \n 248:     Args:\n 249:         action: The raw action dictionary from a teleoperation device or controller.\n 250: \n 251:     Returns:\n 252:         An `EnvTransition` containing the formatted action.\n 253:     \"\"\"\n 254:     if not isinstance(action, dict):\n 255:         raise ValueError(f\"Action should be a RobotAction type got {type(action)}\")"
+        },
+        {
+          "start_line": 276,
+          "end_line": 285,
+          "text": " 276:     Extract a raw robot action dictionary for a robot from an `EnvTransition`.\n 277: \n 278:     This function searches for keys in the format \"action.*.pos\" or \"action.*.vel\"\n 279:     and converts them into a flat dictionary suitable for sending to a robot controller.\n 280: \n 281:     Args:\n 282:         transition: The `EnvTransition` containing the action.\n 283: \n 284:     Returns:\n 285:         A dictionary representing the raw robot action."
+        }
+      ]
+    }
+  },
+  "available_simulator_modules": {
+    "libero": {
+      "installed_module_found": false,
+      "origin": null,
+      "search_locations": []
+    },
+    "robosuite": {
+      "installed_module_found": false,
+      "origin": null,
+      "search_locations": []
+    }
+  },
+  "candidate_simulator_roots": [
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO"
+  ],
+  "candidate_controller_files_found": 1,
+  "controller_source_inspections": [
+    {
+      "relevance_marker_count": 6,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "total_lines": 851,
+      "matching_line_count": 32,
+      "matching_line_numbers": [
+        47,
+        48,
+        63,
+        138,
+        140,
+        149,
+        452,
+        458,
+        467,
+        468,
+        479,
+        483,
+        489,
+        529,
+        538,
+        595,
+        609,
+        610,
+        626,
+        627,
+        687,
+        688,
+        704,
+        705,
+        724,
+        725,
+        790,
+        794,
+        800,
+        801,
+        806,
+        828
+      ],
+      "excerpts": [
+        {
+          "start_line": 44,
+          "end_line": 54,
+          "text": "  44:         bddl_file_name,\n  45:         robots,\n  46:         env_configuration=\"default\",\n  47:         controller_configs=None,\n  48:         gripper_types=\"default\",\n  49:         initialization_noise=\"default\",\n  50:         use_latch=False,\n  51:         use_camera_obs=True,\n  52:         use_object_obs=True,\n  53:         reward_scale=1.0,\n  54:         reward_shaping=False,"
+        },
+        {
+          "start_line": 60,
+          "end_line": 69,
+          "text": "  60:         render_collision_mesh=False,\n  61:         render_visual_mesh=True,\n  62:         render_gpu_device_id=-1,\n  63:         control_freq=20,\n  64:         horizon=1000,\n  65:         ignore_done=False,\n  66:         hard_reset=True,\n  67:         camera_names=\"agentview\",\n  68:         camera_heights=256,\n  69:         camera_widths=256,"
+        },
+        {
+          "start_line": 135,
+          "end_line": 155,
+          "text": " 135:         super().__init__(\n 136:             robots=robots,\n 137:             env_configuration=env_configuration,\n 138:             controller_configs=controller_configs,\n 139:             mount_types=\"default\",\n 140:             gripper_types=gripper_types,\n 141:             initialization_noise=initialization_noise,\n 142:             use_camera_obs=use_camera_obs,\n 143:             has_renderer=has_renderer,\n 144:             has_offscreen_renderer=has_offscreen_renderer,\n 145:             render_camera=render_camera,\n 146:             render_collision_mesh=render_collision_mesh,\n 147:             render_visual_mesh=render_visual_mesh,\n 148:             render_gpu_device_id=render_gpu_device_id,\n 149:             control_freq=control_freq,\n 150:             horizon=horizon,\n 151:             ignore_done=ignore_done,\n 152:             hard_reset=hard_reset,\n 153:             camera_names=camera_names,\n 154:             camera_heights=camera_heights,\n 155:             camera_widths=camera_widths,"
+        },
+        {
+          "start_line": 449,
+          "end_line": 474,
+          "text": " 449:                 observables[name] = Observable(\n 450:                     name=name,\n 451:                     sensor=s,\n 452:                     sampling_rate=self.control_freq,\n 453:                 )\n 454: \n 455:         pf = self.robots[0].robot_model.naming_prefix\n 456: \n 457:         @sensor(modality=\"object\")\n 458:         def world_pose_in_gripper(obs_cache):\n 459:             return (\n 460:                 T.pose_inv(\n 461:                     T.pose2mat((obs_cache[f\"{pf}eef_pos\"], obs_cache[f\"{pf}eef_quat\"]))\n 462:                 )\n 463:                 if f\"{pf}eef_pos\" in obs_cache and f\"{pf}eef_quat\" in obs_cache\n 464:                 else np.eye(4)\n 465:             )\n 466: \n 467:         sensors.append(world_pose_in_gripper)\n 468:         names.append(\"world_pose_in_gripper\")\n 469: \n 470:         for (i, obj) in enumerate(self.objects):\n 471:             obj_sensors, obj_sensor_names = self._create_obj_sensors(\n 472:                 obj_name=obj.name, modality=\"object\"\n 473:             )\n 474: "
+        },
+        {
+          "start_line": 476,
+          "end_line": 495,
+          "text": " 476:             names += obj_sensor_names\n 477: \n 478:         for name, s in zip(names, sensors):\n 479:             if name == \"world_pose_in_gripper\":\n 480:                 observables[name] = Observable(\n 481:                     name=name,\n 482:                     sensor=s,\n 483:                     sampling_rate=self.control_freq,\n 484:                     enabled=True,\n 485:                     active=False,\n 486:                 )\n 487:             else:\n 488:                 observables[name] = Observable(\n 489:                     name=name, sensor=s, sampling_rate=self.control_freq\n 490:                 )\n 491: \n 492:         return observables\n 493: \n 494:     def _create_obj_sensors(self, obj_name, modality=\"object\"):\n 495:         \"\"\""
+        },
+        {
+          "start_line": 526,
+          "end_line": 544,
+          "text": " 526:                     for name in [\n 527:                         f\"{obj_name}_pos\",\n 528:                         f\"{obj_name}_quat\",\n 529:                         \"world_pose_in_gripper\",\n 530:                     ]\n 531:                 ]\n 532:             ):\n 533:                 return np.zeros(3)\n 534:             obj_pose = T.pose2mat(\n 535:                 (obs_cache[f\"{obj_name}_pos\"], obs_cache[f\"{obj_name}_quat\"])\n 536:             )\n 537:             rel_pose = T.pose_in_A_to_pose_in_B(\n 538:                 obj_pose, obs_cache[\"world_pose_in_gripper\"]\n 539:             )\n 540:             rel_pos, rel_quat = T.mat2pose(rel_pose)\n 541:             obs_cache[f\"{obj_name}_to_{pf}eef_quat\"] = rel_quat\n 542:             return rel_pos\n 543: \n 544:         @sensor(modality=modality)"
+        },
+        {
+          "start_line": 592,
+          "end_line": 601,
+          "text": " 592:                 region_name = state[2]\n 593:                 target_name = regions[region_name][\"target\"]\n 594:                 x_ranges, y_ranges = rectangle2xyrange(regions[region_name][\"ranges\"])\n 595:                 yaw_rotation = regions[region_name][\"yaw_rotation\"]\n 596:                 if (\n 597:                     target_name in self.objects_dict\n 598:                     or target_name in self.fixtures_dict\n 599:                 ):\n 600:                     conditioned_initial_place_state_on_sites.append(state)\n 601:                     continue"
+        },
+        {
+          "start_line": 606,
+          "end_line": 616,
+          "text": " 606:                         mujoco_objects=self.fixtures_dict[object_name],\n 607:                         x_ranges=x_ranges,\n 608:                         y_ranges=y_ranges,\n 609:                         rotation=yaw_rotation,\n 610:                         rotation_axis=\"z\",\n 611:                         z_offset=self.z_offset,  # -self.table_full_size[2],\n 612:                         ensure_object_boundary_in_range=False,\n 613:                         ensure_valid_placement=False,\n 614:                         reference_pos=self.workspace_offset,\n 615:                     )\n 616:                     self.placement_initializer.append_sampler(fixture_sampler)"
+        },
+        {
+          "start_line": 623,
+          "end_line": 633,
+          "text": " 623:                         self.objects_dict[object_name],\n 624:                         x_ranges=x_ranges,\n 625:                         y_ranges=y_ranges,\n 626:                         rotation=self.objects_dict[object_name].rotation,\n 627:                         rotation_axis=self.objects_dict[object_name].rotation_axis,\n 628:                         reference_pos=self.workspace_offset,\n 629:                     )\n 630:                     self.placement_initializer.append_sampler(region_sampler)\n 631:             if state[0] in [\"open\", \"close\"]:\n 632:                 # If \"open\" is implemented, we assume \"close\" is also implemented\n 633:                 if state[1] in self.object_states_dict and hasattr("
+        },
+        {
+          "start_line": 684,
+          "end_line": 694,
+          "text": " 684:                 y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]],\n 685:                 ensure_object_boundary_in_range=True,\n 686:                 ensure_valid_placement=True,\n 687:                 rotation=self.objects_dict[object_name].rotation,\n 688:                 rotation_axis=self.objects_dict[object_name].rotation_axis,\n 689:             )\n 690:             self.conditional_placement_initializer.append_sampler(\n 691:                 sampler, {\"reference\": target_name, \"site_name\": region_name}\n 692:             )\n 693:         # Place objects that are on other objects\n 694:         for state in conditioned_initial_place_state_on_objects:"
+        },
+        {
+          "start_line": 701,
+          "end_line": 711,
+          "text": " 701:                 y_ranges=[[0.0, 0.0]],\n 702:                 ensure_object_boundary_in_range=False,\n 703:                 ensure_valid_placement=False,\n 704:                 rotation=self.objects_dict[object_name].rotation,\n 705:                 rotation_axis=self.objects_dict[object_name].rotation_axis,\n 706:             )\n 707:             self.conditional_placement_on_objects_initializer.append_sampler(\n 708:                 sampler, {\"reference\": other_object_name}\n 709:             )\n 710:         # Place objects inside some containing regions\n 711:         for state in conditioned_initial_place_state_in_objects:"
+        },
+        {
+          "start_line": 721,
+          "end_line": 731,
+          "text": " 721:                 # y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]],\n 722:                 ensure_object_boundary_in_range=True,\n 723:                 ensure_valid_placement=True,\n 724:                 rotation=self.objects_dict[object_name].rotation,\n 725:                 rotation_axis=self.objects_dict[object_name].rotation_axis,\n 726:             )\n 727:             self.conditional_placement_initializer.append_sampler(\n 728:                 sampler, {\"reference\": target_name, \"site_name\": region_name}\n 729:             )\n 730: \n 731:     def _reset_internal(self):"
+        },
+        {
+          "start_line": 787,
+          "end_line": 807,
+          "text": " 787: \n 788:     def visualize(self, vis_settings):\n 789:         \"\"\"\n 790:         In addition to super call, visualize gripper site proportional to the distance to the drawer handle.\n 791: \n 792:         Args:\n 793:             vis_settings (dict): Visualization keywords mapped to T/F, determining whether that specific\n 794:                 component should be visualized. Should have \"grippers\" keyword as well as any other relevant\n 795:                 options specified.\n 796:         \"\"\"\n 797:         # Run superclass method first\n 798:         super().visualize(vis_settings=vis_settings)\n 799: \n 800:     def step(self, action):\n 801:         if self.action_dim == 4 and len(action) > 4:\n 802:             # Convert OSC_POSITION action\n 803:             action = np.array(action)\n 804:             action = np.concatenate((action[:3], action[-1:]), axis=-1)\n 805: \n 806:         obs, reward, done, info = super().step(action)\n 807:         done = self._check_success()"
+        }
+      ]
+    }
+  ],
+  "policy_prediction_shape": [
+    1,
+    50,
+    7
+  ],
+  "verified_action_control_semantics": false,
+  "verified_action_units": false,
+  "verified_controller_calibration": false,
+  "verified_action_chunk_execution": false,
+  "simulator_execution_performed": false,
+  "libero_task_success_evaluated": false,
+  "action_correctness_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "runtime_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
