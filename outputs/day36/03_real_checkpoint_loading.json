@@ -1,0 +1,107 @@
+{
+  "research_day": 36,
+  "block": 3,
+  "substep": "real_checkpoint_cpu_loading",
+  "baseline_commit": "3bd90ae",
+  "execution_recorded_at": "2026-10-22T21:25:25.956096+08:00",
+  "status": "CPU_CHECKPOINT_LOADING_DIAGNOSTIC_COMPLETED",
+  "checkpoint_path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/model.safetensors",
+  "checkpoint_bytes": 1218047032,
+  "host_available_memory_before_bytes": 10283220992,
+  "offline_execution_requested": true,
+  "cuda_disabled_for_child": true,
+  "meta_model_architecture_previously_verified": true,
+  "load_result": {
+    "status": "STRICT_CPU_CHECKPOINT_LOAD_PASSED",
+    "config_loaded": true,
+    "model_meta_constructed": true,
+    "checkpoint_tensor_payload_loaded": true,
+    "strict_state_dict_loading_succeeded": true,
+    "assigned_model_parameters_on_cpu": true,
+    "policy_eval_mode_enabled": true,
+    "policy_forward_executed": false,
+    "policy_actions_generated": false,
+    "optimizer_created": false,
+    "optimizer_steps": 0,
+    "training_performed": false,
+    "adapter_conditioning_authorized": false,
+    "pretrained_backbone_loading_disabled": true,
+    "loaded_tensor_count": 788,
+    "loaded_tensor_dtype_counts": {
+      "torch.float32": 42,
+      "torch.bfloat16": 746
+    },
+    "loaded_model_state_entries": 788,
+    "loaded_model_device_counts": {
+      "cpu": 788
+    },
+    "loaded_model_dtype_counts": {
+      "torch.bfloat16": 746,
+      "torch.float32": 42
+    },
+    "selected_tensor_numerical_checks": {
+      "model.state_proj.weight": {
+        "shape": [
+          960,
+          32
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "model.action_in_proj.weight": {
+        "shape": [
+          480,
+          32
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "model.action_out_proj.weight": {
+        "shape": [
+          32,
+          480
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "model.action_time_mlp_in.weight": {
+        "shape": [
+          480,
+          960
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      },
+      "model.action_time_mlp_out.weight": {
+        "shape": [
+          480,
+          480
+        ],
+        "dtype": "torch.float32",
+        "finite": true
+      }
+    },
+    "max_process_rss_kib": 776416
+  },
+  "strict_cpu_checkpoint_loading_verified": true,
+  "full_policy_inference_executed": false,
+  "policy_actions_generated": false,
+  "full_policy_input_schema_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
