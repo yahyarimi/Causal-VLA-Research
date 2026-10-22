@@ -1,0 +1,97 @@
+{
+  "research_day": 29,
+  "block": 1,
+  "execution_recorded_at": "2026-10-22T15:16:30.553307+08:00",
+  "baseline_commit": "5322396",
+  "status": "INSTRUCTION_PROVENANCE_AUDIT_PASSED",
+  "dataset_root": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial",
+  "dataset_ancestor_count": 8,
+  "dataset_ancestors": [
+    {
+      "path": "/",
+      "device": 66308,
+      "inode": 2,
+      "symlink": false
+    },
+    {
+      "path": "/home",
+      "device": 66308,
+      "inode": 4849665,
+      "symlink": false
+    },
+    {
+      "path": "/home/abbayahayya",
+      "device": 66308,
+      "inode": 4849666,
+      "symlink": false
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis",
+      "device": 66308,
+      "inode": 5143339,
+      "symlink": false
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/data",
+      "device": 66308,
+      "inode": 5143346,
+      "symlink": false
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/data/libero",
+      "device": 66308,
+      "inode": 5149815,
+      "symlink": false
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/data/libero/datasets",
+      "device": 66308,
+      "inode": 5149816,
+      "symlink": false
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial",
+      "device": 66308,
+      "inode": 6035910,
+      "symlink": false
+    }
+  ],
+  "symlinked_ancestors_observed": false,
+  "concurrent_filesystem_mutation_eliminated": false,
+  "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "episode_id": "demo_0",
+  "timestep": 19,
+  "split": "train",
+  "opened_file_device_id": 66308,
+  "opened_file_inode": 6035917,
+  "observation_sha256": "662a1a56f025b46d3299dc1ec3867547004ba80bdf05252e269e8cdbcce65a19",
+  "problem_info_sha256": "7d7d4e9455047b3e92e1ee834a08ff66bf8c688e9343226bcc4cfa12071bfd7d",
+  "instruction_sha256": "0a91f8c396de41e282d3640365a14df8f0090791bbf2c2eb917423f4779752a9",
+  "instruction_matches_offline_annotation": true,
+  "observations_and_metadata_read_from_same_opened_file": true,
+  "original_dataset_authenticated": false,
+  "physical_capture_time_verified": false,
+  "independent_instruction_source_authenticated": false,
+  "runtime_instruction_authenticated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_integration_verified": false,
+  "adapter_conditioning_authorized": false,
+  "dataset_modified": false,
+  "full_smolvla_loaded": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "source_sha256": {
+    "src/reasoning/inference_source_boundary.py": "4d1450d653fb76c1937380e05fdbe89053addbf762a697f915a04d33642d0e84",
+    "src/reasoning/temporal_provenance.py": "26efa522a67088ad2214ff862cbebad11788b434ee5e4c0077e2e49b433fd06c",
+    "src/reasoning/temporal_adapter_guard.py": "cd21de6a0ee60ee538b617d748bf8fcd953c36e58ab4fa22e3375ec531dc7c5e",
+    "src/reasoning/libero_bound_source.py": "75f3c85157e8e02ae8c815295cb242fc9486fdf3af80fa74408dc6ec49669232",
+    "src/reasoning/bound_tensor_continuity.py": "1df180031fa05ef5358a3aaaeb18b5f6f81f77e7cc9dea53d25760eb4ef5bbd5"
+  }
+}
