@@ -1,0 +1,474 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "saved_checkpoint_processor_assets",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:06:49.628983+08:00",
+  "status": "CHECKPOINT_PROCESSOR_ASSET_INSPECTION_COMPLETED",
+  "checkpoint_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+  "processor_artifact_inventory": {
+    "preprocessor_config": {
+      "filename": "policy_preprocessor.json",
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_preprocessor.json",
+      "bytes": 1709,
+      "sha256": "29267ff4423fcce93bbd76ad0f386905f9de5d267ca13379a5795a514a81b7a9",
+      "present": true
+    },
+    "postprocessor_config": {
+      "filename": "policy_postprocessor.json",
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_postprocessor.json",
+      "bytes": 660,
+      "sha256": "ad2d22405cb63be4932c4a4d9a69bc9953df02a01235c5f420b679dbe6bfe7c5",
+      "present": true
+    },
+    "preprocessor_tensors": {
+      "filename": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "bytes": 416,
+      "sha256": "7008ba73c73887e5a7e631d478de9563ec5a0c51b7f0327f2530d7326c4b039e",
+      "present": true
+    },
+    "postprocessor_tensors": {
+      "filename": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+      "path": "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+      "bytes": 416,
+      "sha256": "7008ba73c73887e5a7e631d478de9563ec5a0c51b7f0327f2530d7326c4b039e",
+      "present": true
+    }
+  },
+  "processor_manifests": {
+    "preprocessor_config": {
+      "name": "policy_preprocessor",
+      "steps": [
+        {
+          "registry_name": "rename_observations_processor",
+          "config": {
+            "rename_map": {}
+          }
+        },
+        {
+          "registry_name": "to_batch_processor",
+          "config": {}
+        },
+        {
+          "registry_name": "smolvla_new_line_processor",
+          "config": {}
+        },
+        {
+          "registry_name": "tokenizer_processor",
+          "config": {
+            "max_length": 48,
+            "task_key": "task",
+            "padding_side": "right",
+            "padding": "longest",
+            "truncation": true,
+            "tokenizer_name": "HuggingFaceTB/SmolVLM2-500M-Instruct"
+          }
+        },
+        {
+          "registry_name": "device_processor",
+          "config": {
+            "device": "cuda",
+            "float_dtype": null
+          }
+        },
+        {
+          "registry_name": "normalizer_processor",
+          "config": {
+            "eps": 1e-08,
+            "features": {
+              "observation.images.image": {
+                "type": "VISUAL",
+                "shape": [
+                  3,
+                  256,
+                  256
+                ]
+              },
+              "observation.images.image2": {
+                "type": "VISUAL",
+                "shape": [
+                  3,
+                  256,
+                  256
+                ]
+              },
+              "observation.state": {
+                "type": "STATE",
+                "shape": [
+                  8
+                ]
+              },
+              "action": {
+                "type": "ACTION",
+                "shape": [
+                  7
+                ]
+              }
+            },
+            "norm_map": {
+              "VISUAL": "IDENTITY",
+              "STATE": "MEAN_STD",
+              "ACTION": "MEAN_STD"
+            }
+          },
+          "state_file": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+        }
+      ]
+    },
+    "postprocessor_config": {
+      "name": "policy_postprocessor",
+      "steps": [
+        {
+          "registry_name": "device_processor",
+          "config": {
+            "device": "cpu",
+            "float_dtype": null
+          }
+        },
+        {
+          "registry_name": "unnormalizer_processor",
+          "config": {
+            "eps": 1e-08,
+            "features": {
+              "action": {
+                "type": "ACTION",
+                "shape": [
+                  7
+                ]
+              }
+            },
+            "norm_map": {
+              "VISUAL": "IDENTITY",
+              "STATE": "MEAN_STD",
+              "ACTION": "MEAN_STD"
+            }
+          },
+          "state_file": "policy_postprocessor_step_1_unnormalizer_processor.safetensors"
+        }
+      ]
+    }
+  },
+  "processor_safetensors": {
+    "preprocessor_tensors": {
+      "tensor_count": 4,
+      "metadata": null,
+      "tensors": {
+        "action.mean": {
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": -0.09037306159734726,
+          "maximum": 0.08684080839157104,
+          "values": [
+            0.06278156489133835,
+            0.08684080839157104,
+            -0.09037306159734726,
+            0.0005407430580817163,
+            0.005643379874527454,
+            -0.0052290987223386765,
+            -0.0496407225728035
+          ]
+        },
+        "action.std": {
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": 0.03924354165792465,
+          "maximum": 0.9987671375274658,
+          "values": [
+            0.33552372455596924,
+            0.3784469962120056,
+            0.4447286128997803,
+            0.03924354165792465,
+            0.06339296698570251,
+            0.07797027379274368,
+            0.9987671375274658
+          ]
+        },
+        "observation.state.mean": {
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": -0.22046978771686554,
+          "maximum": 2.9722094535827637,
+          "values": [
+            -0.04651878401637077,
+            0.034409068524837494,
+            0.7645524740219116,
+            2.9722094535827637,
+            -0.22046978771686554,
+            -0.12557940185070038,
+            0.02691425383090973,
+            -0.027190783992409706
+          ]
+        },
+        "observation.state.std": {
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": 0.014058894477784634,
+          "maximum": 0.9069468379020691,
+          "values": [
+            0.10494395345449448,
+            0.15176619589328766,
+            0.37851670384407043,
+            0.3442734479904175,
+            0.9069468379020691,
+            0.32539188861846924,
+            0.014175903983414173,
+            0.014058894477784634
+          ]
+        }
+      }
+    },
+    "postprocessor_tensors": {
+      "tensor_count": 4,
+      "metadata": null,
+      "tensors": {
+        "action.mean": {
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": -0.09037306159734726,
+          "maximum": 0.08684080839157104,
+          "values": [
+            0.06278156489133835,
+            0.08684080839157104,
+            -0.09037306159734726,
+            0.0005407430580817163,
+            0.005643379874527454,
+            -0.0052290987223386765,
+            -0.0496407225728035
+          ]
+        },
+        "action.std": {
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": 0.03924354165792465,
+          "maximum": 0.9987671375274658,
+          "values": [
+            0.33552372455596924,
+            0.3784469962120056,
+            0.4447286128997803,
+            0.03924354165792465,
+            0.06339296698570251,
+            0.07797027379274368,
+            0.9987671375274658
+          ]
+        },
+        "observation.state.mean": {
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": -0.22046978771686554,
+          "maximum": 2.9722094535827637,
+          "values": [
+            -0.04651878401637077,
+            0.034409068524837494,
+            0.7645524740219116,
+            2.9722094535827637,
+            -0.22046978771686554,
+            -0.12557940185070038,
+            0.02691425383090973,
+            -0.027190783992409706
+          ]
+        },
+        "observation.state.std": {
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "values_inspected": true,
+          "dtype": "torch.float32",
+          "all_finite": true,
+          "minimum": 0.014058894477784634,
+          "maximum": 0.9069468379020691,
+          "values": [
+            0.10494395345449448,
+            0.15176619589328766,
+            0.37851670384407043,
+            0.3442734479904175,
+            0.9069468379020691,
+            0.32539188861846924,
+            0.014175903983414173,
+            0.014058894477784634
+          ]
+        }
+      }
+    }
+  },
+  "common_small_tensor_comparisons": [
+    {
+      "name": "action.mean",
+      "shape_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "name": "action.std",
+      "shape_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "name": "observation.state.mean",
+      "shape_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "name": "observation.state.std",
+      "shape_equal": true,
+      "values_exactly_equal": true,
+      "maximum_absolute_difference": 0.0
+    }
+  ],
+  "preprocessor_only_keys": [],
+  "postprocessor_only_keys": [],
+  "feature_statistics_candidates": {
+    "observation.state": {
+      "expected_dimension": 8,
+      "matching_name_records": [
+        {
+          "origin": "preprocessor_tensors",
+          "tensor_name": "observation.state.mean",
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "dimension_match": true,
+          "finite": true
+        },
+        {
+          "origin": "preprocessor_tensors",
+          "tensor_name": "observation.state.std",
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "dimension_match": true,
+          "finite": true
+        },
+        {
+          "origin": "postprocessor_tensors",
+          "tensor_name": "observation.state.mean",
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "dimension_match": true,
+          "finite": true
+        },
+        {
+          "origin": "postprocessor_tensors",
+          "tensor_name": "observation.state.std",
+          "shape": [
+            8
+          ],
+          "num_elements": 8,
+          "dimension_match": true,
+          "finite": true
+        }
+      ],
+      "feature_presence_in_saved_tensors": true
+    },
+    "action": {
+      "expected_dimension": 7,
+      "matching_name_records": [
+        {
+          "origin": "preprocessor_tensors",
+          "tensor_name": "action.mean",
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "dimension_match": true,
+          "finite": true
+        },
+        {
+          "origin": "preprocessor_tensors",
+          "tensor_name": "action.std",
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "dimension_match": true,
+          "finite": true
+        },
+        {
+          "origin": "postprocessor_tensors",
+          "tensor_name": "action.mean",
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "dimension_match": true,
+          "finite": true
+        },
+        {
+          "origin": "postprocessor_tensors",
+          "tensor_name": "action.std",
+          "shape": [
+            7
+          ],
+          "num_elements": 7,
+          "dimension_match": true,
+          "finite": true
+        }
+      ],
+      "feature_presence_in_saved_tensors": true
+    }
+  },
+  "saved_processor_files_present": true,
+  "saved_processor_restoration_verified": false,
+  "checkpoint_training_statistics_provenance_verified": false,
+  "actual_state_normalization_verified": false,
+  "actual_action_unnormalization_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "libero_action_calibration_verified": false,
+  "model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "robot_actions_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

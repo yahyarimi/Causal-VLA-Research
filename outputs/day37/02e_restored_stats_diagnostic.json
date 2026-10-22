@@ -1,0 +1,176 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "restored_statistics_type_diagnostic",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:19:27.587510+08:00",
+  "runtime_result": {
+    "status": "RESTORED_STATISTICS_TYPE_DIAGNOSTIC_COMPLETED",
+    "checkpoint_model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "optimizer_steps": 0,
+    "adapter_conditioning_authorized": false,
+    "statistics": {
+      "preprocessor": {
+        "observation.state.mean": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([-0.04651878,  0.03440907,  0.7645525 ,  2.9722095 , -0.22046979,\n       -0.1255794 ,  0.02691425, -0.02719078], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            8
+          ],
+          "reference_shape": [
+            8
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        },
+        "observation.state.std": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([0.10494395, 0.1517662 , 0.3785167 , 0.34427345, 0.90694684,\n       0.3253919 , 0.0141759 , 0.01405889], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            8
+          ],
+          "reference_shape": [
+            8
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        },
+        "action.mean": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([ 0.06278156,  0.08684081, -0.09037306,  0.00054074,  0.00564338,\n       -0.0052291 , -0.04964072], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            7
+          ],
+          "reference_shape": [
+            7
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        },
+        "action.std": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([0.33552372, 0.378447  , 0.4447286 , 0.03924354, 0.06339297,\n       0.07797027, 0.99876714], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            7
+          ],
+          "reference_shape": [
+            7
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        }
+      },
+      "postprocessor": {
+        "observation.state.mean": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([-0.04651878,  0.03440907,  0.7645525 ,  2.9722095 , -0.22046979,\n       -0.1255794 ,  0.02691425, -0.02719078], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            8
+          ],
+          "reference_shape": [
+            8
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        },
+        "observation.state.std": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([0.10494395, 0.1517662 , 0.3785167 , 0.34427345, 0.90694684,\n       0.3253919 , 0.0141759 , 0.01405889], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            8
+          ],
+          "reference_shape": [
+            8
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        },
+        "action.mean": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([ 0.06278156,  0.08684081, -0.09037306,  0.00054074,  0.00564338,\n       -0.0052291 , -0.04964072], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            7
+          ],
+          "reference_shape": [
+            7
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        },
+        "action.std": {
+          "type": "ndarray",
+          "module": "numpy",
+          "repr_preview": "array([0.33552372, 0.378447  , 0.4447286 , 0.03924354, 0.06339297,\n       0.07797027, 0.99876714], dtype=float32)",
+          "is_torch_tensor": false,
+          "convertible_to_tensor": true,
+          "shape": [
+            7
+          ],
+          "reference_shape": [
+            7
+          ],
+          "finite": true,
+          "exactly_matches_saved": true,
+          "max_abs_difference": 0.0
+        }
+      }
+    },
+    "restored_preprocessor_stages": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "restored_postprocessor_stages": [
+      "DeviceProcessorStep",
+      "UnnormalizerProcessorStep"
+    ],
+    "all_restored_statistics_match_saved_values": true
+  },
+  "restored_processor_execution_parity_verified": false,
+  "original_training_dataset_provenance_verified": false,
+  "libero_action_calibration_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

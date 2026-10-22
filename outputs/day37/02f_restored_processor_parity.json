@@ -1,0 +1,189 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "corrected_serialized_processor_parity",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:22:58.490638+08:00",
+  "status": "RESTORED_PROCESSOR_PARITY_DIAGNOSTIC_RECORDED",
+  "runtime_result": {
+    "status": "RESTORED_PROCESSOR_NUMERICAL_PARITY_FAILED",
+    "stage": "execute_restored_action_postprocessor",
+    "serialized_preprocessor_restored": true,
+    "serialized_postprocessor_restored": true,
+    "restored_statistics_exactly_match_checkpoint": true,
+    "restored_preprocessor_executed": true,
+    "restored_postprocessor_executed": false,
+    "input_tensor_parity_verified": true,
+    "action_postprocessing_parity_verified": false,
+    "checkpoint_model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "optimizer_created": false,
+    "optimizer_steps": 0,
+    "training_performed": false,
+    "adapter_conditioning_authorized": false,
+    "restored_preprocessor_stages": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "restored_postprocessor_stages": [
+      "DeviceProcessorStep",
+      "UnnormalizerProcessorStep"
+    ],
+    "preprocessor_saved_statistics": {
+      "action.mean": {
+        "python_type": "ndarray",
+        "shape": [
+          7
+        ],
+        "exact_checkpoint_match": true
+      },
+      "action.std": {
+        "python_type": "ndarray",
+        "shape": [
+          7
+        ],
+        "exact_checkpoint_match": true
+      },
+      "observation.state.mean": {
+        "python_type": "ndarray",
+        "shape": [
+          8
+        ],
+        "exact_checkpoint_match": true
+      },
+      "observation.state.std": {
+        "python_type": "ndarray",
+        "shape": [
+          8
+        ],
+        "exact_checkpoint_match": true
+      }
+    },
+    "postprocessor_saved_statistics": {
+      "action.mean": {
+        "python_type": "ndarray",
+        "shape": [
+          7
+        ],
+        "exact_checkpoint_match": true
+      },
+      "action.std": {
+        "python_type": "ndarray",
+        "shape": [
+          7
+        ],
+        "exact_checkpoint_match": true
+      },
+      "observation.state.mean": {
+        "python_type": "ndarray",
+        "shape": [
+          8
+        ],
+        "exact_checkpoint_match": true
+      },
+      "observation.state.std": {
+        "python_type": "ndarray",
+        "shape": [
+          8
+        ],
+        "exact_checkpoint_match": true
+      }
+    },
+    "factory_preprocessor_stages": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "factory_postprocessor_stages": [
+      "UnnormalizerProcessorStep",
+      "DeviceProcessorStep"
+    ],
+    "preprocessor_tensor_comparisons": {
+      "observation.images.image": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "exactly_equal": true,
+        "max_abs_difference": 0.0
+      },
+      "observation.images.image2": {
+        "shape": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "dtype": "torch.float32",
+        "exactly_equal": true,
+        "max_abs_difference": 0.0
+      },
+      "observation.language.attention_mask": {
+        "shape": [
+          1,
+          20
+        ],
+        "dtype": "torch.bool",
+        "exactly_equal": true,
+        "max_abs_difference": 0.0
+      },
+      "observation.language.tokens": {
+        "shape": [
+          1,
+          20
+        ],
+        "dtype": "torch.int64",
+        "exactly_equal": true,
+        "max_abs_difference": 0.0
+      },
+      "observation.state": {
+        "shape": [
+          1,
+          8
+        ],
+        "dtype": "torch.float32",
+        "exactly_equal": true,
+        "max_abs_difference": 0.0
+      }
+    },
+    "error_type": "ValueError",
+    "error_message": "EnvTransition must be a dictionary. Got Tensor",
+    "traceback_tail": "Traceback (most recent call last):\n  File \"<string>\", line 360, in <module>\n  File \"/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/pipeline.py\", line 305, in __call__\n    transition = self.to_transition(data)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/converters.py\", line 350, in batch_to_transition\n    raise ValueError(f\"EnvTransition must be a dictionary. Got {type(batch).__name__}\")\nValueError: EnvTransition must be a dictionary. Got Tensor\n"
+  },
+  "checkpoint_saved_statistics_restoration_verified": true,
+  "restored_factory_input_parity_verified": true,
+  "restored_factory_action_parity_verified": false,
+  "overall_restoration_parity_verified": false,
+  "original_training_dataset_provenance_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "libero_action_calibration_verified": false,
+  "actual_model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "robot_actions_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

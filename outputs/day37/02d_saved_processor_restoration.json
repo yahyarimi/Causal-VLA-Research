@@ -1,0 +1,77 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "direct_serialized_processor_restoration",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:16:58.630403+08:00",
+  "status": "SERIALIZED_PROCESSOR_RESTORATION_RECORDED",
+  "runtime_result": {
+    "status": "SERIALIZED_PROCESSOR_RESTORATION_FAILED",
+    "stage": "verify_restored_statistics",
+    "preprocessor_restored": true,
+    "postprocessor_restored": true,
+    "saved_statistics_verified": false,
+    "restored_preprocessing_executed": false,
+    "restored_postprocessing_executed": false,
+    "preprocessor_parity_verified": false,
+    "postprocessor_parity_verified": false,
+    "model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "optimizer_created": false,
+    "optimizer_steps": 0,
+    "training_performed": false,
+    "adapter_conditioning_authorized": false,
+    "installed_loader_signature": "(pretrained_model_name_or_path: 'str | Path', config_filename: 'str', *, force_download: 'bool' = False, resume_download: 'bool | None' = None, proxies: 'dict[str, str] | None' = None, token: 'str | bool | None' = None, cache_dir: 'str | Path | None' = None, local_files_only: 'bool' = False, revision: 'str | None' = None, overrides: 'dict[str, Any] | None' = None, to_transition: 'Callable[[TInput], EnvTransition] | None' = None, to_output: 'Callable[[EnvTransition], TOutput] | None' = None, **kwargs) -> 'DataProcessorPipeline[TInput, TOutput]'",
+    "override_scope": {
+      "preprocessor": {
+        "device": "cpu",
+        "tokenizer_directory": "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets"
+      },
+      "postprocessor": {
+        "device": "cpu"
+      }
+    },
+    "restored_preprocessor_stages": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "restored_postprocessor_stages": [
+      "DeviceProcessorStep",
+      "UnnormalizerProcessorStep"
+    ],
+    "error_type": "RuntimeError",
+    "error_message": "Restored statistic is not a tensor: observation.state.mean",
+    "traceback_tail": "Traceback (most recent call last):\n  File \"<string>\", line 218, in <module>\n  File \"<string>\", line 194, in verify_step_stats\n  File \"<string>\", line 35, in require\nRuntimeError: Restored statistic is not a tensor: observation.state.mean\n"
+  },
+  "direct_processor_restoration_verified": false,
+  "checkpoint_statistics_restoration_verified": false,
+  "restored_factory_preprocessing_parity_verified": false,
+  "restored_factory_postprocessing_parity_verified": false,
+  "only_cpu_and_tokenizer_path_overrides_requested": true,
+  "original_training_dataset_provenance_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "libero_action_calibration_verified": false,
+  "actual_model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "robot_actions_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

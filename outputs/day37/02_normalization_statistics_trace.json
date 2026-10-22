@@ -1,0 +1,356 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "normalization_statistics_provenance",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:03:38.211032+08:00",
+  "status": "NORMALIZATION_STATISTICS_TRACE_COMPLETED",
+  "normalization_mapping": {
+    "VISUAL": "IDENTITY",
+    "STATE": "MEAN_STD",
+    "ACTION": "MEAN_STD"
+  },
+  "required_feature_dimensions": {
+    "observation.state": 8,
+    "action": 7
+  },
+  "recorded_libero_source": {
+    "task_file": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "episode": "demo_0",
+    "timestep": 19
+  },
+  "local_asset_inventories": {
+    "checkpoint": [
+      {
+        "name": ".cache/",
+        "directory": true
+      },
+      {
+        "name": "config.json",
+        "bytes": 2109
+      },
+      {
+        "name": "model.safetensors",
+        "bytes": 1218047032
+      },
+      {
+        "name": "policy_postprocessor.json",
+        "bytes": 660
+      },
+      {
+        "name": "policy_postprocessor_step_1_unnormalizer_processor.safetensors",
+        "bytes": 416
+      },
+      {
+        "name": "policy_preprocessor.json",
+        "bytes": 1709
+      },
+      {
+        "name": "policy_preprocessor_step_5_normalizer_processor.safetensors",
+        "bytes": 416
+      }
+    ],
+    "backbone": [
+      {
+        "name": ".cache/",
+        "directory": true
+      },
+      {
+        "name": "added_tokens.json",
+        "bytes": 4739
+      },
+      {
+        "name": "chat_template.json",
+        "bytes": 430
+      },
+      {
+        "name": "config.json",
+        "bytes": 3767
+      },
+      {
+        "name": "generation_config.json",
+        "bytes": 136
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 466391
+      },
+      {
+        "name": "preprocessor_config.json",
+        "bytes": 599
+      },
+      {
+        "name": "processor_config.json",
+        "bytes": 67
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 868
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 3548256
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 28626
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 800662
+      }
+    ]
+  },
+  "search_roots": [
+    "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero",
+    "/home/abbayahayya/msc_thesis/checkpoints/smolvlm_backbone_assets",
+    "/home/abbayahayya/msc_thesis/datasets",
+    "/home/abbayahayya/msc_thesis/data",
+    "/home/abbayahayya/msc_thesis/checkpoints",
+    "/home/abbayahayya/msc_thesis/outputs",
+    "/home/abbayahayya/.cache/huggingface/lerobot",
+    "/home/abbayahayya/.cache/huggingface/hub"
+  ],
+  "directories_visited": 46,
+  "files_seen": 221,
+  "search_truncated": false,
+  "candidate_files": [],
+  "normalization_implementation": {
+    "status": "NORMALIZATION_IMPLEMENTATION_INSPECTED",
+    "model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "optimizer_steps": 0,
+    "preprocessor": [
+      {
+        "class": "RenameObservationsProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/rename_processor.py",
+        "stats_type": "NoneType",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: 'EnvTransition') -> 'EnvTransition'",
+            "relevant_source_lines": []
+          }
+        }
+      },
+      {
+        "class": "AddBatchDimensionProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/batch_processor.py",
+        "stats_type": "NoneType",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: lerobot.lerobot_types.EnvTransition) -> lerobot.lerobot_types.EnvTransition",
+            "relevant_source_lines": [
+              {
+                "source_relative_line": 11,
+                "text": "if transition[TransitionKey.ACTION] is not None:"
+              },
+              {
+                "source_relative_line": 12,
+                "text": "transition = self.to_batch_action_processor(transition)"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "class": "NewLineTaskProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/newline_task_processor.py",
+        "stats_type": "NoneType",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: 'EnvTransition') -> 'EnvTransition'",
+            "relevant_source_lines": []
+          }
+        }
+      },
+      {
+        "class": "TokenizerProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/tokenizer_processor.py",
+        "stats_type": "NoneType",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: 'EnvTransition') -> 'EnvTransition'",
+            "relevant_source_lines": []
+          }
+        }
+      },
+      {
+        "class": "DeviceProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/device_processor.py",
+        "stats_type": "NoneType",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: lerobot.lerobot_types.EnvTransition) -> lerobot.lerobot_types.EnvTransition",
+            "relevant_source_lines": [
+              {
+                "source_relative_line": 15,
+                "text": "action = new_transition.get(TransitionKey.ACTION)"
+              },
+              {
+                "source_relative_line": 17,
+                "text": "if action is not None and not isinstance(action, PolicyAction):"
+              },
+              {
+                "source_relative_line": 18,
+                "text": "raise ValueError(f\"If action is not None should be a PolicyAction type got {type(action)}\")"
+              },
+              {
+                "source_relative_line": 21,
+                "text": "TransitionKey.ACTION,"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "class": "NormalizerProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/normalize_processor.py",
+        "stats_type": "dict",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: 'EnvTransition') -> 'EnvTransition'",
+            "relevant_source_lines": [
+              {
+                "source_relative_line": 4,
+                "text": "# Handle observation normalization."
+              },
+              {
+                "source_relative_line": 7,
+                "text": "new_transition[TransitionKey.OBSERVATION] = self._normalize_observation("
+              },
+              {
+                "source_relative_line": 11,
+                "text": "# Handle action normalization."
+              },
+              {
+                "source_relative_line": 12,
+                "text": "action = new_transition.get(TransitionKey.ACTION)"
+              },
+              {
+                "source_relative_line": 14,
+                "text": "if action is None:"
+              },
+              {
+                "source_relative_line": 17,
+                "text": "if not isinstance(action, PolicyAction):"
+              },
+              {
+                "source_relative_line": 18,
+                "text": "raise ValueError(f\"Action should be a PolicyAction type got {type(action)}\")"
+              },
+              {
+                "source_relative_line": 20,
+                "text": "new_transition[TransitionKey.ACTION] = self._normalize_action(action, inverse=False)"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "postprocessor": [
+      {
+        "class": "UnnormalizerProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/normalize_processor.py",
+        "stats_type": "dict",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: 'EnvTransition') -> 'EnvTransition'",
+            "relevant_source_lines": [
+              {
+                "source_relative_line": 4,
+                "text": "# Handle observation unnormalization."
+              },
+              {
+                "source_relative_line": 7,
+                "text": "new_transition[TransitionKey.OBSERVATION] = self._normalize_observation(observation, inverse=True)"
+              },
+              {
+                "source_relative_line": 9,
+                "text": "# Handle action unnormalization."
+              },
+              {
+                "source_relative_line": 10,
+                "text": "action = new_transition.get(TransitionKey.ACTION)"
+              },
+              {
+                "source_relative_line": 12,
+                "text": "if action is None:"
+              },
+              {
+                "source_relative_line": 14,
+                "text": "if not isinstance(action, PolicyAction):"
+              },
+              {
+                "source_relative_line": 15,
+                "text": "raise ValueError(f\"Action should be a PolicyAction type got {type(action)}\")"
+              },
+              {
+                "source_relative_line": 17,
+                "text": "new_transition[TransitionKey.ACTION] = self._normalize_action(action, inverse=True)"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "class": "DeviceProcessorStep",
+        "source_file": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot/processor/device_processor.py",
+        "stats_type": "NoneType",
+        "stats_keys": [],
+        "methods": {
+          "__call__": {
+            "signature": "(self, transition: lerobot.lerobot_types.EnvTransition) -> lerobot.lerobot_types.EnvTransition",
+            "relevant_source_lines": [
+              {
+                "source_relative_line": 15,
+                "text": "action = new_transition.get(TransitionKey.ACTION)"
+              },
+              {
+                "source_relative_line": 17,
+                "text": "if action is not None and not isinstance(action, PolicyAction):"
+              },
+              {
+                "source_relative_line": 18,
+                "text": "raise ValueError(f\"If action is not None should be a PolicyAction type got {type(action)}\")"
+              },
+              {
+                "source_relative_line": 21,
+                "text": "TransitionKey.ACTION,"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "authenticated_statistics_candidates": [],
+  "checkpoint_training_statistics_provenance_verified": false,
+  "actual_state_normalization_verified": false,
+  "actual_action_unnormalization_verified": false,
+  "previous_unconditioned_inference_verified": true,
+  "model_weights_loaded_this_block": false,
+  "policy_inference_executed_this_block": false,
+  "robot_actions_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "runtime_instruction_authenticated": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

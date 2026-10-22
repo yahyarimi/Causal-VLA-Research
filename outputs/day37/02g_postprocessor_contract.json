@@ -1,0 +1,81 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "serialized_action_postprocessor_input_contract",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:26:18.511552+08:00",
+  "status": "SAVED_POSTPROCESSOR_CONTRACT_DIAGNOSTIC_RECORDED",
+  "previous_five_input_tensor_parity_verified": true,
+  "runtime_result": {
+    "status": "SAVED_ACTION_POSTPROCESSOR_PARITY_PASSED",
+    "stage": "completed",
+    "serialized_postprocessor_restored": true,
+    "saved_action_statistics_verified": true,
+    "dictionary_action_input_accepted": true,
+    "restored_postprocessing_executed": true,
+    "factory_postprocessing_executed": true,
+    "action_parity_verified": true,
+    "formula_verified": true,
+    "model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "optimizer_created": false,
+    "optimizer_steps": 0,
+    "training_performed": false,
+    "adapter_conditioning_authorized": false,
+    "restored_stages": [
+      "DeviceProcessorStep",
+      "UnnormalizerProcessorStep"
+    ],
+    "factory_stages": [
+      "UnnormalizerProcessorStep",
+      "DeviceProcessorStep"
+    ],
+    "restored_output_type": "dict",
+    "restored_output_keys": [
+      "action",
+      "info",
+      "next.done",
+      "next.reward",
+      "next.truncated"
+    ],
+    "action_comparison": {
+      "input_shape": [
+        1,
+        50,
+        7
+      ],
+      "output_shape": [
+        1,
+        50,
+        7
+      ],
+      "output_dtype": "torch.float32",
+      "restored_factory_exact": true,
+      "max_abs_parity_difference": 0.0,
+      "checkpoint_formula_matches": true,
+      "max_abs_formula_difference": 0.0,
+      "synthetic_action_input": true
+    }
+  },
+  "restored_action_postprocessing_parity_verified": true,
+  "checkpoint_training_dataset_provenance_verified": false,
+  "actual_libero_action_calibration_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "robot_actions_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

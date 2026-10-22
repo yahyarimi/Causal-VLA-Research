@@ -1,0 +1,102 @@
+{
+  "research_day": 37,
+  "block": 2,
+  "substep": "checkpoint_statistics_processor_execution",
+  "baseline_commit": "a869145",
+  "execution_recorded_at": "2026-10-22T22:11:19.543429+08:00",
+  "status": "CHECKPOINT_STATISTICS_EXECUTION_RECORDED",
+  "saved_preprocessor_manifest_verified": true,
+  "saved_postprocessor_manifest_verified": true,
+  "saved_statistics_paths": [
+    "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_preprocessor_step_5_normalizer_processor.safetensors",
+    "/home/abbayahayya/msc_thesis/checkpoints/smolvla_libero/policy_postprocessor_step_1_unnormalizer_processor.safetensors"
+  ],
+  "runtime_result": {
+    "status": "CHECKPOINT_STATISTICS_PROCESSOR_EXECUTION_PASSED",
+    "stage": "complete",
+    "saved_statistics_loaded": true,
+    "preprocessor_executed": true,
+    "postprocessor_executed": true,
+    "normalization_formula_verified": true,
+    "unnormalization_formula_verified": true,
+    "original_saved_pipeline_directly_restored": false,
+    "model_weights_loaded": false,
+    "policy_inference_executed": false,
+    "robot_actions_executed": false,
+    "optimizer_steps": 0,
+    "training_performed": false,
+    "adapter_conditioning_authorized": false,
+    "saved_statistics_identical_pre_post": true,
+    "statistics_dimensions": {
+      "observation.state": 8,
+      "action": 7
+    },
+    "factory_preprocessor_steps": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "factory_postprocessor_steps": [
+      "UnnormalizerProcessorStep",
+      "DeviceProcessorStep"
+    ],
+    "state_normalization": {
+      "real_libero_observation_used": true,
+      "raw_state_shape": [
+        1,
+        8
+      ],
+      "normalized_state_shape": [
+        1,
+        8
+      ],
+      "formula_tested": "(state - saved_mean) / (saved_std + eps)",
+      "max_abs_formula_difference": 0.0,
+      "formula_matches_pipeline": true,
+      "no_statistics_max_abs_change": 0.0,
+      "saved_stats_change_raw_state": true,
+      "normalized_state_finite": true
+    },
+    "action_unnormalization": {
+      "synthetic_normalized_action_input": true,
+      "output_shape": [
+        1,
+        50,
+        7
+      ],
+      "formula_tested": "action * checkpoint_saved_std + checkpoint_saved_mean",
+      "max_abs_formula_difference": 0.0,
+      "formula_matches_pipeline": true,
+      "no_statistics_max_abs_change": 0.0,
+      "saved_stats_change_synthetic_action": true,
+      "output_finite": true
+    }
+  },
+  "saved_statistics_factory_execution_verified": true,
+  "saved_serialized_pipeline_restoration_verified": false,
+  "original_training_dataset_provenance_verified": false,
+  "libero_action_calibration_verified": false,
+  "canonical_tokenizer_identity_verified": false,
+  "previous_real_policy_inference_verified": true,
+  "model_weights_loaded_this_step": false,
+  "policy_inference_executed_this_step": false,
+  "robot_actions_executed": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "runtime_instruction_authenticated": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
