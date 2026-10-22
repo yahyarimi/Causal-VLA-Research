@@ -1,0 +1,107 @@
+{
+  "research_day": 34,
+  "reporting_date": "2026-10-22",
+  "closure_execution_recorded_at": "2026-10-22T19:46:11.110550+08:00",
+  "baseline_commit": "336f3c9",
+  "status": "DAY34_EVIDENCE_REVIEW_PASSED",
+  "completed_blocks": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "block_commits": {
+    "block1": "4e36552",
+    "block2": "968dc1a",
+    "block3": "336f3c9"
+  },
+  "research_focus": "local_smolvla_inference_prerequisite_feasibility",
+  "lerobot_version": "0.6.1",
+  "lerobot_editable_installation": true,
+  "lerobot_source_root": "/home/abbayahayya/msc_thesis/third_party/lerobot/src/lerobot",
+  "installed_python_files_inspected": 490,
+  "smolvla_related_python_files": 14,
+  "smolvla_named_classes": 3,
+  "offline_import_probes": 4,
+  "offline_imports_successful": 4,
+  "candidate_weight_files_present": 5,
+  "safetensors_headers_parsed": 5,
+  "main_model_file_size_bytes": 1218047032,
+  "main_model_tensor_entries": 788,
+  "main_model_dtype_counts": {
+    "F32": 42,
+    "BF16": 746
+  },
+  "main_model_header_sha256": "a29961e0eddb59562ae91632088caba2b15a07364e27b8bb64fefb0bd25b3b74",
+  "source_availability_verified": true,
+  "offline_import_compatibility_verified": true,
+  "candidate_checkpoint_file_presence_verified": true,
+  "safetensors_header_structure_tested": true,
+  "cuda_gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cuda_total_memory_bytes": 3953393664,
+  "cuda_free_memory_before_probe_bytes": 3860529152,
+  "real_libero_observation_shapes": {
+    "observation.images.image": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "observation.images.image2": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "observation.state": [
+      1,
+      8
+    ]
+  },
+  "real_libero_tensor_continuity_verified": true,
+  "checkpoint_tensor_payloads_loaded": false,
+  "checkpoint_architecture_compatibility_verified": false,
+  "checkpoint_load_compatibility_verified": false,
+  "processor_execution_verified": false,
+  "full_policy_input_schema_verified": false,
+  "full_smolvla_forward_executed": false,
+  "policy_actions_generated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_availability_verified": false,
+  "oracle_free_runtime_dataflow_verified": false,
+  "runtime_instruction_authenticated": false,
+  "full_smolvla_integration_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  },
+  "prior_day33_negative_test_executions": 181,
+  "day34_new_negative_test_total_claimed": 0,
+  "day34_work_type": "installation_import_header_and_cuda_preflight",
+  "next_research_requirements": [
+    "Read local config and processor manifests without running policy inference",
+    "Verify loaded model architecture against local checkpoint tensor names and shapes",
+    "Assess host RAM, CUDA VRAM and dtype requirements before model construction",
+    "Verify processor tokenization with locally cached tokenizer assets",
+    "Establish complete image, state, task and action schemas",
+    "Distinguish recorded LIBERO instructions from authenticated live task input",
+    "Attempt controlled unconditioned policy inference only after compatibility checks",
+    "Prevent offline gold reasoning and expert future actions from entering inference",
+    "Implement and independently validate a non-oracle reasoning generator",
+    "Define task-success and reasoning-action faithfulness evaluations",
+    "Resolve G5, G6 and G7 before learned training authorization"
+  ],
+  "source_evidence_sha256": {
+    "day33_final": "fe516479101d3d2b13039ca2367b3431366b4a4425a686ab6e241ae6a626a8d8",
+    "block1": "77f9d68a8408c9058cde67c55f8844a5eacc217478a3449aacfef48a48469063",
+    "block2": "c30a380ed67187b3625de8eef04692ac1ab45ec7299f9ef8b7189e45795343e4",
+    "block3": "6c4805e369aa24f332ad7fa7142643870620bd7acd5ee5516a86d71d37608a5b"
+  }
+}
