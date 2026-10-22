@@ -7,6 +7,10 @@ The historical direct prototype hook is not globally disabled.
 
 from contextlib import contextmanager
 
+from src.reasoning.adapter_authorization import (
+    AdapterAuthorizationBoundary,
+)
+
 from torch import nn
 
 from src.reasoning.learned_state_adapter import ReasoningStateAdapter
@@ -30,6 +34,16 @@ def guarded_temporal_adapter_injection(
     if not isinstance(adapter, ReasoningStateAdapter):
         raise TypeError("Unexpected adapter type")
 
+    # Central policy denies before any adapter hook can be installed.
+    AdapterAuthorizationBoundary.require_authorized_injection(
+        entrypoint="temporal_guard",
+        state_projection=projection,
+        adapter=adapter,
+        reasoning_ids=reasoning_ids,
+    )
+
+    # Existing temporal checks remain available for
+    # independent provenance auditing.
     # All current temporal evidence is self-attested.
     # Authorization always fails, before installing any hook.
     TemporalProvenanceBoundary.require_authorized_reasoning(

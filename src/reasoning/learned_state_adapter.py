@@ -18,6 +18,10 @@ from contextlib import contextmanager
 import torch
 from torch import nn
 
+from src.reasoning.adapter_authorization import (
+    AdapterAuthorizationBoundary,
+)
+
 
 class ReasoningStateAdapter(nn.Module):
     """Encode five reasoning fields into one conditioning vector."""
@@ -97,6 +101,21 @@ def inject_reasoning_at_state_projection(
     The hook is removed even if the forward pass raises an exception.
     No global policy modifications are retained after the context exits.
     """
+
+    # Day 30: deny before registering any forward hook.
+    # Historical diagnostic code remains below for audit,
+    # but cannot be entered through this public interface.
+    AdapterAuthorizationBoundary.require_authorized_injection(
+        entrypoint="historical_direct",
+        state_projection=state_projection,
+        adapter=adapter,
+        reasoning_ids=reasoning_ids,
+    )
+
+    # Independent fallback if the central policy is changed.
+    raise PermissionError(
+        "Historical direct adapter injection is not authorized"
+    )
 
     calls = {"count": 0}
 

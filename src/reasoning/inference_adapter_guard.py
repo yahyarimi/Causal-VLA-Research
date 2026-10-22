@@ -8,6 +8,10 @@ injection hook elsewhere in the repository.
 
 from contextlib import contextmanager
 
+from src.reasoning.adapter_authorization import (
+    AdapterAuthorizationBoundary,
+)
+
 from torch import nn
 
 from src.reasoning.inference_source_boundary import (
@@ -32,6 +36,16 @@ def guarded_inference_adapter_injection(
     if not isinstance(adapter, ReasoningStateAdapter):
         raise TypeError("Expected ReasoningStateAdapter")
 
+    # Central policy denies before any adapter hook can be installed.
+    AdapterAuthorizationBoundary.require_authorized_injection(
+        entrypoint="inference_guard",
+        state_projection=state_projection,
+        adapter=adapter,
+        reasoning_ids=reasoning_ids,
+    )
+
+    # Additional historical source checks remain below.
+    # No separate authorization override is introduced.
     # Authorization occurs before any forward hook is installed.
     InferenceSourceBoundary.require_reasoning_conditioning(
         policy_batch,
