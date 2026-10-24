@@ -1,0 +1,1965 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "targeted_libero_tabletop_source_path_audit",
+  "baseline_commit": "b4dabad",
+  "recorded_at": "2026-10-25T00:43:17.327494+08:00",
+  "status": "STATIC_TABLETOP_SOURCE_PATH_AUDIT_COMPLETED",
+  "prior_block4f_verified": true,
+  "libero_source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "targeted_source_file_count": 8,
+  "targeted_symbol_count": 14,
+  "source_sha256": {
+    "envs/bddl_utils.py": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+    "envs/bddl_base_domain.py": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+    "envs/problems/libero_tabletop_manipulation.py": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+    "envs/regions/base_region_sampler.py": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+    "envs/regions/workspace_region_sampler.py": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+    "envs/objects/target_zones.py": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+    "envs/objects/site_object.py": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+    "envs/regions/__init__.py": "64fd7ecbbb1b7fe04b0c2240e0f6c79419cba1b29db8f7f13a91ab2718cce5ed"
+  },
+  "targeted_symbol_results": {
+    "envs/bddl_utils.py": [
+      {
+        "name": "get_regions",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 9,
+        "end_line": 44,
+        "argument_signature": "t, regions, group",
+        "call_count": 10,
+        "call_references": [
+          {
+            "line": 10,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 12,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 24,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 30,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 31,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 32,
+            "callee_expression": "float",
+            "callee_terminal_name": "float"
+          },
+          {
+            "line": 32,
+            "callee_expression": "region_dict['ranges'].append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 36,
+            "callee_expression": "eval",
+            "callee_terminal_name": "eval"
+          },
+          {
+            "line": 39,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 41,
+            "callee_expression": "float",
+            "callee_terminal_name": "float"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 9,
+            "source": "def get_regions(t, regions, group):"
+          },
+          {
+            "line": 12,
+            "source": "region = group.pop(0)"
+          },
+          {
+            "line": 13,
+            "source": "region_name = region[0]"
+          },
+          {
+            "line": 14,
+            "source": "target_name = None"
+          },
+          {
+            "line": 15,
+            "source": "region_dict = {"
+          },
+          {
+            "line": 16,
+            "source": "\"target\": None,"
+          },
+          {
+            "line": 17,
+            "source": "\"ranges\": [],"
+          },
+          {
+            "line": 19,
+            "source": "\"yaw_rotation\": [0, 0],"
+          },
+          {
+            "line": 22,
+            "source": "for attribute in region[1:]:"
+          },
+          {
+            "line": 23,
+            "source": "if attribute[0] == \":target\":"
+          },
+          {
+            "line": 25,
+            "source": "region_dict[\"target\"] = attribute[1]"
+          },
+          {
+            "line": 26,
+            "source": "target_name = attribute[1]"
+          },
+          {
+            "line": 27,
+            "source": "elif attribute[0] == \":ranges\":"
+          },
+          {
+            "line": 28,
+            "source": "for rect_range in attribute[1]:"
+          },
+          {
+            "line": 30,
+            "source": "len(rect_range) == 4"
+          },
+          {
+            "line": 31,
+            "source": "), f\"Dimension of rectangular range mismatched!!, supposed to be 4, only found {len(rect_range)}\""
+          },
+          {
+            "line": 32,
+            "source": "region_dict[\"ranges\"].append([float(x) for x in rect_range])"
+          },
+          {
+            "line": 33,
+            "source": "elif attribute[0] == \":yaw_rotation\":"
+          },
+          {
+            "line": 36,
+            "source": "region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+          },
+          {
+            "line": 41,
+            "source": "region_dict[\"rgba\"] = [float(x) for x in attribute[1]]"
+          }
+        ],
+        "definition_executed": false
+      },
+      {
+        "name": "robosuite_parse_problem",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 87,
+        "end_line": 172,
+        "argument_signature": "problem_filename",
+        "call_count": 25,
+        "call_references": [
+          {
+            "line": 90,
+            "callee_expression": "scan_tokens",
+            "callee_terminal_name": "scan_tokens"
+          },
+          {
+            "line": 91,
+            "callee_expression": "isinstance",
+            "callee_terminal_name": "isinstance"
+          },
+          {
+            "line": 91,
+            "callee_expression": "tokens.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 102,
+            "callee_expression": "tokens.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 108,
+            "callee_expression": "Exception",
+            "callee_terminal_name": "Exception"
+          },
+          {
+            "line": 112,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 116,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 117,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 120,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 120,
+            "callee_expression": "object_list.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 126,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 128,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 128,
+            "callee_expression": "obj_of_interest.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 130,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 134,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 135,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 138,
+            "callee_expression": "fixture_list.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 138,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 144,
+            "callee_expression": "get_regions",
+            "callee_terminal_name": "get_regions"
+          },
+          {
+            "line": 146,
+            "callee_expression": "get_scenes",
+            "callee_terminal_name": "get_scenes"
+          },
+          {
+            "line": 148,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 152,
+            "callee_expression": "group.pop",
+            "callee_terminal_name": "pop"
+          },
+          {
+            "line": 155,
+            "callee_expression": "package_predicates",
+            "callee_terminal_name": "package_predicates"
+          },
+          {
+            "line": 157,
+            "callee_expression": "print",
+            "callee_terminal_name": "print"
+          },
+          {
+            "line": 170,
+            "callee_expression": "Exception",
+            "callee_terminal_name": "Exception"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 87,
+            "source": "def robosuite_parse_problem(problem_filename):"
+          },
+          {
+            "line": 98,
+            "source": "regions = {}"
+          },
+          {
+            "line": 143,
+            "source": "elif t == \":regions\":"
+          },
+          {
+            "line": 144,
+            "source": "get_regions(t, regions, group)"
+          },
+          {
+            "line": 161,
+            "source": "\"regions\": regions,"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/bddl_base_domain.py": [
+      {
+        "name": "BDDLBaseDomain.__init__",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 42,
+        "end_line": 160,
+        "argument_signature": "self, bddl_file_name, robots, env_configuration='default', controller_configs=None, gripper_types='default', initialization_noise='default', use_latch=False, use_camera_obs=True, use_object_obs=True, reward_scale=1.0, reward_shaping=False, placement_initializer=None, object_property_initializers=None, has_renderer=False, has_offscreen_renderer=True, render_camera='frontview', render_collision_mesh=False, render_visual_mesh=True, render_gpu_device_id=-1, control_freq=20, horizon=1000, ignore_done=False, hard_reset=True, camera_names='agentview', camera_heights=256, camera_widths=256, camera_depths=False, camera_segmentations=None, renderer='mujoco', table_full_size=(1.0, 1.0, 0.05), workspace_offset=(0.0, 0.0, 0.0), arena_type='table', scene_xml='scenes/libero_base_style.xml', scene_properties={}, **kwargs",
+        "call_count": 9,
+        "call_references": [
+          {
+            "line": 80,
+            "callee_expression": "time.time",
+            "callee_terminal_name": "time"
+          },
+          {
+            "line": 100,
+            "callee_expression": "list",
+            "callee_terminal_name": "list"
+          },
+          {
+            "line": 122,
+            "callee_expression": "os.path.abspath",
+            "callee_terminal_name": "abspath"
+          },
+          {
+            "line": 122,
+            "callee_expression": "os.path.join",
+            "callee_terminal_name": "join"
+          },
+          {
+            "line": 125,
+            "callee_expression": "BDDLUtils.robosuite_parse_problem",
+            "callee_terminal_name": "robosuite_parse_problem"
+          },
+          {
+            "line": 129,
+            "callee_expression": "self._assert_problem_name",
+            "callee_terminal_name": "_assert_problem_name"
+          },
+          {
+            "line": 132,
+            "callee_expression": "os.path.join",
+            "callee_terminal_name": "join"
+          },
+          {
+            "line": 135,
+            "callee_expression": "super",
+            "callee_terminal_name": "super"
+          },
+          {
+            "line": 135,
+            "callee_expression": "super().__init__",
+            "callee_terminal_name": "__init__"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 44,
+            "source": "bddl_file_name,"
+          },
+          {
+            "line": 74,
+            "source": "workspace_offset=(0.0, 0.0, 0.0),"
+          },
+          {
+            "line": 82,
+            "source": "self.workspace_offset = workspace_offset"
+          },
+          {
+            "line": 106,
+            "source": "# Keep track of site objects in the tasks. site objects"
+          },
+          {
+            "line": 107,
+            "source": "# (instances of SiteObject)"
+          },
+          {
+            "line": 108,
+            "source": "self.object_sites_dict = {}"
+          },
+          {
+            "line": 116,
+            "source": "self.object_sites_dict = {}"
+          },
+          {
+            "line": 124,
+            "source": "self.bddl_file_name = bddl_file_name"
+          },
+          {
+            "line": 125,
+            "source": "self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)"
+          }
+        ],
+        "definition_executed": false
+      },
+      {
+        "name": "BDDLBaseDomain._setup_placement_initializer",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 396,
+        "end_line": 404,
+        "argument_signature": "self, mujoco_arena",
+        "call_count": 4,
+        "call_references": [
+          {
+            "line": 397,
+            "callee_expression": "SequentialCompositeSampler",
+            "callee_terminal_name": "SequentialCompositeSampler"
+          },
+          {
+            "line": 398,
+            "callee_expression": "SiteSequentialCompositeSampler",
+            "callee_terminal_name": "SiteSequentialCompositeSampler"
+          },
+          {
+            "line": 401,
+            "callee_expression": "SequentialCompositeSampler",
+            "callee_terminal_name": "SequentialCompositeSampler"
+          },
+          {
+            "line": 404,
+            "callee_expression": "self._add_placement_initializer",
+            "callee_terminal_name": "_add_placement_initializer"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 397,
+            "source": "self.placement_initializer = SequentialCompositeSampler(name=\"ObjectSampler\")"
+          },
+          {
+            "line": 398,
+            "source": "self.conditional_placement_initializer = SiteSequentialCompositeSampler("
+          },
+          {
+            "line": 399,
+            "source": "name=\"ConditionalSiteSampler\""
+          },
+          {
+            "line": 401,
+            "source": "self.conditional_placement_on_objects_initializer = SequentialCompositeSampler("
+          },
+          {
+            "line": 402,
+            "source": "name=\"ConditionalObjectSampler\""
+          }
+        ],
+        "definition_executed": false
+      },
+      {
+        "name": "BDDLBaseDomain._add_placement_initializer",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 562,
+        "end_line": 729,
+        "argument_signature": "self",
+        "call_count": 26,
+        "call_references": [
+          {
+            "line": 565,
+            "callee_expression": "self.parsed_problem['fixtures'].items",
+            "callee_terminal_name": "items"
+          },
+          {
+            "line": 568,
+            "callee_expression": "self.parsed_problem['objects'].items",
+            "callee_terminal_name": "items"
+          },
+          {
+            "line": 582,
+            "callee_expression": "conditioned_initial_place_state_on_objects.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 587,
+            "callee_expression": "conditioned_initial_place_state_in_objects.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 594,
+            "callee_expression": "rectangle2xyrange",
+            "callee_terminal_name": "rectangle2xyrange"
+          },
+          {
+            "line": 600,
+            "callee_expression": "conditioned_initial_place_state_on_sites.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 602,
+            "callee_expression": "self.is_fixture",
+            "callee_terminal_name": "is_fixture"
+          },
+          {
+            "line": 604,
+            "callee_expression": "MultiRegionRandomSampler",
+            "callee_terminal_name": "MultiRegionRandomSampler"
+          },
+          {
+            "line": 616,
+            "callee_expression": "self.placement_initializer.append_sampler",
+            "callee_terminal_name": "append_sampler"
+          },
+          {
+            "line": 619,
+            "callee_expression": "get_region_samplers",
+            "callee_terminal_name": "get_region_samplers"
+          },
+          {
+            "line": 619,
+            "callee_expression": "get_region_samplers(problem_name, mapping_inv[target_name])",
+            "callee_terminal_name": "get_region_samplers(problem_name, mapping_inv[target_name])"
+          },
+          {
+            "line": 630,
+            "callee_expression": "self.placement_initializer.append_sampler",
+            "callee_terminal_name": "append_sampler"
+          },
+          {
+            "line": 633,
+            "callee_expression": "hasattr",
+            "callee_terminal_name": "hasattr"
+          },
+          {
+            "line": 636,
+            "callee_expression": "self.get_object",
+            "callee_terminal_name": "get_object"
+          },
+          {
+            "line": 646,
+            "callee_expression": "OpenCloseSampler",
+            "callee_terminal_name": "OpenCloseSampler"
+          },
+          {
+            "line": 651,
+            "callee_expression": "self.object_property_initializers.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 654,
+            "callee_expression": "hasattr",
+            "callee_terminal_name": "hasattr"
+          },
+          {
+            "line": 657,
+            "callee_expression": "self.get_object",
+            "callee_terminal_name": "get_object"
+          },
+          {
+            "line": 667,
+            "callee_expression": "TurnOnOffSampler",
+            "callee_terminal_name": "TurnOnOffSampler"
+          },
+          {
+            "line": 672,
+            "callee_expression": "self.object_property_initializers.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 680,
+            "callee_expression": "SiteRegionRandomSampler",
+            "callee_terminal_name": "SiteRegionRandomSampler"
+          },
+          {
+            "line": 690,
+            "callee_expression": "self.conditional_placement_initializer.append_sampler",
+            "callee_terminal_name": "append_sampler"
+          },
+          {
+            "line": 697,
+            "callee_expression": "ObjectBasedSampler",
+            "callee_terminal_name": "ObjectBasedSampler"
+          },
+          {
+            "line": 707,
+            "callee_expression": "self.conditional_placement_on_objects_initializer.append_sampler",
+            "callee_terminal_name": "append_sampler"
+          },
+          {
+            "line": 717,
+            "callee_expression": "InSiteRegionRandomSampler",
+            "callee_terminal_name": "InSiteRegionRandomSampler"
+          },
+          {
+            "line": 727,
+            "callee_expression": "self.conditional_placement_initializer.append_sampler",
+            "callee_terminal_name": "append_sampler"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 572,
+            "source": "regions = self.parsed_problem[\"regions\"]"
+          },
+          {
+            "line": 576,
+            "source": "conditioned_initial_place_state_on_sites = []"
+          },
+          {
+            "line": 585,
+            "source": "# (Yifeng) Given that an object needs to have a certain \"containing\" region in order to hold the relation \"In\", we assume that users need to specify the containing region of the object already."
+          },
+          {
+            "line": 586,
+            "source": "if state[0] == \"in\" and state[2] in regions:"
+          },
+          {
+            "line": 589,
+            "source": "# Check if the predicate is in the form of On(object, region)"
+          },
+          {
+            "line": 590,
+            "source": "if state[0] == \"on\" and state[2] in regions:"
+          },
+          {
+            "line": 592,
+            "source": "region_name = state[2]"
+          },
+          {
+            "line": 593,
+            "source": "target_name = regions[region_name][\"target\"]"
+          },
+          {
+            "line": 594,
+            "source": "x_ranges, y_ranges = rectangle2xyrange(regions[region_name][\"ranges\"])"
+          },
+          {
+            "line": 595,
+            "source": "yaw_rotation = regions[region_name][\"yaw_rotation\"]"
+          },
+          {
+            "line": 597,
+            "source": "target_name in self.objects_dict"
+          },
+          {
+            "line": 598,
+            "source": "or target_name in self.fixtures_dict"
+          },
+          {
+            "line": 600,
+            "source": "conditioned_initial_place_state_on_sites.append(state)"
+          },
+          {
+            "line": 604,
+            "source": "fixture_sampler = MultiRegionRandomSampler("
+          },
+          {
+            "line": 605,
+            "source": "f\"{object_name}_sampler\","
+          },
+          {
+            "line": 607,
+            "source": "x_ranges=x_ranges,"
+          },
+          {
+            "line": 608,
+            "source": "y_ranges=y_ranges,"
+          },
+          {
+            "line": 609,
+            "source": "rotation=yaw_rotation,"
+          },
+          {
+            "line": 610,
+            "source": "rotation_axis=\"z\","
+          },
+          {
+            "line": 611,
+            "source": "z_offset=self.z_offset,  # -self.table_full_size[2],"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/problems/libero_tabletop_manipulation.py": [
+      {
+        "name": "Libero_Tabletop_Manipulation.__init__",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 12,
+        "end_line": 40,
+        "argument_signature": "self, bddl_file_name, *args, **kwargs",
+        "call_count": 7,
+        "call_references": [
+          {
+            "line": 22,
+            "callee_expression": "kwargs.update",
+            "callee_terminal_name": "update"
+          },
+          {
+            "line": 25,
+            "callee_expression": "kwargs.update",
+            "callee_terminal_name": "update"
+          },
+          {
+            "line": 26,
+            "callee_expression": "kwargs.update",
+            "callee_terminal_name": "update"
+          },
+          {
+            "line": 29,
+            "callee_expression": "kwargs.update",
+            "callee_terminal_name": "update"
+          },
+          {
+            "line": 31,
+            "callee_expression": "kwargs.update",
+            "callee_terminal_name": "update"
+          },
+          {
+            "line": 40,
+            "callee_expression": "super",
+            "callee_terminal_name": "super"
+          },
+          {
+            "line": 40,
+            "callee_expression": "super().__init__",
+            "callee_terminal_name": "__init__"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 12,
+            "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+          },
+          {
+            "line": 14,
+            "source": "self.visualization_sites_list = []"
+          },
+          {
+            "line": 19,
+            "source": "self.table_offset = (0, 0, 0.90)"
+          },
+          {
+            "line": 20,
+            "source": "# For z offset of environment fixtures"
+          },
+          {
+            "line": 21,
+            "source": "self.z_offset = 0.01 - self.table_full_size[2]"
+          },
+          {
+            "line": 25,
+            "source": "kwargs.update({\"workspace_offset\": self.table_offset})"
+          },
+          {
+            "line": 40,
+            "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+          }
+        ],
+        "definition_executed": false
+      },
+      {
+        "name": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 62,
+        "end_line": 129,
+        "argument_signature": "self, mujoco_arena",
+        "call_count": 22,
+        "call_references": [
+          {
+            "line": 66,
+            "callee_expression": "list",
+            "callee_terminal_name": "list"
+          },
+          {
+            "line": 66,
+            "callee_expression": "region_dict.keys",
+            "callee_terminal_name": "keys"
+          },
+          {
+            "line": 76,
+            "callee_expression": "TargetZone",
+            "callee_terminal_name": "TargetZone"
+          },
+          {
+            "line": 84,
+            "callee_expression": "mujoco_arena.table_body.append",
+            "callee_terminal_name": "append"
+          },
+          {
+            "line": 85,
+            "callee_expression": "new_site",
+            "callee_terminal_name": "new_site"
+          },
+          {
+            "line": 97,
+            "callee_expression": "query_dict.items",
+            "callee_terminal_name": "items"
+          },
+          {
+            "line": 99,
+            "callee_expression": "body.__dict__.keys",
+            "callee_terminal_name": "keys"
+          },
+          {
+            "line": 99,
+            "callee_expression": "list",
+            "callee_terminal_name": "list"
+          },
+          {
+            "line": 104,
+            "callee_expression": "body.worldbody.find",
+            "callee_terminal_name": "find"
+          },
+          {
+            "line": 104,
+            "callee_expression": "body.worldbody.find('body').findall",
+            "callee_terminal_name": "findall"
+          },
+          {
+            "line": 105,
+            "callee_expression": "part.findall",
+            "callee_terminal_name": "findall"
+          },
+          {
+            "line": 106,
+            "callee_expression": "part.findall",
+            "callee_terminal_name": "findall"
+          },
+          {
+            "line": 110,
+            "callee_expression": "site.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 112,
+            "callee_expression": "SiteObject",
+            "callee_terminal_name": "SiteObject"
+          },
+          {
+            "line": 115,
+            "callee_expression": "joint.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 116,
+            "callee_expression": "site.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 117,
+            "callee_expression": "site.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 118,
+            "callee_expression": "site.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 119,
+            "callee_expression": "site.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 120,
+            "callee_expression": "site.get",
+            "callee_terminal_name": "get"
+          },
+          {
+            "line": 127,
+            "callee_expression": "query_dict.items",
+            "callee_terminal_name": "items"
+          },
+          {
+            "line": 129,
+            "callee_expression": "self.visualization_sites_list.append",
+            "callee_terminal_name": "append"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 62,
+            "source": "def _load_sites_in_arena(self, mujoco_arena):"
+          },
+          {
+            "line": 63,
+            "source": "# Create site objects"
+          },
+          {
+            "line": 64,
+            "source": "object_sites_dict = {}"
+          },
+          {
+            "line": 65,
+            "source": "region_dict = self.parsed_problem[\"regions\"]"
+          },
+          {
+            "line": 66,
+            "source": "for object_region_name in list(region_dict.keys()):"
+          },
+          {
+            "line": 68,
+            "source": "if \"main_table\" in object_region_name:"
+          },
+          {
+            "line": 69,
+            "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+          },
+          {
+            "line": 70,
+            "source": "assert ranges[2] >= ranges[0] and ranges[3] >= ranges[1]"
+          },
+          {
+            "line": 71,
+            "source": "zone_size = ((ranges[2] - ranges[0]) / 2, (ranges[3] - ranges[1]) / 2)"
+          },
+          {
+            "line": 73,
+            "source": "(ranges[2] + ranges[0]) / 2,"
+          },
+          {
+            "line": 74,
+            "source": "(ranges[3] + ranges[1]) / 2,"
+          },
+          {
+            "line": 76,
+            "source": "target_zone = TargetZone("
+          },
+          {
+            "line": 77,
+            "source": "name=object_region_name,"
+          },
+          {
+            "line": 78,
+            "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+          },
+          {
+            "line": 82,
+            "source": "object_sites_dict[object_region_name] = target_zone"
+          },
+          {
+            "line": 85,
+            "source": "new_site("
+          },
+          {
+            "line": 86,
+            "source": "name=target_zone.name,"
+          },
+          {
+            "line": 87,
+            "source": "pos=target_zone.pos,"
+          },
+          {
+            "line": 88,
+            "source": "quat=target_zone.quat,"
+          },
+          {
+            "line": 89,
+            "source": "rgba=target_zone.rgba,"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/regions/base_region_sampler.py": [
+      {
+        "name": "MultiRegionRandomSampler.__init__",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 38,
+        "end_line": 66,
+        "argument_signature": "self, name, mujoco_objects=None, x_ranges=[(0, 0)], y_ranges=[(0, 0)], rotation=None, rotation_axis='z', ensure_object_boundary_in_range=True, ensure_valid_placement=True, reference_pos=(0, 0, 0), z_offset=0.0",
+        "call_count": 5,
+        "call_references": [
+          {
+            "line": 53,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 53,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 54,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 59,
+            "callee_expression": "super",
+            "callee_terminal_name": "super"
+          },
+          {
+            "line": 59,
+            "callee_expression": "super().__init__",
+            "callee_terminal_name": "__init__"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 42,
+            "source": "x_ranges=[(0, 0)],"
+          },
+          {
+            "line": 43,
+            "source": "y_ranges=[(0, 0)],"
+          },
+          {
+            "line": 44,
+            "source": "rotation=None,"
+          },
+          {
+            "line": 45,
+            "source": "rotation_axis=\"z\","
+          },
+          {
+            "line": 46,
+            "source": "ensure_object_boundary_in_range=True,"
+          },
+          {
+            "line": 49,
+            "source": "z_offset=0.0,"
+          },
+          {
+            "line": 51,
+            "source": "self.x_ranges = x_ranges"
+          },
+          {
+            "line": 52,
+            "source": "self.y_ranges = y_ranges"
+          },
+          {
+            "line": 53,
+            "source": "assert len(self.x_ranges) == len(self.y_ranges)"
+          },
+          {
+            "line": 54,
+            "source": "self.num_ranges = len(self.x_ranges)"
+          },
+          {
+            "line": 55,
+            "source": "self.rotation = rotation"
+          },
+          {
+            "line": 56,
+            "source": "self.rotation_axis = rotation_axis"
+          },
+          {
+            "line": 62,
+            "source": "ensure_object_boundary_in_range=ensure_object_boundary_in_range,"
+          },
+          {
+            "line": 65,
+            "source": "z_offset=z_offset,"
+          }
+        ],
+        "definition_executed": false
+      },
+      {
+        "name": "MultiRegionRandomSampler.sample",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 127,
+        "end_line": 217,
+        "argument_signature": "self, fixtures=None, reference=None, on_top=True",
+        "call_count": 19,
+        "call_references": [
+          {
+            "line": 148,
+            "callee_expression": "copy",
+            "callee_terminal_name": "copy"
+          },
+          {
+            "line": 151,
+            "callee_expression": "type",
+            "callee_terminal_name": "type"
+          },
+          {
+            "line": 154,
+            "callee_expression": "'Invalid reference received. Current options are: {}, requested: {}'.format",
+            "callee_terminal_name": "format"
+          },
+          {
+            "line": 155,
+            "callee_expression": "placed_objects.keys",
+            "callee_terminal_name": "keys"
+          },
+          {
+            "line": 158,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 160,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 162,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 165,
+            "callee_expression": "'Invalid reference received. Should be (x,y,z) 3-tuple, but got: {}'.format",
+            "callee_terminal_name": "format"
+          },
+          {
+            "line": 174,
+            "callee_expression": "\"Object '{}' has already been sampled!\".format",
+            "callee_terminal_name": "format"
+          },
+          {
+            "line": 179,
+            "callee_expression": "range",
+            "callee_terminal_name": "range"
+          },
+          {
+            "line": 180,
+            "callee_expression": "np.random.randint",
+            "callee_terminal_name": "randint"
+          },
+          {
+            "line": 181,
+            "callee_expression": "self._sample_x",
+            "callee_terminal_name": "_sample_x"
+          },
+          {
+            "line": 182,
+            "callee_expression": "self._sample_y",
+            "callee_terminal_name": "_sample_y"
+          },
+          {
+            "line": 190,
+            "callee_expression": "placed_objects.values",
+            "callee_terminal_name": "values"
+          },
+          {
+            "line": 192,
+            "callee_expression": "np.linalg.norm",
+            "callee_terminal_name": "norm"
+          },
+          {
+            "line": 202,
+            "callee_expression": "self._sample_quat",
+            "callee_terminal_name": "_sample_quat"
+          },
+          {
+            "line": 205,
+            "callee_expression": "hasattr",
+            "callee_terminal_name": "hasattr"
+          },
+          {
+            "line": 206,
+            "callee_expression": "quat_multiply",
+            "callee_terminal_name": "quat_multiply"
+          },
+          {
+            "line": 215,
+            "callee_expression": "RandomizationError",
+            "callee_terminal_name": "RandomizationError"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 129,
+            "source": "Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+          },
+          {
+            "line": 136,
+            "source": "relative to this sampler's `'reference_pos'` value."
+          },
+          {
+            "line": 138,
+            "source": "z-offset of the current sampled object's bottom_offset + the reference object's top_offset"
+          },
+          {
+            "line": 150,
+            "source": "base_offset = self.reference_pos"
+          },
+          {
+            "line": 158,
+            "source": "base_offset = np.array(ref_pos)"
+          },
+          {
+            "line": 160,
+            "source": "base_offset += np.array((0, 0, ref_obj.top_offset[-1]))"
+          },
+          {
+            "line": 162,
+            "source": "base_offset = np.array(reference)"
+          },
+          {
+            "line": 164,
+            "source": "base_offset.shape[0] == 3"
+          },
+          {
+            "line": 166,
+            "source": "base_offset"
+          },
+          {
+            "line": 169,
+            "source": "# Sample pos and quat for all objects assigned to this sampler"
+          },
+          {
+            "line": 177,
+            "source": "bottom_offset = obj.bottom_offset"
+          },
+          {
+            "line": 179,
+            "source": "for i in range(5000):  # 5000 retries"
+          },
+          {
+            "line": 180,
+            "source": "self.idx = np.random.randint(self.num_ranges)"
+          },
+          {
+            "line": 181,
+            "source": "object_x = self._sample_x(horizontal_radius) + base_offset[0]"
+          },
+          {
+            "line": 182,
+            "source": "object_y = self._sample_y(horizontal_radius) + base_offset[1]"
+          },
+          {
+            "line": 183,
+            "source": "object_z = self.z_offset + base_offset[2]"
+          },
+          {
+            "line": 185,
+            "source": "object_z -= bottom_offset[-1]"
+          },
+          {
+            "line": 195,
+            "source": "object_z - z <= other_obj.top_offset[-1] - bottom_offset[-1]"
+          },
+          {
+            "line": 201,
+            "source": "# random rotation"
+          },
+          {
+            "line": 204,
+            "source": "# multiply this quat by the object's initial rotation if it has the attribute specified"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/regions/workspace_region_sampler.py": [
+      {
+        "name": "TableRegionSampler.__init__",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 8,
+        "end_line": 33,
+        "argument_signature": "self, object_name, mujoco_objects=None, x_ranges=None, y_ranges=None, rotation=(np.pi / 2, np.pi / 2), rotation_axis='z', ensure_object_boundary_in_range=True, ensure_valid_placement=True, reference_pos=(0, 0, 0), z_offset=0.01",
+        "call_count": 2,
+        "call_references": [
+          {
+            "line": 22,
+            "callee_expression": "super",
+            "callee_terminal_name": "super"
+          },
+          {
+            "line": 22,
+            "callee_expression": "super().__init__",
+            "callee_terminal_name": "__init__"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 12,
+            "source": "x_ranges=None,"
+          },
+          {
+            "line": 13,
+            "source": "y_ranges=None,"
+          },
+          {
+            "line": 14,
+            "source": "rotation=(np.pi / 2, np.pi / 2),"
+          },
+          {
+            "line": 15,
+            "source": "rotation_axis=\"z\","
+          },
+          {
+            "line": 16,
+            "source": "ensure_object_boundary_in_range=True,"
+          },
+          {
+            "line": 19,
+            "source": "z_offset=0.01,"
+          },
+          {
+            "line": 25,
+            "source": "x_ranges,"
+          },
+          {
+            "line": 26,
+            "source": "y_ranges,"
+          },
+          {
+            "line": 27,
+            "source": "rotation,"
+          },
+          {
+            "line": 28,
+            "source": "rotation_axis,"
+          },
+          {
+            "line": 29,
+            "source": "ensure_object_boundary_in_range,"
+          },
+          {
+            "line": 32,
+            "source": "z_offset,"
+          }
+        ],
+        "definition_executed": false
+      },
+      {
+        "name": "TableRegionSampler._sample_quat",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 35,
+        "end_line": 94,
+        "argument_signature": "self",
+        "call_count": 37,
+        "call_references": [
+          {
+            "line": 45,
+            "callee_expression": "np.random.uniform",
+            "callee_terminal_name": "uniform"
+          },
+          {
+            "line": 46,
+            "callee_expression": "isinstance",
+            "callee_terminal_name": "isinstance"
+          },
+          {
+            "line": 46,
+            "callee_expression": "isinstance",
+            "callee_terminal_name": "isinstance"
+          },
+          {
+            "line": 47,
+            "callee_expression": "np.random.uniform",
+            "callee_terminal_name": "uniform"
+          },
+          {
+            "line": 48,
+            "callee_expression": "max",
+            "callee_terminal_name": "max"
+          },
+          {
+            "line": 48,
+            "callee_expression": "min",
+            "callee_terminal_name": "min"
+          },
+          {
+            "line": 51,
+            "callee_expression": "isinstance",
+            "callee_terminal_name": "isinstance"
+          },
+          {
+            "line": 52,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 55,
+            "callee_expression": "len",
+            "callee_terminal_name": "len"
+          },
+          {
+            "line": 55,
+            "callee_expression": "range",
+            "callee_terminal_name": "range"
+          },
+          {
+            "line": 55,
+            "callee_expression": "self.rotation.keys",
+            "callee_terminal_name": "keys"
+          },
+          {
+            "line": 56,
+            "callee_expression": "list",
+            "callee_terminal_name": "list"
+          },
+          {
+            "line": 56,
+            "callee_expression": "self.rotation.keys",
+            "callee_terminal_name": "keys"
+          },
+          {
+            "line": 57,
+            "callee_expression": "np.random.uniform",
+            "callee_terminal_name": "uniform"
+          },
+          {
+            "line": 58,
+            "callee_expression": "max",
+            "callee_terminal_name": "max"
+          },
+          {
+            "line": 59,
+            "callee_expression": "min",
+            "callee_terminal_name": "min"
+          },
+          {
+            "line": 63,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 64,
+            "callee_expression": "np.cos",
+            "callee_terminal_name": "cos"
+          },
+          {
+            "line": 64,
+            "callee_expression": "np.sin",
+            "callee_terminal_name": "sin"
+          },
+          {
+            "line": 67,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 68,
+            "callee_expression": "np.cos",
+            "callee_terminal_name": "cos"
+          },
+          {
+            "line": 68,
+            "callee_expression": "np.sin",
+            "callee_terminal_name": "sin"
+          },
+          {
+            "line": 71,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 72,
+            "callee_expression": "np.cos",
+            "callee_terminal_name": "cos"
+          },
+          {
+            "line": 72,
+            "callee_expression": "np.sin",
+            "callee_terminal_name": "sin"
+          },
+          {
+            "line": 75,
+            "callee_expression": "quat_multiply",
+            "callee_terminal_name": "quat_multiply"
+          },
+          {
+            "line": 83,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 83,
+            "callee_expression": "np.cos",
+            "callee_terminal_name": "cos"
+          },
+          {
+            "line": 83,
+            "callee_expression": "np.sin",
+            "callee_terminal_name": "sin"
+          },
+          {
+            "line": 85,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 85,
+            "callee_expression": "np.cos",
+            "callee_terminal_name": "cos"
+          },
+          {
+            "line": 85,
+            "callee_expression": "np.sin",
+            "callee_terminal_name": "sin"
+          },
+          {
+            "line": 87,
+            "callee_expression": "np.array",
+            "callee_terminal_name": "array"
+          },
+          {
+            "line": 87,
+            "callee_expression": "np.cos",
+            "callee_terminal_name": "cos"
+          },
+          {
+            "line": 87,
+            "callee_expression": "np.sin",
+            "callee_terminal_name": "sin"
+          },
+          {
+            "line": 90,
+            "callee_expression": "ValueError",
+            "callee_terminal_name": "ValueError"
+          },
+          {
+            "line": 91,
+            "callee_expression": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format",
+            "callee_terminal_name": "format"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 38,
+            "source": "Add multiple rotation options"
+          },
+          {
+            "line": 42,
+            "source": "ValueError: [Invalid rotation axis]"
+          },
+          {
+            "line": 44,
+            "source": "if self.rotation is None:"
+          },
+          {
+            "line": 46,
+            "source": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+          },
+          {
+            "line": 48,
+            "source": "high=max(self.rotation), low=min(self.rotation)"
+          },
+          {
+            "line": 50,
+            "source": "# multiple rotations"
+          },
+          {
+            "line": 51,
+            "source": "elif isinstance(self.rotation, dict):"
+          },
+          {
+            "line": 55,
+            "source": "for i in range(len(self.rotation.keys())):"
+          },
+          {
+            "line": 56,
+            "source": "rotation_axis = list(self.rotation.keys())[i]"
+          },
+          {
+            "line": 58,
+            "source": "high=max(self.rotation[rotation_axis]),"
+          },
+          {
+            "line": 59,
+            "source": "low=min(self.rotation[rotation_axis]),"
+          },
+          {
+            "line": 62,
+            "source": "if rotation_axis == \"x\":"
+          },
+          {
+            "line": 66,
+            "source": "elif rotation_axis == \"y\":"
+          },
+          {
+            "line": 70,
+            "source": "elif rotation_axis == \"z\":"
+          },
+          {
+            "line": 79,
+            "source": "rot_angle = self.rotation"
+          },
+          {
+            "line": 82,
+            "source": "if self.rotation_axis == \"x\":"
+          },
+          {
+            "line": 84,
+            "source": "elif self.rotation_axis == \"y\":"
+          },
+          {
+            "line": 86,
+            "source": "elif self.rotation_axis == \"z\":"
+          },
+          {
+            "line": 91,
+            "source": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+          },
+          {
+            "line": 92,
+            "source": "self.rotation_axis"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/objects/target_zones.py": [
+      {
+        "name": "TargetZone.__init__",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 30,
+        "end_line": 56,
+        "argument_signature": "self, name, zone_height=0.007, z_offset=0.02, rgba=(1, 0, 0, 1), joints=None, zone_size=(0.15, 0.05), zone_centroid_xy=(0, 0)",
+        "call_count": 8,
+        "call_references": [
+          {
+            "line": 43,
+            "callee_expression": "'_'.join",
+            "callee_terminal_name": "join"
+          },
+          {
+            "line": 43,
+            "callee_expression": "'_'.join(re.sub('([A-Z])', ' \\\\1', self.__class__.__name__).split()).lower",
+            "callee_terminal_name": "lower"
+          },
+          {
+            "line": 44,
+            "callee_expression": "re.sub",
+            "callee_terminal_name": "sub"
+          },
+          {
+            "line": 44,
+            "callee_expression": "re.sub('([A-Z])', ' \\\\1', self.__class__.__name__).split",
+            "callee_terminal_name": "split"
+          },
+          {
+            "line": 49,
+            "callee_expression": "super",
+            "callee_terminal_name": "super"
+          },
+          {
+            "line": 49,
+            "callee_expression": "super().__init__",
+            "callee_terminal_name": "__init__"
+          },
+          {
+            "line": 54,
+            "callee_expression": "array_to_string",
+            "callee_terminal_name": "array_to_string"
+          },
+          {
+            "line": 55,
+            "callee_expression": "array_to_string",
+            "callee_terminal_name": "array_to_string"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 34,
+            "source": "z_offset=0.02,"
+          },
+          {
+            "line": 39,
+            "source": "# site_type=\"box\","
+          },
+          {
+            "line": 40,
+            "source": "# site_pos=\"0 0 0\","
+          },
+          {
+            "line": 41,
+            "source": "# site_quat=\"1 0 0 0\","
+          },
+          {
+            "line": 47,
+            "source": "self.pos = zone_centroid_xy + (z_offset,)"
+          },
+          {
+            "line": 53,
+            "source": "site_type=\"box\","
+          },
+          {
+            "line": 54,
+            "source": "site_pos=array_to_string(self.pos),"
+          },
+          {
+            "line": 55,
+            "source": "site_quat=array_to_string(self.quat),"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/objects/site_object.py": [
+      {
+        "name": "SiteObject.__init__",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 13,
+        "end_line": 33,
+        "argument_signature": "self, name, parent_name=None, joints=None, size=None, rgba=None, site_type='box', site_pos='0 0 0', site_quat='1 0 0 0', object_properties={}",
+        "call_count": 4,
+        "call_references": [
+          {
+            "line": 28,
+            "callee_expression": "string_to_array",
+            "callee_terminal_name": "string_to_array"
+          },
+          {
+            "line": 29,
+            "callee_expression": "string_to_array",
+            "callee_terminal_name": "string_to_array"
+          },
+          {
+            "line": 30,
+            "callee_expression": "string_to_array",
+            "callee_terminal_name": "string_to_array"
+          },
+          {
+            "line": 30,
+            "callee_expression": "type",
+            "callee_terminal_name": "type"
+          }
+        ],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 20,
+            "source": "site_type=\"box\","
+          },
+          {
+            "line": 21,
+            "source": "site_pos=\"0 0 0\","
+          },
+          {
+            "line": 22,
+            "source": "site_quat=\"1 0 0 0\","
+          },
+          {
+            "line": 28,
+            "source": "self.site_pos = string_to_array(site_pos)"
+          },
+          {
+            "line": 29,
+            "source": "self.site_quat = string_to_array(site_quat)"
+          },
+          {
+            "line": 32,
+            "source": "self.site_type = site_type"
+          }
+        ],
+        "definition_executed": false
+      }
+    ],
+    "envs/regions/__init__.py": [
+      {
+        "name": "get_region_samplers",
+        "found": true,
+        "node_kind": "FunctionDef",
+        "start_line": 41,
+        "end_line": 42,
+        "argument_signature": "problem_name, region_sampler_name",
+        "call_count": 0,
+        "call_references": [],
+        "calls_truncated": false,
+        "relevant_source_statements": [
+          {
+            "line": 41,
+            "source": "def get_region_samplers(problem_name, region_sampler_name):"
+          },
+          {
+            "line": 42,
+            "source": "return REGION_SAMPLERS[problem_name][region_sampler_name]"
+          }
+        ],
+        "definition_executed": false
+      }
+    ]
+  },
+  "static_call_reference_results": [
+    {
+      "source_file": "envs/bddl_base_domain.py",
+      "source_symbol": "BDDLBaseDomain.__init__",
+      "expected_callee_terminal": "robosuite_parse_problem",
+      "static_call_references_found": true,
+      "matching_references": [
+        {
+          "line": 125,
+          "callee_expression": "BDDLUtils.robosuite_parse_problem",
+          "callee_terminal_name": "robosuite_parse_problem"
+        }
+      ],
+      "runtime_call_executed": false,
+      "historical_call_path_verified": false
+    },
+    {
+      "source_file": "envs/bddl_utils.py",
+      "source_symbol": "robosuite_parse_problem",
+      "expected_callee_terminal": "get_regions",
+      "static_call_references_found": true,
+      "matching_references": [
+        {
+          "line": 144,
+          "callee_expression": "get_regions",
+          "callee_terminal_name": "get_regions"
+        }
+      ],
+      "runtime_call_executed": false,
+      "historical_call_path_verified": false
+    },
+    {
+      "source_file": "envs/bddl_base_domain.py",
+      "source_symbol": "BDDLBaseDomain._add_placement_initializer",
+      "expected_callee_terminal": "rectangle2xyrange",
+      "static_call_references_found": true,
+      "matching_references": [
+        {
+          "line": 594,
+          "callee_expression": "rectangle2xyrange",
+          "callee_terminal_name": "rectangle2xyrange"
+        }
+      ],
+      "runtime_call_executed": false,
+      "historical_call_path_verified": false
+    },
+    {
+      "source_file": "envs/problems/libero_tabletop_manipulation.py",
+      "source_symbol": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+      "expected_callee_terminal": "TargetZone",
+      "static_call_references_found": true,
+      "matching_references": [
+        {
+          "line": 76,
+          "callee_expression": "TargetZone",
+          "callee_terminal_name": "TargetZone"
+        }
+      ],
+      "runtime_call_executed": false,
+      "historical_call_path_verified": false
+    },
+    {
+      "source_file": "envs/bddl_base_domain.py",
+      "source_symbol": "BDDLBaseDomain._setup_placement_initializer",
+      "expected_callee_terminal": "SequentialCompositeSampler",
+      "static_call_references_found": true,
+      "matching_references": [
+        {
+          "line": 397,
+          "callee_expression": "SequentialCompositeSampler",
+          "callee_terminal_name": "SequentialCompositeSampler"
+        },
+        {
+          "line": 401,
+          "callee_expression": "SequentialCompositeSampler",
+          "callee_terminal_name": "SequentialCompositeSampler"
+        }
+      ],
+      "runtime_call_executed": false,
+      "historical_call_path_verified": false
+    }
+  ],
+  "static_call_reference_edges_found": 5,
+  "static_call_reference_edges_examined": 5,
+  "dynamic_evaluation_references": {
+    "envs/bddl_utils.py": [
+      {
+        "function": "eval",
+        "line": 36,
+        "argument_count": 1,
+        "execution_performed": false,
+        "input_trust_assessed": false,
+        "exploitability_assessed": false
+      }
+    ],
+    "envs/bddl_base_domain.py": [],
+    "envs/problems/libero_tabletop_manipulation.py": [],
+    "envs/regions/base_region_sampler.py": [],
+    "envs/regions/workspace_region_sampler.py": [],
+    "envs/objects/target_zones.py": [],
+    "envs/objects/site_object.py": [],
+    "envs/regions/__init__.py": [
+      {
+        "function": "eval",
+        "line": 36,
+        "argument_count": 1,
+        "execution_performed": false,
+        "input_trust_assessed": false,
+        "exploitability_assessed": false
+      }
+    ]
+  },
+  "dynamic_evaluation_reference_count": 2,
+  "targeted_ast_definitions_verified": true,
+  "static_call_references_recorded": true,
+  "dynamic_evaluation_executed": false,
+  "dynamic_evaluation_input_safety_verified": false,
+  "static_source_runtime_call_path_verified": false,
+  "historical_libero_source_identity_verified": false,
+  "bddl_parser_runtime_behavior_verified": false,
+  "coordinate_frame_equivalence_verified": false,
+  "mujoco_inherited_defaults_resolved": false,
+  "original_bddl_equivalence_verified": false,
+  "bddl_xml_semantic_consistency_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
