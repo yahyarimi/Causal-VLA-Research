@@ -1,0 +1,94 @@
+{
+  "research_day": 39,
+  "block": 2,
+  "status": "DAY39_BLOCK2_ENVIRONMENT_COMPATIBILITY_REVIEW_CLOSED",
+  "baseline_commit": "9a7dd6b",
+  "recorded_at": "2026-10-24T16:44:48.356882+08:00",
+  "steps_reviewed": [
+    "2A",
+    "2B",
+    "2C",
+    "2D",
+    "2E"
+  ],
+  "committed_artifact_fingerprints": {
+    "2A": {
+      "script_sha256": "8e3c695a1db717dc4fe94a58655998da91e38d498dc35ca5cdebb10a0932533f",
+      "evidence_sha256": "bd5312ca9b6374d8b2a8076baa65b1c90802a18ad919568d0f330a77badd585a"
+    },
+    "2B": {
+      "script_sha256": "771bed91add9c147b36491f1a15f683216c5958957409bfb0805a077b630e00a",
+      "evidence_sha256": "9bceaa0dffdba0f57c104a4c5aab14151349486081dda1f43aca30404847036a"
+    },
+    "2C": {
+      "script_sha256": "2faddfbf3c9a1dc47e335d47166da8b43170a02ab8f2c7057c087e7727fdc473",
+      "evidence_sha256": "fdbbac49961a6894f90386fd17ad8a3039677ca6d7dc80931ac4a0f4281b8c1c"
+    },
+    "2D": {
+      "script_sha256": "e8057bded4c0dcdafd9ded30fb6eaaaa902219b7be012da528370ee17a5f541f",
+      "evidence_sha256": "b9cf520bbdeb0d53184c34b8abd6331e7cc2eeeac02bb8a4be7e4f4a0cfd8500"
+    },
+    "2E": {
+      "script_sha256": "4a19098c55e77f660afdc5fb6888ff293d00e12be8c7292e300418087cd17345",
+      "evidence_sha256": "fc1cfa2a6bd4d09bafe78c1c605973ff625e17f43909b6057bd7a433569e95e1"
+    }
+  },
+  "scientific_findings": {
+    "both_python_environments_present": true,
+    "selected_dependency_metadata_audited": true,
+    "successful_isolated_imports": 6,
+    "isolated_import_failures": 0,
+    "synthetic_bidirectional_exchange_verified": true,
+    "first_negative_protocol_tests_passed": 9,
+    "additional_negative_protocol_tests_passed": 9,
+    "action_packet_replay_accepted": true,
+    "camera_swap_accepted": true,
+    "synthetic_stub_not_sensitive_to_camera_swap": true,
+    "integrated_runtime_compatibility_verified": false,
+    "stateful_replay_protection_verified": false,
+    "semantic_camera_identity_verified": false,
+    "observation_action_binding_verified": false
+  },
+  "unverified_research_questions": [
+    "Cross-process real-time synchronization",
+    "Full SmolVLA-to-LIBERO runtime integration",
+    "Historical original asset identity",
+    "Recorded XML runtime loadability",
+    "Recorded 92D simulator-state restoration",
+    "Original BDDL task equivalence",
+    "Live camera and robot-state continuity",
+    "Model-to-controller action calibration",
+    "Stateful packet replay protection",
+    "Semantic camera identity binding",
+    "Observation-action causal binding",
+    "Original training-data conventions",
+    "Canonical tokenizer identity",
+    "Non-oracle reasoning generation",
+    "Global policy-input enforcement",
+    "Global adapter enforcement",
+    "G5/G6/G7 research gates"
+  ],
+  "next_research_decision": "Continue non-executing protocol provenance and binding research before investigating any live evaluation integration.",
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "original_environment_reconstruction_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
