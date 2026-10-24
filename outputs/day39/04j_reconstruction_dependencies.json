@@ -1,0 +1,423 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "reconstruction_dependency_and_evidence_audit",
+  "status": "STATIC_RECONSTRUCTION_DEPENDENCY_AUDIT_COMPLETED",
+  "baseline_commit": "ec09f5c",
+  "recorded_at": "2026-10-25T01:03:37.346484+08:00",
+  "prior_block4i_verified": true,
+  "committed_evidence_manifest": {
+    "4A": {
+      "path": "outputs/day39/04a_bddl_task_provenance.json",
+      "sha256": "179d04616b3ce79aa09d0c7768260f3289fb209da0d9d99f69a6e1b7d666d322",
+      "last_commit": "211fc2e",
+      "status": "STATIC_BDDL_TASK_PROVENANCE_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4B": {
+      "path": "outputs/day39/04b_bddl_xml_structure.json",
+      "sha256": "91a4af428fcbc4be959b3358ce86dd15a5b4730f5cf3b38971342dfae9aee6a9",
+      "last_commit": "6bf7f42",
+      "status": "STATIC_BDDL_XML_STRUCTURE_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4C": {
+      "path": "outputs/day39/04c_regions_object_naming.json",
+      "sha256": "80c66a1231840a8b582b62bbf7599a756db991f5b8e2afa2aebd8767fd5f1380",
+      "last_commit": "49c0570",
+      "status": "STATIC_BDDL_REGIONS_NAMING_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4D": {
+      "path": "outputs/day39/04d_instance_region_correspondence.json",
+      "sha256": "9113b3ac8e20ddabdb888dcff1eb9c6e96ea5e6d342772557654f9afbd542d47",
+      "last_commit": "3317535",
+      "status": "STATIC_INSTANCE_REGION_CORRESPONDENCE_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4E": {
+      "path": "outputs/day39/04e_region_geometry_provenance.json",
+      "sha256": "f05dc4b8979ab2efd3896016b61700d1a74205e259d3939dce312456e5a2fdf0",
+      "last_commit": "703de2c",
+      "status": "STATIC_REGION_GEOMETRY_PROVENANCE_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4F": {
+      "path": "outputs/day39/04f_libero_region_source.json",
+      "sha256": "9c849c44aa4345d8284947e4f938908bc7e926040fb0fb7569f4b9ebeff765c7",
+      "last_commit": "b4dabad",
+      "status": "STATIC_LIBERO_REGION_SOURCE_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4G": {
+      "path": "outputs/day39/04g_tabletop_source_path.json",
+      "sha256": "607dc791238396d6bbf5352747f24c9045e650055f66fbb22eb6916b84f2b4d0",
+      "last_commit": "71b293a",
+      "status": "STATIC_TABLETOP_SOURCE_PATH_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4H": {
+      "path": "outputs/day39/04h_region_placement_logic.json",
+      "sha256": "fa135132e0340f6b4bdd91d252fa4aa93b371f40dd9717f15d844628f4b939ec",
+      "last_commit": "66c8076",
+      "status": "STATIC_REGION_PLACEMENT_IMPLEMENTATION_AUDIT_COMPLETED",
+      "git_tracked": true
+    },
+    "4I": {
+      "path": "outputs/day39/04i_coordinate_frame_offsets.json",
+      "sha256": "3ce476aaa9dac9ccfd7d7831476ee3a32978d6f331863be6bbd86d3a444b853e",
+      "last_commit": "ec09f5c",
+      "status": "STATIC_COORDINATE_FRAME_OFFSET_AUDIT_COMPLETED",
+      "git_tracked": true
+    }
+  },
+  "committed_block_count": 9,
+  "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "embedded_xml_sha256": "1442a29d61f2ab2ea6045406d44544ba5899223bb81902a3fa01a28e7edb8846",
+  "original_hdf5_opened": false,
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "source_sha256": {
+    "envs/bddl_utils.py": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+    "envs/bddl_base_domain.py": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+    "envs/problems/libero_tabletop_manipulation.py": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+    "envs/regions/base_region_sampler.py": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+    "envs/regions/workspace_region_sampler.py": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+    "envs/objects/target_zones.py": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+    "envs/objects/site_object.py": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+    "envs/regions/__init__.py": "64fd7ecbbb1b7fe04b0c2240e0f6c79419cba1b29db8f7f13a91ab2718cce5ed",
+    "envs/utils.py": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a"
+  },
+  "source_fingerprints_verified": true,
+  "static_naming_controls_passed": 8,
+  "static_region_site_name_matches": 16,
+  "static_raw_xy_geometry_matches": 11,
+  "reference_frame_ledger_stages": 7,
+  "static_ast_call_edges_found": 5,
+  "dynamic_evaluation_references": 2,
+  "dependency_graph": [
+    {
+      "id": "bddl_candidate",
+      "description": "Local candidate BDDL content and fingerprint",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4A",
+        "4B"
+      ],
+      "prerequisites": [],
+      "runtime_verified": false
+    },
+    {
+      "id": "recorded_xml_metadata",
+      "description": "Recorded demonstration XML metadata fingerprint",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4A",
+        "4B"
+      ],
+      "prerequisites": [],
+      "runtime_verified": false
+    },
+    {
+      "id": "instance_naming",
+      "description": "Instance-specific BDDL/XML naming correspondence",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4C",
+        "4D"
+      ],
+      "prerequisites": [
+        "bddl_candidate",
+        "recorded_xml_metadata"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "region_site_names",
+      "description": "Exact target-qualified XML region-site names",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4D"
+      ],
+      "prerequisites": [
+        "instance_naming"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "raw_region_geometry",
+      "description": "Raw XY region centre and half-extent agreement",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4E",
+        "4I"
+      ],
+      "prerequisites": [
+        "region_site_names"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "local_source_inventory",
+      "description": "Fingerprint-pinned local LIBERO source inventory",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4F",
+        "4G",
+        "4H",
+        "4I"
+      ],
+      "prerequisites": [],
+      "runtime_verified": false
+    },
+    {
+      "id": "static_source_path",
+      "description": "Static AST references for parsing and placement",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4G",
+        "4H"
+      ],
+      "prerequisites": [
+        "local_source_inventory"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "reference_frame_ledger",
+      "description": "Seven-stage descriptive reference-frame ledger",
+      "status": "STATIC_SUPPORTED",
+      "evidence_blocks": [
+        "4I"
+      ],
+      "prerequisites": [
+        "raw_region_geometry",
+        "static_source_path"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "historical_bddl_identity",
+      "description": "Prove candidate BDDL is the recorded task definition",
+      "status": "OPEN",
+      "evidence_blocks": [
+        "4A",
+        "4B",
+        "4D"
+      ],
+      "prerequisites": [
+        "bddl_candidate",
+        "recorded_xml_metadata"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "historical_source_identity",
+      "description": "Identify the code revision/dependencies used to record episode",
+      "status": "OPEN",
+      "evidence_blocks": [
+        "4F",
+        "4G"
+      ],
+      "prerequisites": [
+        "local_source_inventory"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "dynamic_evaluation_safety",
+      "description": "Assess BDDL parsing and sampler-registration eval input trust",
+      "status": "OPEN",
+      "evidence_blocks": [
+        "4G",
+        "4H"
+      ],
+      "prerequisites": [
+        "static_source_path"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "coordinate_frame_semantics",
+      "description": "Verify local/world frames, inherited defaults and transforms",
+      "status": "OPEN",
+      "evidence_blocks": [
+        "4E",
+        "4H",
+        "4I"
+      ],
+      "prerequisites": [
+        "reference_frame_ledger",
+        "historical_source_identity"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "runtime_region_semantics",
+      "description": "Verify runtime region construction and placement semantics",
+      "status": "OPEN",
+      "evidence_blocks": [
+        "4E",
+        "4H",
+        "4I"
+      ],
+      "prerequisites": [
+        "coordinate_frame_semantics",
+        "dynamic_evaluation_safety"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "recorded_initialization_parity",
+      "description": "Verify recorded initialization can be restored faithfully",
+      "status": "OPEN",
+      "evidence_blocks": [
+        "4A",
+        "4B",
+        "4I"
+      ],
+      "prerequisites": [
+        "historical_bddl_identity",
+        "historical_source_identity",
+        "runtime_region_semantics"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "controller_action_compatibility",
+      "description": "Verify simulator/controller action and timing interfaces",
+      "status": "OPEN",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "recorded_initialization_parity"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "global_policy_input_enforcement",
+      "description": "Verify policy-input restrictions across integrated runtime",
+      "status": "OPEN",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "controller_action_compatibility"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "global_adapter_enforcement",
+      "description": "Verify action-adapter restrictions across integrated runtime",
+      "status": "OPEN",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "controller_action_compatibility"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "non_oracle_reasoning_generation",
+      "description": "Verify reasoning generation without privileged oracle signals",
+      "status": "OPEN",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "global_policy_input_enforcement"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "live_libero_rollout",
+      "description": "Execute an actual LIBERO action rollout",
+      "status": "NOT_AUTHORIZED",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "recorded_initialization_parity",
+        "controller_action_compatibility",
+        "global_policy_input_enforcement",
+        "global_adapter_enforcement",
+        "non_oracle_reasoning_generation"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "live_causal_faithfulness_evaluation",
+      "description": "Evaluate action-level causal reasoning faithfulness",
+      "status": "NOT_AUTHORIZED",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "live_libero_rollout"
+      ],
+      "runtime_verified": false
+    },
+    {
+      "id": "training",
+      "description": "Create an optimizer and perform training",
+      "status": "NOT_AUTHORIZED",
+      "evidence_blocks": [],
+      "prerequisites": [
+        "live_causal_faithfulness_evaluation"
+      ],
+      "runtime_verified": false
+    }
+  ],
+  "dependency_graph_acyclic": true,
+  "dependency_status_counts": {
+    "STATIC_SUPPORTED": 8,
+    "OPEN": 10,
+    "NOT_AUTHORIZED": 3
+  },
+  "readiness_decision": {
+    "static_provenance_audit": "COMPLETED",
+    "historical_task_identity": "UNVERIFIED",
+    "historical_libero_source_identity": "UNVERIFIED",
+    "dynamic_evaluation_input_safety": "UNVERIFIED",
+    "coordinate_frame_equivalence": "UNVERIFIED",
+    "runtime_region_semantics": "UNVERIFIED",
+    "recorded_initialization_parity": "UNVERIFIED",
+    "controller_action_compatibility": "UNVERIFIED",
+    "global_policy_input_enforcement": "UNVERIFIED",
+    "global_adapter_enforcement": "UNVERIFIED",
+    "non_oracle_reasoning_generator": "UNVERIFIED",
+    "simulator_reconstruction": "UNVERIFIED",
+    "libero_rollout": "NOT_AUTHORIZED",
+    "runtime_action_adapter": "NOT_AUTHORIZED",
+    "adapter_conditioning": "DENIED",
+    "training_readiness": false,
+    "optimizer_steps": 0,
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED",
+    "overall": "NOT_READY_FOR_RUNTIME_AUTHORIZATION"
+  },
+  "historical_libero_source_identity_verified": false,
+  "historical_bddl_identity_verified": false,
+  "dynamic_evaluation_input_safety_verified": false,
+  "coordinate_frame_equivalence_verified": false,
+  "runtime_region_semantics_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "controller_action_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "policy_inference_executed": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "dynamic_evaluation_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
