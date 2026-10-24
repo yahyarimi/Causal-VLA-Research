@@ -1,0 +1,116 @@
+{
+  "research_day": 39,
+  "block": 3,
+  "status": "DAY39_BLOCK3_SYNTHETIC_PROTOCOL_REVIEW_CLOSED",
+  "baseline_commit": "3e68818",
+  "recorded_at": "2026-10-24T17:16:57.594025+08:00",
+  "reviewed_steps": [
+    "3A",
+    "3B",
+    "3C",
+    "3D",
+    "3E"
+  ],
+  "committed_artifact_fingerprints": {
+    "3A": {
+      "commit": "61b74d0",
+      "script": "experiments/day39/03a_stateful_observation_action_binding.py",
+      "script_sha256": "f62410c377ba75aa068af2149cd9f97a24772401406842d51974e201d141a947",
+      "evidence": "outputs/day39/03a_stateful_observation_action_binding.json",
+      "evidence_sha256": "151a90fcbbec83fb72bf3f8e0eab9ffb165cf13e35e3da05fbe48f878523c741"
+    },
+    "3B": {
+      "commit": "ea0d724",
+      "script": "experiments/day39/03b_multisession_sequence_integrity.py",
+      "script_sha256": "14765c6ed28113b16699d1c86a2c4720cb2eb48d7faacd35d73ec322dc13a059",
+      "evidence": "outputs/day39/03b_multisession_sequence_integrity.json",
+      "evidence_sha256": "b1f02094a0935b671e106a0471478b7f84f1052f31b5d3a47aaaa228e504b3f8"
+    },
+    "3C": {
+      "commit": "f5944a2",
+      "script": "experiments/day39/03c_restart_replay_integrity.py",
+      "script_sha256": "fdb20657ed435e43dc2b6da980e47890fd8349ce2a03a1b7ad23eda55a6eaea3",
+      "evidence": "outputs/day39/03c_restart_replay_integrity.json",
+      "evidence_sha256": "32b4f14174a4853821ced964b6c6b2b67d5365e488397e642d646d2811ab5d55"
+    },
+    "3D": {
+      "commit": "7e53977",
+      "script": "experiments/day39/03d_snapshot_version_continuity.py",
+      "script_sha256": "78cc98453541289250b33e526975fcf074f5e9e0669cd6475fb5fd53e05c3558",
+      "evidence": "outputs/day39/03d_snapshot_version_continuity.json",
+      "evidence_sha256": "01a0e65af4e8682ddef1fe6ae529c667daf6d4351a822488cc958269474935bd"
+    },
+    "3E": {
+      "commit": "3e68818",
+      "script": "experiments/day39/03e_state_transition_history_integrity.py",
+      "script_sha256": "5ed8cb808518d8bd146d058fbd43ef93a31b25f0153f7f83f03b39137c1d5d00",
+      "evidence": "outputs/day39/03e_state_transition_history_integrity.json",
+      "evidence_sha256": "2d39c943252708263e3079d774540d36fb413508359b4046faf65fb865de2340"
+    }
+  },
+  "negative_tests_total": 77,
+  "scientific_findings": {
+    "fixture_stateful_replay_rejection_verified": true,
+    "fixture_camera_role_binding_verified": true,
+    "fixture_observation_action_binding_verified": true,
+    "fixture_multisession_sequence_verified": true,
+    "fixture_cross_process_snapshot_restoration_verified": true,
+    "fixture_version_reference_consistency_verified": true,
+    "fixture_transition_history_consistency_verified": true,
+    "fixture_transition_count": 8,
+    "snapshot_rollback_vulnerability_demonstrated": true,
+    "reference_rollback_vulnerability_demonstrated": true,
+    "history_rewrite_with_replacement_anchor_accepted": true,
+    "authentic_historical_event_provenance_verified": false,
+    "independently_trusted_history_anchor_verified": false,
+    "rollback_resistant_persistence_verified": false,
+    "production_concurrency_safety_verified": false,
+    "real_camera_identity_verified": false,
+    "live_causal_reasoning_action_faithfulness_verified": false,
+    "integrated_runtime_compatibility_verified": false
+  },
+  "outstanding_research_questions": [
+    "Independent authenticated history and state anchors",
+    "Rollback-resistant durable state persistence",
+    "Cross-process atomic state transitions",
+    "Concurrent writer correctness",
+    "Production nonce freshness",
+    "Source-authenticated camera identity",
+    "Authentic observation-to-action event provenance",
+    "Real SmolVLA-to-LIBERO integration",
+    "Original LIBERO BDDL task equivalence",
+    "Original simulator reconstruction and state restoration",
+    "Model-to-controller calibration",
+    "Global policy-input enforcement",
+    "Global adapter enforcement",
+    "Canonical tokenizer identity",
+    "Original training conventions",
+    "Non-oracle reasoning generation",
+    "G5/G6/G7 research gates",
+    "Live causal reasoning-action faithfulness"
+  ],
+  "scientific_decision": "Close Block 3 as a synthetic-only protocol integrity investigation. Internal consistency checks do not authenticate real events or establish rollback resistance. No runtime execution is authorized.",
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "original_dataset_values_read_this_step": false,
+  "expert_action_values_read_this_step": false,
+  "original_bddl_equivalence_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
