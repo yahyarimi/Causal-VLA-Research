@@ -1,0 +1,141 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_recorded_bddl_task_provenance",
+  "baseline_commit": "1b6507c",
+  "recorded_at": "2026-10-24T17:23:51.168248+08:00",
+  "status": "STATIC_BDDL_TASK_PROVENANCE_AUDIT_COMPLETED",
+  "prior_block3_closure_verified": true,
+  "original_dataset": {
+    "path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+    "root_attribute_names": [],
+    "data_attribute_names": [
+      "bddl_file_name",
+      "env_args",
+      "env_name",
+      "macros_image_convention",
+      "num_demos",
+      "problem_info",
+      "tag",
+      "total"
+    ],
+    "demonstration_attribute_names": [
+      "init_state",
+      "model_file",
+      "num_samples"
+    ],
+    "selected_metadata_hints": {
+      "data/bddl_file_name": {
+        "type": "string",
+        "byte_length": 127,
+        "sha256": "26b3407be3308619ee1ad759c34471bcf608ade5ef069e0ccf9ba2a5e062a9b2"
+      },
+      "data/env_args": {
+        "type": "string",
+        "byte_length": 1168,
+        "sha256": "554e429dca737b2cced801e1286c0a649923f44da3fc5e245de31b02a23b33c4",
+        "parsed_identity_hints": {
+          "env_name": "Libero_Tabletop_Manipulation",
+          "problem_name": "libero_tabletop_manipulation",
+          "bddl_file": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+          "env_kwargs": {
+            "bddl_file_name": "chiliocosm/bddl_files/libero_spatial/pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl"
+          }
+        }
+      },
+      "data/problem_info": {
+        "type": "string",
+        "byte_length": 186,
+        "sha256": "7d7d4e9455047b3e92e1ee834a08ff66bf8c688e9343226bcc4cfa12071bfd7d",
+        "parsed_identity_hints": {
+          "problem_name": "libero_tabletop_manipulation",
+          "language_instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+        }
+      }
+    },
+    "dataset_descriptors": {
+      "states": {
+        "shape": [
+          98,
+          92
+        ],
+        "dtype": "float64",
+        "values_read": false
+      },
+      "actions": {
+        "shape": [
+          98,
+          7
+        ],
+        "dtype": "float64",
+        "values_read": false
+      }
+    }
+  },
+  "libero_source_discovery": {
+    "status": "PACKAGE_SPEC_FOUND",
+    "package_paths": [
+      "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero"
+    ]
+  },
+  "searched_directories": [
+    "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial"
+  ],
+  "directory_visit_count": 792,
+  "search_truncated": false,
+  "reference_candidates": {
+    "recorded_name_candidate": {
+      "filename": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "matches": [
+        {
+          "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+          "file_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+          "file_size": 3035,
+          "problem_identifier": "LIBERO_Tabletop_Manipulation",
+          "domain_identifier": "robosuite",
+          "has_init_section": true,
+          "has_goal_section": true,
+          "content_executed": false
+        }
+      ],
+      "matches_found": 1
+    },
+    "alternate_prior_reference": {
+      "filename": "pick_the_akita_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+      "matches": [],
+      "matches_found": 0
+    }
+  },
+  "historical_bddl_filenames_distinct": true,
+  "shared_exact_content_hashes": [],
+  "dataset_bddl_identity_verified": false,
+  "bddl_task_equivalence_verified": false,
+  "bddl_embedded_xml_consistency_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "historical_asset_identity_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_dataset_values_read_this_step": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
