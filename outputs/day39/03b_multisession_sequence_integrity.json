@@ -1,0 +1,156 @@
+{
+  "research_day": 39,
+  "block": 3,
+  "substep": "synthetic_multisession_sequence_integrity",
+  "baseline_commit": "61b74d0",
+  "recorded_at": "2026-10-24T16:55:25.245338+08:00",
+  "status": "SYNTHETIC_MULTISESSION_SEQUENCE_FIXTURE_TESTS_PASSED",
+  "prior_block3a_verified": true,
+  "protocol": "causal-vla-synthetic-multisession-v1",
+  "synthetic_fixture_only": true,
+  "session_count": 2,
+  "steps_per_session": 2,
+  "positive_event_count": 8,
+  "positive_action_acceptances": 4,
+  "all_fixture_sessions_closed": true,
+  "fixture_multisession_sequence_verified": true,
+  "fixture_replay_rejection_verified": true,
+  "fixture_cross_session_binding_verified": true,
+  "fixture_camera_role_binding_verified": true,
+  "negative_results": {
+    "replayed_consumed_action": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action replay or missing pending observation"
+    },
+    "replayed_consumed_observation": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Unexpected observation phase"
+    },
+    "future_observation_sequence": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Observation sequence mismatch"
+    },
+    "reused_nonce_next_sequence": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Observation nonce mismatch"
+    },
+    "swapped_camera_roles": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Synthetic camera-role identity mismatch"
+    },
+    "tampered_camera_fingerprint": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Synthetic camera-role identity mismatch"
+    },
+    "unknown_session_observation": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Unknown session"
+    },
+    "wrong_observation_task": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Unexpected observation task or mode"
+    },
+    "unexpected_observation_field": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Observation structure mismatch"
+    },
+    "wrong_action_observation_binding": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Cross-session or stale observation binding"
+    },
+    "cross_session_action_binding": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Cross-session or stale observation binding"
+    },
+    "wrong_action_nonce": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action nonce mismatch"
+    },
+    "wrong_action_sequence": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action sequence mismatch"
+    },
+    "unauthorized_dispatch": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action dispatch prohibited"
+    },
+    "tampered_action_checksum": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action checksum mismatch"
+    },
+    "out_of_bounds_action": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Nonfinite or out-of-bounds action"
+    },
+    "nonfinite_action": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Nonfinite or out-of-bounds action"
+    },
+    "incorrect_action_shape": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action chunk shape mismatch"
+    },
+    "unsupported_selected_steps": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Selected-action count mismatch"
+    },
+    "unexpected_action_field": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action structure mismatch"
+    }
+  },
+  "negative_tests_passed": 20,
+  "persistent_replay_protection_verified": false,
+  "restart_recovery_verified": false,
+  "parallel_concurrency_safety_verified": false,
+  "cryptographic_source_authentication_verified": false,
+  "production_nonce_freshness_verified": false,
+  "real_camera_identity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_dataset_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
