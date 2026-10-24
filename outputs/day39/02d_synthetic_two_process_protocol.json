@@ -1,0 +1,119 @@
+{
+  "research_day": 39,
+  "block": 2,
+  "substep": "synthetic_two_process_protocol_preflight",
+  "baseline_commit": "f8e800c",
+  "recorded_at": "2026-10-24T16:32:31.839997+08:00",
+  "status": "SYNTHETIC_TWO_PROCESS_PROTOCOL_PREFLIGHT_PASSED",
+  "prior_isolated_imports_verified": true,
+  "interpreter_paths": {
+    "smolvla_local": "/home/abbayahayya/miniconda3/envs/smolvla_local/bin/python",
+    "causal_vla": "/home/abbayahayya/miniconda3/envs/causal_vla/bin/python"
+  },
+  "protocol": "causal-vla-synthetic-ipc",
+  "protocol_version": 1,
+  "synthetic_observation_keys": [
+    "observation.images.image",
+    "observation.images.image2",
+    "observation.state",
+    "task"
+  ],
+  "synthetic_image_shape": [
+    3,
+    256,
+    256
+  ],
+  "synthetic_state_shape": [
+    8
+  ],
+  "synthetic_action_chunk_shape": [
+    1,
+    50,
+    7
+  ],
+  "synthetic_selected_action_steps": 1,
+  "synthetic_bidirectional_exchange_verified": true,
+  "synthetic_fingerprint_validation_verified": true,
+  "synthetic_action_bounds_fixture_verified": true,
+  "negative_protocol_results": {
+    "out_of_bounds_gripper": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Synthetic action outside nominal controller bounds"
+    },
+    "nonfinite_action": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Nonfinite tensor value"
+    },
+    "incorrect_action_shape": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Unexpected tensor shape"
+    },
+    "tampered_fingerprint": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Tensor SHA256 mismatch"
+    },
+    "unauthorized_dispatch": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Action dispatch must remain denied"
+    },
+    "unexpected_action_field": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Action fields mismatch"
+    },
+    "incorrect_protocol_version": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Protocol version mismatch"
+    },
+    "incorrect_selected_step_count": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Unexpected selected-action count"
+    },
+    "missing_camera": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Observation fields mismatch"
+    }
+  },
+  "negative_tests_passed": 9,
+  "target_packages_imported_this_step": false,
+  "synthetic_stub_only": true,
+  "real_model_inference_verified_this_step": false,
+  "real_simulator_integration_verified": false,
+  "runtime_controller_compatibility_verified": false,
+  "live_camera_state_continuity_verified": false,
+  "cross_process_runtime_latency_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "packages_installed_or_modified": false,
+  "original_dataset_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported_this_step": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "model_to_controller_calibration_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
