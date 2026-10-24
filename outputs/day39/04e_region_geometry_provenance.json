@@ -1,0 +1,1921 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_bddl_region_xml_coordinate_provenance",
+  "baseline_commit": "3317535",
+  "recorded_at": "2026-10-25T00:30:09.273983+08:00",
+  "status": "STATIC_REGION_GEOMETRY_PROVENANCE_AUDIT_COMPLETED",
+  "prior_block4d_verified": true,
+  "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "embedded_xml_sha256": "1442a29d61f2ab2ea6045406d44544ba5899223bb81902a3fa01a28e7edb8846",
+  "bddl_region_count": 16,
+  "bddl_ranges_declared_count": 11,
+  "bddl_without_ranges_count": 5,
+  "bddl_yaw_rotation_declared_count": 1,
+  "region_geometry_results": {
+    "plate_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_plate_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              0.05,
+              0.19,
+              0.07,
+              0.21
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              0.060000000000000005,
+              0.2
+            ],
+            "arithmetic_half_extents_xy": [
+              0.010000000000000002,
+              0.009999999999999995
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.06 0.2 0.02",
+                "numbers": [
+                  0.06,
+                  0.2,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                0.060000000000000005,
+                0.2
+              ],
+              "xml_site_local_position_xy": [
+                0.06,
+                0.2
+              ],
+              "raw_xy_arithmetic_distance": 6.938893903907228e-18,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "next_to_plate_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_next_to_plate_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              0.0,
+              0.3,
+              0.02,
+              0.32
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              0.01,
+              0.31
+            ],
+            "arithmetic_half_extents_xy": [
+              0.01,
+              0.010000000000000009
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.01 0.31 0.02",
+                "numbers": [
+                  0.01,
+                  0.31,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                0.01,
+                0.31
+              ],
+              "xml_site_local_position_xy": [
+                0.01,
+                0.31
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "box_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_box_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              0.06,
+              0.02,
+              0.08,
+              0.04
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              0.07,
+              0.03
+            ],
+            "arithmetic_half_extents_xy": [
+              0.010000000000000002,
+              0.01
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.07 0.03 0.02",
+                "numbers": [
+                  0.07,
+                  0.03,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                0.07,
+                0.03
+              ],
+              "xml_site_local_position_xy": [
+                0.07,
+                0.03
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "next_to_box_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_next_to_box_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              0.12,
+              -0.08,
+              0.14,
+              -0.06
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              0.13,
+              -0.07
+            ],
+            "arithmetic_half_extents_xy": [
+              0.010000000000000009,
+              0.010000000000000002
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.13 -0.07 0.02",
+                "numbers": [
+                  0.13,
+                  -0.07,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                0.13,
+                -0.07
+              ],
+              "xml_site_local_position_xy": [
+                0.13,
+                -0.07
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "between_plate_ramekin_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_between_plate_ramekin_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              -0.06,
+              0.19,
+              -0.04,
+              0.21
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              -0.05,
+              0.2
+            ],
+            "arithmetic_half_extents_xy": [
+              0.009999999999999998,
+              0.009999999999999995
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "-0.05 0.2 0.02",
+                "numbers": [
+                  -0.05,
+                  0.2,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                -0.05,
+                0.2
+              ],
+              "xml_site_local_position_xy": [
+                -0.05,
+                0.2
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "ramekin_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_ramekin_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              -0.21,
+              0.19,
+              -0.19,
+              0.21
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              -0.2,
+              0.2
+            ],
+            "arithmetic_half_extents_xy": [
+              0.009999999999999995,
+              0.009999999999999995
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "-0.2 0.2 0.02",
+                "numbers": [
+                  -0.2,
+                  0.2,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                -0.2,
+                0.2
+              ],
+              "xml_site_local_position_xy": [
+                -0.2,
+                0.2
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "next_to_ramekin_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_next_to_ramekin_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              -0.19,
+              0.31,
+              -0.17,
+              0.33
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              -0.18,
+              0.32
+            ],
+            "arithmetic_half_extents_xy": [
+              0.009999999999999995,
+              0.010000000000000009
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "-0.18 0.32 0.02",
+                "numbers": [
+                  -0.18,
+                  0.32,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                -0.18,
+                0.32
+              ],
+              "xml_site_local_position_xy": [
+                -0.18,
+                0.32
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "table_center": {
+      "target": "main_table",
+      "expected_site_name": "main_table_table_center",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              -0.1,
+              -0.01,
+              -0.05,
+              0.01
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              -0.07500000000000001,
+              0.0
+            ],
+            "arithmetic_half_extents_xy": [
+              0.025,
+              0.01
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "-0.075 0 0.02",
+                "numbers": [
+                  -0.075,
+                  0.0,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.025 0.01 0.007",
+                "numbers": [
+                  0.025,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                -0.07500000000000001,
+                0.0
+              ],
+              "xml_site_local_position_xy": [
+                -0.075,
+                0.0
+              ],
+              "raw_xy_arithmetic_distance": 1.3877787807814457e-17,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "table_front": {
+      "target": "main_table",
+      "expected_site_name": "main_table_table_front",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              0.19,
+              -0.01,
+              0.21,
+              0.01
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              0.2,
+              0.0
+            ],
+            "arithmetic_half_extents_xy": [
+              0.009999999999999995,
+              0.01
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.2 0 0.02",
+                "numbers": [
+                  0.2,
+                  0.0,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                0.2,
+                0.0
+              ],
+              "xml_site_local_position_xy": [
+                0.2,
+                0.0
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "cabinet_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_cabinet_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target",
+          ":yaw_rotation"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              0.02,
+              -0.28,
+              0.04,
+              -0.26
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              0.03,
+              -0.27
+            ],
+            "arithmetic_half_extents_xy": [
+              0.01,
+              0.010000000000000009
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": true,
+        "yaw_numeric_pairs": [
+          [
+            2.6613777765410678,
+            2.7242096296128633
+          ]
+        ],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.03 -0.27 0.02",
+                "numbers": [
+                  0.03,
+                  -0.27,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                0.03,
+                -0.27
+              ],
+              "xml_site_local_position_xy": [
+                0.03,
+                -0.27
+              ],
+              "raw_xy_arithmetic_distance": 0.0,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "stove_region": {
+      "target": "main_table",
+      "expected_site_name": "main_table_stove_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "main_table",
+        "field_names": [
+          ":ranges",
+          ":target"
+        ],
+        "ranges_declared": true,
+        "range_rectangles": [
+          {
+            "raw": [
+              -0.42,
+              -0.15,
+              -0.4,
+              -0.13
+            ],
+            "lower_le_upper": true,
+            "arithmetic_center_xy": [
+              -0.41000000000000003,
+              -0.14
+            ],
+            "arithmetic_half_extents_xy": [
+              0.009999999999999981,
+              0.009999999999999995
+            ],
+            "coordinate_frame_verified": false
+          }
+        ],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "table"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "-0.41 -0.14 0.02",
+                "numbers": [
+                  -0.41,
+                  -0.14,
+                  0.02
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.01 0.01 0.007",
+                "numbers": [
+                  0.01,
+                  0.01,
+                  0.007
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [
+            {
+              "bddl_rectangle_center_xy": [
+                -0.41000000000000003,
+                -0.14
+              ],
+              "xml_site_local_position_xy": [
+                -0.41,
+                -0.14
+              ],
+              "raw_xy_arithmetic_distance": 5.551115123125783e-17,
+              "same_coordinate_frame_verified": false,
+              "geometric_equivalence_verified": false
+            }
+          ],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "top_region": {
+      "target": "wooden_cabinet_1",
+      "expected_site_name": "wooden_cabinet_1_top_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "wooden_cabinet_1",
+        "field_names": [
+          ":target"
+        ],
+        "ranges_declared": false,
+        "range_rectangles": [],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "wooden_cabinet_1_main",
+              "wooden_cabinet_1_base",
+              "wooden_cabinet_1_cabinet_top"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.00328 0.01128 0.18563",
+                "numbers": [
+                  0.00328,
+                  0.01128,
+                  0.18563
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.02993 0.07561 0.10224",
+                "numbers": [
+                  0.02993,
+                  0.07561,
+                  0.10224
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": true,
+                "raw": "0.707107 0 0.707107 0",
+                "numbers": [
+                  0.707107,
+                  0.0,
+                  0.707107,
+                  0.0
+                ],
+                "parseable": true
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "middle_region": {
+      "target": "wooden_cabinet_1",
+      "expected_site_name": "wooden_cabinet_1_middle_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "wooden_cabinet_1",
+        "field_names": [
+          ":target"
+        ],
+        "ranges_declared": false,
+        "range_rectangles": [],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "wooden_cabinet_1_main",
+              "wooden_cabinet_1_base",
+              "wooden_cabinet_1_cabinet_middle"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.00328 0.01128 0.1169",
+                "numbers": [
+                  0.00328,
+                  0.01128,
+                  0.1169
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.02993 0.07561 0.10224",
+                "numbers": [
+                  0.02993,
+                  0.07561,
+                  0.10224
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": true,
+                "raw": "0.707107 0 0.707107 0",
+                "numbers": [
+                  0.707107,
+                  0.0,
+                  0.707107,
+                  0.0
+                ],
+                "parseable": true
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "bottom_region": {
+      "target": "wooden_cabinet_1",
+      "expected_site_name": "wooden_cabinet_1_bottom_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "wooden_cabinet_1",
+        "field_names": [
+          ":target"
+        ],
+        "ranges_declared": false,
+        "range_rectangles": [],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "wooden_cabinet_1_main",
+              "wooden_cabinet_1_base",
+              "wooden_cabinet_1_cabinet_bottom"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.00328 0.01128 0.04701",
+                "numbers": [
+                  0.00328,
+                  0.01128,
+                  0.04701
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.02993 0.07561 0.10224",
+                "numbers": [
+                  0.02993,
+                  0.07561,
+                  0.10224
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": true,
+                "raw": "0.707107 0 0.707107 0",
+                "numbers": [
+                  0.707107,
+                  0.0,
+                  0.707107,
+                  0.0
+                ],
+                "parseable": true
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "top_side": {
+      "target": "wooden_cabinet_1",
+      "expected_site_name": "wooden_cabinet_1_top_side",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "wooden_cabinet_1",
+        "field_names": [
+          ":target"
+        ],
+        "ranges_declared": false,
+        "range_rectangles": [],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "wooden_cabinet_1_main",
+              "wooden_cabinet_1_base"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0.00354 0.01567 0.22152",
+                "numbers": [
+                  0.00354,
+                  0.01567,
+                  0.22152
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.12534 0.09438 0.00147",
+                "numbers": [
+                  0.12534,
+                  0.09438,
+                  0.00147
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    },
+    "cook_region": {
+      "target": "flat_stove_1",
+      "expected_site_name": "flat_stove_1_cook_region",
+      "matching_site_element_count": 1,
+      "bddl": {
+        "target": "flat_stove_1",
+        "field_names": [
+          ":target"
+        ],
+        "ranges_declared": false,
+        "range_rectangles": [],
+        "yaw_rotation_declared": false,
+        "yaw_numeric_pairs": [],
+        "region_coordinate_frame_verified": false
+      },
+      "xml_site_comparisons": [
+        {
+          "xml_site": {
+            "body_ancestry": [
+              "flat_stove_1_main",
+              "flat_stove_1_base",
+              "flat_stove_1_burner"
+            ],
+            "attributes": {
+              "pos": {
+                "present": true,
+                "raw": "0 0 0",
+                "numbers": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "parseable": true
+              },
+              "size": {
+                "present": true,
+                "raw": "0.075 0.075 0.0025",
+                "numbers": [
+                  0.075,
+                  0.075,
+                  0.0025
+                ],
+                "parseable": true
+              },
+              "quat": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "euler": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "axisangle": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "xyaxes": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              },
+              "fromto": {
+                "present": false,
+                "raw": null,
+                "numbers": null,
+                "parseable": false
+              }
+            },
+            "site_type": "box",
+            "site_class": null,
+            "site_group": null,
+            "parent_element_tag": null,
+            "xml_site_semantics_verified": false
+          },
+          "site_explicit_position_available": true,
+          "site_explicit_size_available": true,
+          "raw_xy_comparisons": [],
+          "site_world_pose_computed": false,
+          "mujoco_default_attributes_resolved": false,
+          "target_coordinate_transforms_applied": false
+        }
+      ],
+      "numeric_correspondence_only": true,
+      "region_geometry_equivalence_verified": false,
+      "runtime_region_semantics_verified": false
+    }
+  },
+  "xml_region_site_name_matches": 16,
+  "xml_sites_with_explicit_position": 16,
+  "xml_sites_without_explicit_position": 0,
+  "region_names_with_duplicate_site_elements": 0,
+  "all_previous_region_site_names_found": true,
+  "numeric_values_are_descriptive_only": true,
+  "coordinate_frame_equivalence_verified": false,
+  "site_world_pose_computed": false,
+  "mujoco_inherited_defaults_resolved": false,
+  "libero_region_construction_semantics_verified": false,
+  "bddl_region_geometry_equivalence_verified": false,
+  "dataset_bddl_identity_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "bddl_xml_semantic_consistency_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "historical_asset_identity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
