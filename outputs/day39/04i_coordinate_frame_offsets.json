@@ -1,0 +1,1061 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_coordinate_frame_offset_provenance",
+  "baseline_commit": "66c8076",
+  "recorded_at": "2026-10-25T00:55:43.058363+08:00",
+  "status": "STATIC_COORDINATE_FRAME_OFFSET_AUDIT_COMPLETED",
+  "prior_block4h_verified": true,
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "targeted_source_file_count": 7,
+  "source_results": {
+    "envs/problems/libero_tabletop_manipulation.py": {
+      "sha256": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+      "symbols": {
+        "Libero_Tabletop_Manipulation.__init__": {
+          "symbol_start_line": 12,
+          "symbol_end_line": 40,
+          "assignments": [
+            {
+              "line": 19,
+              "expression": "self.table_offset = (0, 0, 0.9)"
+            },
+            {
+              "line": 21,
+              "expression": "self.z_offset = 0.01 - self.table_full_size[2]"
+            }
+          ],
+          "matching_call_references": [],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        },
+        "Libero_Tabletop_Manipulation._load_sites_in_arena": {
+          "symbol_start_line": 62,
+          "symbol_end_line": 129,
+          "assignments": [
+            {
+              "line": 71,
+              "expression": "zone_size = ((ranges[2] - ranges[0]) / 2, (ranges[3] - ranges[1]) / 2)"
+            },
+            {
+              "line": 72,
+              "expression": "zone_centroid_xy = ((ranges[2] + ranges[0]) / 2, (ranges[3] + ranges[1]) / 2)"
+            },
+            {
+              "line": 76,
+              "expression": "target_zone = TargetZone(name=object_region_name, rgba=region_dict[object_region_name]['rgba'], zone_size=zone_size, zone_centroid_xy=zone_centroid_xy)"
+            },
+            {
+              "line": 82,
+              "expression": "object_sites_dict[object_region_name] = target_zone"
+            },
+            {
+              "line": 112,
+              "expression": "object_sites_dict[object_region_name] = SiteObject(name=site_name, parent_name=body.name, joints=[joint.get('name') for joint in joints], size=site.get('size'), rgba=site.get('rgba'), site_type=site.get('type'), site_pos=site.get('pos'), site_quat=site.get('quat'), object_properties=body.object_properties)"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 76,
+              "callee": "TargetZone",
+              "keyword_arguments": {
+                "name": "object_region_name",
+                "rgba": "region_dict[object_region_name]['rgba']",
+                "zone_size": "zone_size",
+                "zone_centroid_xy": "zone_centroid_xy"
+              },
+              "positional_argument_count": 0
+            },
+            {
+              "line": 85,
+              "callee": "new_site",
+              "keyword_arguments": {
+                "name": "target_zone.name",
+                "pos": "target_zone.pos",
+                "quat": "target_zone.quat",
+                "rgba": "target_zone.rgba",
+                "size": "target_zone.size",
+                "type": "'box'"
+              },
+              "positional_argument_count": 0
+            },
+            {
+              "line": 112,
+              "callee": "SiteObject",
+              "keyword_arguments": {
+                "name": "site_name",
+                "parent_name": "body.name",
+                "joints": "[joint.get('name') for joint in joints]",
+                "size": "site.get('size')",
+                "rgba": "site.get('rgba')",
+                "site_type": "site.get('type')",
+                "site_pos": "site.get('pos')",
+                "site_quat": "site.get('quat')",
+                "object_properties": "body.object_properties"
+              },
+              "positional_argument_count": 0
+            }
+          ],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    },
+    "envs/bddl_base_domain.py": {
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "symbols": {
+        "BDDLBaseDomain.__init__": {
+          "symbol_start_line": 42,
+          "symbol_end_line": 160,
+          "assignments": [
+            {
+              "line": 82,
+              "expression": "self.workspace_offset = workspace_offset"
+            }
+          ],
+          "matching_call_references": [],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        },
+        "BDDLBaseDomain._add_placement_initializer": {
+          "symbol_start_line": 562,
+          "symbol_end_line": 729,
+          "assignments": [
+            {
+              "line": 594,
+              "expression": "x_ranges, y_ranges = rectangle2xyrange(regions[region_name]['ranges'])"
+            },
+            {
+              "line": 595,
+              "expression": "yaw_rotation = regions[region_name]['yaw_rotation']"
+            },
+            {
+              "line": 604,
+              "expression": "fixture_sampler = MultiRegionRandomSampler(f'{object_name}_sampler', mujoco_objects=self.fixtures_dict[object_name], x_ranges=x_ranges, y_ranges=y_ranges, rotation=yaw_rotation, rotation_axis='z', z_offset=self.z_offset, ensure_object_boundary_in_range=False, ensure_valid_placement=False, reference_pos=self.workspace_offset)"
+            },
+            {
+              "line": 619,
+              "expression": "region_sampler = get_region_samplers(problem_name, mapping_inv[target_name])(object_name, self.objects_dict[object_name], x_ranges=x_ranges, y_ranges=y_ranges, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation_axis, reference_pos=self.workspace_offset)"
+            },
+            {
+              "line": 680,
+              "expression": "sampler = SiteRegionRandomSampler(f'{object_name}_sampler', mujoco_objects=self.objects_dict[object_name], x_ranges=[[-site_xy_size[0] / 2, site_xy_size[0] / 2]], y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]], ensure_object_boundary_in_range=True, ensure_valid_placement=True, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation_axis)"
+            },
+            {
+              "line": 697,
+              "expression": "sampler = ObjectBasedSampler(f'{object_name}_sampler', mujoco_objects=self.objects_dict[object_name], x_ranges=[[0.0, 0.0]], y_ranges=[[0.0, 0.0]], ensure_object_boundary_in_range=False, ensure_valid_placement=False, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation_axis)"
+            },
+            {
+              "line": 717,
+              "expression": "sampler = InSiteRegionRandomSampler(f'{object_name}_sampler', mujoco_objects=self.objects_dict[object_name], ensure_object_boundary_in_range=True, ensure_valid_placement=True, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation_axis)"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 604,
+              "callee": "MultiRegionRandomSampler",
+              "keyword_arguments": {
+                "mujoco_objects": "self.fixtures_dict[object_name]",
+                "x_ranges": "x_ranges",
+                "y_ranges": "y_ranges",
+                "rotation": "yaw_rotation",
+                "rotation_axis": "'z'",
+                "z_offset": "self.z_offset",
+                "ensure_object_boundary_in_range": "False",
+                "ensure_valid_placement": "False",
+                "reference_pos": "self.workspace_offset"
+              },
+              "positional_argument_count": 1
+            },
+            {
+              "line": 619,
+              "callee": "get_region_samplers(problem_name, mapping_inv[target_name])",
+              "keyword_arguments": {
+                "x_ranges": "x_ranges",
+                "y_ranges": "y_ranges",
+                "rotation": "self.objects_dict[object_name].rotation",
+                "rotation_axis": "self.objects_dict[object_name].rotation_axis",
+                "reference_pos": "self.workspace_offset"
+              },
+              "positional_argument_count": 2
+            },
+            {
+              "line": 680,
+              "callee": "SiteRegionRandomSampler",
+              "keyword_arguments": {
+                "mujoco_objects": "self.objects_dict[object_name]",
+                "x_ranges": "[[-site_xy_size[0] / 2, site_xy_size[0] / 2]]",
+                "y_ranges": "[[-site_xy_size[1] / 2, site_xy_size[1] / 2]]",
+                "ensure_object_boundary_in_range": "True",
+                "ensure_valid_placement": "True",
+                "rotation": "self.objects_dict[object_name].rotation",
+                "rotation_axis": "self.objects_dict[object_name].rotation_axis"
+              },
+              "positional_argument_count": 1
+            },
+            {
+              "line": 697,
+              "callee": "ObjectBasedSampler",
+              "keyword_arguments": {
+                "mujoco_objects": "self.objects_dict[object_name]",
+                "x_ranges": "[[0.0, 0.0]]",
+                "y_ranges": "[[0.0, 0.0]]",
+                "ensure_object_boundary_in_range": "False",
+                "ensure_valid_placement": "False",
+                "rotation": "self.objects_dict[object_name].rotation",
+                "rotation_axis": "self.objects_dict[object_name].rotation_axis"
+              },
+              "positional_argument_count": 1
+            },
+            {
+              "line": 717,
+              "callee": "InSiteRegionRandomSampler",
+              "keyword_arguments": {
+                "mujoco_objects": "self.objects_dict[object_name]",
+                "ensure_object_boundary_in_range": "True",
+                "ensure_valid_placement": "True",
+                "rotation": "self.objects_dict[object_name].rotation",
+                "rotation_axis": "self.objects_dict[object_name].rotation_axis"
+              },
+              "positional_argument_count": 1
+            }
+          ],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    },
+    "envs/regions/base_region_sampler.py": {
+      "sha256": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+      "symbols": {
+        "MultiRegionRandomSampler.__init__": {
+          "symbol_start_line": 38,
+          "symbol_end_line": 66,
+          "assignments": [
+            {
+              "line": 51,
+              "expression": "self.x_ranges = x_ranges"
+            },
+            {
+              "line": 52,
+              "expression": "self.y_ranges = y_ranges"
+            },
+            {
+              "line": 54,
+              "expression": "self.num_ranges = len(self.x_ranges)"
+            },
+            {
+              "line": 55,
+              "expression": "self.rotation = rotation"
+            },
+            {
+              "line": 56,
+              "expression": "self.rotation_axis = rotation_axis"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 59,
+              "callee": "super().__init__",
+              "keyword_arguments": {
+                "name": "name",
+                "mujoco_objects": "mujoco_objects",
+                "ensure_object_boundary_in_range": "ensure_object_boundary_in_range",
+                "ensure_valid_placement": "ensure_valid_placement",
+                "reference_pos": "reference_pos",
+                "z_offset": "z_offset"
+              },
+              "positional_argument_count": 0
+            }
+          ],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        },
+        "MultiRegionRandomSampler.sample": {
+          "symbol_start_line": 127,
+          "symbol_end_line": 217,
+          "assignments": [
+            {
+              "line": 150,
+              "expression": "base_offset = self.reference_pos"
+            },
+            {
+              "line": 157,
+              "expression": "ref_pos, ref_quat, ref_obj = placed_objects[reference]"
+            },
+            {
+              "line": 158,
+              "expression": "base_offset = np.array(ref_pos)"
+            },
+            {
+              "line": 160,
+              "expression": "base_offset += np.array((0, 0, ref_obj.top_offset[-1]))"
+            },
+            {
+              "line": 162,
+              "expression": "base_offset = np.array(reference)"
+            },
+            {
+              "line": 176,
+              "expression": "horizontal_radius = obj.horizontal_radius"
+            },
+            {
+              "line": 177,
+              "expression": "bottom_offset = obj.bottom_offset"
+            },
+            {
+              "line": 181,
+              "expression": "object_x = self._sample_x(horizontal_radius) + base_offset[0]"
+            },
+            {
+              "line": 182,
+              "expression": "object_y = self._sample_y(horizontal_radius) + base_offset[1]"
+            },
+            {
+              "line": 183,
+              "expression": "object_z = self.z_offset + base_offset[2]"
+            },
+            {
+              "line": 185,
+              "expression": "object_z -= bottom_offset[-1]"
+            },
+            {
+              "line": 202,
+              "expression": "quat = self._sample_quat()"
+            },
+            {
+              "line": 206,
+              "expression": "quat = quat_multiply(quat, obj.init_quat)"
+            },
+            {
+              "line": 209,
+              "expression": "pos = (object_x, object_y, object_z)"
+            },
+            {
+              "line": 210,
+              "expression": "placed_objects[obj.name] = (pos, quat, obj)"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 202,
+              "callee": "self._sample_quat",
+              "keyword_arguments": {},
+              "positional_argument_count": 0
+            },
+            {
+              "line": 206,
+              "callee": "quat_multiply",
+              "keyword_arguments": {},
+              "positional_argument_count": 2
+            }
+          ],
+          "matching_branches": [
+            {
+              "line": 191,
+              "kind": "If",
+              "condition": "np.linalg.norm((object_x - x, object_y - y)) <= other_obj.horizontal_radius + horizontal_radius and object_z - z <= other_obj.top_offset[-1] - bottom_offset[-1]"
+            },
+            {
+              "line": 205,
+              "kind": "If",
+              "condition": "hasattr(obj, 'init_quat')"
+            }
+          ],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    },
+    "envs/regions/workspace_region_sampler.py": {
+      "sha256": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+      "symbols": {
+        "TableRegionSampler.__init__": {
+          "symbol_start_line": 8,
+          "symbol_end_line": 33,
+          "assignments": [],
+          "matching_call_references": [],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        },
+        "TableRegionSampler._sample_quat": {
+          "symbol_start_line": 35,
+          "symbol_end_line": 94,
+          "assignments": [
+            {
+              "line": 47,
+              "expression": "rot_angle = np.random.uniform(high=max(self.rotation), low=min(self.rotation))"
+            },
+            {
+              "line": 52,
+              "expression": "quat = np.array([0.0, 0.0, 0.0, 1.0])"
+            },
+            {
+              "line": 56,
+              "expression": "rotation_axis = list(self.rotation.keys())[i]"
+            },
+            {
+              "line": 57,
+              "expression": "rot_angle = np.random.uniform(high=max(self.rotation[rotation_axis]), low=min(self.rotation[rotation_axis]))"
+            },
+            {
+              "line": 63,
+              "expression": "current_quat = np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])"
+            },
+            {
+              "line": 67,
+              "expression": "current_quat = np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])"
+            },
+            {
+              "line": 71,
+              "expression": "current_quat = np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+            },
+            {
+              "line": 75,
+              "expression": "quat = quat_multiply(current_quat, quat)"
+            },
+            {
+              "line": 79,
+              "expression": "rot_angle = self.rotation"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 47,
+              "callee": "np.random.uniform",
+              "keyword_arguments": {
+                "high": "max(self.rotation)",
+                "low": "min(self.rotation)"
+              },
+              "positional_argument_count": 0
+            },
+            {
+              "line": 55,
+              "callee": "self.rotation.keys",
+              "keyword_arguments": {},
+              "positional_argument_count": 0
+            },
+            {
+              "line": 56,
+              "callee": "self.rotation.keys",
+              "keyword_arguments": {},
+              "positional_argument_count": 0
+            },
+            {
+              "line": 57,
+              "callee": "np.random.uniform",
+              "keyword_arguments": {
+                "high": "max(self.rotation[rotation_axis])",
+                "low": "min(self.rotation[rotation_axis])"
+              },
+              "positional_argument_count": 0
+            },
+            {
+              "line": 75,
+              "callee": "quat_multiply",
+              "keyword_arguments": {},
+              "positional_argument_count": 2
+            },
+            {
+              "line": 91,
+              "callee": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format",
+              "keyword_arguments": {},
+              "positional_argument_count": 1
+            }
+          ],
+          "matching_branches": [
+            {
+              "line": 44,
+              "kind": "If",
+              "condition": "self.rotation is None"
+            },
+            {
+              "line": 46,
+              "kind": "If",
+              "condition": "isinstance(self.rotation, tuple) or isinstance(self.rotation, list)"
+            },
+            {
+              "line": 51,
+              "kind": "If",
+              "condition": "isinstance(self.rotation, dict)"
+            },
+            {
+              "line": 62,
+              "kind": "If",
+              "condition": "rotation_axis == 'x'"
+            },
+            {
+              "line": 66,
+              "kind": "If",
+              "condition": "rotation_axis == 'y'"
+            },
+            {
+              "line": 70,
+              "kind": "If",
+              "condition": "rotation_axis == 'z'"
+            },
+            {
+              "line": 82,
+              "kind": "If",
+              "condition": "self.rotation_axis == 'x'"
+            },
+            {
+              "line": 84,
+              "kind": "If",
+              "condition": "self.rotation_axis == 'y'"
+            },
+            {
+              "line": 86,
+              "kind": "If",
+              "condition": "self.rotation_axis == 'z'"
+            }
+          ],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    },
+    "envs/objects/target_zones.py": {
+      "sha256": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+      "symbols": {
+        "TargetZone.__init__": {
+          "symbol_start_line": 30,
+          "symbol_end_line": 56,
+          "assignments": [
+            {
+              "line": 46,
+              "expression": "self.size = (zone_size[0], zone_size[1], zone_height)"
+            },
+            {
+              "line": 47,
+              "expression": "self.pos = zone_centroid_xy + (z_offset,)"
+            },
+            {
+              "line": 48,
+              "expression": "self.quat = (1, 0, 0, 0)"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 49,
+              "callee": "super().__init__",
+              "keyword_arguments": {
+                "name": "name",
+                "size": "self.size",
+                "rgba": "rgba",
+                "site_type": "'box'",
+                "site_pos": "array_to_string(self.pos)",
+                "site_quat": "array_to_string(self.quat)"
+              },
+              "positional_argument_count": 0
+            }
+          ],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    },
+    "envs/utils.py": {
+      "sha256": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a",
+      "symbols": {
+        "rectangle2xyrange": {
+          "symbol_start_line": 283,
+          "symbol_end_line": 289,
+          "assignments": [
+            {
+              "line": 284,
+              "expression": "x_ranges = []"
+            },
+            {
+              "line": 285,
+              "expression": "y_ranges = []"
+            }
+          ],
+          "matching_call_references": [
+            {
+              "line": 287,
+              "callee": "x_ranges.append",
+              "keyword_arguments": {},
+              "positional_argument_count": 1
+            },
+            {
+              "line": 288,
+              "callee": "y_ranges.append",
+              "keyword_arguments": {},
+              "positional_argument_count": 1
+            }
+          ],
+          "matching_branches": [],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    },
+    "envs/bddl_utils.py": {
+      "sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "symbols": {
+        "get_regions": {
+          "symbol_start_line": 9,
+          "symbol_end_line": 44,
+          "assignments": [
+            {
+              "line": 15,
+              "expression": "region_dict = {'target': None, 'ranges': [], 'extra': [], 'yaw_rotation': [0, 0], 'rgba': [0, 0, 1, 0]}"
+            },
+            {
+              "line": 36,
+              "expression": "region_dict['yaw_rotation'] = [eval(x) for x in value]"
+            }
+          ],
+          "matching_call_references": [],
+          "matching_branches": [
+            {
+              "line": 33,
+              "kind": "If",
+              "condition": "attribute[0] == ':yaw_rotation'"
+            }
+          ],
+          "assignment_truncated": false,
+          "call_truncated": false,
+          "branch_truncated": false,
+          "implementation_executed": false
+        }
+      }
+    }
+  },
+  "tabletop_offset_literal": [
+    0,
+    0,
+    0.9
+  ],
+  "tabletop_z_offset_expressions": [
+    "0.01 - self.table_full_size[2]"
+  ],
+  "workspace_offset_forwarding_reference_found": true,
+  "target_zone_position_expression": "zone_centroid_xy + (z_offset,)",
+  "target_zone_size_expression": "(zone_size[0], zone_size[1], zone_height)",
+  "target_zone_keyword_call_inventory": [
+    {
+      "name": "object_region_name",
+      "rgba": "region_dict[object_region_name]['rgba']",
+      "zone_size": "zone_size",
+      "zone_centroid_xy": "zone_centroid_xy"
+    }
+  ],
+  "placement_call_references": [
+    {
+      "line": 680,
+      "callee": "SiteRegionRandomSampler",
+      "keyword_arguments": {
+        "mujoco_objects": "self.objects_dict[object_name]",
+        "x_ranges": "[[-site_xy_size[0] / 2, site_xy_size[0] / 2]]",
+        "y_ranges": "[[-site_xy_size[1] / 2, site_xy_size[1] / 2]]",
+        "ensure_object_boundary_in_range": "True",
+        "ensure_valid_placement": "True",
+        "rotation": "self.objects_dict[object_name].rotation",
+        "rotation_axis": "self.objects_dict[object_name].rotation_axis"
+      }
+    },
+    {
+      "line": 697,
+      "callee": "ObjectBasedSampler",
+      "keyword_arguments": {
+        "mujoco_objects": "self.objects_dict[object_name]",
+        "x_ranges": "[[0.0, 0.0]]",
+        "y_ranges": "[[0.0, 0.0]]",
+        "ensure_object_boundary_in_range": "False",
+        "ensure_valid_placement": "False",
+        "rotation": "self.objects_dict[object_name].rotation",
+        "rotation_axis": "self.objects_dict[object_name].rotation_axis"
+      }
+    },
+    {
+      "line": 717,
+      "callee": "InSiteRegionRandomSampler",
+      "keyword_arguments": {
+        "mujoco_objects": "self.objects_dict[object_name]",
+        "ensure_object_boundary_in_range": "True",
+        "ensure_valid_placement": "True",
+        "rotation": "self.objects_dict[object_name].rotation",
+        "rotation_axis": "self.objects_dict[object_name].rotation_axis"
+      }
+    },
+    {
+      "line": 594,
+      "callee": "rectangle2xyrange",
+      "keyword_arguments": {}
+    },
+    {
+      "line": 604,
+      "callee": "MultiRegionRandomSampler",
+      "keyword_arguments": {
+        "mujoco_objects": "self.fixtures_dict[object_name]",
+        "x_ranges": "x_ranges",
+        "y_ranges": "y_ranges",
+        "rotation": "yaw_rotation",
+        "rotation_axis": "'z'",
+        "z_offset": "self.z_offset",
+        "ensure_object_boundary_in_range": "False",
+        "ensure_valid_placement": "False",
+        "reference_pos": "self.workspace_offset"
+      }
+    },
+    {
+      "line": 619,
+      "callee": "get_region_samplers(problem_name, mapping_inv[target_name])",
+      "keyword_arguments": {
+        "x_ranges": "x_ranges",
+        "y_ranges": "y_ranges",
+        "rotation": "self.objects_dict[object_name].rotation",
+        "rotation_axis": "self.objects_dict[object_name].rotation_axis",
+        "reference_pos": "self.workspace_offset"
+      }
+    },
+    {
+      "line": 619,
+      "callee": "get_region_samplers",
+      "keyword_arguments": {}
+    }
+  ],
+  "sampler_offset_assignments": [
+    {
+      "line": 150,
+      "expression": "base_offset = self.reference_pos"
+    },
+    {
+      "line": 176,
+      "expression": "horizontal_radius = obj.horizontal_radius"
+    },
+    {
+      "line": 177,
+      "expression": "bottom_offset = obj.bottom_offset"
+    },
+    {
+      "line": 157,
+      "expression": "ref_pos, ref_quat, ref_obj = placed_objects[reference]"
+    },
+    {
+      "line": 158,
+      "expression": "base_offset = np.array(ref_pos)"
+    },
+    {
+      "line": 162,
+      "expression": "base_offset = np.array(reference)"
+    },
+    {
+      "line": 181,
+      "expression": "object_x = self._sample_x(horizontal_radius) + base_offset[0]"
+    },
+    {
+      "line": 182,
+      "expression": "object_y = self._sample_y(horizontal_radius) + base_offset[1]"
+    },
+    {
+      "line": 183,
+      "expression": "object_z = self.z_offset + base_offset[2]"
+    },
+    {
+      "line": 160,
+      "expression": "base_offset += np.array((0, 0, ref_obj.top_offset[-1]))"
+    },
+    {
+      "line": 185,
+      "expression": "object_z -= bottom_offset[-1]"
+    },
+    {
+      "line": 202,
+      "expression": "quat = self._sample_quat()"
+    },
+    {
+      "line": 209,
+      "expression": "pos = (object_x, object_y, object_z)"
+    },
+    {
+      "line": 210,
+      "expression": "placed_objects[obj.name] = (pos, quat, obj)"
+    },
+    {
+      "line": 206,
+      "expression": "quat = quat_multiply(quat, obj.init_quat)"
+    }
+  ],
+  "sampler_init_offset_assignments": [
+    "self.x_ranges = x_ranges",
+    "self.y_ranges = y_ranges",
+    "self.num_ranges = len(self.x_ranges)",
+    "self.rotation = rotation",
+    "self.rotation_axis = rotation_axis"
+  ],
+  "sampler_rotation_statements": [
+    {
+      "line": 44,
+      "expression": "if self.rotation is None:\n    rot_angle = np.random.uniform(high=2 * np.pi, low=0)\nelif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):\n    rot_angle = np.random.uniform(high=max(self.rotation), low=min(self.rotation))\nelif isinstance(self.rotation, dict):\n    quat = np.array([0"
+    },
+    {
+      "line": 82,
+      "expression": "if self.rotation_axis == 'x':\n    return np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])\nelif self.rotation_axis == 'y':\n    return np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])\nelif self.rotation_axis == 'z':\n    return np.array([0, 0, np.sin(rot_angle / 2), np.cos(r"
+    },
+    {
+      "line": 46,
+      "expression": "if isinstance(self.rotation, tuple) or isinstance(self.rotation, list):\n    rot_angle = np.random.uniform(high=max(self.rotation), low=min(self.rotation))\nelif isinstance(self.rotation, dict):\n    quat = np.array([0.0, 0.0, 0.0, 1.0])\n    for i in range(len(self.rotation.keys())):\n        rotation_a"
+    },
+    {
+      "line": 84,
+      "expression": "if self.rotation_axis == 'y':\n    return np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])\nelif self.rotation_axis == 'z':\n    return np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])\nelse:\n    raise ValueError(\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got"
+    },
+    {
+      "line": 47,
+      "expression": "rot_angle = np.random.uniform(high=max(self.rotation), low=min(self.rotation))"
+    },
+    {
+      "line": 51,
+      "expression": "if isinstance(self.rotation, dict):\n    quat = np.array([0.0, 0.0, 0.0, 1.0])\n    for i in range(len(self.rotation.keys())):\n        rotation_axis = list(self.rotation.keys())[i]\n        rot_angle = np.random.uniform(high=max(self.rotation[rotation_axis]), low=min(self.rotation[rotation_axis]))\n    "
+    },
+    {
+      "line": 86,
+      "expression": "if self.rotation_axis == 'z':\n    return np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])\nelse:\n    raise ValueError(\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format(self.rotation_axis))"
+    },
+    {
+      "line": 52,
+      "expression": "quat = np.array([0.0, 0.0, 0.0, 1.0])"
+    },
+    {
+      "line": 77,
+      "expression": "return quat"
+    },
+    {
+      "line": 79,
+      "expression": "rot_angle = self.rotation"
+    },
+    {
+      "line": 56,
+      "expression": "rotation_axis = list(self.rotation.keys())[i]"
+    },
+    {
+      "line": 57,
+      "expression": "rot_angle = np.random.uniform(high=max(self.rotation[rotation_axis]), low=min(self.rotation[rotation_axis]))"
+    },
+    {
+      "line": 62,
+      "expression": "if rotation_axis == 'x':\n    current_quat = np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])\nelif rotation_axis == 'y':\n    current_quat = np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])\nelif rotation_axis == 'z':\n    current_quat = np.array([0, 0, np.sin(rot_angle / 2),"
+    },
+    {
+      "line": 75,
+      "expression": "quat = quat_multiply(current_quat, quat)"
+    },
+    {
+      "line": 63,
+      "expression": "current_quat = np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])"
+    },
+    {
+      "line": 66,
+      "expression": "if rotation_axis == 'y':\n    current_quat = np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])\nelif rotation_axis == 'z':\n    current_quat = np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+    },
+    {
+      "line": 67,
+      "expression": "current_quat = np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])"
+    },
+    {
+      "line": 70,
+      "expression": "if rotation_axis == 'z':\n    current_quat = np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+    },
+    {
+      "line": 71,
+      "expression": "current_quat = np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+    }
+  ],
+  "previous_numeric_xy_correspondence_count": 11,
+  "maximum_raw_xy_centre_difference": 5.551115123125783e-17,
+  "maximum_raw_xy_half_extent_difference": 1.9081958235744878e-17,
+  "rectangle_region_xml_body_ancestry": {
+    "between_plate_ramekin_region": [
+      "table"
+    ],
+    "box_region": [
+      "table"
+    ],
+    "cabinet_region": [
+      "table"
+    ],
+    "next_to_box_region": [
+      "table"
+    ],
+    "next_to_plate_region": [
+      "table"
+    ],
+    "next_to_ramekin_region": [
+      "table"
+    ],
+    "plate_region": [
+      "table"
+    ],
+    "ramekin_region": [
+      "table"
+    ],
+    "stove_region": [
+      "table"
+    ],
+    "table_center": [
+      "table"
+    ],
+    "table_front": [
+      "table"
+    ]
+  },
+  "fixture_region_xml_body_ancestry": {
+    "bottom_region": {
+      "target": "wooden_cabinet_1",
+      "body_ancestry": [
+        "wooden_cabinet_1_main",
+        "wooden_cabinet_1_base",
+        "wooden_cabinet_1_cabinet_bottom"
+      ]
+    },
+    "cook_region": {
+      "target": "flat_stove_1",
+      "body_ancestry": [
+        "flat_stove_1_main",
+        "flat_stove_1_base",
+        "flat_stove_1_burner"
+      ]
+    },
+    "middle_region": {
+      "target": "wooden_cabinet_1",
+      "body_ancestry": [
+        "wooden_cabinet_1_main",
+        "wooden_cabinet_1_base",
+        "wooden_cabinet_1_cabinet_middle"
+      ]
+    },
+    "top_region": {
+      "target": "wooden_cabinet_1",
+      "body_ancestry": [
+        "wooden_cabinet_1_main",
+        "wooden_cabinet_1_base",
+        "wooden_cabinet_1_cabinet_top"
+      ]
+    },
+    "top_side": {
+      "target": "wooden_cabinet_1",
+      "body_ancestry": [
+        "wooden_cabinet_1_main",
+        "wooden_cabinet_1_base"
+      ]
+    }
+  },
+  "static_reference_frame_ledger": [
+    {
+      "stage": "bddl_rectangle",
+      "evidence": "Eleven explicit BDDL XY rectangles",
+      "reference_frame": "UNVERIFIED",
+      "runtime_transform_verified": false
+    },
+    {
+      "stage": "rectangle_conversion",
+      "evidence": "Local rectangle2xyrange implementation separates X and Y bounds",
+      "reference_frame": "INPUT_FRAME_UNVERIFIED",
+      "runtime_transform_verified": false
+    },
+    {
+      "stage": "tabletop_target_zone",
+      "evidence": "Target-zone positions use region XY centres with a source-defined Z offset",
+      "reference_frame": "SITE_LOCAL_FRAME_UNVERIFIED",
+      "runtime_transform_verified": false
+    },
+    {
+      "stage": "tabletop_workspace",
+      "evidence": "Local tabletop constructor declares table_offset=(0,0,0.90)",
+      "reference_frame": "RUNTIME_WORLD_MAPPING_UNVERIFIED",
+      "runtime_transform_verified": false
+    },
+    {
+      "stage": "sampler_reference_position",
+      "evidence": "Sampling source uses reference_pos, base_offset and optional reference objects",
+      "reference_frame": "RUNTIME_REFERENCE_UNVERIFIED",
+      "runtime_transform_verified": false
+    },
+    {
+      "stage": "sampler_vertical_placement",
+      "evidence": "Sampling source includes z_offset and object bottom/top offsets",
+      "reference_frame": "RUNTIME_Z_COORDINATES_UNVERIFIED",
+      "runtime_transform_verified": false
+    },
+    {
+      "stage": "sampler_orientation",
+      "evidence": "Sampling source includes yaw/rotation and quaternion operations",
+      "reference_frame": "RUNTIME_ORIENTATION_UNVERIFIED",
+      "runtime_transform_verified": false
+    }
+  ],
+  "static_reference_frame_ledger_completed": true,
+  "source_fingerprints_verified": true,
+  "historical_libero_source_identity_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "bddl_xml_semantic_consistency_verified": false,
+  "coordinate_frame_equivalence_verified": false,
+  "runtime_placement_offsets_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "compiled_site_world_positions_computed": false,
+  "mujoco_inherited_defaults_resolved": false,
+  "libero_region_runtime_semantics_verified": false,
+  "runtime_controller_compatibility_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "dynamic_evaluation_executed": false,
+  "dynamic_evaluation_input_safety_verified": false,
+  "original_hdf5_opened": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
