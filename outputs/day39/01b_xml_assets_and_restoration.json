@@ -1,0 +1,1738 @@
+{
+  "research_day": 39,
+  "block": 1,
+  "substep": "embedded_xml_asset_and_state_restoration_trace",
+  "baseline_commit": "c7f4bae",
+  "recorded_at": "2026-10-24T16:00:58.229523+08:00",
+  "status": "XML_ASSET_AND_RESTORATION_STATIC_TRACE_COMPLETED",
+  "previous_payload_audit_verified": true,
+  "original_hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "embedded_xml_sha256": "1442a29d61f2ab2ea6045406d44544ba5899223bb81902a3fa01a28e7edb8846",
+  "xml_model_name": "base",
+  "xml_compiler_attributes": {
+    "angle": "radian",
+    "meshdir": "meshes/",
+    "autolimits": "true"
+  },
+  "external_file_reference_count": 93,
+  "external_file_reference_types": {
+    "texture": 14,
+    "mesh": 79
+  },
+  "asset_roots": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets",
+      "exists": true,
+      "files_indexed": 585
+    },
+    {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets",
+      "exists": true,
+      "files_indexed": 833
+    }
+  ],
+  "static_asset_candidate_records": [
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/scenes/../textures/light-gray-floor-tile.png",
+      "basename": "light-gray-floor-tile.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/textures/light-gray-floor-tile.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/textures/light-gray-floor-tile.png"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/scenes/../textures/martin_novak_wood_table.png",
+      "basename": "martin_novak_wood_table.png",
+      "compiler_directory": "",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/textures/martin_novak_wood_table.png"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/scenes/../textures/martin_novak_wood_table.png",
+      "basename": "martin_novak_wood_table.png",
+      "compiler_directory": "",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/textures/martin_novak_wood_table.png"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/scenes/../textures/light-gray-plaster.png",
+      "basename": "light-gray-plaster.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/textures/light-gray-plaster.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/textures/light-gray-plaster.png"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+      "basename": "texture.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/basket/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/plate/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/texture.png"
+      ],
+      "full_basename_candidate_count": 7,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+      "basename": "texture.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/basket/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/plate/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/texture.png"
+      ],
+      "full_basename_candidate_count": 7,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_hope_objects/cookies/texture_map.png",
+      "basename": "texture_map.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/alphabet_soup/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/bbq_sauce/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/butter/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/chocolate_pudding/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/cookies/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/cream_cheese/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/ketchup/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/macaroni_and_cheese/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/milk/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/new_salad_dressing/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/orange_juice/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/popcorn/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/salad_dressing/texture_map.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/tomato_sauce/texture_map.png"
+      ],
+      "full_basename_candidate_count": 14,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/texture.png",
+      "basename": "texture.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/basket/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/plate/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/texture.png"
+      ],
+      "full_basename_candidate_count": 7,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/plate/texture.png",
+      "basename": "texture.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/basket/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/chefmate_8_frypan/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/plate/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/texture.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/texture.png"
+      ],
+      "full_basename_candidate_count": 7,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png",
+      "basename": "dark_fine_wood.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/dark_fine_wood.png"
+      ],
+      "full_basename_candidate_count": 9,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png",
+      "basename": "dark_fine_wood.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_shelf/dark_fine_wood.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_two_layer_shelf/dark_fine_wood.png"
+      ],
+      "full_basename_candidate_count": 9,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/metal.png",
+      "basename": "metal.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/textures/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/flat_stove/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/short_fridge/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/white_cabinet/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/scenes/fridge/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/metal.png"
+      ],
+      "full_basename_candidate_count": 11,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/flat_stove/metal.png",
+      "basename": "metal.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/textures/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/flat_stove/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/short_fridge/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/white_cabinet/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/scenes/fridge/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/metal.png"
+      ],
+      "full_basename_candidate_count": 11,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "texture",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/flat_stove/metal.png",
+      "basename": "metal.png",
+      "compiler_directory": "",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/textures/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/flat_stove/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/short_fridge/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/white_cabinet/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/scenes/fridge/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/dining_set_group/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack/metal.png",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wine_rack_stand/metal.png"
+      ],
+      "full_basename_candidate_count": 11,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link0.stl",
+      "basename": "link0.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link0.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link0.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link1.stl",
+      "basename": "link1.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link1.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link1.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link2.stl",
+      "basename": "link2.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link2.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link2.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link3.stl",
+      "basename": "link3.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link3.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link3.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link4.stl",
+      "basename": "link4.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link4.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link4.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link5.stl",
+      "basename": "link5.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link5.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link5.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link6.stl",
+      "basename": "link6.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link6.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link6.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/meshes/link7.stl",
+      "basename": "link7.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/link7.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link7.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_0.obj",
+      "basename": "link0_vis_0.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_0.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_1.obj",
+      "basename": "link0_vis_1.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_1.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_2.obj",
+      "basename": "link0_vis_2.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_2.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_3.obj",
+      "basename": "link0_vis_3.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_3.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_4.obj",
+      "basename": "link0_vis_4.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_4.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_5.obj",
+      "basename": "link0_vis_5.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_5.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_6.obj",
+      "basename": "link0_vis_6.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_6.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_7.obj",
+      "basename": "link0_vis_7.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_7.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_8.obj",
+      "basename": "link0_vis_8.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_8.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_9.obj",
+      "basename": "link0_vis_9.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_9.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_10.obj",
+      "basename": "link0_vis_10.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_10.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_11.obj",
+      "basename": "link0_vis_11.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link0_vis/link0_vis_11.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link1_vis/link1_vis.obj",
+      "basename": "link1_vis.obj",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link1_vis.obj",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link1_vis/link1_vis.obj"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link2_vis/link2_vis.obj",
+      "basename": "link2_vis.obj",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/link2_vis.obj",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link2_vis/link2_vis.obj"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_0.obj",
+      "basename": "link3_vis_0.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_0.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_1.obj",
+      "basename": "link3_vis_1.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_1.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_2.obj",
+      "basename": "link3_vis_2.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_2.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_3.obj",
+      "basename": "link3_vis_3.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link3_vis/link3_vis_3.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_0.obj",
+      "basename": "link4_vis_0.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_0.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_1.obj",
+      "basename": "link4_vis_1.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_1.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_2.obj",
+      "basename": "link4_vis_2.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_2.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_3.obj",
+      "basename": "link4_vis_3.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link4_vis/link4_vis_3.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_0.obj",
+      "basename": "link5_vis_0.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_0.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_1.obj",
+      "basename": "link5_vis_1.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_1.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_2.obj",
+      "basename": "link5_vis_2.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link5_vis/link5_vis_2.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_0.obj",
+      "basename": "link6_vis_0.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_0.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_1.obj",
+      "basename": "link6_vis_1.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_1.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_2.obj",
+      "basename": "link6_vis_2.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_2.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_3.obj",
+      "basename": "link6_vis_3.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_3.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_4.obj",
+      "basename": "link6_vis_4.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_4.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_5.obj",
+      "basename": "link6_vis_5.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_5.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_6.obj",
+      "basename": "link6_vis_6.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_6.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_7.obj",
+      "basename": "link6_vis_7.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_7.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_8.obj",
+      "basename": "link6_vis_8.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_8.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_9.obj",
+      "basename": "link6_vis_9.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_9.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_10.obj",
+      "basename": "link6_vis_10.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_10.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_11.obj",
+      "basename": "link6_vis_11.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_11.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_12.obj",
+      "basename": "link6_vis_12.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_12.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_13.obj",
+      "basename": "link6_vis_13.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_13.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_14.obj",
+      "basename": "link6_vis_14.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_14.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_15.obj",
+      "basename": "link6_vis_15.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_15.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_16.obj",
+      "basename": "link6_vis_16.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link6_vis/link6_vis_16.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_0.obj",
+      "basename": "link7_vis_0.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_0.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_1.obj",
+      "basename": "link7_vis_1.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_1.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_2.obj",
+      "basename": "link7_vis_2.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_2.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_3.obj",
+      "basename": "link7_vis_3.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_3.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_4.obj",
+      "basename": "link7_vis_4.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_4.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_5.obj",
+      "basename": "link7_vis_5.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_5.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_6.obj",
+      "basename": "link7_vis_6.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_6.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_7.obj",
+      "basename": "link7_vis_7.obj",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/obj_meshes/link7_vis/link7_vis_7.obj"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/mounts/meshes/rethink_mount/pedestal.stl",
+      "basename": "pedestal.stl",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/mounts/meshes/rethink_mount/pedestal.stl"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/grippers/meshes/panda_gripper/hand.stl",
+      "basename": "hand.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/hand.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/panda_gripper/hand.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/hand.stl"
+      ],
+      "full_basename_candidate_count": 3,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/grippers/meshes/panda_gripper/hand_vis.stl",
+      "basename": "hand_vis.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/panda_gripper/hand_vis.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/hand_vis.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/grippers/meshes/panda_gripper/finger.stl",
+      "basename": "finger.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/bullet_data/panda_description/meshes/collision/finger.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/panda_gripper/finger.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/finger.stl"
+      ],
+      "full_basename_candidate_count": 3,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/grippers/meshes/panda_gripper/finger_vis.stl",
+      "basename": "finger_vis.stl",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/panda_gripper/finger_vis.stl",
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/robots/panda/meshes/finger_vis.stl"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/robosuite-master/robosuite/models/assets/grippers/meshes/panda_gripper/finger_longer.stl",
+      "basename": "finger_longer.stl",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/models/assets/grippers/meshes/panda_gripper/finger_longer.stl"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/akita_black_bowl/visual/akita_black_bowl_vis.msh",
+      "basename": "akita_black_bowl_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/visual/akita_black_bowl_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/akita_black_bowl/visual/akita_black_bowl_vis.msh",
+      "basename": "akita_black_bowl_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/akita_black_bowl/visual/akita_black_bowl_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_hope_objects/cookies/visual/cookies_vis.msh",
+      "basename": "cookies_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_hope_objects/cookies/visual/cookies_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/visual/glazed_rim_porcelain_ramekin_vis.msh",
+      "basename": "glazed_rim_porcelain_ramekin_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/glazed_rim_porcelain_ramekin/visual/glazed_rim_porcelain_ramekin_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/stable_scanned_objects/plate/visual/model_vis.msh",
+      "basename": "model_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/plate/visual/model_vis.msh",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/red_bowl/visual/model_vis.msh",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/stable_scanned_objects/white_bowl/visual/model_vis.msh"
+      ],
+      "full_basename_candidate_count": 3,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/visual/wooden_cabinet_top_vis.msh",
+      "basename": "wooden_cabinet_top_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top/visual/wooden_cabinet_top_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/visual/wooden_cabinet_base_vis.msh",
+      "basename": "wooden_cabinet_base_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "AMBIGUOUS_BASENAME_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_base/visual/wooden_cabinet_base_vis.msh",
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/turbosquid_objects/wooden_cabinet_base/visual/wooden_cabinet_base_vis.msh"
+      ],
+      "full_basename_candidate_count": 2,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/visual/wooden_cabinet_top_handle_vis.msh",
+      "basename": "wooden_cabinet_top_handle_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_top_handle/visual/wooden_cabinet_top_handle_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/visual/wooden_cabinet_middle_vis.msh",
+      "basename": "wooden_cabinet_middle_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle/visual/wooden_cabinet_middle_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/visual/wooden_cabinet_middle_handle_vis.msh",
+      "basename": "wooden_cabinet_middle_handle_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_middle_handle/visual/wooden_cabinet_middle_handle_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/visual/wooden_cabinet_bottom_vis.msh",
+      "basename": "wooden_cabinet_bottom_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom/visual/wooden_cabinet_bottom_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/visual/wooden_cabinet_bottom_handle_vis.msh",
+      "basename": "wooden_cabinet_bottom_handle_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/wooden_cabinet/wooden_cabinet_bottom_handle/visual/wooden_cabinet_bottom_handle_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/flat_stove/stove_knob_base/visual/stove_knob_base_vis.msh",
+      "basename": "stove_knob_base_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/flat_stove/stove_knob_base/visual/stove_knob_base_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/flat_stove/stove_knob_button/visual/stove_knob_button_vis.msh",
+      "basename": "stove_knob_button_vis.msh",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/flat_stove/stove_knob_button/visual/stove_knob_button_vis.msh"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    },
+    {
+      "tag": "mesh",
+      "file": "/Users/yifengz/workspace/libero-dev/chiliocosm/assets/articulated_objects/./flat_stove/stove_burner/burnerplate.stl",
+      "basename": "burnerplate.stl",
+      "compiler_directory": "meshes/",
+      "classification": "BASENAME_ONLY_MATCH",
+      "direct_path_candidates_found": [],
+      "basename_candidates_found": [
+        "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/assets/articulated_objects/flat_stove/stove_burner/burnerplate.stl"
+      ],
+      "full_basename_candidate_count": 1,
+      "runtime_asset_resolution_verified": false
+    }
+  ],
+  "static_direct_path_matches": 0,
+  "static_basename_only_matches": 65,
+  "static_ambiguous_matches": 28,
+  "static_references_not_found": 0,
+  "state_restoration_source_inspections": [
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/benchmark/mu_creation.py",
+      "sha256": "1aca2195e1b5ffb91ff22becb08763a060697584d887dd65fa1bc40ec99558fa",
+      "match_count": 20,
+      "matching_lines": [
+        63,
+        143,
+        216,
+        283,
+        356,
+        430,
+        494,
+        554,
+        627,
+        711,
+        799,
+        909,
+        1002,
+        1083,
+        1178,
+        1268,
+        1343,
+        1403,
+        1496,
+        1564
+      ],
+      "excerpts": [
+        "59:             self.regions\n60:         )\n61: \n62:     @property\n63:     def init_states(self):\n64:         states = [\n65:             (\"On\", \"akita_black_bowl_1\", \"kitchen_table_akita_black_bowl_init_region\"),\n66:             (\"On\", \"plate_1\", \"kitchen_table_plate_init_region\"),\n67:             (\"On\", \"wooden_cabinet_1\", \"kitchen_table_wooden_cabinet_init_region\"),\n68:         ]",
+        "139:             self.regions\n140:         )\n141: \n142:     @property\n143:     def init_states(self):\n144:         states = [\n145:             (\n146:                 \"On\",\n147:                 \"akita_black_bowl_1\",\n148:                 \"kitchen_table_akita_black_bowl_front_init_region\",",
+        "212:             self.regions\n213:         )\n214: \n215:     @property\n216:     def init_states(self):\n217:         states = [\n218:             (\"On\", \"flat_stove_1\", \"kitchen_table_flat_stove_init_region\"),\n219:             (\"On\", \"chefmate_8_frypan_1\", \"kitchen_table_frypan_init_region\"),\n220:             (\"On\", \"moka_pot_1\", \"kitchen_table_moka_pot_init_region\"),\n221:         ]",
+        "279:             self.regions\n280:         )\n281: \n282:     @property\n283:     def init_states(self):\n284:         states = [\n285:             (\"On\", \"akita_black_bowl_1\", \"kitchen_table_akita_black_bowl_init_region\"),\n286:             (\"On\", \"wine_bottle_1\", \"kitchen_table_wine_bottle_init_region\"),\n287:             (\"On\", \"white_cabinet_1\", \"kitchen_table_white_cabinet_init_region\"),\n288:             (\"On\", \"wine_rack_1\", \"kitchen_table_wine_rack_init_region\"),",
+        "352:             self.regions\n353:         )\n354: \n355:     @property\n356:     def init_states(self):\n357:         states = [\n358:             (\"On\", \"akita_black_bowl_1\", \"kitchen_table_akita_black_bowl_init_region\"),\n359:             (\"On\", \"plate_1\", \"kitchen_table_plate_init_region\"),\n360:             (\"On\", \"white_cabinet_1\", \"kitchen_table_white_cabinet_init_region\"),\n361:             (\"On\", \"ketchup_1\", \"kitchen_table_ketchup_init_region\"),",
+        "426:             self.regions\n427:         )\n428: \n429:     @property\n430:     def init_states(self):\n431:         states = [\n432:             (\"On\", \"porcelain_mug_1\", \"kitchen_table_porcelain_mug_init_region\"),\n433:             (\"On\", \"white_yellow_mug_1\", \"kitchen_table_white_yellow_mug_init_region\"),\n434:             (\"On\", \"microwave_1\", \"kitchen_table_microwave_init_region\"),\n435:             (\"Open\", \"microwave_1\"),",
+        "490:             self.regions\n491:         )\n492: \n493:     @property\n494:     def init_states(self):\n495:         states = [\n496:             (\"On\", \"white_bowl_1\", \"microwave_1_top_side\"),\n497:             (\"On\", \"microwave_1\", \"kitchen_table_microwave_init_region\"),\n498:             (\"Close\", \"microwave_1\"),\n499:             (\"On\", \"plate_1\", \"kitchen_table_plate_init_region\"),",
+        "550:             self.regions\n551:         )\n552: \n553:     @property\n554:     def init_states(self):\n555:         states = [\n556:             (\"On\", \"flat_stove_1\", \"kitchen_table_flat_stove_init_region\"),\n557:             (\"On\", \"moka_pot_1\", \"kitchen_table_moka_pot_right_init_region\"),\n558:             (\"On\", \"moka_pot_2\", \"kitchen_table_moka_pot_left_init_region\"),\n559:             (\"Turnon\", \"flat_stove_1\"),"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/bddl_generation_utils.py",
+      "sha256": "2ff3fe4d5c72358970f6e3a1f38ceabe6098b92949d5fc8b1c209db74085eca8",
+      "match_count": 13,
+      "matching_lines": [
+        235,
+        347,
+        358,
+        371,
+        382,
+        395,
+        406,
+        419,
+        430,
+        443,
+        454,
+        467,
+        478
+      ],
+      "excerpts": [
+        "231:     strings = []\n232: \n233: \n234: @LogicalState(state_type=\"init\")\n235: def get_init_state(l):\n236:     return get_logical_expression_string(l)\n237: \n238: \n239: @LogicalState(state_type=\"goal\")\n240: def get_goal_state(l):",
+        "343:     affordance_region_kwargs_list,\n344:     fixture_object_dict,\n345:     movable_object_dict,\n346:     objects_of_interest,\n347:     init_states,\n348:     goal_states,\n349: ):\n350:     result = []\n351:     result += region_module(\n352:         xy_region_kwargs_list=xy_region_kwargs_list,",
+        "354:     )\n355:     result += get_fixtures(**fixture_object_dict)\n356:     result += get_objects(**movable_object_dict)\n357:     result += get_objects_of_interest(objects_of_interest)\n358:     result += get_init_state(init_states)\n359:     result += get_goal_state(goal_states)\n360:     return result\n361: \n362: \n363: @PDDLDefinition(problem_name=\"LIBERO_Kitchen_Tabletop_Manipulation\")",
+        "367:     affordance_region_kwargs_list,\n368:     fixture_object_dict,\n369:     movable_object_dict,\n370:     objects_of_interest,\n371:     init_states,\n372:     goal_states,\n373: ):\n374:     result = []\n375:     result += region_module(\n376:         xy_region_kwargs_list=xy_region_kwargs_list,",
+        "378:     )\n379:     result += get_fixtures(**fixture_object_dict)\n380:     result += get_objects(**movable_object_dict)\n381:     result += get_objects_of_interest(objects_of_interest)\n382:     result += get_init_state(init_states)\n383:     result += get_goal_state(goal_states)\n384:     return result\n385: \n386: \n387: @PDDLDefinition(problem_name=\"LIBERO_Floor_Manipulation\")",
+        "391:     affordance_region_kwargs_list,\n392:     fixture_object_dict,\n393:     movable_object_dict,\n394:     objects_of_interest,\n395:     init_states,\n396:     goal_states,\n397: ):\n398:     result = []\n399:     result += region_module(\n400:         xy_region_kwargs_list=xy_region_kwargs_list,",
+        "402:     )\n403:     result += get_fixtures(**fixture_object_dict)\n404:     result += get_objects(**movable_object_dict)\n405:     result += get_objects_of_interest(objects_of_interest)\n406:     result += get_init_state(init_states)\n407:     result += get_goal_state(goal_states)\n408:     return result\n409: \n410: \n411: @PDDLDefinition(problem_name=\"LIBERO_Coffee_Table_Manipulation\")",
+        "415:     affordance_region_kwargs_list,\n416:     fixture_object_dict,\n417:     movable_object_dict,\n418:     objects_of_interest,\n419:     init_states,\n420:     goal_states,\n421: ):\n422:     result = []\n423:     result += region_module(\n424:         xy_region_kwargs_list=xy_region_kwargs_list,"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/venv.py",
+      "sha256": "a970353a592190152f313424738b05457f8e10cbafc7303c756b85aa9425d1e7",
+      "match_count": 12,
+      "matching_lines": [
+        285,
+        286,
+        349,
+        350,
+        504,
+        505,
+        899,
+        901,
+        918,
+        950,
+        952,
+        969
+      ],
+      "excerpts": [
+        "281:             elif cmd == \"get_segmentation_of_interest\":\n282:                 p.send(env.get_segmentation_of_interest(data))\n283:             elif cmd == \"get_sim_state\":\n284:                 p.send(env.get_sim_state())\n285:             elif cmd == \"set_init_state\":\n286:                 obs = env.set_init_state(data)\n287:                 p.send(obs)\n288:             else:\n289:                 p.close()\n290:                 raise NotImplementedError",
+        "282:                 p.send(env.get_segmentation_of_interest(data))\n283:             elif cmd == \"get_sim_state\":\n284:                 p.send(env.get_sim_state())\n285:             elif cmd == \"set_init_state\":\n286:                 obs = env.set_init_state(data)\n287:                 p.send(obs)\n288:             else:\n289:                 p.close()\n290:                 raise NotImplementedError\n291:     except KeyboardInterrupt:",
+        "345: \n346:     def get_sim_state(self):\n347:         return self.env.get_sim_state()\n348: \n349:     def set_init_state(self, init_state):\n350:         return self.env.set_init_state(init_state)\n351: \n352: \n353: class SubprocEnvWorker(EnvWorker):\n354:     \"\"\"Subprocess worker used in SubprocVectorEnv and ShmemVectorEnv.\"\"\"",
+        "346:     def get_sim_state(self):\n347:         return self.env.get_sim_state()\n348: \n349:     def set_init_state(self, init_state):\n350:         return self.env.set_init_state(init_state)\n351: \n352: \n353: class SubprocEnvWorker(EnvWorker):\n354:     \"\"\"Subprocess worker used in SubprocVectorEnv and ShmemVectorEnv.\"\"\"\n355: ",
+        "500:     def get_sim_state(self):\n501:         self.parent_remote.send([\"get_sim_state\", None])\n502:         return self.parent_remote.recv()\n503: \n504:     def set_init_state(self, init_state):\n505:         self.parent_remote.send([\"set_init_state\", init_state])\n506:         obs = self.parent_remote.recv()\n507:         if self.share_memory:\n508:             obs = self._decode_obs()\n509:         return obs",
+        "501:         self.parent_remote.send([\"get_sim_state\", None])\n502:         return self.parent_remote.recv()\n503: \n504:     def set_init_state(self, init_state):\n505:         self.parent_remote.send([\"set_init_state\", init_state])\n506:         obs = self.parent_remote.recv()\n507:         if self.share_memory:\n508:             obs = self._decode_obs()\n509:         return obs\n510: ",
+        "895: \n896:     def get_sim_state(self):\n897:         return [w.get_sim_state() for w in self.workers]\n898: \n899:     def set_init_state(\n900:         self,\n901:         init_state: Optional[Union[int, List[int], np.ndarray]] = None,\n902:         id: Optional[Union[int, List[int], np.ndarray]] = None,\n903:         **kwargs: Any,\n904:     ) -> Union[np.ndarray, Tuple[np.ndarray, Union[dict, List[dict]]]]:",
+        "897:         return [w.get_sim_state() for w in self.workers]\n898: \n899:     def set_init_state(\n900:         self,\n901:         init_state: Optional[Union[int, List[int], np.ndarray]] = None,\n902:         id: Optional[Union[int, List[int], np.ndarray]] = None,\n903:         **kwargs: Any,\n904:     ) -> Union[np.ndarray, Tuple[np.ndarray, Union[dict, List[dict]]]]:\n905:         \"\"\"Reset the state of some envs and return initial observations.\n906:         If id is None, reset the state of all the environments and return"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/benchmark/__init__.py",
+      "sha256": "4ce6edbb00b3280692f2e2b2e8a14bf6e2d5878965b0484a386c0355a867ecc5",
+      "match_count": 8,
+      "matching_lines": [
+        41,
+        76,
+        158,
+        159,
+        160,
+        162,
+        164,
+        165
+      ],
+      "excerpts": [
+        "37:     language: str\n38:     problem: str\n39:     problem_folder: str\n40:     bddl_file: str\n41:     init_states_file: str\n42: \n43: \n44: def grab_language_from_filename(x):\n45:     if x[0].isupper():  # LIBERO-100\n46:         if \"SCENE10\" in x:",
+        "72:             language=language,\n73:             problem=\"Libero\",\n74:             problem_folder=libero_suite,\n75:             bddl_file=f\"{task}.bddl\",\n76:             init_states_file=f\"{task}.pruned_init\",\n77:         )\n78: \n79:         # print(language, \"\\n\", f\"{task}.bddl\", \"\\n\")\n80:         # print(\"\")\n81: ",
+        "154: \n155:     def get_task_emb(self, i):\n156:         return self.task_embs[i]\n157: \n158:     def get_task_init_states(self, i):\n159:         init_states_path = os.path.join(\n160:             get_libero_path(\"init_states\"),\n161:             self.tasks[i].problem_folder,\n162:             self.tasks[i].init_states_file,\n163:         )",
+        "155:     def get_task_emb(self, i):\n156:         return self.task_embs[i]\n157: \n158:     def get_task_init_states(self, i):\n159:         init_states_path = os.path.join(\n160:             get_libero_path(\"init_states\"),\n161:             self.tasks[i].problem_folder,\n162:             self.tasks[i].init_states_file,\n163:         )\n164:         init_states = torch.load(init_states_path)",
+        "156:         return self.task_embs[i]\n157: \n158:     def get_task_init_states(self, i):\n159:         init_states_path = os.path.join(\n160:             get_libero_path(\"init_states\"),\n161:             self.tasks[i].problem_folder,\n162:             self.tasks[i].init_states_file,\n163:         )\n164:         init_states = torch.load(init_states_path)\n165:         return init_states",
+        "158:     def get_task_init_states(self, i):\n159:         init_states_path = os.path.join(\n160:             get_libero_path(\"init_states\"),\n161:             self.tasks[i].problem_folder,\n162:             self.tasks[i].init_states_file,\n163:         )\n164:         init_states = torch.load(init_states_path)\n165:         return init_states\n166: \n167:     def set_task_embs(self, task_embs):",
+        "160:             get_libero_path(\"init_states\"),\n161:             self.tasks[i].problem_folder,\n162:             self.tasks[i].init_states_file,\n163:         )\n164:         init_states = torch.load(init_states_path)\n165:         return init_states\n166: \n167:     def set_task_embs(self, task_embs):\n168:         self.task_embs = task_embs\n169: ",
+        "161:             self.tasks[i].problem_folder,\n162:             self.tasks[i].init_states_file,\n163:         )\n164:         init_states = torch.load(init_states_path)\n165:         return init_states\n166: \n167:     def set_task_embs(self, task_embs):\n168:         self.task_embs = task_embs\n169: \n170: "
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/evaluate.py",
+      "sha256": "84dea8f168406884e460acd5df9d2dcab5802e297b9a7b4333a5c17fcb24b50f",
+      "match_count": 7,
+      "matching_lines": [
+        161,
+        251,
+        252,
+        254,
+        255,
+        256,
+        260
+      ],
+      "excerpts": [
+        "157:         sys.exit(0)\n158: \n159:     cfg.folder = get_libero_path(\"datasets\")\n160:     cfg.bddl_folder = get_libero_path(\"bddl_files\")\n161:     cfg.init_states_folder = get_libero_path(\"init_states\")\n162: \n163:     cfg.device = args.device_id\n164:     algo = safe_device(eval(algo_map[args.algo])(10, cfg), cfg.device)\n165:     algo.policy.previous_mask = previous_mask\n166: ",
+        "247:         env.reset()\n248:         env.seed(cfg.seed)\n249:         algo.reset()\n250: \n251:         init_states_path = os.path.join(\n252:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n253:         )\n254:         init_states = torch.load(init_states_path)\n255:         indices = np.arange(env_num) % init_states.shape[0]\n256:         init_states_ = init_states[indices]",
+        "248:         env.seed(cfg.seed)\n249:         algo.reset()\n250: \n251:         init_states_path = os.path.join(\n252:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n253:         )\n254:         init_states = torch.load(init_states_path)\n255:         indices = np.arange(env_num) % init_states.shape[0]\n256:         init_states_ = init_states[indices]\n257: ",
+        "250: \n251:         init_states_path = os.path.join(\n252:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n253:         )\n254:         init_states = torch.load(init_states_path)\n255:         indices = np.arange(env_num) % init_states.shape[0]\n256:         init_states_ = init_states[indices]\n257: \n258:         dones = [False] * env_num\n259:         steps = 0",
+        "251:         init_states_path = os.path.join(\n252:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n253:         )\n254:         init_states = torch.load(init_states_path)\n255:         indices = np.arange(env_num) % init_states.shape[0]\n256:         init_states_ = init_states[indices]\n257: \n258:         dones = [False] * env_num\n259:         steps = 0\n260:         obs = env.set_init_state(init_states_)",
+        "252:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n253:         )\n254:         init_states = torch.load(init_states_path)\n255:         indices = np.arange(env_num) % init_states.shape[0]\n256:         init_states_ = init_states[indices]\n257: \n258:         dones = [False] * env_num\n259:         steps = 0\n260:         obs = env.set_init_state(init_states_)\n261:         task_emb = benchmark.get_task_emb(args.task_id)",
+        "256:         init_states_ = init_states[indices]\n257: \n258:         dones = [False] * env_num\n259:         steps = 0\n260:         obs = env.set_init_state(init_states_)\n261:         task_emb = benchmark.get_task_emb(args.task_id)\n262: \n263:         num_success = 0\n264:         for _ in range(5):  # simulate the physics without any actions\n265:             env.step(np.zeros((env_num, 7)))"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/utils/camera_utils.py",
+      "sha256": "7cb6ce02936b181c296a38c0c79d6dd436618656a08fb67a5553a733a8652247",
+      "match_count": 6,
+      "matching_lines": [
+        283,
+        285,
+        540,
+        546,
+        557,
+        583
+      ],
+      "excerpts": [
+        "279:         # Modify xml to add mocap to move camera around\n280:         xml = self.modify_xml_for_camera_movement(xml=xml, camera_name=self.camera)\n281: \n282:         # Reset the environment and restore the state\n283:         self.env.reset_from_xml_string(xml)\n284:         self.env.sim.reset()\n285:         self.env.sim.set_state_from_flattened(state)\n286:         self.env.sim.forward()\n287: \n288:         # Set initial camera pose",
+        "281: \n282:         # Reset the environment and restore the state\n283:         self.env.reset_from_xml_string(xml)\n284:         self.env.sim.reset()\n285:         self.env.sim.set_state_from_flattened(state)\n286:         self.env.sim.forward()\n287: \n288:         # Set initial camera pose\n289:         self.set_camera_pose(pos=init_camera_pos, quat=init_camera_quat)\n290: ",
+        "536:             demo_num (int): Demonstration number to load\n537:         \"\"\"\n538:         # Grab raw xml file\n539:         ep = self.demos[demo_num]\n540:         model_xml = self.f[f\"data/{ep}\"].attrs[\"model_file\"]\n541: \n542:         # Reset environment\n543:         self.env.reset()\n544:         xml = self.env.edit_model_xml(model_xml)\n545:         xml = self.modify_xml_for_camera_movement(xml, camera_name=self.camera)",
+        "542:         # Reset environment\n543:         self.env.reset()\n544:         xml = self.env.edit_model_xml(model_xml)\n545:         xml = self.modify_xml_for_camera_movement(xml, camera_name=self.camera)\n546:         self.env.reset_from_xml_string(xml)\n547:         self.env.sim.reset()\n548: \n549:         # Update camera info\n550:         self.camera_id = self.env.sim.model.camera_name2id(self.camera)\n551: ",
+        "553:         self.states = self.f[f\"data/{ep}/states\"].value\n554:         self.actions = np.array(self.f[f\"data/{ep}/actions\"].value)\n555: \n556:         # Set initial state\n557:         self.env.sim.set_state_from_flattened(self.states[0])\n558: \n559:         # Reset step count and set current episode number\n560:         self.step = 0\n561:         self.n_steps = len(self.actions)\n562:         self.current_ep = demo_num",
+        "579:         # Step the environment and grab obs\n580:         if self.replay_from_actions:\n581:             obs, _, _, _ = self.env.step(self.actions[self.step])\n582:         else:  # replay from states\n583:             self.env.sim.set_state_from_flattened(self.states[self.step + 1])\n584:             if self.use_dr:\n585:                 self.env.step_randomization()\n586:             self.env.sim.forward()\n587:             obs = self.env._get_observation()\n588: "
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/metric.py",
+      "sha256": "4fe37407f23cd9c1ceb4c93670f308d2fed6d34b2c2139d86123702c849cabcb",
+      "match_count": 6,
+      "matching_lines": [
+        104,
+        105,
+        107,
+        111,
+        112,
+        117
+      ],
+      "excerpts": [
+        "100:             raise Exception(\"Failed to create environment\")\n101: \n102:         ### Evaluation loop\n103:         # get fixed init states to control the experiment randomness\n104:         init_states_path = os.path.join(\n105:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n106:         )\n107:         init_states = torch.load(init_states_path)\n108:         num_success = 0\n109:         for i in range(eval_loop_num):",
+        "101: \n102:         ### Evaluation loop\n103:         # get fixed init states to control the experiment randomness\n104:         init_states_path = os.path.join(\n105:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n106:         )\n107:         init_states = torch.load(init_states_path)\n108:         num_success = 0\n109:         for i in range(eval_loop_num):\n110:             env.reset()",
+        "103:         # get fixed init states to control the experiment randomness\n104:         init_states_path = os.path.join(\n105:             cfg.init_states_folder, task.problem_folder, task.init_states_file\n106:         )\n107:         init_states = torch.load(init_states_path)\n108:         num_success = 0\n109:         for i in range(eval_loop_num):\n110:             env.reset()\n111:             indices = np.arange(i * env_num, (i + 1) * env_num) % init_states.shape[0]\n112:             init_states_ = init_states[indices]",
+        "107:         init_states = torch.load(init_states_path)\n108:         num_success = 0\n109:         for i in range(eval_loop_num):\n110:             env.reset()\n111:             indices = np.arange(i * env_num, (i + 1) * env_num) % init_states.shape[0]\n112:             init_states_ = init_states[indices]\n113: \n114:             dones = [False] * env_num\n115:             steps = 0\n116:             algo.reset()",
+        "108:         num_success = 0\n109:         for i in range(eval_loop_num):\n110:             env.reset()\n111:             indices = np.arange(i * env_num, (i + 1) * env_num) % init_states.shape[0]\n112:             init_states_ = init_states[indices]\n113: \n114:             dones = [False] * env_num\n115:             steps = 0\n116:             algo.reset()\n117:             obs = env.set_init_state(init_states_)",
+        "113: \n114:             dones = [False] * env_num\n115:             steps = 0\n116:             algo.reset()\n117:             obs = env.set_init_state(init_states_)\n118: \n119:             # dummy actions [env_num, 7] all zeros for initial physics simulation\n120:             dummy = np.zeros((env_num, 7))\n121:             for _ in range(5):\n122:                 obs, _, _, _ = env.step(dummy)"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+      "match_count": 5,
+      "matching_lines": [
+        128,
+        130,
+        131,
+        136,
+        137
+      ],
+      "excerpts": [
+        "124:     def _update_observables(self, force=False):\n125:         self.env._update_observables(force=force)\n126: \n127:     def set_state(self, mujoco_state):\n128:         self.env.sim.set_state_from_flattened(mujoco_state)\n129: \n130:     def reset_from_xml_string(self, xml_string):\n131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):",
+        "126: \n127:     def set_state(self, mujoco_state):\n128:         self.env.sim.set_state_from_flattened(mujoco_state)\n129: \n130:     def reset_from_xml_string(self, xml_string):\n131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: ",
+        "127:     def set_state(self, mujoco_state):\n128:         self.env.sim.set_state_from_flattened(mujoco_state)\n129: \n130:     def reset_from_xml_string(self, xml_string):\n131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):",
+        "132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):\n137:         return self.regenerate_obs_from_state(init_state)\n138: \n139:     def regenerate_obs_from_state(self, mujoco_state):\n140:         self.set_state(mujoco_state)\n141:         self.env.sim.forward()",
+        "133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):\n137:         return self.regenerate_obs_from_state(init_state)\n138: \n139:     def regenerate_obs_from_state(self, mujoco_state):\n140:         self.set_state(mujoco_state)\n141:         self.env.sim.forward()\n142:         self.check_success()"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_dataset.py",
+      "sha256": "6ff09687a6ca8cb5df16b828cce2326467099da2b4dd6e5af557644d3e60f37f",
+      "match_count": 5,
+      "matching_lines": [
+        130,
+        151,
+        153,
+        266,
+        267
+      ],
+      "excerpts": [
+        "126:         print(\"Playing back random episode... (press ESC to quit)\")\n127: \n128:         # # select an episode randomly\n129:         # read the model xml, using the metadata stored in the attribute for this episode\n130:         model_xml = f[\"data/{}\".format(ep)].attrs[\"model_file\"]\n131:         reset_success = False\n132:         while not reset_success:\n133:             try:\n134:                 env.reset()\n135:                 reset_success = True",
+        "147: \n148:         num_actions = actions.shape[0]\n149: \n150:         init_idx = 0\n151:         env.reset_from_xml_string(model_xml)\n152:         env.sim.reset()\n153:         env.sim.set_state_from_flattened(states[init_idx])\n154:         env.sim.forward()\n155:         model_xml = env.sim.model.get_xml()\n156: ",
+        "149: \n150:         init_idx = 0\n151:         env.reset_from_xml_string(model_xml)\n152:         env.sim.reset()\n153:         env.sim.set_state_from_flattened(states[init_idx])\n154:         env.sim.forward()\n155:         model_xml = env.sim.model.get_xml()\n156: \n157:         ee_states = []\n158:         gripper_states = []",
+        "262:         ep_data_grp.create_dataset(\"robot_states\", data=np.stack(robot_states, axis=0))\n263:         ep_data_grp.create_dataset(\"rewards\", data=rewards)\n264:         ep_data_grp.create_dataset(\"dones\", data=dones)\n265:         ep_data_grp.attrs[\"num_samples\"] = len(agentview_images)\n266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]\n268:         total_len += len(agentview_images)\n269: \n270:     grp.attrs[\"num_demos\"] = len(demos)\n271:     grp.attrs[\"total\"] = total_len",
+        "263:         ep_data_grp.create_dataset(\"rewards\", data=rewards)\n264:         ep_data_grp.create_dataset(\"dones\", data=dones)\n265:         ep_data_grp.attrs[\"num_samples\"] = len(agentview_images)\n266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]\n268:         total_len += len(agentview_images)\n269: \n270:     grp.attrs[\"num_demos\"] = len(demos)\n271:     grp.attrs[\"total\"] = total_len\n272:     env.close()"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/__init__.py",
+      "sha256": "0f3263e04e58acef0a2184a8b73639292fe9ded83e87ff5d786606ca75bcfb94",
+      "match_count": 2,
+      "matching_lines": [
+        21,
+        32
+      ],
+      "excerpts": [
+        "17:     # This is a default path for localizing all the default bddl files\n18:     bddl_files_default_path = os.path.join(benchmark_root_path, \"./bddl_files\")\n19: \n20:     # This is a default path for localizing all the default bddl files\n21:     init_states_default_path = os.path.join(benchmark_root_path, \"./init_files\")\n22: \n23:     # This is a default path for localizing all the default datasets\n24:     dataset_default_path = os.path.join(benchmark_root_path, \"../datasets\")\n25: \n26:     # This is a default path for localizing all the default assets",
+        "28: \n29:     return {\n30:         \"benchmark_root\": benchmark_root_path,\n31:         \"bddl_files\": bddl_files_default_path,\n32:         \"init_states\": init_states_default_path,\n33:         \"datasets\": dataset_default_path,\n34:         \"assets\": assets_default_path,\n35:     }\n36: \n37: "
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/__init__.py",
+      "sha256": "fb382c7a116e6b9da49c6b8c53209f7a2825a12a640f3b007b663435ae19ce46",
+      "match_count": 2,
+      "matching_lines": [
+        18,
+        26
+      ],
+      "excerpts": [
+        "14:     # This is a default path for localizing all the default bddl files\n15:     bddl_files_default_path = os.path.join(benchmark_root_path, \"./bddl_files\")\n16: \n17:     # This is a default path for localizing all the default bddl files\n18:     init_states_default_path = os.path.join(benchmark_root_path, \"./init_files\")\n19: \n20:     # This is a default path for localizing all the default datasets\n21:     dataset_default_path = os.path.join(benchmark_root_path, \"../datasets\")\n22: \n23:     return {",
+        "22: \n23:     return {\n24:         \"benchmark_root\": benchmark_root_path,\n25:         \"bddl_files\": bddl_files_default_path,\n26:         \"init_states\": init_states_default_path,\n27:         \"datasets\": dataset_default_path,\n28:     }\n29: \n30: \n31: def get_libero_path(key):"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/collect_demonstration.py",
+      "sha256": "b0529ba1526eda5d10cc3db85c74628c95fda7a36ea420cb777bba8c44c4d311",
+      "match_count": 2,
+      "matching_lines": [
+        120,
+        175
+      ],
+      "excerpts": [
+        "116:         repository_version (attribute) - repository version used during collection\n117:         env (attribute) - environment name on which demos were collected\n118: \n119:         demo1 (group) - every demonstration has a group\n120:             model_file (attribute) - model xml string for demonstration\n121:             states (dataset) - flattened mujoco states\n122:             actions (dataset) - actions applied during demonstration\n123: \n124:         demo2 (group)\n125:         ...",
+        "171:         # store model xml as an attribute\n172:         xml_path = os.path.join(directory, ep_directory, \"model.xml\")\n173:         with open(xml_path, \"r\") as f:\n174:             xml_str = f.read()\n175:         ep_data_grp.attrs[\"model_file\"] = xml_str\n176: \n177:         # write datasets for states and actions\n178:         ep_data_grp.create_dataset(\"states\", data=np.array(states))\n179:         ep_data_grp.create_dataset(\"actions\", data=np.array(actions))\n180: "
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/libero_100_collect_demonstrations.py",
+      "sha256": "3ba998301c95d29c2d4002c7d5da45b3e3ab4cc93853145d4e9027ace28c7549",
+      "match_count": 2,
+      "matching_lines": [
+        130,
+        185
+      ],
+      "excerpts": [
+        "126:         repository_version (attribute) - repository version used during collection\n127:         env (attribute) - environment name on which demos were collected\n128: \n129:         demo1 (group) - every demonstration has a group\n130:             model_file (attribute) - model xml string for demonstration\n131:             states (dataset) - flattened mujoco states\n132:             actions (dataset) - actions applied during demonstration\n133: \n134:         demo2 (group)\n135:         ...",
+        "181:         # store model xml as an attribute\n182:         xml_path = os.path.join(directory, ep_directory, \"model.xml\")\n183:         with open(xml_path, \"r\") as f:\n184:             xml_str = f.read()\n185:         ep_data_grp.attrs[\"model_file\"] = xml_str\n186: \n187:         # write datasets for states and actions\n188:         ep_data_grp.create_dataset(\"states\", data=np.array(states))\n189:         ep_data_grp.create_dataset(\"actions\", data=np.array(actions))\n190: "
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/environments/base.py",
+      "sha256": "60eab4afd3dc95b4ac4cf0659fb9afe6360161912a4ac6931efe86ce1e1de519",
+      "match_count": 1,
+      "matching_lines": [
+        542
+      ],
+      "excerpts": [
+        "538:             elem.set(\"file\", new_path)\n539: \n540:         return ET.tostring(root, encoding=\"utf8\").decode(\"utf8\")\n541: \n542:     def reset_from_xml_string(self, xml_string):\n543:         \"\"\"\n544:         Reloads the environment from an XML description of the environment.\n545:         Args:\n546:             xml_string (str): Filepath to the xml file that will be loaded directly into the sim\n547:         \"\"\""
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/utils/binding_utils.py",
+      "sha256": "5ac3c9da0cb9f85d694c6147103268df65151f751612a6c575ae0da4eb4988e4",
+      "match_count": 1,
+      "matching_lines": [
+        1157
+      ],
+      "excerpts": [
+        "1153:         self.data.time = value.time\n1154:         self.data.qpos[:] = np.copy(value.qpos)\n1155:         self.data.qvel[:] = np.copy(value.qvel)\n1156: \n1157:     def set_state_from_flattened(self, value):\n1158:         \"\"\"\n1159:         Set internal mujoco state using flat mjstate array. Should\n1160:         call @forward afterwards to synchronize derived quantities.\n1161: \n1162:         See https://github.com/openai/mujoco-py/blob/4830435a169c1f3e3b5f9b58a7c3d9c39bdf4acb/mujoco_py/mjsimstate.pyx#L54"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/mu_utils.py",
+      "sha256": "98fd321045dc5687722c89a79e64a7a3583b47cbed948aebfac98e3243d18bc9",
+      "match_count": 1,
+      "matching_lines": [
+        130
+      ],
+      "excerpts": [
+        "126:         print\n127:         return region_key_value\n128: \n129:     @property\n130:     def init_states(self):\n131:         raise NotImplementedError"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/utils/task_generation_utils.py",
+      "sha256": "262c952f6484bbc2f39ee33e634662ed47b8e564509df737a3dbad01cb23301a",
+      "match_count": 1,
+      "matching_lines": [
+        77
+      ],
+      "excerpts": [
+        "73:                     affordance_region_kwargs_list=scene.affordance_region_kwargs_list,\n74:                     fixture_object_dict=scene.fixture_object_dict,\n75:                     movable_object_dict=scene.movable_object_dict,\n76:                     objects_of_interest=objects_of_interest,\n77:                     init_states=scene.init_states,\n78:                     goal_states=goal_states,\n79:                 )\n80:                 result = get_result(result)\n81:                 bddl_file_name = save_to_file(\n82:                     result, scene_name=scene_name, language=language, folder=folder"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/lifelong/main.py",
+      "sha256": "90bf55a80edaf13856615d5483cbb6ad6f4973bce4dc2ca8915a956bf52841b2",
+      "match_count": 1,
+      "matching_lines": [
+        59
+      ],
+      "excerpts": [
+        "55: \n56:     # prepare lifelong learning\n57:     cfg.folder = cfg.folder or get_libero_path(\"datasets\")\n58:     cfg.bddl_folder = cfg.bddl_folder or get_libero_path(\"bddl_files\")\n59:     cfg.init_states_folder = cfg.init_states_folder or get_libero_path(\"init_states\")\n60: \n61:     benchmark = get_benchmark(cfg.benchmark_name)(cfg.data.task_order_index)\n62:     n_manip_tasks = benchmark.n_tasks\n63: \n64:     # prepare datasets from the benchmark"
+      ]
+    },
+    {
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_libero_task_example.py",
+      "sha256": "0757a9180679d330df0aa881fac5bb4c3fd20365d38d691780381ee18616bf8b",
+      "match_count": 1,
+      "matching_lines": [
+        68
+      ],
+      "excerpts": [
+        "64:             self.regions\n65:         )\n66: \n67:     @property\n68:     def init_states(self):\n69:         states = [\n70:             (\"On\", \"akita_black_bowl_1\", \"kitchen_table_akita_black_bowl_init_region\"),\n71:             (\"On\", \"plate_1\", \"kitchen_table_plate_init_region\"),\n72:             (\"On\", \"wooden_cabinet_1\", \"kitchen_table_wooden_cabinet_init_region\"),\n73:         ]"
+      ]
+    }
+  ],
+  "source_files_scanned": 134,
+  "next_reconstruction_questions": [
+    "Are all embedded model asset references available with correct paths and content?",
+    "Can the installed MuJoCo dependency parse and load the full recorded model?",
+    "Which simulator state fields correspond to the recorded 92-element initialization array?",
+    "Can that state be restored into the original model without changing task semantics?",
+    "Is the locally available BDDL equivalent to the alternate recorded environment reference?"
+  ],
+  "model_xml_content_saved": false,
+  "model_xml_contents_printed": false,
+  "initial_state_values_read_this_step": false,
+  "expert_action_values_read": false,
+  "observation_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "xml_runtime_loading_verified": false,
+  "runtime_asset_resolution_verified": false,
+  "initial_state_semantics_verified": false,
+  "initial_state_restoration_verified": false,
+  "bddl_task_equivalence_verified": false,
+  "original_environment_reconstruction_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

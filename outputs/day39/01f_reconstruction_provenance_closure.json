@@ -1,0 +1,78 @@
+{
+  "research_day": 39,
+  "block": 1,
+  "status": "DAY39_BLOCK1_RECONSTRUCTION_PROVENANCE_CLOSED",
+  "baseline_commit": "c7f4bae",
+  "recorded_at": "2026-10-24T16:11:24.811617+08:00",
+  "substeps_completed": [
+    "1A",
+    "1B",
+    "1C",
+    "1D",
+    "1E"
+  ],
+  "evidence_sha256": {
+    "1A": "e8685b5a31b7731aa58170f5332362e670d046bf286cd6bb2bf2f914c0f9c139",
+    "1B": "d97655bb07e8b97573dd20ce0b2ab3bbfc24bc5d7351f2c1c10e3c8e8452d49a",
+    "1C": "a322c808fb8810f1b8d2255b2c3450523a4816047f9a0f8ddc109e6bc8217333",
+    "1D": "829f6f02d3e3c560191c180325c21347266e0b1fb56cb963988639f114bb3ee1",
+    "1E": "976dd3fff2a582c556c3a4c596422364e62a7c31d0de4fe2f60cdf8dba47928e"
+  },
+  "verified": {
+    "embedded_xml_syntax": true,
+    "embedded_xml_sha256": "1442a29d61f2ab2ea6045406d44544ba5899223bb81902a3fa01a28e7edb8846",
+    "exact_relative_asset_references": 93,
+    "unique_local_assets_verified": 88,
+    "local_asset_integrity_at_audit": true,
+    "recorded_simulator_state_shape": [
+      98,
+      92
+    ],
+    "recorded_initial_state_shape": [
+      92
+    ],
+    "initial_state_equals_states_zero": true,
+    "initial_state_byte_identical": true,
+    "initial_state_sha256": "eb4424a030c4d5215a3f12882f933fe8b6429635a9aecc13be096083d529e97b",
+    "state_collection_source_traced": true,
+    "state_restoration_source_traced": true
+  },
+  "unverified": [
+    "original historical asset byte identity",
+    "alternate BDDL task equivalence",
+    "full recorded XML runtime loadability",
+    "MuJoCo flattened-state variable semantics",
+    "runtime initialization restoration",
+    "exact original environment reconstruction",
+    "live observation and controller compatibility",
+    "original training-data conventions",
+    "canonical tokenizer identity",
+    "non-oracle reasoning generator",
+    "global policy input enforcement",
+    "global adapter enforcement"
+  ],
+  "next_research_decision": "Continue isolated, non-executing environment and dependency compatibility studies; do not authorize simulator rollout or adapter training.",
+  "expert_action_values_read": false,
+  "observation_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "bddl_task_equivalence_verified": false,
+  "original_environment_reconstruction_verified": false,
+  "initial_state_restoration_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}

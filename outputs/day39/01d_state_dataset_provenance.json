@@ -1,0 +1,453 @@
+{
+  "research_day": 39,
+  "block": 1,
+  "substep": "asset_integrity_and_state_dataset_provenance",
+  "baseline_commit": "c7f4bae",
+  "recorded_at": "2026-10-24T16:06:31.656150+08:00",
+  "status": "STATE_DATASET_AND_ASSET_INTEGRITY_AUDIT_COMPLETED",
+  "prior_asset_relative_path_audit_verified": true,
+  "total_asset_references_reverified": 93,
+  "unique_asset_files_reverified": 88,
+  "asset_reference_families": {
+    "chiliocosm": 29,
+    "robosuite": 64
+  },
+  "local_asset_integrity_verified": true,
+  "historical_original_asset_content_identity_verified": false,
+  "original_hdf5_path": "/home/abbayahayya/msc_thesis/data/libero/datasets/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate_demo.hdf5",
+  "recorded_episode": "demo_0",
+  "recorded_initial_state_shape": [
+    92
+  ],
+  "episode_dataset_schemas": {
+    "actions": {
+      "shape": [
+        98,
+        7
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "dones": {
+      "shape": [
+        98
+      ],
+      "dtype": "uint8",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/agentview_rgb": {
+      "shape": [
+        98,
+        128,
+        128,
+        3
+      ],
+      "dtype": "uint8",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/ee_ori": {
+      "shape": [
+        98,
+        3
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/ee_pos": {
+      "shape": [
+        98,
+        3
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/ee_states": {
+      "shape": [
+        98,
+        6
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/eye_in_hand_rgb": {
+      "shape": [
+        98,
+        128,
+        128,
+        3
+      ],
+      "dtype": "uint8",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/gripper_states": {
+      "shape": [
+        98,
+        2
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "obs/joint_states": {
+      "shape": [
+        98,
+        7
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "rewards": {
+      "shape": [
+        98
+      ],
+      "dtype": "uint8",
+      "compression": null,
+      "values_read": false
+    },
+    "robot_states": {
+      "shape": [
+        98,
+        9
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    },
+    "states": {
+      "shape": [
+        98,
+        92
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    }
+  },
+  "episode_attribute_descriptors": {
+    "init_state": {
+      "shape": [
+        92
+      ],
+      "dtype": "float64",
+      "content_read": false
+    },
+    "model_file": {
+      "shape": [],
+      "dtype": "object",
+      "content_read": false
+    },
+    "num_samples": {
+      "shape": [],
+      "dtype": "int64",
+      "content_read": false
+    }
+  },
+  "candidate_simulator_state_datasets": {
+    "states": {
+      "shape": [
+        98,
+        92
+      ],
+      "dtype": "float64",
+      "compression": null,
+      "values_read": false
+    }
+  },
+  "state_datasets_with_matching_last_dimension": [
+    "states"
+  ],
+  "state_source_inspections": {
+    "libero_dataset_creation": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/create_dataset.py",
+      "sha256": "6ff09687a6ca8cb5df16b828cce2326467099da2b4dd6e5af557644d3e60f37f",
+      "matching_lines": [
+        130,
+        151,
+        153,
+        154,
+        181,
+        261,
+        266,
+        267
+      ],
+      "excerpts": [
+        {
+          "line": 130,
+          "source": "125:     for (i, ep) in enumerate(demos):\n126:         print(\"Playing back random episode... (press ESC to quit)\")\n127: \n128:         # # select an episode randomly\n129:         # read the model xml, using the metadata stored in the attribute for this episode\n130:         model_xml = f[\"data/{}\".format(ep)].attrs[\"model_file\"]\n131:         reset_success = False\n132:         while not reset_success:\n133:             try:\n134:                 env.reset()\n135:                 reset_success = True\n136:             except:"
+        },
+        {
+          "line": 151,
+          "source": "146:         actions = np.array(f[\"data/{}/actions\".format(ep)][()])\n147: \n148:         num_actions = actions.shape[0]\n149: \n150:         init_idx = 0\n151:         env.reset_from_xml_string(model_xml)\n152:         env.sim.reset()\n153:         env.sim.set_state_from_flattened(states[init_idx])\n154:         env.sim.forward()\n155:         model_xml = env.sim.model.get_xml()\n156: \n157:         ee_states = []"
+        },
+        {
+          "line": 153,
+          "source": "148:         num_actions = actions.shape[0]\n149: \n150:         init_idx = 0\n151:         env.reset_from_xml_string(model_xml)\n152:         env.sim.reset()\n153:         env.sim.set_state_from_flattened(states[init_idx])\n154:         env.sim.forward()\n155:         model_xml = env.sim.model.get_xml()\n156: \n157:         ee_states = []\n158:         gripper_states = []\n159:         joint_states = []"
+        },
+        {
+          "line": 154,
+          "source": "149: \n150:         init_idx = 0\n151:         env.reset_from_xml_string(model_xml)\n152:         env.sim.reset()\n153:         env.sim.set_state_from_flattened(states[init_idx])\n154:         env.sim.forward()\n155:         model_xml = env.sim.model.get_xml()\n156: \n157:         ee_states = []\n158:         gripper_states = []\n159:         joint_states = []\n160:         robot_states = []"
+        },
+        {
+          "line": 181,
+          "source": "176: \n177:             obs, reward, done, info = env.step(action)\n178: \n179:             if j < num_actions - 1:\n180:                 # ensure that the actions deterministically lead to the same recorded states\n181:                 state_playback = env.sim.get_state().flatten()\n182:                 # assert(np.all(np.equal(states[j + 1], state_playback)))\n183:                 err = np.linalg.norm(states[j + 1] - state_playback)\n184: \n185:                 if err > 0.01:\n186:                     print(\n187:                         f\"[warning] playback diverged by {err:.2f} for ep {ep} at step {j}\""
+        },
+        {
+          "line": 261,
+          "source": "256:             obs_grp.create_dataset(\n257:                 \"eye_in_hand_depth\", data=np.stack(eye_in_hand_depths, axis=0)\n258:             )\n259: \n260:         ep_data_grp.create_dataset(\"actions\", data=actions)\n261:         ep_data_grp.create_dataset(\"states\", data=states)\n262:         ep_data_grp.create_dataset(\"robot_states\", data=np.stack(robot_states, axis=0))\n263:         ep_data_grp.create_dataset(\"rewards\", data=rewards)\n264:         ep_data_grp.create_dataset(\"dones\", data=dones)\n265:         ep_data_grp.attrs[\"num_samples\"] = len(agentview_images)\n266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]"
+        },
+        {
+          "line": 266,
+          "source": "261:         ep_data_grp.create_dataset(\"states\", data=states)\n262:         ep_data_grp.create_dataset(\"robot_states\", data=np.stack(robot_states, axis=0))\n263:         ep_data_grp.create_dataset(\"rewards\", data=rewards)\n264:         ep_data_grp.create_dataset(\"dones\", data=dones)\n265:         ep_data_grp.attrs[\"num_samples\"] = len(agentview_images)\n266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]\n268:         total_len += len(agentview_images)\n269: \n270:     grp.attrs[\"num_demos\"] = len(demos)\n271:     grp.attrs[\"total\"] = total_len\n272:     env.close()"
+        },
+        {
+          "line": 267,
+          "source": "262:         ep_data_grp.create_dataset(\"robot_states\", data=np.stack(robot_states, axis=0))\n263:         ep_data_grp.create_dataset(\"rewards\", data=rewards)\n264:         ep_data_grp.create_dataset(\"dones\", data=dones)\n265:         ep_data_grp.attrs[\"num_samples\"] = len(agentview_images)\n266:         ep_data_grp.attrs[\"model_file\"] = model_xml\n267:         ep_data_grp.attrs[\"init_state\"] = states[init_idx]\n268:         total_len += len(agentview_images)\n269: \n270:     grp.attrs[\"num_demos\"] = len(demos)\n271:     grp.attrs[\"total\"] = total_len\n272:     env.close()\n273: "
+        }
+      ]
+    },
+    "libero_demonstration_collection": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/scripts/collect_demonstration.py",
+      "sha256": "b0529ba1526eda5d10cc3db85c74628c95fda7a36ea420cb777bba8c44c4d311",
+      "matching_lines": [
+        120,
+        156,
+        175,
+        178
+      ],
+      "excerpts": [
+        {
+          "line": 120,
+          "source": "115:         time (attribute) - time of collection\n116:         repository_version (attribute) - repository version used during collection\n117:         env (attribute) - environment name on which demos were collected\n118: \n119:         demo1 (group) - every demonstration has a group\n120:             model_file (attribute) - model xml string for demonstration\n121:             states (dataset) - flattened mujoco states\n122:             actions (dataset) - actions applied during demonstration\n123: \n124:         demo2 (group)\n125:         ...\n126: "
+        },
+        {
+          "line": 156,
+          "source": "151: \n152:         for state_file in sorted(glob(state_paths)):\n153:             dic = np.load(state_file, allow_pickle=True)\n154:             env_name = str(dic[\"env\"])\n155: \n156:             states.extend(dic[\"states\"])\n157:             for ai in dic[\"action_infos\"]:\n158:                 actions.append(ai[\"actions\"])\n159: \n160:         if len(states) == 0:\n161:             continue\n162: "
+        },
+        {
+          "line": 175,
+          "source": "170: \n171:         # store model xml as an attribute\n172:         xml_path = os.path.join(directory, ep_directory, \"model.xml\")\n173:         with open(xml_path, \"r\") as f:\n174:             xml_str = f.read()\n175:         ep_data_grp.attrs[\"model_file\"] = xml_str\n176: \n177:         # write datasets for states and actions\n178:         ep_data_grp.create_dataset(\"states\", data=np.array(states))\n179:         ep_data_grp.create_dataset(\"actions\", data=np.array(actions))\n180: \n181:     # write dataset attributes (metadata)"
+        },
+        {
+          "line": 178,
+          "source": "173:         with open(xml_path, \"r\") as f:\n174:             xml_str = f.read()\n175:         ep_data_grp.attrs[\"model_file\"] = xml_str\n176: \n177:         # write datasets for states and actions\n178:         ep_data_grp.create_dataset(\"states\", data=np.array(states))\n179:         ep_data_grp.create_dataset(\"actions\", data=np.array(actions))\n180: \n181:     # write dataset attributes (metadata)\n182:     now = datetime.datetime.now()\n183:     grp.attrs[\"date\"] = \"{}-{}-{}\".format(now.month, now.day, now.year)\n184:     grp.attrs[\"time\"] = \"{}:{}:{}\".format(now.hour, now.minute, now.second)"
+        }
+      ]
+    },
+    "libero_environment_wrapper": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/env_wrapper.py",
+      "sha256": "a782fb76c9792268d28979474fe72849e1e98ada49c8e997a65359a8d6b6acd0",
+      "matching_lines": [
+        119,
+        128,
+        130,
+        131,
+        136,
+        137,
+        141
+      ],
+      "excerpts": [
+        {
+          "line": 119,
+          "source": "114:     @property\n115:     def sim(self):\n116:         return self.env.sim\n117: \n118:     def get_sim_state(self):\n119:         return self.env.sim.get_state().flatten()\n120: \n121:     def _post_process(self):\n122:         return self.env._post_process()\n123: \n124:     def _update_observables(self, force=False):\n125:         self.env._update_observables(force=force)"
+        },
+        {
+          "line": 128,
+          "source": "123: \n124:     def _update_observables(self, force=False):\n125:         self.env._update_observables(force=force)\n126: \n127:     def set_state(self, mujoco_state):\n128:         self.env.sim.set_state_from_flattened(mujoco_state)\n129: \n130:     def reset_from_xml_string(self, xml_string):\n131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)"
+        },
+        {
+          "line": 130,
+          "source": "125:         self.env._update_observables(force=force)\n126: \n127:     def set_state(self, mujoco_state):\n128:         self.env.sim.set_state_from_flattened(mujoco_state)\n129: \n130:     def reset_from_xml_string(self, xml_string):\n131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):"
+        },
+        {
+          "line": 131,
+          "source": "126: \n127:     def set_state(self, mujoco_state):\n128:         self.env.sim.set_state_from_flattened(mujoco_state)\n129: \n130:     def reset_from_xml_string(self, xml_string):\n131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):\n137:         return self.regenerate_obs_from_state(init_state)"
+        },
+        {
+          "line": 136,
+          "source": "131:         self.env.reset_from_xml_string(xml_string)\n132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):\n137:         return self.regenerate_obs_from_state(init_state)\n138: \n139:     def regenerate_obs_from_state(self, mujoco_state):\n140:         self.set_state(mujoco_state)\n141:         self.env.sim.forward()\n142:         self.check_success()"
+        },
+        {
+          "line": 137,
+          "source": "132: \n133:     def seed(self, seed):\n134:         self.env.seed(seed)\n135: \n136:     def set_init_state(self, init_state):\n137:         return self.regenerate_obs_from_state(init_state)\n138: \n139:     def regenerate_obs_from_state(self, mujoco_state):\n140:         self.set_state(mujoco_state)\n141:         self.env.sim.forward()\n142:         self.check_success()\n143:         self._post_process()"
+        },
+        {
+          "line": 141,
+          "source": "136:     def set_init_state(self, init_state):\n137:         return self.regenerate_obs_from_state(init_state)\n138: \n139:     def regenerate_obs_from_state(self, mujoco_state):\n140:         self.set_state(mujoco_state)\n141:         self.env.sim.forward()\n142:         self.check_success()\n143:         self._post_process()\n144:         self._update_observables(force=True)\n145:         return self.env._get_observations()\n146: \n147:     def close(self):"
+        }
+      ]
+    },
+    "libero_vector_environment": {
+      "available": true,
+      "path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/envs/venv.py",
+      "sha256": "a970353a592190152f313424738b05457f8e10cbafc7303c756b85aa9425d1e7",
+      "matching_lines": [
+        285,
+        286,
+        349,
+        350,
+        504,
+        505,
+        899,
+        901,
+        918,
+        950,
+        952,
+        969
+      ],
+      "excerpts": [
+        {
+          "line": 285,
+          "source": "280:                 p.send(env.check_success())\n281:             elif cmd == \"get_segmentation_of_interest\":\n282:                 p.send(env.get_segmentation_of_interest(data))\n283:             elif cmd == \"get_sim_state\":\n284:                 p.send(env.get_sim_state())\n285:             elif cmd == \"set_init_state\":\n286:                 obs = env.set_init_state(data)\n287:                 p.send(obs)\n288:             else:\n289:                 p.close()\n290:                 raise NotImplementedError\n291:     except KeyboardInterrupt:"
+        },
+        {
+          "line": 286,
+          "source": "281:             elif cmd == \"get_segmentation_of_interest\":\n282:                 p.send(env.get_segmentation_of_interest(data))\n283:             elif cmd == \"get_sim_state\":\n284:                 p.send(env.get_sim_state())\n285:             elif cmd == \"set_init_state\":\n286:                 obs = env.set_init_state(data)\n287:                 p.send(obs)\n288:             else:\n289:                 p.close()\n290:                 raise NotImplementedError\n291:     except KeyboardInterrupt:\n292:         p.close()"
+        },
+        {
+          "line": 349,
+          "source": "344:         return self.env.get_segmentation_of_interest(segmentation_image)\n345: \n346:     def get_sim_state(self):\n347:         return self.env.get_sim_state()\n348: \n349:     def set_init_state(self, init_state):\n350:         return self.env.set_init_state(init_state)\n351: \n352: \n353: class SubprocEnvWorker(EnvWorker):\n354:     \"\"\"Subprocess worker used in SubprocVectorEnv and ShmemVectorEnv.\"\"\"\n355: "
+        },
+        {
+          "line": 350,
+          "source": "345: \n346:     def get_sim_state(self):\n347:         return self.env.get_sim_state()\n348: \n349:     def set_init_state(self, init_state):\n350:         return self.env.set_init_state(init_state)\n351: \n352: \n353: class SubprocEnvWorker(EnvWorker):\n354:     \"\"\"Subprocess worker used in SubprocVectorEnv and ShmemVectorEnv.\"\"\"\n355: \n356:     def __init__("
+        },
+        {
+          "line": 504,
+          "source": "499: \n500:     def get_sim_state(self):\n501:         self.parent_remote.send([\"get_sim_state\", None])\n502:         return self.parent_remote.recv()\n503: \n504:     def set_init_state(self, init_state):\n505:         self.parent_remote.send([\"set_init_state\", init_state])\n506:         obs = self.parent_remote.recv()\n507:         if self.share_memory:\n508:             obs = self._decode_obs()\n509:         return obs\n510: "
+        },
+        {
+          "line": 505,
+          "source": "500:     def get_sim_state(self):\n501:         self.parent_remote.send([\"get_sim_state\", None])\n502:         return self.parent_remote.recv()\n503: \n504:     def set_init_state(self, init_state):\n505:         self.parent_remote.send([\"set_init_state\", init_state])\n506:         obs = self.parent_remote.recv()\n507:         if self.share_memory:\n508:             obs = self._decode_obs()\n509:         return obs\n510: \n511: "
+        },
+        {
+          "line": 899,
+          "source": "894:         ]\n895: \n896:     def get_sim_state(self):\n897:         return [w.get_sim_state() for w in self.workers]\n898: \n899:     def set_init_state(\n900:         self,\n901:         init_state: Optional[Union[int, List[int], np.ndarray]] = None,\n902:         id: Optional[Union[int, List[int], np.ndarray]] = None,\n903:         **kwargs: Any,\n904:     ) -> Union[np.ndarray, Tuple[np.ndarray, Union[dict, List[dict]]]]:\n905:         \"\"\"Reset the state of some envs and return initial observations."
+        },
+        {
+          "line": 901,
+          "source": "896:     def get_sim_state(self):\n897:         return [w.get_sim_state() for w in self.workers]\n898: \n899:     def set_init_state(\n900:         self,\n901:         init_state: Optional[Union[int, List[int], np.ndarray]] = None,\n902:         id: Optional[Union[int, List[int], np.ndarray]] = None,\n903:         **kwargs: Any,\n904:     ) -> Union[np.ndarray, Tuple[np.ndarray, Union[dict, List[dict]]]]:\n905:         \"\"\"Reset the state of some envs and return initial observations.\n906:         If id is None, reset the state of all the environments and return\n907:         initial observations, otherwise reset the specific environments with"
+        },
+        {
+          "line": 918,
+          "source": "913:             self._assert_id(id)\n914: \n915:         # send(None) == reset() in worker\n916:         obs_list = []\n917:         for j, i in enumerate(id):\n918:             obs = self.workers[i].set_init_state(init_state[j])\n919:             obs_list.append(obs)\n920:         obs = np.stack(obs_list)\n921:         return obs\n922: \n923: \n924: class SubprocVectorEnv(BaseVectorEnv):"
+        },
+        {
+          "line": 950,
+          "source": "945:         ]\n946: \n947:     def get_sim_state(self):\n948:         return [w.get_sim_state() for w in self.workers]\n949: \n950:     def set_init_state(\n951:         self,\n952:         init_state: Optional[Union[int, List[int], np.ndarray]] = None,\n953:         id: Optional[Union[int, List[int], np.ndarray]] = None,\n954:         **kwargs: Any,\n955:     ) -> Union[np.ndarray, Tuple[np.ndarray, Union[dict, List[dict]]]]:\n956:         \"\"\"Reset the state of some envs and return initial observations."
+        },
+        {
+          "line": 952,
+          "source": "947:     def get_sim_state(self):\n948:         return [w.get_sim_state() for w in self.workers]\n949: \n950:     def set_init_state(\n951:         self,\n952:         init_state: Optional[Union[int, List[int], np.ndarray]] = None,\n953:         id: Optional[Union[int, List[int], np.ndarray]] = None,\n954:         **kwargs: Any,\n955:     ) -> Union[np.ndarray, Tuple[np.ndarray, Union[dict, List[dict]]]]:\n956:         \"\"\"Reset the state of some envs and return initial observations.\n957:         If id is None, reset the state of all the environments and return\n958:         initial observations, otherwise reset the specific environments with"
+        },
+        {
+          "line": 969,
+          "source": "964:             self._assert_id(id)\n965: \n966:         # send(None) == reset() in worker\n967:         obs_list = []\n968:         for j, i in enumerate(id):\n969:             obs = self.workers[i].set_init_state(init_state[j])\n970:             obs_list.append(obs)\n971:         obs = np.stack(obs_list)\n972:         return obs"
+        }
+      ]
+    },
+    "robosuite_camera_replay": {
+      "available": true,
+      "path": "/home/abbayahayya/miniconda3/envs/causal_vla/lib/python3.10/site-packages/robosuite/utils/camera_utils.py",
+      "sha256": "7cb6ce02936b181c296a38c0c79d6dd436618656a08fb67a5553a733a8652247",
+      "matching_lines": [
+        274,
+        283,
+        285,
+        286,
+        305,
+        540,
+        546,
+        557,
+        583,
+        586
+      ],
+      "excerpts": [
+        {
+          "line": 274,
+          "source": "269:         self.env = env\n270:         self.camera = camera\n271:         self.mover_body_name = f\"{self.camera}_cameramover\"\n272: \n273:         # Get state\n274:         state = self.env.sim.get_state().flatten()\n275: \n276:         # Grab environment xml\n277:         xml = env.sim.model.get_xml()\n278: \n279:         # Modify xml to add mocap to move camera around\n280:         xml = self.modify_xml_for_camera_movement(xml=xml, camera_name=self.camera)"
+        },
+        {
+          "line": 283,
+          "source": "278: \n279:         # Modify xml to add mocap to move camera around\n280:         xml = self.modify_xml_for_camera_movement(xml=xml, camera_name=self.camera)\n281: \n282:         # Reset the environment and restore the state\n283:         self.env.reset_from_xml_string(xml)\n284:         self.env.sim.reset()\n285:         self.env.sim.set_state_from_flattened(state)\n286:         self.env.sim.forward()\n287: \n288:         # Set initial camera pose\n289:         self.set_camera_pose(pos=init_camera_pos, quat=init_camera_quat)"
+        },
+        {
+          "line": 285,
+          "source": "280:         xml = self.modify_xml_for_camera_movement(xml=xml, camera_name=self.camera)\n281: \n282:         # Reset the environment and restore the state\n283:         self.env.reset_from_xml_string(xml)\n284:         self.env.sim.reset()\n285:         self.env.sim.set_state_from_flattened(state)\n286:         self.env.sim.forward()\n287: \n288:         # Set initial camera pose\n289:         self.set_camera_pose(pos=init_camera_pos, quat=init_camera_quat)\n290: \n291:     def set_camera_pose(self, pos=None, quat=None):"
+        },
+        {
+          "line": 286,
+          "source": "281: \n282:         # Reset the environment and restore the state\n283:         self.env.reset_from_xml_string(xml)\n284:         self.env.sim.reset()\n285:         self.env.sim.set_state_from_flattened(state)\n286:         self.env.sim.forward()\n287: \n288:         # Set initial camera pose\n289:         self.set_camera_pose(pos=init_camera_pos, quat=init_camera_quat)\n290: \n291:     def set_camera_pose(self, pos=None, quat=None):\n292:         \"\"\""
+        },
+        {
+          "line": 305,
+          "source": "300:             self.env.sim.data.set_mocap_pos(self.mover_body_name, pos)\n301:         if quat is not None:\n302:             self.env.sim.data.set_mocap_quat(self.mover_body_name, T.convert_quat(quat, to=\"wxyz\"))\n303: \n304:         # Make sure changes propagate in sim\n305:         self.env.sim.forward()\n306: \n307:     def get_camera_pose(self):\n308:         \"\"\"\n309:         Grab the current camera pose, which optionally includes position and / or quaternion\n310: \n311:         Returns:"
+        },
+        {
+          "line": 540,
+          "source": "535:         Args:\n536:             demo_num (int): Demonstration number to load\n537:         \"\"\"\n538:         # Grab raw xml file\n539:         ep = self.demos[demo_num]\n540:         model_xml = self.f[f\"data/{ep}\"].attrs[\"model_file\"]\n541: \n542:         # Reset environment\n543:         self.env.reset()\n544:         xml = self.env.edit_model_xml(model_xml)\n545:         xml = self.modify_xml_for_camera_movement(xml, camera_name=self.camera)\n546:         self.env.reset_from_xml_string(xml)"
+        },
+        {
+          "line": 546,
+          "source": "541: \n542:         # Reset environment\n543:         self.env.reset()\n544:         xml = self.env.edit_model_xml(model_xml)\n545:         xml = self.modify_xml_for_camera_movement(xml, camera_name=self.camera)\n546:         self.env.reset_from_xml_string(xml)\n547:         self.env.sim.reset()\n548: \n549:         # Update camera info\n550:         self.camera_id = self.env.sim.model.camera_name2id(self.camera)\n551: \n552:         # Load states and actions"
+        },
+        {
+          "line": 557,
+          "source": "552:         # Load states and actions\n553:         self.states = self.f[f\"data/{ep}/states\"].value\n554:         self.actions = np.array(self.f[f\"data/{ep}/actions\"].value)\n555: \n556:         # Set initial state\n557:         self.env.sim.set_state_from_flattened(self.states[0])\n558: \n559:         # Reset step count and set current episode number\n560:         self.step = 0\n561:         self.n_steps = len(self.actions)\n562:         self.current_ep = demo_num\n563: "
+        },
+        {
+          "line": 583,
+          "source": "578: \n579:         # Step the environment and grab obs\n580:         if self.replay_from_actions:\n581:             obs, _, _, _ = self.env.step(self.actions[self.step])\n582:         else:  # replay from states\n583:             self.env.sim.set_state_from_flattened(self.states[self.step + 1])\n584:             if self.use_dr:\n585:                 self.env.step_randomization()\n586:             self.env.sim.forward()\n587:             obs = self.env._get_observation()\n588: \n589:         # Increment the step counter"
+        },
+        {
+          "line": 586,
+          "source": "581:             obs, _, _, _ = self.env.step(self.actions[self.step])\n582:         else:  # replay from states\n583:             self.env.sim.set_state_from_flattened(self.states[self.step + 1])\n584:             if self.use_dr:\n585:                 self.env.step_randomization()\n586:             self.env.sim.forward()\n587:             obs = self.env._get_observation()\n588: \n589:         # Increment the step counter\n590:         self.step += 1\n591: \n592:         # Return all relevant frames"
+        }
+      ]
+    }
+  },
+  "simulator_state_value_correspondence_verified": false,
+  "simulator_state_layout_verified": false,
+  "initial_state_restoration_verified": false,
+  "original_environment_reconstruction_verified": false,
+  "runtime_asset_resolution_verified": false,
+  "bddl_task_equivalence_verified": false,
+  "controller_runtime_compatibility_verified": false,
+  "model_to_controller_calibration_verified": false,
+  "asset_files_modified": false,
+  "xml_rewritten": false,
+  "original_hdf5_modified": false,
+  "simulator_state_values_read": false,
+  "expert_action_values_read": false,
+  "observation_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_actions_executed": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
