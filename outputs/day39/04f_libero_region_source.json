@@ -1,0 +1,5821 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_libero_region_source_path_inventory",
+  "baseline_commit": "703de2c",
+  "recorded_at": "2026-10-25T00:36:59.020057+08:00",
+  "status": "STATIC_LIBERO_REGION_SOURCE_AUDIT_COMPLETED",
+  "prior_block4e_verified": true,
+  "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "embedded_xml_sha256": "1442a29d61f2ab2ea6045406d44544ba5899223bb81902a3fa01a28e7edb8846",
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "python_files_scanned": 56,
+  "python_files_with_matches": 31,
+  "selected_source_file_count": 18,
+  "source_pattern_hit_counts": {
+    "geometry_transform": 147,
+    "placement_sampler": 12,
+    "bddl_environment": 52,
+    "site_construction": 45,
+    "bddl_region_definitions": 32,
+    "region_target": 161,
+    "bddl_coordinate_ranges": 52,
+    "bddl_yaw_rotation": 22,
+    "region_sampler": 71,
+    "bddl_region_parser": 94
+  },
+  "source_pattern_file_inventory": {
+    "bddl_region_parser": [
+      "benchmark/mu_creation.py",
+      "envs/bddl_utils.py",
+      "utils/mu_utils.py"
+    ],
+    "bddl_region_definitions": [
+      "envs/bddl_base_domain.py",
+      "utils/bddl_generation_utils.py",
+      "benchmark/mu_creation.py",
+      "envs/bddl_utils.py",
+      "envs/problems/libero_coffee_table_manipulation.py",
+      "envs/problems/libero_floor_manipulation.py",
+      "envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "envs/problems/libero_living_room_tabletop_manipulation.py",
+      "envs/problems/libero_study_tabletop_manipulation.py",
+      "envs/problems/libero_tabletop_manipulation.py"
+    ],
+    "bddl_coordinate_ranges": [
+      "envs/bddl_base_domain.py",
+      "utils/bddl_generation_utils.py",
+      "benchmark/mu_creation.py",
+      "envs/bddl_utils.py",
+      "envs/problems/libero_coffee_table_manipulation.py",
+      "envs/problems/libero_floor_manipulation.py",
+      "envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "envs/problems/libero_living_room_tabletop_manipulation.py",
+      "envs/problems/libero_study_tabletop_manipulation.py",
+      "envs/problems/libero_tabletop_manipulation.py",
+      "utils/mu_utils.py",
+      "utils/task_generation_utils.py"
+    ],
+    "bddl_yaw_rotation": [
+      "envs/bddl_base_domain.py",
+      "benchmark/mu_creation.py",
+      "envs/bddl_utils.py",
+      "utils/mu_utils.py"
+    ],
+    "region_sampler": [
+      "envs/bddl_base_domain.py",
+      "utils/bddl_generation_utils.py",
+      "benchmark/mu_creation.py",
+      "envs/regions/workspace_region_sampler.py",
+      "utils/mu_utils.py",
+      "envs/regions/__init__.py",
+      "utils/task_generation_utils.py"
+    ],
+    "region_target": [
+      "envs/bddl_base_domain.py",
+      "utils/bddl_generation_utils.py",
+      "benchmark/mu_creation.py",
+      "envs/bddl_utils.py",
+      "envs/problems/libero_coffee_table_manipulation.py",
+      "envs/problems/libero_floor_manipulation.py",
+      "envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "envs/problems/libero_living_room_tabletop_manipulation.py",
+      "envs/problems/libero_study_tabletop_manipulation.py",
+      "envs/problems/libero_tabletop_manipulation.py",
+      "utils/mu_utils.py"
+    ],
+    "site_construction": [
+      "envs/bddl_base_domain.py",
+      "envs/problems/libero_coffee_table_manipulation.py",
+      "envs/problems/libero_floor_manipulation.py",
+      "envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "envs/problems/libero_living_room_tabletop_manipulation.py",
+      "envs/problems/libero_study_tabletop_manipulation.py",
+      "envs/problems/libero_tabletop_manipulation.py",
+      "envs/objects/target_zones.py",
+      "envs/objects/site_object.py",
+      "envs/object_states/base_object_states.py",
+      "envs/objects/__init__.py"
+    ],
+    "placement_sampler": [
+      "envs/bddl_base_domain.py",
+      "envs/regions/base_region_sampler.py",
+      "envs/utils.py"
+    ],
+    "bddl_environment": [
+      "envs/bddl_base_domain.py",
+      "envs/bddl_utils.py",
+      "envs/problems/libero_coffee_table_manipulation.py",
+      "envs/problems/libero_floor_manipulation.py",
+      "envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "envs/problems/libero_living_room_tabletop_manipulation.py",
+      "envs/problems/libero_study_tabletop_manipulation.py",
+      "envs/problems/libero_tabletop_manipulation.py",
+      "utils/task_generation_utils.py",
+      "benchmark/__init__.py",
+      "envs/env_wrapper.py",
+      "__init__.py",
+      "utils/__init__.py",
+      "utils/dataset_utils.py",
+      "envs/__init__.py"
+    ],
+    "geometry_transform": [
+      "envs/bddl_base_domain.py",
+      "envs/regions/base_region_sampler.py",
+      "envs/regions/workspace_region_sampler.py",
+      "envs/utils.py",
+      "envs/objects/target_zones.py",
+      "envs/objects/site_object.py",
+      "envs/objects/hope_objects.py",
+      "envs/regions/object_property_sampler.py",
+      "envs/object_states/base_object_states.py",
+      "envs/objects/articulated_objects.py",
+      "envs/objects/google_scanned_objects.py",
+      "envs/objects/turbosquid_objects.py"
+    ]
+  },
+  "selected_source_evidence": [
+    {
+      "path": "envs/bddl_base_domain.py",
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "score": 91,
+      "match_count": 34,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "bddl_yaw_rotation",
+        "geometry_transform",
+        "placement_sampler",
+        "region_sampler",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "BDDLBaseDomain",
+          "kind": "ClassDef",
+          "start_line": 37,
+          "end_line": 851
+        },
+        {
+          "name": "BDDLBaseDomain.__init__",
+          "kind": "FunctionDef",
+          "start_line": 42,
+          "end_line": 160
+        },
+        {
+          "name": "BDDLBaseDomain.seed",
+          "kind": "FunctionDef",
+          "start_line": 162,
+          "end_line": 163
+        },
+        {
+          "name": "BDDLBaseDomain.reward",
+          "kind": "FunctionDef",
+          "start_line": 165,
+          "end_line": 189
+        },
+        {
+          "name": "BDDLBaseDomain._assert_problem_name",
+          "kind": "FunctionDef",
+          "start_line": 191,
+          "end_line": 195
+        },
+        {
+          "name": "BDDLBaseDomain._load_fixtures_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 197,
+          "end_line": 201
+        },
+        {
+          "name": "BDDLBaseDomain._load_objects_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 203,
+          "end_line": 207
+        },
+        {
+          "name": "BDDLBaseDomain._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 209,
+          "end_line": 213
+        },
+        {
+          "name": "BDDLBaseDomain._generate_object_state_wrapper",
+          "kind": "FunctionDef",
+          "start_line": 215,
+          "end_line": 251
+        },
+        {
+          "name": "BDDLBaseDomain._load_distracting_objects",
+          "kind": "FunctionDef",
+          "start_line": 253,
+          "end_line": 254
+        },
+        {
+          "name": "BDDLBaseDomain._load_custom_material",
+          "kind": "FunctionDef",
+          "start_line": 256,
+          "end_line": 259
+        },
+        {
+          "name": "BDDLBaseDomain._setup_camera",
+          "kind": "FunctionDef",
+          "start_line": 274,
+          "end_line": 295
+        },
+        {
+          "name": "BDDLBaseDomain._load_model",
+          "kind": "FunctionDef",
+          "start_line": 297,
+          "end_line": 394
+        },
+        {
+          "name": "BDDLBaseDomain._setup_placement_initializer",
+          "kind": "FunctionDef",
+          "start_line": 396,
+          "end_line": 404
+        },
+        {
+          "name": "BDDLBaseDomain._setup_references",
+          "kind": "FunctionDef",
+          "start_line": 406,
+          "end_line": 425
+        },
+        {
+          "name": "BDDLBaseDomain._setup_observables",
+          "kind": "FunctionDef",
+          "start_line": 427,
+          "end_line": 492
+        },
+        {
+          "name": "BDDLBaseDomain._setup_observables.world_pose_in_gripper",
+          "kind": "FunctionDef",
+          "start_line": 458,
+          "end_line": 465
+        },
+        {
+          "name": "BDDLBaseDomain._create_obj_sensors",
+          "kind": "FunctionDef",
+          "start_line": 494,
+          "end_line": 560
+        },
+        {
+          "name": "BDDLBaseDomain._create_obj_sensors.obj_pos",
+          "kind": "FunctionDef",
+          "start_line": 511,
+          "end_line": 512
+        },
+        {
+          "name": "BDDLBaseDomain._create_obj_sensors.obj_quat",
+          "kind": "FunctionDef",
+          "start_line": 515,
+          "end_line": 518
+        },
+        {
+          "name": "BDDLBaseDomain._create_obj_sensors.obj_to_eef_pos",
+          "kind": "FunctionDef",
+          "start_line": 521,
+          "end_line": 542
+        },
+        {
+          "name": "BDDLBaseDomain._create_obj_sensors.obj_to_eef_quat",
+          "kind": "FunctionDef",
+          "start_line": 545,
+          "end_line": 550
+        },
+        {
+          "name": "BDDLBaseDomain._add_placement_initializer",
+          "kind": "FunctionDef",
+          "start_line": 562,
+          "end_line": 729
+        },
+        {
+          "name": "BDDLBaseDomain._reset_internal",
+          "kind": "FunctionDef",
+          "start_line": 731,
+          "end_line": 777
+        },
+        {
+          "name": "BDDLBaseDomain._check_success",
+          "kind": "FunctionDef",
+          "start_line": 779,
+          "end_line": 786
+        },
+        {
+          "name": "BDDLBaseDomain.visualize",
+          "kind": "FunctionDef",
+          "start_line": 788,
+          "end_line": 798
+        },
+        {
+          "name": "BDDLBaseDomain.step",
+          "kind": "FunctionDef",
+          "start_line": 800,
+          "end_line": 809
+        },
+        {
+          "name": "BDDLBaseDomain._pre_action",
+          "kind": "FunctionDef",
+          "start_line": 811,
+          "end_line": 812
+        },
+        {
+          "name": "BDDLBaseDomain._post_action",
+          "kind": "FunctionDef",
+          "start_line": 814,
+          "end_line": 819
+        },
+        {
+          "name": "BDDLBaseDomain._post_process",
+          "kind": "FunctionDef",
+          "start_line": 821,
+          "end_line": 824
+        },
+        {
+          "name": "BDDLBaseDomain.get_robot_state_vector",
+          "kind": "FunctionDef",
+          "start_line": 826,
+          "end_line": 829
+        },
+        {
+          "name": "BDDLBaseDomain.is_fixture",
+          "kind": "FunctionDef",
+          "start_line": 831,
+          "end_line": 838
+        },
+        {
+          "name": "BDDLBaseDomain.language_instruction",
+          "kind": "FunctionDef",
+          "start_line": 841,
+          "end_line": 842
+        },
+        {
+          "name": "BDDLBaseDomain.get_object",
+          "kind": "FunctionDef",
+          "start_line": 844,
+          "end_line": 851
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": null,
+          "source": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 8,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": null,
+          "source": "from robosuite.utils.placement_samplers import SequentialCompositeSampler"
+        },
+        {
+          "line": 44,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "BDDLBaseDomain.__init__",
+          "source": "bddl_file_name,"
+        },
+        {
+          "line": 107,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "BDDLBaseDomain.__init__",
+          "source": "# (instances of SiteObject)"
+        },
+        {
+          "line": 124,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "BDDLBaseDomain.__init__",
+          "source": "self.bddl_file_name = bddl_file_name"
+        },
+        {
+          "line": 125,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "BDDLBaseDomain.__init__",
+          "source": "self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)"
+        },
+        {
+          "line": 245,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "BDDLBaseDomain._generate_object_state_wrapper",
+          "source": "object_states_dict[object_name] = SiteObjectState("
+        },
+        {
+          "line": 397,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "BDDLBaseDomain._setup_placement_initializer",
+          "source": "self.placement_initializer = SequentialCompositeSampler(name=\"ObjectSampler\")"
+        },
+        {
+          "line": 398,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "BDDLBaseDomain._setup_placement_initializer",
+          "source": "self.conditional_placement_initializer = SiteSequentialCompositeSampler("
+        },
+        {
+          "line": 401,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "BDDLBaseDomain._setup_placement_initializer",
+          "source": "self.conditional_placement_on_objects_initializer = SequentialCompositeSampler("
+        },
+        {
+          "line": 516,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._create_obj_sensors.obj_quat",
+          "source": "return T.convert_quat("
+        },
+        {
+          "line": 572,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "regions = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 592,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "region_name = state[2]"
+        },
+        {
+          "line": 593,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "target_name = regions[region_name][\"target\"]"
+        },
+        {
+          "line": 594,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "x_ranges, y_ranges = rectangle2xyrange(regions[region_name][\"ranges\"])"
+        },
+        {
+          "line": 595,
+          "patterns": [
+            "bddl_yaw_rotation",
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "yaw_rotation = regions[region_name][\"yaw_rotation\"]"
+        },
+        {
+          "line": 609,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "rotation=yaw_rotation,"
+        },
+        {
+          "line": 610,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 614,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "reference_pos=self.workspace_offset,"
+        },
+        {
+          "line": 619,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "region_sampler = get_region_samplers("
+        },
+        {
+          "line": 627,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 628,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "reference_pos=self.workspace_offset,"
+        },
+        {
+          "line": 630,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "self.placement_initializer.append_sampler(region_sampler)"
+        },
+        {
+          "line": 677,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "region_name = state[2]"
+        },
+        {
+          "line": 678,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "target_name = regions[region_name][\"target\"]"
+        },
+        {
+          "line": 679,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "site_xy_size = self.object_sites_dict[region_name].size[:2]"
+        },
+        {
+          "line": 688,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 691,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "sampler, {\"reference\": target_name, \"site_name\": region_name}"
+        },
+        {
+          "line": 705,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 713,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "region_name = state[2]"
+        },
+        {
+          "line": 714,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "target_name = regions[region_name][\"target\"]"
+        },
+        {
+          "line": 716,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "site_xy_size = self.object_sites_dict[region_name].size[:2]"
+        },
+        {
+          "line": 725,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+        },
+        {
+          "line": 728,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "BDDLBaseDomain._add_placement_initializer",
+          "source": "sampler, {\"reference\": target_name, \"site_name\": region_name}"
+        }
+      ]
+    },
+    {
+      "path": "utils/bddl_generation_utils.py",
+      "sha256": "2ff3fe4d5c72358970f6e3a1f38ceabe6098b92949d5fc8b1c209db74085eca8",
+      "score": 67,
+      "match_count": 43,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_region_definitions",
+        "region_sampler",
+        "region_target"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "RegionWrapper",
+          "kind": "ClassDef",
+          "start_line": 96,
+          "end_line": 106
+        },
+        {
+          "name": "RegionWrapper.__init__",
+          "kind": "FunctionDef",
+          "start_line": 97,
+          "end_line": 98
+        },
+        {
+          "name": "RegionWrapper.__call__",
+          "kind": "FunctionDef",
+          "start_line": 100,
+          "end_line": 106
+        },
+        {
+          "name": "Region",
+          "kind": "ClassDef",
+          "start_line": 109,
+          "end_line": 123
+        },
+        {
+          "name": "Region.__init__",
+          "kind": "FunctionDef",
+          "start_line": 110,
+          "end_line": 111
+        },
+        {
+          "name": "Region.__call__",
+          "kind": "FunctionDef",
+          "start_line": 113,
+          "end_line": 123
+        },
+        {
+          "name": "get_xy_region",
+          "kind": "FunctionDef",
+          "start_line": 245,
+          "end_line": 249
+        },
+        {
+          "name": "get_object_affordance_region",
+          "kind": "FunctionDef",
+          "start_line": 253,
+          "end_line": 255
+        },
+        {
+          "name": "region_module",
+          "kind": "FunctionDef",
+          "start_line": 259,
+          "end_line": 267
+        },
+        {
+          "name": "get_affordance_region_kwargs_list_from_fixture_info",
+          "kind": "FunctionDef",
+          "start_line": 305,
+          "end_line": 310
+        },
+        {
+          "name": "get_xy_region_kwargs_list_from_regions_info",
+          "kind": "FunctionDef",
+          "start_line": 313,
+          "end_line": 322
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 102,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "RegionWrapper.__call__",
+          "source": "strings.append(\"(:regions\")"
+        },
+        {
+          "line": 115,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Region.__call__",
+          "source": "assert \"region_name\" in kwargs, \"region name has to be defined\""
+        },
+        {
+          "line": 117,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Region.__call__",
+          "source": "region_name = kwargs[\"region_name\"]"
+        },
+        {
+          "line": 118,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Region.__call__",
+          "source": "strings.append(f\"({region_name}\")"
+        },
+        {
+          "line": 119,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Region.__call__",
+          "source": "del kwargs[\"region_name\"]"
+        },
+        {
+          "line": 245,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "get_xy_region",
+          "source": "def get_xy_region(**kwargs):"
+        },
+        {
+          "line": 246,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "get_xy_region",
+          "source": "assert \"ranges\" in kwargs"
+        },
+        {
+          "line": 247,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "get_xy_region",
+          "source": "for v in kwargs[\"ranges\"]:"
+        },
+        {
+          "line": 259,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "region_module",
+          "source": "def region_module(xy_region_kwargs_list=None, affordance_region_kwargs_list=None):"
+        },
+        {
+          "line": 261,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "region_module",
+          "source": "if xy_region_kwargs_list is not None:"
+        },
+        {
+          "line": 262,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "region_module",
+          "source": "for fixture_kwargs in xy_region_kwargs_list:"
+        },
+        {
+          "line": 263,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "region_module",
+          "source": "strings += get_xy_region(**fixture_kwargs)"
+        },
+        {
+          "line": 264,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "region_module",
+          "source": "if affordance_region_kwargs_list is not None:"
+        },
+        {
+          "line": 265,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "region_module",
+          "source": "for fixture_kwargs in affordance_region_kwargs_list:"
+        },
+        {
+          "line": 305,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "get_affordance_region_kwargs_list_from_fixture_info",
+          "source": "def get_affordance_region_kwargs_list_from_fixture_info(fixture_info_dict):"
+        },
+        {
+          "line": 309,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "get_affordance_region_kwargs_list_from_fixture_info",
+          "source": "kwargs_list.append({\"target\": k, \"region_name\": item})"
+        },
+        {
+          "line": 313,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "get_xy_region_kwargs_list_from_regions_info",
+          "source": "def get_xy_region_kwargs_list_from_regions_info(regions_info_dict):"
+        },
+        {
+          "line": 315,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "get_xy_region_kwargs_list_from_regions_info",
+          "source": "for k, v in regions_info_dict.items():"
+        },
+        {
+          "line": 318,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "get_xy_region_kwargs_list_from_regions_info",
+          "source": "\"region_name\": k,"
+        },
+        {
+          "line": 342,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "tabletop_task_suites_generator",
+          "source": "xy_region_kwargs_list,"
+        },
+        {
+          "line": 343,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "tabletop_task_suites_generator",
+          "source": "affordance_region_kwargs_list,"
+        },
+        {
+          "line": 352,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "tabletop_task_suites_generator",
+          "source": "xy_region_kwargs_list=xy_region_kwargs_list,"
+        },
+        {
+          "line": 353,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "tabletop_task_suites_generator",
+          "source": "affordance_region_kwargs_list=affordance_region_kwargs_list,"
+        },
+        {
+          "line": 366,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "kitchen_table_task_suites_generator",
+          "source": "xy_region_kwargs_list,"
+        },
+        {
+          "line": 367,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "kitchen_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list,"
+        },
+        {
+          "line": 376,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "kitchen_table_task_suites_generator",
+          "source": "xy_region_kwargs_list=xy_region_kwargs_list,"
+        },
+        {
+          "line": 377,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "kitchen_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list=affordance_region_kwargs_list,"
+        },
+        {
+          "line": 390,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "floor_task_suites_generator",
+          "source": "xy_region_kwargs_list,"
+        },
+        {
+          "line": 391,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "floor_task_suites_generator",
+          "source": "affordance_region_kwargs_list,"
+        },
+        {
+          "line": 400,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "floor_task_suites_generator",
+          "source": "xy_region_kwargs_list=xy_region_kwargs_list,"
+        },
+        {
+          "line": 401,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "floor_task_suites_generator",
+          "source": "affordance_region_kwargs_list=affordance_region_kwargs_list,"
+        },
+        {
+          "line": 414,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "coffee_table_task_suites_generator",
+          "source": "xy_region_kwargs_list,"
+        },
+        {
+          "line": 415,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "coffee_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list,"
+        },
+        {
+          "line": 424,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "coffee_table_task_suites_generator",
+          "source": "xy_region_kwargs_list=xy_region_kwargs_list,"
+        },
+        {
+          "line": 425,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "coffee_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list=affordance_region_kwargs_list,"
+        },
+        {
+          "line": 438,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "study_table_task_suites_generator",
+          "source": "xy_region_kwargs_list,"
+        },
+        {
+          "line": 439,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "study_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list,"
+        },
+        {
+          "line": 448,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "study_table_task_suites_generator",
+          "source": "xy_region_kwargs_list=xy_region_kwargs_list,"
+        },
+        {
+          "line": 449,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "study_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list=affordance_region_kwargs_list,"
+        },
+        {
+          "line": 462,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "living_room_table_task_suites_generator",
+          "source": "xy_region_kwargs_list,"
+        },
+        {
+          "line": 463,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "living_room_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list,"
+        },
+        {
+          "line": 472,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "living_room_table_task_suites_generator",
+          "source": "xy_region_kwargs_list=xy_region_kwargs_list,"
+        },
+        {
+          "line": 473,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "living_room_table_task_suites_generator",
+          "source": "affordance_region_kwargs_list=affordance_region_kwargs_list,"
+        }
+      ]
+    },
+    {
+      "path": "benchmark/mu_creation.py",
+      "sha256": "1aca2195e1b5ffb91ff22becb08763a060697584d887dd65fa1bc40ec99558fa",
+      "score": 65,
+      "match_count": 217,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_region_definitions",
+        "bddl_region_parser",
+        "bddl_yaw_rotation",
+        "region_sampler",
+        "region_target"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "KitchenScene1.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 30,
+          "end_line": 60
+        },
+        {
+          "name": "KitchenScene2.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 92,
+          "end_line": 140
+        },
+        {
+          "name": "KitchenScene3.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 183,
+          "end_line": 213
+        },
+        {
+          "name": "KitchenScene4.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 243,
+          "end_line": 280
+        },
+        {
+          "name": "KitchenScene5.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 315,
+          "end_line": 353
+        },
+        {
+          "name": "KitchenScene6.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 387,
+          "end_line": 427
+        },
+        {
+          "name": "KitchenScene7.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 460,
+          "end_line": 491
+        },
+        {
+          "name": "KitchenScene8.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 521,
+          "end_line": 551
+        },
+        {
+          "name": "KitchenScene9.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 585,
+          "end_line": 624
+        },
+        {
+          "name": "KitchenScene10.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 662,
+          "end_line": 708
+        },
+        {
+          "name": "LivingRoomScene1.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 749,
+          "end_line": 796
+        },
+        {
+          "name": "LivingRoomScene2.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 835,
+          "end_line": 906
+        },
+        {
+          "name": "LivingRoomScene3.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 946,
+          "end_line": 999
+        },
+        {
+          "name": "LivingRoomScene4.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1035,
+          "end_line": 1080
+        },
+        {
+          "name": "LivingRoomScene5.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1131,
+          "end_line": 1175
+        },
+        {
+          "name": "LivingRoomScene6.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1214,
+          "end_line": 1265
+        },
+        {
+          "name": "StudyScene1.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1302,
+          "end_line": 1340
+        },
+        {
+          "name": "StudyScene2.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1371,
+          "end_line": 1400
+        },
+        {
+          "name": "StudyScene3.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1432,
+          "end_line": 1493
+        },
+        {
+          "name": "StudyScene4.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 1525,
+          "end_line": 1561
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 32,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 34,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "region_name=\"wooden_cabinet_init_region\","
+        },
+        {
+          "line": 37,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 42,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 44,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "region_name=\"akita_black_bowl_init_region\","
+        },
+        {
+          "line": 51,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 53,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "region_name=\"plate_init_region\","
+        },
+        {
+          "line": 58,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene1.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 94,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 96,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "region_name=\"wooden_cabinet_init_region\","
+        },
+        {
+          "line": 99,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 104,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 106,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "region_name=\"akita_black_bowl_middle_init_region\","
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 115,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "region_name=\"akita_black_bowl_front_init_region\","
+        },
+        {
+          "line": 122,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 124,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "region_name=\"akita_black_bowl_back_init_region\","
+        },
+        {
+          "line": 131,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 133,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "region_name=\"plate_init_region\","
+        },
+        {
+          "line": 138,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene2.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 185,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 187,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "region_name=\"flat_stove_init_region\","
+        },
+        {
+          "line": 194,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 196,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "region_name=\"frypan_init_region\","
+        },
+        {
+          "line": 203,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 205,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "region_name=\"moka_pot_init_region\","
+        },
+        {
+          "line": 211,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene3.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 245,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 247,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "region_name=\"white_cabinet_init_region\","
+        },
+        {
+          "line": 253,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 255,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "region_name=\"wine_rack_init_region\","
+        },
+        {
+          "line": 258,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 262,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 264,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "region_name=\"akita_black_bowl_init_region\","
+        },
+        {
+          "line": 271,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 273,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "region_name=\"wine_bottle_init_region\","
+        },
+        {
+          "line": 278,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene4.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 317,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 319,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "region_name=\"white_cabinet_init_region\","
+        },
+        {
+          "line": 326,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 328,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "region_name=\"akita_black_bowl_init_region\","
+        },
+        {
+          "line": 335,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 337,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "region_name=\"ketchup_init_region\","
+        },
+        {
+          "line": 344,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 346,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "region_name=\"plate_init_region\","
+        },
+        {
+          "line": 351,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene5.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 389,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 391,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "region_name=\"microwave_init_region\","
+        },
+        {
+          "line": 394,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "yaw_rotation=(0, 0),"
+        },
+        {
+          "line": 399,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 401,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "region_name=\"white_yellow_mug_init_region\","
+        },
+        {
+          "line": 408,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 410,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "region_name=\"porcelain_mug_init_region\","
+        },
+        {
+          "line": 417,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 419,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "region_name=\"porcelain_mug_front_region\","
+        },
+        {
+          "line": 425,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene6.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 462,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 464,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "region_name=\"microwave_init_region\","
+        },
+        {
+          "line": 467,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 472,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 474,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "region_name=\"plate_init_region\","
+        },
+        {
+          "line": 481,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 483,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "region_name=\"plate_right_region\","
+        },
+        {
+          "line": 489,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene7.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 523,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 525,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "region_name=\"flat_stove_init_region\","
+        },
+        {
+          "line": 532,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 534,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "region_name=\"moka_pot_right_init_region\","
+        },
+        {
+          "line": 541,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 543,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "region_name=\"moka_pot_left_init_region\","
+        },
+        {
+          "line": 549,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene8.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 587,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 589,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "region_name=\"flat_stove_init_region\","
+        },
+        {
+          "line": 595,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 597,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "region_name=\"wooden_two_layer_shelf_init_region\","
+        },
+        {
+          "line": 600,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 605,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 607,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "region_name=\"frypan_init_region\","
+        },
+        {
+          "line": 614,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 616,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "region_name=\"white_bowl_init_region\","
+        },
+        {
+          "line": 622,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene9.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 664,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 666,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "region_name=\"wooden_cabinet_init_region\","
+        },
+        {
+          "line": 669,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 674,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 676,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "region_name=\"akita_black_bowl_init_region\","
+        },
+        {
+          "line": 683,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 685,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "region_name=\"butter_back_init_region\","
+        },
+        {
+          "line": 691,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 693,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "region_name=\"butter_front_init_region\","
+        },
+        {
+          "line": 699,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 701,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "region_name=\"chocolate_pudding_init_region\","
+        },
+        {
+          "line": 706,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "KitchenScene10.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 751,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 753,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "region_name=\"basket_init_region\","
+        },
+        {
+          "line": 760,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 762,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "region_name=\"alphabet_soup_init_region\","
+        },
+        {
+          "line": 769,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 771,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "region_name=\"cream_cheese_init_region\","
+        },
+        {
+          "line": 778,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 780,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "region_name=\"tomato_sauce_init_region\","
+        },
+        {
+          "line": 787,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 789,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "region_name=\"ketchup_init_region\","
+        },
+        {
+          "line": 794,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "LivingRoomScene1.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 837,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 839,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"basket_init_region\","
+        },
+        {
+          "line": 846,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 848,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"milk_init_region\","
+        },
+        {
+          "line": 855,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 857,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"cream_cheese_init_region\","
+        },
+        {
+          "line": 864,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 866,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"orange_juice_init_region\","
+        },
+        {
+          "line": 873,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 875,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"tomato_sauce_init_region\","
+        },
+        {
+          "line": 881,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 883,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"alphabet_soup_init_region\","
+        },
+        {
+          "line": 889,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 891,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"butter_init_region\","
+        },
+        {
+          "line": 897,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 899,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "region_name=\"ketchup_init_region\","
+        },
+        {
+          "line": 904,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "LivingRoomScene2.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 948,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 950,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "region_name=\"wooden_tray_init_region\","
+        },
+        {
+          "line": 957,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 959,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "region_name=\"cream_cheese_init_region\","
+        },
+        {
+          "line": 966,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 968,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "region_name=\"tomato_sauce_init_region\","
+        },
+        {
+          "line": 974,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 976,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "region_name=\"alphabet_soup_init_region\","
+        },
+        {
+          "line": 982,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 984,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "region_name=\"butter_init_region\","
+        },
+        {
+          "line": 990,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 992,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "region_name=\"ketchup_init_region\","
+        },
+        {
+          "line": 997,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "LivingRoomScene3.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1037,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1039,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "region_name=\"wooden_tray_init_region\","
+        },
+        {
+          "line": 1046,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1048,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "region_name=\"chocolate_pudding_init_region\","
+        },
+        {
+          "line": 1055,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1057,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "region_name=\"akita_black_bowl_right_init_region\","
+        },
+        {
+          "line": 1063,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1065,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "region_name=\"akita_black_bowl_left_init_region\","
+        },
+        {
+          "line": 1071,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1073,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "region_name=\"salad_dressing_init_region\","
+        },
+        {
+          "line": 1078,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "LivingRoomScene4.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1133,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1135,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "region_name=\"plate_left_region\","
+        },
+        {
+          "line": 1141,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1143,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "region_name=\"plate_right_region\","
+        },
+        {
+          "line": 1150,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1152,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "region_name=\"porcelain_mug_init_region\","
+        },
+        {
+          "line": 1158,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1160,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "region_name=\"white_yellow_mug_init_region\","
+        },
+        {
+          "line": 1166,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1168,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "region_name=\"red_coffee_mug_init_region\","
+        },
+        {
+          "line": 1173,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "LivingRoomScene5.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1216,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1218,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "region_name=\"plate_left_region\","
+        },
+        {
+          "line": 1224,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1226,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "region_name=\"plate_right_region\","
+        },
+        {
+          "line": 1232,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1234,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "region_name=\"plate_init_region\","
+        },
+        {
+          "line": 1240,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1242,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "region_name=\"porcelain_mug_init_region\","
+        },
+        {
+          "line": 1248,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1250,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "region_name=\"chocolate_pudding_init_region\","
+        },
+        {
+          "line": 1256,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1258,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "region_name=\"red_coffee_mug_init_region\","
+        },
+        {
+          "line": 1263,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "LivingRoomScene6.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1304,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1306,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "region_name=\"desk_caddy_init_region\","
+        },
+        {
+          "line": 1309,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1313,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1315,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "region_name=\"black_book_init_region\","
+        },
+        {
+          "line": 1318,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "yaw_rotation=(-np.pi / 2, -np.pi / 4),"
+        },
+        {
+          "line": 1322,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1324,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "region_name=\"white_yellow_mug_init_region\","
+        },
+        {
+          "line": 1330,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1332,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "region_name=\"desk_caddy_right_region\","
+        },
+        {
+          "line": 1335,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1338,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "StudyScene1.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1373,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1375,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "region_name=\"red_coffee_mug_init_region\","
+        },
+        {
+          "line": 1381,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1383,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "region_name=\"black_book_init_region\","
+        },
+        {
+          "line": 1386,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "yaw_rotation=(-np.pi / 2, -np.pi / 4),"
+        },
+        {
+          "line": 1390,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1392,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "region_name=\"desk_caddy_init_region\","
+        },
+        {
+          "line": 1395,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1398,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "StudyScene2.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1434,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1436,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"red_coffee_mug_init_region\","
+        },
+        {
+          "line": 1442,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1444,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"red_coffee_mug_behind_region\","
+        },
+        {
+          "line": 1450,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1452,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"porcelain_mug_init_region\","
+        },
+        {
+          "line": 1458,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1460,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"black_book_init_region\","
+        },
+        {
+          "line": 1466,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1468,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"desk_caddy_init_region\","
+        },
+        {
+          "line": 1471,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1475,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1477,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"desk_caddy_front_left_contain_region\","
+        },
+        {
+          "line": 1483,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1485,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "region_name=\"desk_caddy_right_region\","
+        },
+        {
+          "line": 1488,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "yaw_rotation=(np.pi, np.pi),"
+        },
+        {
+          "line": 1491,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "StudyScene3.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        },
+        {
+          "line": 1527,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1529,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "region_name=\"yellow_book_right_init_region\","
+        },
+        {
+          "line": 1535,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1537,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "region_name=\"yellow_book_left_init_region\","
+        },
+        {
+          "line": 1543,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1545,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "region_name=\"black_book_init_region\","
+        },
+        {
+          "line": 1551,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "self.get_region_dict("
+        },
+        {
+          "line": 1553,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "region_name=\"wooden_two_layer_shelf_init_region\","
+        },
+        {
+          "line": 1556,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "yaw_rotation=(0, 0),"
+        },
+        {
+          "line": 1559,
+          "patterns": [
+            "bddl_region_definitions",
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "StudyScene4.define_regions",
+          "source": "self.xy_region_kwargs_list = get_xy_region_kwargs_list_from_regions_info("
+        }
+      ]
+    },
+    {
+      "path": "envs/bddl_utils.py",
+      "sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "score": 55,
+      "match_count": 13,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "bddl_region_parser",
+        "bddl_yaw_rotation",
+        "region_target"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "get_regions",
+          "kind": "FunctionDef",
+          "start_line": 9,
+          "end_line": 44
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 9,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "get_regions",
+          "source": "def get_regions(t, regions, group):"
+        },
+        {
+          "line": 13,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "get_regions",
+          "source": "region_name = region[0]"
+        },
+        {
+          "line": 17,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "get_regions",
+          "source": "\"ranges\": [],"
+        },
+        {
+          "line": 19,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "get_regions",
+          "source": "\"yaw_rotation\": [0, 0],"
+        },
+        {
+          "line": 27,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "get_regions",
+          "source": "elif attribute[0] == \":ranges\":"
+        },
+        {
+          "line": 32,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "get_regions",
+          "source": "region_dict[\"ranges\"].append([float(x) for x in rect_range])"
+        },
+        {
+          "line": 33,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "get_regions",
+          "source": "elif attribute[0] == \":yaw_rotation\":"
+        },
+        {
+          "line": 36,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "get_regions",
+          "source": "region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+        },
+        {
+          "line": 44,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "get_regions",
+          "source": "regions[target_name + \"_\" + region_name] = region_dict"
+        },
+        {
+          "line": 63,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "get_problem_info",
+          "source": "def get_problem_info(problem_filename):"
+        },
+        {
+          "line": 143,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "robosuite_parse_problem",
+          "source": "elif t == \":regions\":"
+        },
+        {
+          "line": 144,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "robosuite_parse_problem",
+          "source": "get_regions(t, regions, group)"
+        },
+        {
+          "line": 161,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "robosuite_parse_problem",
+          "source": "\"regions\": regions,"
+        }
+      ]
+    },
+    {
+      "path": "envs/regions/base_region_sampler.py",
+      "sha256": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+      "score": 53,
+      "match_count": 63,
+      "matched_pattern_names": [
+        "geometry_transform",
+        "placement_sampler"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "MultiRegionRandomSampler",
+          "kind": "ClassDef",
+          "start_line": 14,
+          "end_line": 217
+        },
+        {
+          "name": "MultiRegionRandomSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 38,
+          "end_line": 66
+        },
+        {
+          "name": "MultiRegionRandomSampler._sample_x",
+          "kind": "FunctionDef",
+          "start_line": 68,
+          "end_line": 80
+        },
+        {
+          "name": "MultiRegionRandomSampler._sample_y",
+          "kind": "FunctionDef",
+          "start_line": 82,
+          "end_line": 94
+        },
+        {
+          "name": "MultiRegionRandomSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 96,
+          "end_line": 125
+        },
+        {
+          "name": "MultiRegionRandomSampler.sample",
+          "kind": "FunctionDef",
+          "start_line": 127,
+          "end_line": 217
+        },
+        {
+          "name": "SiteRegionRandomSampler",
+          "kind": "ClassDef",
+          "start_line": 220,
+          "end_line": 456
+        },
+        {
+          "name": "SiteRegionRandomSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 244,
+          "end_line": 273
+        },
+        {
+          "name": "SiteRegionRandomSampler._sample_x",
+          "kind": "FunctionDef",
+          "start_line": 275,
+          "end_line": 287
+        },
+        {
+          "name": "SiteRegionRandomSampler._sample_y",
+          "kind": "FunctionDef",
+          "start_line": 289,
+          "end_line": 301
+        },
+        {
+          "name": "SiteRegionRandomSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 303,
+          "end_line": 362
+        },
+        {
+          "name": "SiteRegionRandomSampler.sample",
+          "kind": "FunctionDef",
+          "start_line": 364,
+          "end_line": 456
+        },
+        {
+          "name": "InSiteRegionRandomSampler",
+          "kind": "ClassDef",
+          "start_line": 459,
+          "end_line": 667
+        },
+        {
+          "name": "InSiteRegionRandomSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 483,
+          "end_line": 508
+        },
+        {
+          "name": "InSiteRegionRandomSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 510,
+          "end_line": 569
+        },
+        {
+          "name": "InSiteRegionRandomSampler.sample",
+          "kind": "FunctionDef",
+          "start_line": 571,
+          "end_line": 667
+        },
+        {
+          "name": "SiteSequentialCompositeSampler",
+          "kind": "ClassDef",
+          "start_line": 670,
+          "end_line": 804
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 679,
+          "end_line": 684
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.append_sampler",
+          "kind": "FunctionDef",
+          "start_line": 686,
+          "end_line": 703
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.hide",
+          "kind": "FunctionDef",
+          "start_line": 705,
+          "end_line": 722
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.add_objects",
+          "kind": "FunctionDef",
+          "start_line": 724,
+          "end_line": 730
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.add_objects_to_sampler",
+          "kind": "FunctionDef",
+          "start_line": 732,
+          "end_line": 756
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.reset",
+          "kind": "FunctionDef",
+          "start_line": 758,
+          "end_line": 764
+        },
+        {
+          "name": "SiteSequentialCompositeSampler.sample",
+          "kind": "FunctionDef",
+          "start_line": 766,
+          "end_line": 804
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 9,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": null,
+          "source": "from robosuite.utils.placement_samplers import ObjectPositionSampler"
+        },
+        {
+          "line": 10,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": null,
+          "source": "from robosuite.utils.transform_utils import quat_multiply"
+        },
+        {
+          "line": 11,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": null,
+          "source": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 14,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "MultiRegionRandomSampler",
+          "source": "class MultiRegionRandomSampler(ObjectPositionSampler):"
+        },
+        {
+          "line": 26,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler",
+          "source": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 33,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler",
+          "source": "reference_pos (3-array): global (x,y,z) position relative to which sampling will occur"
+        },
+        {
+          "line": 45,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 48,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 56,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "self.rotation_axis = rotation_axis"
+        },
+        {
+          "line": 64,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "reference_pos=reference_pos,"
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 115,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 117,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 123,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "self.rotation_axis"
+        },
+        {
+          "line": 129,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.sample",
+          "source": "Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+        },
+        {
+          "line": 136,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.sample",
+          "source": "relative to this sampler's `'reference_pos'` value."
+        },
+        {
+          "line": 150,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.sample",
+          "source": "base_offset = self.reference_pos"
+        },
+        {
+          "line": 220,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "SiteRegionRandomSampler",
+          "source": "class SiteRegionRandomSampler(ObjectPositionSampler):"
+        },
+        {
+          "line": 232,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler",
+          "source": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 239,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler",
+          "source": "reference_pos (3-array): global (x,y,z) position relative to which sampling will occur"
+        },
+        {
+          "line": 251,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 254,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 263,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.__init__",
+          "source": "self.rotation_axis = rotation_axis"
+        },
+        {
+          "line": 271,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.__init__",
+          "source": "reference_pos=reference_pos,"
+        },
+        {
+          "line": 324,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 326,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 327,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 330,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 334,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 338,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 350,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 352,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 354,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 360,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler._sample_quat",
+          "source": "self.rotation_axis"
+        },
+        {
+          "line": 366,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.sample",
+          "source": "Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+        },
+        {
+          "line": 373,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.sample",
+          "source": "relative to this sampler's `'reference_pos'` value."
+        },
+        {
+          "line": 387,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.sample",
+          "source": "base_offset = self.reference_pos"
+        },
+        {
+          "line": 417,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteRegionRandomSampler.sample",
+          "source": "T.convert_quat(ref_quat, to=\"xyzw\")"
+        },
+        {
+          "line": 471,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler",
+          "source": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 478,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler",
+          "source": "reference_pos (3-array): global (x,y,z) position relative to which sampling will occur"
+        },
+        {
+          "line": 490,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 493,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 504,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.__init__",
+          "source": "rotation_axis=rotation_axis,"
+        },
+        {
+          "line": 506,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.__init__",
+          "source": "reference_pos=reference_pos,"
+        },
+        {
+          "line": 531,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 533,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 534,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 537,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 541,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 545,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 557,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 559,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 561,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 567,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler._sample_quat",
+          "source": "self.rotation_axis"
+        },
+        {
+          "line": 573,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.sample",
+          "source": "Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+        },
+        {
+          "line": 580,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.sample",
+          "source": "relative to this sampler's `'reference_pos'` value."
+        },
+        {
+          "line": 594,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.sample",
+          "source": "base_offset = self.reference_pos"
+        },
+        {
+          "line": 624,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "InSiteRegionRandomSampler.sample",
+          "source": "T.convert_quat(ref_quat, to=\"xyzw\")"
+        },
+        {
+          "line": 670,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "SiteSequentialCompositeSampler",
+          "source": "class SiteSequentialCompositeSampler(ObjectPositionSampler):"
+        },
+        {
+          "line": 690,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "SiteSequentialCompositeSampler.append_sampler",
+          "source": "sampler (ObjectPositionSampler): sampler to add"
+        },
+        {
+          "line": 711,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "SiteSequentialCompositeSampler.hide",
+          "source": "sampler = UniformRandomSampler("
+        },
+        {
+          "line": 717,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteSequentialCompositeSampler.hide",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 777,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "SiteSequentialCompositeSampler.sample",
+          "source": "relative to this sampler's `'reference_pos'` value."
+        }
+      ]
+    },
+    {
+      "path": "envs/regions/workspace_region_sampler.py",
+      "sha256": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+      "score": 53,
+      "match_count": 44,
+      "matched_pattern_names": [
+        "geometry_transform",
+        "region_sampler"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "TableRegionSampler",
+          "kind": "ClassDef",
+          "start_line": 7,
+          "end_line": 94
+        },
+        {
+          "name": "TableRegionSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 8,
+          "end_line": 33
+        },
+        {
+          "name": "TableRegionSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 35,
+          "end_line": 94
+        },
+        {
+          "name": "Libero100TableRegionSampler",
+          "kind": "ClassDef",
+          "start_line": 97,
+          "end_line": 184
+        },
+        {
+          "name": "Libero100TableRegionSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 98,
+          "end_line": 123
+        },
+        {
+          "name": "Libero100TableRegionSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 125,
+          "end_line": 184
+        },
+        {
+          "name": "ObjectBasedSampler",
+          "kind": "ClassDef",
+          "start_line": 187,
+          "end_line": 274
+        },
+        {
+          "name": "ObjectBasedSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 188,
+          "end_line": 213
+        },
+        {
+          "name": "ObjectBasedSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 215,
+          "end_line": 274
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": null,
+          "source": "from .base_region_sampler import MultiRegionRandomSampler"
+        },
+        {
+          "line": 4,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": null,
+          "source": "from robosuite.utils.transform_utils import quat_multiply"
+        },
+        {
+          "line": 15,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 18,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 28,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler.__init__",
+          "source": "rotation_axis,"
+        },
+        {
+          "line": 31,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler.__init__",
+          "source": "reference_pos,"
+        },
+        {
+          "line": 56,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 58,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 59,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 62,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 70,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 82,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 86,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 92,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "TableRegionSampler._sample_quat",
+          "source": "self.rotation_axis"
+        },
+        {
+          "line": 105,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 108,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 118,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler.__init__",
+          "source": "rotation_axis,"
+        },
+        {
+          "line": 121,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler.__init__",
+          "source": "reference_pos,"
+        },
+        {
+          "line": 146,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 148,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 149,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 152,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 156,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 160,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 172,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 174,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 176,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 182,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "Libero100TableRegionSampler._sample_quat",
+          "source": "self.rotation_axis"
+        },
+        {
+          "line": 195,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 198,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 208,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler.__init__",
+          "source": "rotation_axis,"
+        },
+        {
+          "line": 211,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler.__init__",
+          "source": "reference_pos,"
+        },
+        {
+          "line": 236,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "rotation_axis = list(self.rotation.keys())[i]"
+        },
+        {
+          "line": 238,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "high=max(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 239,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "low=min(self.rotation[rotation_axis]),"
+        },
+        {
+          "line": 242,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "if rotation_axis == \"x\":"
+        },
+        {
+          "line": 246,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "elif rotation_axis == \"y\":"
+        },
+        {
+          "line": 250,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "elif rotation_axis == \"z\":"
+        },
+        {
+          "line": 262,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 264,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 266,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 272,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "ObjectBasedSampler._sample_quat",
+          "source": "self.rotation_axis"
+        }
+      ]
+    },
+    {
+      "path": "envs/problems/libero_coffee_table_manipulation.py",
+      "sha256": "cd04e469c3e8852421cbec73c92c4bbe135ef8eb0a36c12851eb912101a3cd94",
+      "score": 39,
+      "match_count": 14,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 60,
+          "end_line": 127
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem"
+        },
+        {
+          "line": 13,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation.__init__",
+          "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+        },
+        {
+          "line": 38,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation.__init__",
+          "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+        },
+        {
+          "line": 63,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "region_dict = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 64,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "for object_region_name in list(region_dict.keys()):"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "if \"coffee_table\" in object_region_name:"
+        },
+        {
+          "line": 67,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+        },
+        {
+          "line": 75,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "name=object_region_name,"
+        },
+        {
+          "line": 76,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+        },
+        {
+          "line": 80,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = target_zone"
+        },
+        {
+          "line": 98,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "# This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+        },
+        {
+          "line": 109,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "if site_name == object_region_name:"
+        },
+        {
+          "line": 110,
+          "patterns": [
+            "region_target",
+            "site_construction"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = SiteObject("
+        },
+        {
+          "line": 117,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Coffee_Table_Manipulation._load_sites_in_arena",
+          "source": "site_pos=site.get(\"pos\"),"
+        }
+      ]
+    },
+    {
+      "path": "envs/problems/libero_floor_manipulation.py",
+      "sha256": "38fce9925399651977033647525a64c28f50d45a110d72ecf35efa92054e9234",
+      "score": 39,
+      "match_count": 14,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 59,
+          "end_line": 126
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem"
+        },
+        {
+          "line": 13,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Floor_Manipulation.__init__",
+          "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+        },
+        {
+          "line": 37,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Floor_Manipulation.__init__",
+          "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+        },
+        {
+          "line": 62,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "region_dict = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 63,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "for object_region_name in list(region_dict.keys()):"
+        },
+        {
+          "line": 65,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "if \"floor\" in object_region_name:"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+        },
+        {
+          "line": 74,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "name=object_region_name,"
+        },
+        {
+          "line": 75,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+        },
+        {
+          "line": 79,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = target_zone"
+        },
+        {
+          "line": 97,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "# This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+        },
+        {
+          "line": 108,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "if site_name == object_region_name:"
+        },
+        {
+          "line": 109,
+          "patterns": [
+            "region_target",
+            "site_construction"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = SiteObject("
+        },
+        {
+          "line": 116,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Floor_Manipulation._load_sites_in_arena",
+          "source": "site_pos=site.get(\"pos\"),"
+        }
+      ]
+    },
+    {
+      "path": "envs/problems/libero_kitchen_tabletop_manipulation.py",
+      "sha256": "e5ea541118d19aa120d08ffec655da0f65d2e2a21c2045cd49e7e0a73f695cd3",
+      "score": 39,
+      "match_count": 14,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 63,
+          "end_line": 130
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem"
+        },
+        {
+          "line": 13,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation.__init__",
+          "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+        },
+        {
+          "line": 42,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation.__init__",
+          "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "region_dict = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 67,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "for object_region_name in list(region_dict.keys()):"
+        },
+        {
+          "line": 69,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if \"kitchen_table\" in object_region_name:"
+        },
+        {
+          "line": 70,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+        },
+        {
+          "line": 78,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "name=object_region_name,"
+        },
+        {
+          "line": 79,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = target_zone"
+        },
+        {
+          "line": 101,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "# This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+        },
+        {
+          "line": 112,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if site_name == object_region_name:"
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "region_target",
+            "site_construction"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = SiteObject("
+        },
+        {
+          "line": 120,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Kitchen_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "site_pos=site.get(\"pos\"),"
+        }
+      ]
+    },
+    {
+      "path": "envs/problems/libero_living_room_tabletop_manipulation.py",
+      "sha256": "a13bc0a92ff746d572a6d76e09add98dafad70d88928555068728641c6c9de10",
+      "score": 39,
+      "match_count": 14,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 63,
+          "end_line": 130
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem"
+        },
+        {
+          "line": 13,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation.__init__",
+          "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+        },
+        {
+          "line": 42,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation.__init__",
+          "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "region_dict = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 67,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "for object_region_name in list(region_dict.keys()):"
+        },
+        {
+          "line": 69,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if \"living_room_table\" in object_region_name:"
+        },
+        {
+          "line": 70,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+        },
+        {
+          "line": 78,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "name=object_region_name,"
+        },
+        {
+          "line": 79,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = target_zone"
+        },
+        {
+          "line": 101,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "# This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+        },
+        {
+          "line": 112,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if site_name == object_region_name:"
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "region_target",
+            "site_construction"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = SiteObject("
+        },
+        {
+          "line": 120,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Living_Room_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "site_pos=site.get(\"pos\"),"
+        }
+      ]
+    },
+    {
+      "path": "envs/problems/libero_study_tabletop_manipulation.py",
+      "sha256": "a25d06b4dda1ecd5dbf7083145cc2720639db55c0485ca0983da0202a2e756ca",
+      "score": 39,
+      "match_count": 14,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 63,
+          "end_line": 131
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem"
+        },
+        {
+          "line": 13,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation.__init__",
+          "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+        },
+        {
+          "line": 41,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation.__init__",
+          "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "region_dict = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 67,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "for object_region_name in list(region_dict.keys()):"
+        },
+        {
+          "line": 69,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if \"study_table\" in object_region_name:"
+        },
+        {
+          "line": 70,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+        },
+        {
+          "line": 78,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "name=object_region_name,"
+        },
+        {
+          "line": 79,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = target_zone"
+        },
+        {
+          "line": 102,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "# This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if site_name == object_region_name:"
+        },
+        {
+          "line": 114,
+          "patterns": [
+            "region_target",
+            "site_construction"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = SiteObject("
+        },
+        {
+          "line": 121,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Study_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "site_pos=site.get(\"pos\"),"
+        }
+      ]
+    },
+    {
+      "path": "envs/problems/libero_tabletop_manipulation.py",
+      "sha256": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+      "score": 39,
+      "match_count": 14,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "bddl_region_definitions",
+        "region_target",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "kind": "FunctionDef",
+          "start_line": 62,
+          "end_line": 129
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 2,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.bddl_base_domain import BDDLBaseDomain, register_problem"
+        },
+        {
+          "line": 12,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Tabletop_Manipulation.__init__",
+          "source": "def __init__(self, bddl_file_name, *args, **kwargs):"
+        },
+        {
+          "line": 40,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "Libero_Tabletop_Manipulation.__init__",
+          "source": "super().__init__(bddl_file_name, *args, **kwargs)"
+        },
+        {
+          "line": 65,
+          "patterns": [
+            "bddl_region_definitions"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "region_dict = self.parsed_problem[\"regions\"]"
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "for object_region_name in list(region_dict.keys()):"
+        },
+        {
+          "line": 68,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if \"main_table\" in object_region_name:"
+        },
+        {
+          "line": 69,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+        },
+        {
+          "line": 77,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "name=object_region_name,"
+        },
+        {
+          "line": 78,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "rgba=region_dict[object_region_name][\"rgba\"],"
+        },
+        {
+          "line": 82,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = target_zone"
+        },
+        {
+          "line": 100,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "# This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+        },
+        {
+          "line": 111,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "if site_name == object_region_name:"
+        },
+        {
+          "line": 112,
+          "patterns": [
+            "region_target",
+            "site_construction"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "object_sites_dict[object_region_name] = SiteObject("
+        },
+        {
+          "line": 119,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "Libero_Tabletop_Manipulation._load_sites_in_arena",
+          "source": "site_pos=site.get(\"pos\"),"
+        }
+      ]
+    },
+    {
+      "path": "utils/mu_utils.py",
+      "sha256": "98fd321045dc5687722c89a79e64a7a3583b47cbed948aebfac98e3243d18bc9",
+      "score": 34,
+      "match_count": 9,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_region_parser",
+        "bddl_yaw_rotation",
+        "region_sampler",
+        "region_target"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "InitialSceneTemplates.define_regions",
+          "kind": "FunctionDef",
+          "start_line": 97,
+          "end_line": 99
+        },
+        {
+          "name": "InitialSceneTemplates.get_region_dict",
+          "kind": "FunctionDef",
+          "start_line": 101,
+          "end_line": 127
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 5,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": null,
+          "source": "get_affordance_region_kwargs_list_from_fixture_info,"
+        },
+        {
+          "line": 73,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "InitialSceneTemplates.__init__",
+          "source": "self.affordance_region_kwargs_list = ("
+        },
+        {
+          "line": 74,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "InitialSceneTemplates.__init__",
+          "source": "get_affordance_region_kwargs_list_from_fixture_info("
+        },
+        {
+          "line": 101,
+          "patterns": [
+            "bddl_region_parser"
+          ],
+          "owner": "InitialSceneTemplates.get_region_dict",
+          "source": "def get_region_dict("
+        },
+        {
+          "line": 104,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "InitialSceneTemplates.get_region_dict",
+          "source": "region_name,"
+        },
+        {
+          "line": 107,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "InitialSceneTemplates.get_region_dict",
+          "source": "yaw_rotation=(0.0, 0.0),"
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "region_target"
+          ],
+          "owner": "InitialSceneTemplates.get_region_dict",
+          "source": "region_name: {"
+        },
+        {
+          "line": 115,
+          "patterns": [
+            "bddl_coordinate_ranges"
+          ],
+          "owner": "InitialSceneTemplates.get_region_dict",
+          "source": "\"ranges\": ["
+        },
+        {
+          "line": 123,
+          "patterns": [
+            "bddl_yaw_rotation"
+          ],
+          "owner": "InitialSceneTemplates.get_region_dict",
+          "source": "\"yaw_rotation\": [yaw_rotation],"
+        }
+      ]
+    },
+    {
+      "path": "envs/regions/__init__.py",
+      "sha256": "64fd7ecbbb1b7fe04b0c2240e0f6c79419cba1b29db8f7f13a91ab2718cce5ed",
+      "score": 25,
+      "match_count": 12,
+      "matched_pattern_names": [
+        "region_sampler"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "update_region_samplers",
+          "kind": "FunctionDef",
+          "start_line": 28,
+          "end_line": 38
+        },
+        {
+          "name": "get_region_samplers",
+          "kind": "FunctionDef",
+          "start_line": 41,
+          "end_line": 42
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 1,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": null,
+          "source": "from .base_region_sampler import *"
+        },
+        {
+          "line": 2,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": null,
+          "source": "from .workspace_region_sampler import *"
+        },
+        {
+          "line": 11,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": null,
+          "source": "value: lower-case naming, {problem_name}.{region_sampler_class_name}"
+        },
+        {
+          "line": 14,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": null,
+          "source": "REGION_SAMPLERS = {"
+        },
+        {
+          "line": 28,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "update_region_samplers",
+          "source": "def update_region_samplers("
+        },
+        {
+          "line": 29,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "update_region_samplers",
+          "source": "problem_name, region_sampler_name, region_sampler_class_name"
+        },
+        {
+          "line": 34,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "update_region_samplers",
+          "source": "if problem_name not in REGION_SAMPLERS:"
+        },
+        {
+          "line": 35,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "update_region_samplers",
+          "source": "REGION_SAMPLERS[problem_name] = {}"
+        },
+        {
+          "line": 36,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "update_region_samplers",
+          "source": "REGION_SAMPLERS[problem_name][region_sampler_name] = eval("
+        },
+        {
+          "line": 37,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "update_region_samplers",
+          "source": "f\"{problem_name}.{region_sampler_class_name}\""
+        },
+        {
+          "line": 41,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "get_region_samplers",
+          "source": "def get_region_samplers(problem_name, region_sampler_name):"
+        },
+        {
+          "line": 42,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "get_region_samplers",
+          "source": "return REGION_SAMPLERS[problem_name][region_sampler_name]"
+        }
+      ]
+    },
+    {
+      "path": "envs/utils.py",
+      "sha256": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a",
+      "score": 25,
+      "match_count": 15,
+      "matched_pattern_names": [
+        "geometry_transform",
+        "placement_sampler"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "MultiRegionRandomSampler",
+          "kind": "ClassDef",
+          "start_line": 12,
+          "end_line": 218
+        },
+        {
+          "name": "MultiRegionRandomSampler.__init__",
+          "kind": "FunctionDef",
+          "start_line": 36,
+          "end_line": 65
+        },
+        {
+          "name": "MultiRegionRandomSampler._sample_x",
+          "kind": "FunctionDef",
+          "start_line": 67,
+          "end_line": 79
+        },
+        {
+          "name": "MultiRegionRandomSampler._sample_y",
+          "kind": "FunctionDef",
+          "start_line": 81,
+          "end_line": 93
+        },
+        {
+          "name": "MultiRegionRandomSampler._sample_quat",
+          "kind": "FunctionDef",
+          "start_line": 95,
+          "end_line": 125
+        },
+        {
+          "name": "MultiRegionRandomSampler.sample",
+          "kind": "FunctionDef",
+          "start_line": 127,
+          "end_line": 218
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 9,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": null,
+          "source": "from robosuite.utils.placement_samplers import ObjectPositionSampler"
+        },
+        {
+          "line": 12,
+          "patterns": [
+            "placement_sampler"
+          ],
+          "owner": "MultiRegionRandomSampler",
+          "source": "class MultiRegionRandomSampler(ObjectPositionSampler):"
+        },
+        {
+          "line": 24,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler",
+          "source": "rotation_axis (str): Can be 'x', 'y', or 'z'. Axis about which to apply the requested rotation"
+        },
+        {
+          "line": 31,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler",
+          "source": "reference_pos (3-array): global (x,y,z) position relative to which sampling will occur"
+        },
+        {
+          "line": 43,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "rotation_axis=\"z\","
+        },
+        {
+          "line": 46,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "reference_pos=(0, 0, 0),"
+        },
+        {
+          "line": 55,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "self.rotation_axis = rotation_axis"
+        },
+        {
+          "line": 63,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.__init__",
+          "source": "reference_pos=reference_pos,"
+        },
+        {
+          "line": 113,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "if self.rotation_axis == \"x\":"
+        },
+        {
+          "line": 115,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"y\":"
+        },
+        {
+          "line": 117,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "elif self.rotation_axis == \"z\":"
+        },
+        {
+          "line": 123,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler._sample_quat",
+          "source": "self.rotation_axis"
+        },
+        {
+          "line": 129,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.sample",
+          "source": "Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+        },
+        {
+          "line": 136,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.sample",
+          "source": "relative to this sampler's `'reference_pos'` value."
+        },
+        {
+          "line": 150,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": "MultiRegionRandomSampler.sample",
+          "source": "base_offset = self.reference_pos"
+        }
+      ]
+    },
+    {
+      "path": "envs/objects/target_zones.py",
+      "sha256": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+      "score": 23,
+      "match_count": 13,
+      "matched_pattern_names": [
+        "geometry_transform",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [],
+      "matching_lines": [
+        {
+          "line": 3,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": null,
+          "source": "import robosuite.utils.transform_utils as T"
+        },
+        {
+          "line": 20,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": null,
+          "source": "from libero.libero.envs.objects.site_object import SiteObject"
+        },
+        {
+          "line": 29,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone",
+          "source": "class TargetZone(SiteObject):"
+        },
+        {
+          "line": 40,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.__init__",
+          "source": "# site_pos=\"0 0 0\","
+        },
+        {
+          "line": 54,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.__init__",
+          "source": "site_pos=array_to_string(self.pos),"
+        },
+        {
+          "line": 60,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.in_box",
+          "source": "Checks whether the object is contained within this SiteObject."
+        },
+        {
+          "line": 61,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.in_box",
+          "source": "Useful for when the CompositeObject has holes and the object should"
+        },
+        {
+          "line": 63,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.in_box",
+          "source": "object as a point, and the SiteObject as an axis-aligned grid."
+        },
+        {
+          "line": 65,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.in_box",
+          "source": "this_position: 3D position of this SiteObject"
+        },
+        {
+          "line": 79,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.on_top",
+          "source": "Checks whether the object is contained within this SiteObject."
+        },
+        {
+          "line": 80,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.on_top",
+          "source": "Useful for when the CompositeObject has holes and the object should"
+        },
+        {
+          "line": 82,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.on_top",
+          "source": "object as a point, and the SiteObject as an axis-aligned grid."
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "TargetZone.on_top",
+          "source": "this_position: 3D position of this SiteObject"
+        }
+      ]
+    },
+    {
+      "path": "utils/task_generation_utils.py",
+      "sha256": "262c952f6484bbc2f39ee33e634662ed47b8e564509df737a3dbad01cb23301a",
+      "score": 23,
+      "match_count": 8,
+      "matched_pattern_names": [
+        "bddl_coordinate_ranges",
+        "bddl_environment",
+        "region_sampler"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "generate_bddl_from_task_info",
+          "kind": "FunctionDef",
+          "start_line": 54,
+          "end_line": 91
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 57,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "bddl_file_names = []"
+        },
+        {
+          "line": 72,
+          "patterns": [
+            "bddl_coordinate_ranges",
+            "region_sampler"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "xy_region_kwargs_list=scene.xy_region_kwargs_list,"
+        },
+        {
+          "line": 73,
+          "patterns": [
+            "region_sampler"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "affordance_region_kwargs_list=scene.affordance_region_kwargs_list,"
+        },
+        {
+          "line": 81,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "bddl_file_name = save_to_file("
+        },
+        {
+          "line": 84,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "if bddl_file_name in bddl_file_names:"
+        },
+        {
+          "line": 85,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "print(bddl_file_name)"
+        },
+        {
+          "line": 86,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "bddl_file_names.append(bddl_file_name)"
+        },
+        {
+          "line": 91,
+          "patterns": [
+            "bddl_environment"
+          ],
+          "owner": "generate_bddl_from_task_info",
+          "source": "return bddl_file_names, failures"
+        }
+      ]
+    },
+    {
+      "path": "envs/objects/site_object.py",
+      "sha256": "4907bf2550945c395b85fd92725763ada4da533ad50966eb179e637dabeeebf6",
+      "score": 22,
+      "match_count": 12,
+      "matched_pattern_names": [
+        "geometry_transform",
+        "site_construction"
+      ],
+      "ast_status": "PARSED",
+      "relevant_symbols": [
+        {
+          "name": "SiteObject",
+          "kind": "ClassDef",
+          "start_line": 12,
+          "end_line": 80
+        },
+        {
+          "name": "SiteObject.__init__",
+          "kind": "FunctionDef",
+          "start_line": 13,
+          "end_line": 33
+        },
+        {
+          "name": "SiteObject.in_box",
+          "kind": "FunctionDef",
+          "start_line": 35,
+          "end_line": 56
+        },
+        {
+          "name": "SiteObject.__str__",
+          "kind": "FunctionDef",
+          "start_line": 58,
+          "end_line": 61
+        },
+        {
+          "name": "SiteObject.under",
+          "kind": "FunctionDef",
+          "start_line": 63,
+          "end_line": 80
+        }
+      ],
+      "matching_lines": [
+        {
+          "line": 5,
+          "patterns": [
+            "geometry_transform"
+          ],
+          "owner": null,
+          "source": "import robosuite.utils.transform_utils as transform_utils"
+        },
+        {
+          "line": 12,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject",
+          "source": "class SiteObject:"
+        },
+        {
+          "line": 21,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.__init__",
+          "source": "site_pos=\"0 0 0\","
+        },
+        {
+          "line": 28,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.__init__",
+          "source": "self.site_pos = string_to_array(site_pos)"
+        },
+        {
+          "line": 37,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.in_box",
+          "source": "Checks whether the object is contained within this SiteObject."
+        },
+        {
+          "line": 38,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.in_box",
+          "source": "Useful for when the CompositeObject has holes and the object should"
+        },
+        {
+          "line": 40,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.in_box",
+          "source": "object as a point, and the SiteObject as an axis-aligned grid."
+        },
+        {
+          "line": 42,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.in_box",
+          "source": "this_position: 3D position of this SiteObject"
+        },
+        {
+          "line": 65,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.under",
+          "source": "Checks whether an object is on this SiteObject."
+        },
+        {
+          "line": 66,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.under",
+          "source": "Useful for when the CompositeObject has holes and the object should"
+        },
+        {
+          "line": 68,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.under",
+          "source": "object as a point, and the SiteObject as an axis-aligned grid."
+        },
+        {
+          "line": 70,
+          "patterns": [
+            "site_construction"
+          ],
+          "owner": "SiteObject.under",
+          "source": "this_position: 3D position of this SiteObject"
+        }
+      ]
+    }
+  ],
+  "skipped_or_unparsed_sources": [],
+  "static_source_inventory_completed": true,
+  "static_source_runtime_call_path_verified": false,
+  "original_libero_source_identity_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "bddl_xml_semantic_consistency_verified": false,
+  "coordinate_frame_equivalence_verified": false,
+  "mujoco_inherited_defaults_resolved": false,
+  "compiled_site_world_positions_computed": false,
+  "libero_region_runtime_semantics_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "historical_asset_identity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
