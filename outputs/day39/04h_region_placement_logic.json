@@ -1,0 +1,5497 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_geometry_conversion_placement_logic",
+  "baseline_commit": "71b293a",
+  "recorded_at": "2026-10-25T00:48:54.139751+08:00",
+  "status": "STATIC_REGION_PLACEMENT_IMPLEMENTATION_AUDIT_COMPLETED",
+  "prior_block4g_verified": true,
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "rectangle2xyrange_discovery": {
+    "python_files_scanned": 56,
+    "function_name": "rectangle2xyrange",
+    "definitions": [
+      {
+        "file": "envs/utils.py",
+        "source_sha256": "81813480479dbd7fd938479dcdc17c258608b3ea4efdefc3e13aff100a89fd6a",
+        "definition": {
+          "found": true,
+          "start_line": 283,
+          "end_line": 289,
+          "source": {
+            "start_line": 283,
+            "end_line": 289,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 283,
+                "text": "def rectangle2xyrange(rect_ranges):"
+              },
+              {
+                "line": 284,
+                "text": "    x_ranges = []"
+              },
+              {
+                "line": 285,
+                "text": "    y_ranges = []"
+              },
+              {
+                "line": 286,
+                "text": "    for rect_range in rect_ranges:"
+              },
+              {
+                "line": 287,
+                "text": "        x_ranges.append([rect_range[0], rect_range[2]])"
+              },
+              {
+                "line": 288,
+                "text": "        y_ranges.append([rect_range[1], rect_range[3]])"
+              },
+              {
+                "line": 289,
+                "text": "    return x_ranges, y_ranges"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 4,
+            "statements": [
+              {
+                "line": 284,
+                "kind": "Assign",
+                "expression": "x_ranges = []"
+              },
+              {
+                "line": 285,
+                "kind": "Assign",
+                "expression": "y_ranges = []"
+              },
+              {
+                "line": 286,
+                "kind": "For",
+                "expression": "rect_range in rect_ranges"
+              },
+              {
+                "line": 289,
+                "kind": "Return",
+                "expression": "(x_ranges, y_ranges)"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 2,
+            "calls": [
+              {
+                "line": 287,
+                "callee": "x_ranges.append"
+              },
+              {
+                "line": 288,
+                "callee": "y_ranges.append"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 7,
+          "relevant_lines": [
+            {
+              "line": 283,
+              "text": "def rectangle2xyrange(rect_ranges):"
+            },
+            {
+              "line": 284,
+              "text": "x_ranges = []"
+            },
+            {
+              "line": 285,
+              "text": "y_ranges = []"
+            },
+            {
+              "line": 286,
+              "text": "for rect_range in rect_ranges:"
+            },
+            {
+              "line": 287,
+              "text": "x_ranges.append([rect_range[0], rect_range[2]])"
+            },
+            {
+              "line": 288,
+              "text": "y_ranges.append([rect_range[1], rect_range[3]])"
+            },
+            {
+              "line": 289,
+              "text": "return x_ranges, y_ranges"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        }
+      }
+    ],
+    "skipped_sources": []
+  },
+  "targeted_source_file_count": 6,
+  "targeted_function_count": 10,
+  "targeted_source_results": {
+    "envs/bddl_utils.py": {
+      "sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "functions": {
+        "get_regions": {
+          "found": true,
+          "start_line": 9,
+          "end_line": 44,
+          "source": {
+            "start_line": 9,
+            "end_line": 44,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 9,
+                "text": "def get_regions(t, regions, group):"
+              },
+              {
+                "line": 10,
+                "text": "    group.pop(0)"
+              },
+              {
+                "line": 11,
+                "text": "    while group:"
+              },
+              {
+                "line": 12,
+                "text": "        region = group.pop(0)"
+              },
+              {
+                "line": 13,
+                "text": "        region_name = region[0]"
+              },
+              {
+                "line": 14,
+                "text": "        target_name = None"
+              },
+              {
+                "line": 15,
+                "text": "        region_dict = {"
+              },
+              {
+                "line": 16,
+                "text": "            \"target\": None,"
+              },
+              {
+                "line": 17,
+                "text": "            \"ranges\": [],"
+              },
+              {
+                "line": 18,
+                "text": "            \"extra\": [],"
+              },
+              {
+                "line": 19,
+                "text": "            \"yaw_rotation\": [0, 0],"
+              },
+              {
+                "line": 20,
+                "text": "            \"rgba\": [0, 0, 1, 0],"
+              },
+              {
+                "line": 21,
+                "text": "        }"
+              },
+              {
+                "line": 22,
+                "text": "        for attribute in region[1:]:"
+              },
+              {
+                "line": 23,
+                "text": "            if attribute[0] == \":target\":"
+              },
+              {
+                "line": 24,
+                "text": "                assert len(attribute) == 2"
+              },
+              {
+                "line": 25,
+                "text": "                region_dict[\"target\"] = attribute[1]"
+              },
+              {
+                "line": 26,
+                "text": "                target_name = attribute[1]"
+              },
+              {
+                "line": 27,
+                "text": "            elif attribute[0] == \":ranges\":"
+              },
+              {
+                "line": 28,
+                "text": "                for rect_range in attribute[1]:"
+              },
+              {
+                "line": 29,
+                "text": "                    assert ("
+              },
+              {
+                "line": 30,
+                "text": "                        len(rect_range) == 4"
+              },
+              {
+                "line": 31,
+                "text": "                    ), f\"Dimension of rectangular range mismatched!!, supposed to be 4, only found {len(rect_range)}\""
+              },
+              {
+                "line": 32,
+                "text": "                    region_dict[\"ranges\"].append([float(x) for x in rect_range])"
+              },
+              {
+                "line": 33,
+                "text": "            elif attribute[0] == \":yaw_rotation\":"
+              },
+              {
+                "line": 34,
+                "text": "                # print(attribute[1])"
+              },
+              {
+                "line": 35,
+                "text": "                for value in attribute[1]:"
+              },
+              {
+                "line": 36,
+                "text": "                    region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+              },
+              {
+                "line": 37,
+                "text": "            elif attribute[0] == \":rgba\":"
+              },
+              {
+                "line": 38,
+                "text": "                assert ("
+              },
+              {
+                "line": 39,
+                "text": "                    len(attribute[1]) == 4"
+              },
+              {
+                "line": 40,
+                "text": "                ), f\"Missing specification for rgba color, supposed to be 4 dimension, but only got  {attribute[1]}\""
+              },
+              {
+                "line": 41,
+                "text": "                region_dict[\"rgba\"] = [float(x) for x in attribute[1]]"
+              },
+              {
+                "line": 42,
+                "text": "            else:"
+              },
+              {
+                "line": 43,
+                "text": "                raise NotImplementedError"
+              },
+              {
+                "line": 44,
+                "text": "        regions[target_name + \"_\" + region_name] = region_dict"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 20,
+            "statements": [
+              {
+                "line": 11,
+                "kind": "While",
+                "expression": "group"
+              },
+              {
+                "line": 12,
+                "kind": "Assign",
+                "expression": "region = group.pop(0)"
+              },
+              {
+                "line": 13,
+                "kind": "Assign",
+                "expression": "region_name = region[0]"
+              },
+              {
+                "line": 14,
+                "kind": "Assign",
+                "expression": "target_name = None"
+              },
+              {
+                "line": 15,
+                "kind": "Assign",
+                "expression": "region_dict = {'target': None, 'ranges': [], 'extra': [], 'yaw_rotation': [0, 0], 'rgba': [0, 0, 1, 0]}"
+              },
+              {
+                "line": 22,
+                "kind": "For",
+                "expression": "attribute in region[1:]"
+              },
+              {
+                "line": 23,
+                "kind": "If",
+                "expression": "attribute[0] == ':target'"
+              },
+              {
+                "line": 24,
+                "kind": "Assert",
+                "expression": "len(attribute) == 2"
+              },
+              {
+                "line": 25,
+                "kind": "Assign",
+                "expression": "region_dict['target'] = attribute[1]"
+              },
+              {
+                "line": 26,
+                "kind": "Assign",
+                "expression": "target_name = attribute[1]"
+              },
+              {
+                "line": 27,
+                "kind": "If",
+                "expression": "attribute[0] == ':ranges'"
+              },
+              {
+                "line": 28,
+                "kind": "For",
+                "expression": "rect_range in attribute[1]"
+              },
+              {
+                "line": 29,
+                "kind": "Assert",
+                "expression": "len(rect_range) == 4"
+              },
+              {
+                "line": 33,
+                "kind": "If",
+                "expression": "attribute[0] == ':yaw_rotation'"
+              },
+              {
+                "line": 35,
+                "kind": "For",
+                "expression": "value in attribute[1]"
+              },
+              {
+                "line": 36,
+                "kind": "Assign",
+                "expression": "region_dict['yaw_rotation'] = [eval(x) for x in value]"
+              },
+              {
+                "line": 37,
+                "kind": "If",
+                "expression": "attribute[0] == ':rgba'"
+              },
+              {
+                "line": 38,
+                "kind": "Assert",
+                "expression": "len(attribute[1]) == 4"
+              },
+              {
+                "line": 41,
+                "kind": "Assign",
+                "expression": "region_dict['rgba'] = [float(x) for x in attribute[1]]"
+              },
+              {
+                "line": 44,
+                "kind": "Assign",
+                "expression": "regions[target_name + '_' + region_name] = region_dict"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 10,
+            "calls": [
+              {
+                "line": 10,
+                "callee": "group.pop"
+              },
+              {
+                "line": 12,
+                "callee": "group.pop"
+              },
+              {
+                "line": 24,
+                "callee": "len"
+              },
+              {
+                "line": 30,
+                "callee": "len"
+              },
+              {
+                "line": 31,
+                "callee": "len"
+              },
+              {
+                "line": 32,
+                "callee": "float"
+              },
+              {
+                "line": 32,
+                "callee": "region_dict['ranges'].append"
+              },
+              {
+                "line": 36,
+                "callee": "eval"
+              },
+              {
+                "line": 39,
+                "callee": "len"
+              },
+              {
+                "line": 41,
+                "callee": "float"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": [
+              {
+                "line": 36,
+                "function": "eval",
+                "argument_expressions": [
+                  "x"
+                ],
+                "executed": false,
+                "input_trust_verified": false
+              }
+            ]
+          },
+          "relevant_line_count": 8,
+          "relevant_lines": [
+            {
+              "line": 9,
+              "text": "def get_regions(t, regions, group):"
+            },
+            {
+              "line": 17,
+              "text": "\"ranges\": [],"
+            },
+            {
+              "line": 19,
+              "text": "\"yaw_rotation\": [0, 0],"
+            },
+            {
+              "line": 27,
+              "text": "elif attribute[0] == \":ranges\":"
+            },
+            {
+              "line": 32,
+              "text": "region_dict[\"ranges\"].append([float(x) for x in rect_range])"
+            },
+            {
+              "line": 33,
+              "text": "elif attribute[0] == \":yaw_rotation\":"
+            },
+            {
+              "line": 36,
+              "text": "region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+            },
+            {
+              "line": 44,
+              "text": "regions[target_name + \"_\" + region_name] = region_dict"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        }
+      }
+    },
+    "envs/bddl_base_domain.py": {
+      "sha256": "055836670ac5fcac7e033fc86404718fd53854996e5776b1ff68b646f7bbcc9d",
+      "functions": {
+        "BDDLBaseDomain.__init__": {
+          "found": true,
+          "start_line": 42,
+          "end_line": 160,
+          "source": {
+            "start_line": 42,
+            "end_line": 160,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 42,
+                "text": "    def __init__("
+              },
+              {
+                "line": 43,
+                "text": "        self,"
+              },
+              {
+                "line": 44,
+                "text": "        bddl_file_name,"
+              },
+              {
+                "line": 45,
+                "text": "        robots,"
+              },
+              {
+                "line": 46,
+                "text": "        env_configuration=\"default\","
+              },
+              {
+                "line": 47,
+                "text": "        controller_configs=None,"
+              },
+              {
+                "line": 48,
+                "text": "        gripper_types=\"default\","
+              },
+              {
+                "line": 49,
+                "text": "        initialization_noise=\"default\","
+              },
+              {
+                "line": 50,
+                "text": "        use_latch=False,"
+              },
+              {
+                "line": 51,
+                "text": "        use_camera_obs=True,"
+              },
+              {
+                "line": 52,
+                "text": "        use_object_obs=True,"
+              },
+              {
+                "line": 53,
+                "text": "        reward_scale=1.0,"
+              },
+              {
+                "line": 54,
+                "text": "        reward_shaping=False,"
+              },
+              {
+                "line": 55,
+                "text": "        placement_initializer=None,"
+              },
+              {
+                "line": 56,
+                "text": "        object_property_initializers=None,"
+              },
+              {
+                "line": 57,
+                "text": "        has_renderer=False,"
+              },
+              {
+                "line": 58,
+                "text": "        has_offscreen_renderer=True,"
+              },
+              {
+                "line": 59,
+                "text": "        render_camera=\"frontview\","
+              },
+              {
+                "line": 60,
+                "text": "        render_collision_mesh=False,"
+              },
+              {
+                "line": 61,
+                "text": "        render_visual_mesh=True,"
+              },
+              {
+                "line": 62,
+                "text": "        render_gpu_device_id=-1,"
+              },
+              {
+                "line": 63,
+                "text": "        control_freq=20,"
+              },
+              {
+                "line": 64,
+                "text": "        horizon=1000,"
+              },
+              {
+                "line": 65,
+                "text": "        ignore_done=False,"
+              },
+              {
+                "line": 66,
+                "text": "        hard_reset=True,"
+              },
+              {
+                "line": 67,
+                "text": "        camera_names=\"agentview\","
+              },
+              {
+                "line": 68,
+                "text": "        camera_heights=256,"
+              },
+              {
+                "line": 69,
+                "text": "        camera_widths=256,"
+              },
+              {
+                "line": 70,
+                "text": "        camera_depths=False,"
+              },
+              {
+                "line": 71,
+                "text": "        camera_segmentations=None,"
+              },
+              {
+                "line": 72,
+                "text": "        renderer=\"mujoco\","
+              },
+              {
+                "line": 73,
+                "text": "        table_full_size=(1.0, 1.0, 0.05),"
+              },
+              {
+                "line": 74,
+                "text": "        workspace_offset=(0.0, 0.0, 0.0),"
+              },
+              {
+                "line": 75,
+                "text": "        arena_type=\"table\","
+              },
+              {
+                "line": 76,
+                "text": "        scene_xml=\"scenes/libero_base_style.xml\","
+              },
+              {
+                "line": 77,
+                "text": "        scene_properties={},"
+              },
+              {
+                "line": 78,
+                "text": "        **kwargs,"
+              },
+              {
+                "line": 79,
+                "text": "    ):"
+              },
+              {
+                "line": 80,
+                "text": "        t0 = time.time()"
+              },
+              {
+                "line": 81,
+                "text": "        # settings for table top (hardcoded since it's not an essential part of the environment)"
+              },
+              {
+                "line": 82,
+                "text": "        self.workspace_offset = workspace_offset"
+              },
+              {
+                "line": 83,
+                "text": "        # reward configuration"
+              },
+              {
+                "line": 84,
+                "text": "        self.reward_scale = reward_scale"
+              },
+              {
+                "line": 85,
+                "text": "        self.reward_shaping = reward_shaping"
+              },
+              {
+                "line": 86,
+                "text": ""
+              },
+              {
+                "line": 87,
+                "text": "        # whether to use ground-truth object states"
+              },
+              {
+                "line": 88,
+                "text": "        self.use_object_obs = use_object_obs"
+              },
+              {
+                "line": 89,
+                "text": ""
+              },
+              {
+                "line": 90,
+                "text": "        # object placement initializer"
+              },
+              {
+                "line": 91,
+                "text": "        self.placement_initializer = placement_initializer"
+              },
+              {
+                "line": 92,
+                "text": "        self.conditional_placement_initializer = None"
+              },
+              {
+                "line": 93,
+                "text": "        self.conditional_placement_on_objects_initializer = None"
+              },
+              {
+                "line": 94,
+                "text": ""
+              },
+              {
+                "line": 95,
+                "text": "        # object property initializer"
+              },
+              {
+                "line": 96,
+                "text": ""
+              },
+              {
+                "line": 97,
+                "text": "        if object_property_initializers is not None:"
+              },
+              {
+                "line": 98,
+                "text": "            self.object_property_initializers = object_property_initializers"
+              },
+              {
+                "line": 99,
+                "text": "        else:"
+              },
+              {
+                "line": 100,
+                "text": "            self.object_property_initializers = list()"
+              },
+              {
+                "line": 101,
+                "text": ""
+              },
+              {
+                "line": 102,
+                "text": "        # Keep track of movable objects in the tasks"
+              },
+              {
+                "line": 103,
+                "text": "        self.objects_dict = {}"
+              },
+              {
+                "line": 104,
+                "text": "        # Kepp track of fixed objects in the tasks"
+              },
+              {
+                "line": 105,
+                "text": "        self.fixtures_dict = {}"
+              },
+              {
+                "line": 106,
+                "text": "        # Keep track of site objects in the tasks. site objects"
+              },
+              {
+                "line": 107,
+                "text": "        # (instances of SiteObject)"
+              },
+              {
+                "line": 108,
+                "text": "        self.object_sites_dict = {}"
+              },
+              {
+                "line": 109,
+                "text": "        # This is a dictionary that stores all the object states"
+              },
+              {
+                "line": 110,
+                "text": "        # interface for all the objects"
+              },
+              {
+                "line": 111,
+                "text": "        self.object_states_dict = {}"
+              },
+              {
+                "line": 112,
+                "text": ""
+              },
+              {
+                "line": 113,
+                "text": "        # For those that require visual feature changes, update the state every time step to avoid missing state changes. We keep track of this type of objects to make predicate checking more efficient."
+              },
+              {
+                "line": 114,
+                "text": "        self.tracking_object_states_change = []"
+              },
+              {
+                "line": 115,
+                "text": ""
+              },
+              {
+                "line": 116,
+                "text": "        self.object_sites_dict = {}"
+              },
+              {
+                "line": 117,
+                "text": ""
+              },
+              {
+                "line": 118,
+                "text": "        self.objects = []"
+              },
+              {
+                "line": 119,
+                "text": "        self.fixtures = []"
+              },
+              {
+                "line": 120,
+                "text": "        # self.custom_material_dict = {}"
+              },
+              {
+                "line": 121,
+                "text": ""
+              },
+              {
+                "line": 122,
+                "text": "        self.custom_asset_dir = os.path.abspath(os.path.join(DIR_PATH, \"../assets\"))"
+              },
+              {
+                "line": 123,
+                "text": ""
+              },
+              {
+                "line": 124,
+                "text": "        self.bddl_file_name = bddl_file_name"
+              },
+              {
+                "line": 125,
+                "text": "        self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)"
+              },
+              {
+                "line": 126,
+                "text": ""
+              },
+              {
+                "line": 127,
+                "text": "        self.obj_of_interest = self.parsed_problem[\"obj_of_interest\"]"
+              },
+              {
+                "line": 128,
+                "text": ""
+              },
+              {
+                "line": 129,
+                "text": "        self._assert_problem_name()"
+              },
+              {
+                "line": 130,
+                "text": ""
+              },
+              {
+                "line": 131,
+                "text": "        self._arena_type = arena_type"
+              },
+              {
+                "line": 132,
+                "text": "        self._arena_xml = os.path.join(self.custom_asset_dir, scene_xml)"
+              },
+              {
+                "line": 133,
+                "text": "        self._arena_properties = scene_properties"
+              },
+              {
+                "line": 134,
+                "text": ""
+              },
+              {
+                "line": 135,
+                "text": "        super().__init__("
+              },
+              {
+                "line": 136,
+                "text": "            robots=robots,"
+              },
+              {
+                "line": 137,
+                "text": "            env_configuration=env_configuration,"
+              },
+              {
+                "line": 138,
+                "text": "            controller_configs=controller_configs,"
+              },
+              {
+                "line": 139,
+                "text": "            mount_types=\"default\","
+              },
+              {
+                "line": 140,
+                "text": "            gripper_types=gripper_types,"
+              },
+              {
+                "line": 141,
+                "text": "            initialization_noise=initialization_noise,"
+              },
+              {
+                "line": 142,
+                "text": "            use_camera_obs=use_camera_obs,"
+              },
+              {
+                "line": 143,
+                "text": "            has_renderer=has_renderer,"
+              },
+              {
+                "line": 144,
+                "text": "            has_offscreen_renderer=has_offscreen_renderer,"
+              },
+              {
+                "line": 145,
+                "text": "            render_camera=render_camera,"
+              },
+              {
+                "line": 146,
+                "text": "            render_collision_mesh=render_collision_mesh,"
+              },
+              {
+                "line": 147,
+                "text": "            render_visual_mesh=render_visual_mesh,"
+              },
+              {
+                "line": 148,
+                "text": "            render_gpu_device_id=render_gpu_device_id,"
+              },
+              {
+                "line": 149,
+                "text": "            control_freq=control_freq,"
+              },
+              {
+                "line": 150,
+                "text": "            horizon=horizon,"
+              },
+              {
+                "line": 151,
+                "text": "            ignore_done=ignore_done,"
+              },
+              {
+                "line": 152,
+                "text": "            hard_reset=hard_reset,"
+              },
+              {
+                "line": 153,
+                "text": "            camera_names=camera_names,"
+              },
+              {
+                "line": 154,
+                "text": "            camera_heights=camera_heights,"
+              },
+              {
+                "line": 155,
+                "text": "            camera_widths=camera_widths,"
+              },
+              {
+                "line": 156,
+                "text": "            camera_depths=camera_depths,"
+              },
+              {
+                "line": 157,
+                "text": "            camera_segmentations=camera_segmentations,"
+              },
+              {
+                "line": 158,
+                "text": "            renderer=renderer,"
+              },
+              {
+                "line": 159,
+                "text": "            **kwargs,"
+              },
+              {
+                "line": 160,
+                "text": "        )"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 26,
+            "statements": [
+              {
+                "line": 80,
+                "kind": "Assign",
+                "expression": "t0 = time.time()"
+              },
+              {
+                "line": 82,
+                "kind": "Assign",
+                "expression": "self.workspace_offset = workspace_offset"
+              },
+              {
+                "line": 84,
+                "kind": "Assign",
+                "expression": "self.reward_scale = reward_scale"
+              },
+              {
+                "line": 85,
+                "kind": "Assign",
+                "expression": "self.reward_shaping = reward_shaping"
+              },
+              {
+                "line": 88,
+                "kind": "Assign",
+                "expression": "self.use_object_obs = use_object_obs"
+              },
+              {
+                "line": 91,
+                "kind": "Assign",
+                "expression": "self.placement_initializer = placement_initializer"
+              },
+              {
+                "line": 92,
+                "kind": "Assign",
+                "expression": "self.conditional_placement_initializer = None"
+              },
+              {
+                "line": 93,
+                "kind": "Assign",
+                "expression": "self.conditional_placement_on_objects_initializer = None"
+              },
+              {
+                "line": 97,
+                "kind": "If",
+                "expression": "object_property_initializers is not None"
+              },
+              {
+                "line": 98,
+                "kind": "Assign",
+                "expression": "self.object_property_initializers = object_property_initializers"
+              },
+              {
+                "line": 100,
+                "kind": "Assign",
+                "expression": "self.object_property_initializers = list()"
+              },
+              {
+                "line": 103,
+                "kind": "Assign",
+                "expression": "self.objects_dict = {}"
+              },
+              {
+                "line": 105,
+                "kind": "Assign",
+                "expression": "self.fixtures_dict = {}"
+              },
+              {
+                "line": 108,
+                "kind": "Assign",
+                "expression": "self.object_sites_dict = {}"
+              },
+              {
+                "line": 111,
+                "kind": "Assign",
+                "expression": "self.object_states_dict = {}"
+              },
+              {
+                "line": 114,
+                "kind": "Assign",
+                "expression": "self.tracking_object_states_change = []"
+              },
+              {
+                "line": 116,
+                "kind": "Assign",
+                "expression": "self.object_sites_dict = {}"
+              },
+              {
+                "line": 118,
+                "kind": "Assign",
+                "expression": "self.objects = []"
+              },
+              {
+                "line": 119,
+                "kind": "Assign",
+                "expression": "self.fixtures = []"
+              },
+              {
+                "line": 122,
+                "kind": "Assign",
+                "expression": "self.custom_asset_dir = os.path.abspath(os.path.join(DIR_PATH, '../assets'))"
+              },
+              {
+                "line": 124,
+                "kind": "Assign",
+                "expression": "self.bddl_file_name = bddl_file_name"
+              },
+              {
+                "line": 125,
+                "kind": "Assign",
+                "expression": "self.parsed_problem = BDDLUtils.robosuite_parse_problem(self.bddl_file_name)"
+              },
+              {
+                "line": 127,
+                "kind": "Assign",
+                "expression": "self.obj_of_interest = self.parsed_problem['obj_of_interest']"
+              },
+              {
+                "line": 131,
+                "kind": "Assign",
+                "expression": "self._arena_type = arena_type"
+              },
+              {
+                "line": 132,
+                "kind": "Assign",
+                "expression": "self._arena_xml = os.path.join(self.custom_asset_dir, scene_xml)"
+              },
+              {
+                "line": 133,
+                "kind": "Assign",
+                "expression": "self._arena_properties = scene_properties"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 9,
+            "calls": [
+              {
+                "line": 80,
+                "callee": "time.time"
+              },
+              {
+                "line": 100,
+                "callee": "list"
+              },
+              {
+                "line": 122,
+                "callee": "os.path.abspath"
+              },
+              {
+                "line": 122,
+                "callee": "os.path.join"
+              },
+              {
+                "line": 125,
+                "callee": "BDDLUtils.robosuite_parse_problem"
+              },
+              {
+                "line": 129,
+                "callee": "self._assert_problem_name"
+              },
+              {
+                "line": 132,
+                "callee": "os.path.join"
+              },
+              {
+                "line": 135,
+                "callee": "super"
+              },
+              {
+                "line": 135,
+                "callee": "super().__init__"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 7,
+          "relevant_lines": [
+            {
+              "line": 55,
+              "text": "placement_initializer=None,"
+            },
+            {
+              "line": 74,
+              "text": "workspace_offset=(0.0, 0.0, 0.0),"
+            },
+            {
+              "line": 82,
+              "text": "self.workspace_offset = workspace_offset"
+            },
+            {
+              "line": 90,
+              "text": "# object placement initializer"
+            },
+            {
+              "line": 91,
+              "text": "self.placement_initializer = placement_initializer"
+            },
+            {
+              "line": 92,
+              "text": "self.conditional_placement_initializer = None"
+            },
+            {
+              "line": 93,
+              "text": "self.conditional_placement_on_objects_initializer = None"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        },
+        "BDDLBaseDomain._add_placement_initializer": {
+          "found": true,
+          "start_line": 562,
+          "end_line": 729,
+          "source": {
+            "start_line": 562,
+            "end_line": 729,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 562,
+                "text": "    def _add_placement_initializer(self):"
+              },
+              {
+                "line": 563,
+                "text": ""
+              },
+              {
+                "line": 564,
+                "text": "        mapping_inv = {}"
+              },
+              {
+                "line": 565,
+                "text": "        for k, values in self.parsed_problem[\"fixtures\"].items():"
+              },
+              {
+                "line": 566,
+                "text": "            for v in values:"
+              },
+              {
+                "line": 567,
+                "text": "                mapping_inv[v] = k"
+              },
+              {
+                "line": 568,
+                "text": "        for k, values in self.parsed_problem[\"objects\"].items():"
+              },
+              {
+                "line": 569,
+                "text": "            for v in values:"
+              },
+              {
+                "line": 570,
+                "text": "                mapping_inv[v] = k"
+              },
+              {
+                "line": 571,
+                "text": ""
+              },
+              {
+                "line": 572,
+                "text": "        regions = self.parsed_problem[\"regions\"]"
+              },
+              {
+                "line": 573,
+                "text": "        initial_state = self.parsed_problem[\"initial_state\"]"
+              },
+              {
+                "line": 574,
+                "text": "        problem_name = self.parsed_problem[\"problem_name\"]"
+              },
+              {
+                "line": 575,
+                "text": ""
+              },
+              {
+                "line": 576,
+                "text": "        conditioned_initial_place_state_on_sites = []"
+              },
+              {
+                "line": 577,
+                "text": "        conditioned_initial_place_state_on_objects = []"
+              },
+              {
+                "line": 578,
+                "text": "        conditioned_initial_place_state_in_objects = []"
+              },
+              {
+                "line": 579,
+                "text": ""
+              },
+              {
+                "line": 580,
+                "text": "        for state in initial_state:"
+              },
+              {
+                "line": 581,
+                "text": "            if state[0] == \"on\" and state[2] in self.objects_dict:"
+              },
+              {
+                "line": 582,
+                "text": "                conditioned_initial_place_state_on_objects.append(state)"
+              },
+              {
+                "line": 583,
+                "text": "                continue"
+              },
+              {
+                "line": 584,
+                "text": ""
+              },
+              {
+                "line": 585,
+                "text": "            # (Yifeng) Given that an object needs to have a certain \"containing\" region in order to hold the relation \"In\", we assume that users need to specify the containing region of the object already."
+              },
+              {
+                "line": 586,
+                "text": "            if state[0] == \"in\" and state[2] in regions:"
+              },
+              {
+                "line": 587,
+                "text": "                conditioned_initial_place_state_in_objects.append(state)"
+              },
+              {
+                "line": 588,
+                "text": "                continue"
+              },
+              {
+                "line": 589,
+                "text": "            # Check if the predicate is in the form of On(object, region)"
+              },
+              {
+                "line": 590,
+                "text": "            if state[0] == \"on\" and state[2] in regions:"
+              },
+              {
+                "line": 591,
+                "text": "                object_name = state[1]"
+              },
+              {
+                "line": 592,
+                "text": "                region_name = state[2]"
+              },
+              {
+                "line": 593,
+                "text": "                target_name = regions[region_name][\"target\"]"
+              },
+              {
+                "line": 594,
+                "text": "                x_ranges, y_ranges = rectangle2xyrange(regions[region_name][\"ranges\"])"
+              },
+              {
+                "line": 595,
+                "text": "                yaw_rotation = regions[region_name][\"yaw_rotation\"]"
+              },
+              {
+                "line": 596,
+                "text": "                if ("
+              },
+              {
+                "line": 597,
+                "text": "                    target_name in self.objects_dict"
+              },
+              {
+                "line": 598,
+                "text": "                    or target_name in self.fixtures_dict"
+              },
+              {
+                "line": 599,
+                "text": "                ):"
+              },
+              {
+                "line": 600,
+                "text": "                    conditioned_initial_place_state_on_sites.append(state)"
+              },
+              {
+                "line": 601,
+                "text": "                    continue"
+              },
+              {
+                "line": 602,
+                "text": "                if self.is_fixture(object_name):"
+              },
+              {
+                "line": 603,
+                "text": "                    # This is to place environment fixtures."
+              },
+              {
+                "line": 604,
+                "text": "                    fixture_sampler = MultiRegionRandomSampler("
+              },
+              {
+                "line": 605,
+                "text": "                        f\"{object_name}_sampler\","
+              },
+              {
+                "line": 606,
+                "text": "                        mujoco_objects=self.fixtures_dict[object_name],"
+              },
+              {
+                "line": 607,
+                "text": "                        x_ranges=x_ranges,"
+              },
+              {
+                "line": 608,
+                "text": "                        y_ranges=y_ranges,"
+              },
+              {
+                "line": 609,
+                "text": "                        rotation=yaw_rotation,"
+              },
+              {
+                "line": 610,
+                "text": "                        rotation_axis=\"z\","
+              },
+              {
+                "line": 611,
+                "text": "                        z_offset=self.z_offset,  # -self.table_full_size[2],"
+              },
+              {
+                "line": 612,
+                "text": "                        ensure_object_boundary_in_range=False,"
+              },
+              {
+                "line": 613,
+                "text": "                        ensure_valid_placement=False,"
+              },
+              {
+                "line": 614,
+                "text": "                        reference_pos=self.workspace_offset,"
+              },
+              {
+                "line": 615,
+                "text": "                    )"
+              },
+              {
+                "line": 616,
+                "text": "                    self.placement_initializer.append_sampler(fixture_sampler)"
+              },
+              {
+                "line": 617,
+                "text": "                else:"
+              },
+              {
+                "line": 618,
+                "text": "                    # This is to place movable objects."
+              },
+              {
+                "line": 619,
+                "text": "                    region_sampler = get_region_samplers("
+              },
+              {
+                "line": 620,
+                "text": "                        problem_name, mapping_inv[target_name]"
+              },
+              {
+                "line": 621,
+                "text": "                    )("
+              },
+              {
+                "line": 622,
+                "text": "                        object_name,"
+              },
+              {
+                "line": 623,
+                "text": "                        self.objects_dict[object_name],"
+              },
+              {
+                "line": 624,
+                "text": "                        x_ranges=x_ranges,"
+              },
+              {
+                "line": 625,
+                "text": "                        y_ranges=y_ranges,"
+              },
+              {
+                "line": 626,
+                "text": "                        rotation=self.objects_dict[object_name].rotation,"
+              },
+              {
+                "line": 627,
+                "text": "                        rotation_axis=self.objects_dict[object_name].rotation_axis,"
+              },
+              {
+                "line": 628,
+                "text": "                        reference_pos=self.workspace_offset,"
+              },
+              {
+                "line": 629,
+                "text": "                    )"
+              },
+              {
+                "line": 630,
+                "text": "                    self.placement_initializer.append_sampler(region_sampler)"
+              },
+              {
+                "line": 631,
+                "text": "            if state[0] in [\"open\", \"close\"]:"
+              },
+              {
+                "line": 632,
+                "text": "                # If \"open\" is implemented, we assume \"close\" is also implemented"
+              },
+              {
+                "line": 633,
+                "text": "                if state[1] in self.object_states_dict and hasattr("
+              },
+              {
+                "line": 634,
+                "text": "                    self.object_states_dict[state[1]], \"set_joint\""
+              },
+              {
+                "line": 635,
+                "text": "                ):"
+              },
+              {
+                "line": 636,
+                "text": "                    obj = self.get_object(state[1])"
+              },
+              {
+                "line": 637,
+                "text": "                    if state[0] == \"open\":"
+              },
+              {
+                "line": 638,
+                "text": "                        joint_ranges = obj.object_properties[\"articulation\"]["
+              },
+              {
+                "line": 639,
+                "text": "                            \"default_open_ranges\""
+              },
+              {
+                "line": 640,
+                "text": "                        ]"
+              },
+              {
+                "line": 641,
+                "text": "                    else:"
+              },
+              {
+                "line": 642,
+                "text": "                        joint_ranges = obj.object_properties[\"articulation\"]["
+              },
+              {
+                "line": 643,
+                "text": "                            \"default_close_ranges\""
+              },
+              {
+                "line": 644,
+                "text": "                        ]"
+              },
+              {
+                "line": 645,
+                "text": ""
+              },
+              {
+                "line": 646,
+                "text": "                    property_initializer = OpenCloseSampler("
+              },
+              {
+                "line": 647,
+                "text": "                        name=obj.name,"
+              },
+              {
+                "line": 648,
+                "text": "                        state_type=state[0],"
+              },
+              {
+                "line": 649,
+                "text": "                        joint_ranges=joint_ranges,"
+              },
+              {
+                "line": 650,
+                "text": "                    )"
+              },
+              {
+                "line": 651,
+                "text": "                    self.object_property_initializers.append(property_initializer)"
+              },
+              {
+                "line": 652,
+                "text": "            elif state[0] in [\"turnon\", \"turnoff\"]:"
+              },
+              {
+                "line": 653,
+                "text": "                # If \"turnon\" is implemented, we assume \"turnoff\" is also implemented."
+              },
+              {
+                "line": 654,
+                "text": "                if state[1] in self.object_states_dict and hasattr("
+              },
+              {
+                "line": 655,
+                "text": "                    self.object_states_dict[state[1]], \"set_joint\""
+              },
+              {
+                "line": 656,
+                "text": "                ):"
+              },
+              {
+                "line": 657,
+                "text": "                    obj = self.get_object(state[1])"
+              },
+              {
+                "line": 658,
+                "text": "                    if state[0] == \"turnon\":"
+              },
+              {
+                "line": 659,
+                "text": "                        joint_ranges = obj.object_properties[\"articulation\"]["
+              },
+              {
+                "line": 660,
+                "text": "                            \"default_turnon_ranges\""
+              },
+              {
+                "line": 661,
+                "text": "                        ]"
+              },
+              {
+                "line": 662,
+                "text": "                    else:"
+              },
+              {
+                "line": 663,
+                "text": "                        joint_ranges = obj.object_properties[\"articulation\"]["
+              },
+              {
+                "line": 664,
+                "text": "                            \"default_turnoff_ranges\""
+              },
+              {
+                "line": 665,
+                "text": "                        ]"
+              },
+              {
+                "line": 666,
+                "text": ""
+              },
+              {
+                "line": 667,
+                "text": "                    property_initializer = TurnOnOffSampler("
+              },
+              {
+                "line": 668,
+                "text": "                        name=obj.name,"
+              },
+              {
+                "line": 669,
+                "text": "                        state_type=state[0],"
+              },
+              {
+                "line": 670,
+                "text": "                        joint_ranges=joint_ranges,"
+              },
+              {
+                "line": 671,
+                "text": "                    )"
+              },
+              {
+                "line": 672,
+                "text": "                    self.object_property_initializers.append(property_initializer)"
+              },
+              {
+                "line": 673,
+                "text": ""
+              },
+              {
+                "line": 674,
+                "text": "        # Place objects that are on sites"
+              },
+              {
+                "line": 675,
+                "text": "        for state in conditioned_initial_place_state_on_sites:"
+              },
+              {
+                "line": 676,
+                "text": "            object_name = state[1]"
+              },
+              {
+                "line": 677,
+                "text": "            region_name = state[2]"
+              },
+              {
+                "line": 678,
+                "text": "            target_name = regions[region_name][\"target\"]"
+              },
+              {
+                "line": 679,
+                "text": "            site_xy_size = self.object_sites_dict[region_name].size[:2]"
+              },
+              {
+                "line": 680,
+                "text": "            sampler = SiteRegionRandomSampler("
+              },
+              {
+                "line": 681,
+                "text": "                f\"{object_name}_sampler\","
+              },
+              {
+                "line": 682,
+                "text": "                mujoco_objects=self.objects_dict[object_name],"
+              },
+              {
+                "line": 683,
+                "text": "                x_ranges=[[-site_xy_size[0] / 2, site_xy_size[0] / 2]],"
+              },
+              {
+                "line": 684,
+                "text": "                y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]],"
+              },
+              {
+                "line": 685,
+                "text": "                ensure_object_boundary_in_range=True,"
+              },
+              {
+                "line": 686,
+                "text": "                ensure_valid_placement=True,"
+              },
+              {
+                "line": 687,
+                "text": "                rotation=self.objects_dict[object_name].rotation,"
+              },
+              {
+                "line": 688,
+                "text": "                rotation_axis=self.objects_dict[object_name].rotation_axis,"
+              },
+              {
+                "line": 689,
+                "text": "            )"
+              },
+              {
+                "line": 690,
+                "text": "            self.conditional_placement_initializer.append_sampler("
+              },
+              {
+                "line": 691,
+                "text": "                sampler, {\"reference\": target_name, \"site_name\": region_name}"
+              },
+              {
+                "line": 692,
+                "text": "            )"
+              },
+              {
+                "line": 693,
+                "text": "        # Place objects that are on other objects"
+              },
+              {
+                "line": 694,
+                "text": "        for state in conditioned_initial_place_state_on_objects:"
+              },
+              {
+                "line": 695,
+                "text": "            object_name = state[1]"
+              },
+              {
+                "line": 696,
+                "text": "            other_object_name = state[2]"
+              },
+              {
+                "line": 697,
+                "text": "            sampler = ObjectBasedSampler("
+              },
+              {
+                "line": 698,
+                "text": "                f\"{object_name}_sampler\","
+              },
+              {
+                "line": 699,
+                "text": "                mujoco_objects=self.objects_dict[object_name],"
+              },
+              {
+                "line": 700,
+                "text": "                x_ranges=[[0.0, 0.0]],"
+              },
+              {
+                "line": 701,
+                "text": "                y_ranges=[[0.0, 0.0]],"
+              },
+              {
+                "line": 702,
+                "text": "                ensure_object_boundary_in_range=False,"
+              },
+              {
+                "line": 703,
+                "text": "                ensure_valid_placement=False,"
+              },
+              {
+                "line": 704,
+                "text": "                rotation=self.objects_dict[object_name].rotation,"
+              },
+              {
+                "line": 705,
+                "text": "                rotation_axis=self.objects_dict[object_name].rotation_axis,"
+              },
+              {
+                "line": 706,
+                "text": "            )"
+              },
+              {
+                "line": 707,
+                "text": "            self.conditional_placement_on_objects_initializer.append_sampler("
+              },
+              {
+                "line": 708,
+                "text": "                sampler, {\"reference\": other_object_name}"
+              },
+              {
+                "line": 709,
+                "text": "            )"
+              },
+              {
+                "line": 710,
+                "text": "        # Place objects inside some containing regions"
+              },
+              {
+                "line": 711,
+                "text": "        for state in conditioned_initial_place_state_in_objects:"
+              },
+              {
+                "line": 712,
+                "text": "            object_name = state[1]"
+              },
+              {
+                "line": 713,
+                "text": "            region_name = state[2]"
+              },
+              {
+                "line": 714,
+                "text": "            target_name = regions[region_name][\"target\"]"
+              },
+              {
+                "line": 715,
+                "text": ""
+              },
+              {
+                "line": 716,
+                "text": "            site_xy_size = self.object_sites_dict[region_name].size[:2]"
+              },
+              {
+                "line": 717,
+                "text": "            sampler = InSiteRegionRandomSampler("
+              },
+              {
+                "line": 718,
+                "text": "                f\"{object_name}_sampler\","
+              },
+              {
+                "line": 719,
+                "text": "                mujoco_objects=self.objects_dict[object_name],"
+              },
+              {
+                "line": 720,
+                "text": "                # x_ranges=[[-site_xy_size[0] / 2, site_xy_size[0] / 2]],"
+              },
+              {
+                "line": 721,
+                "text": "                # y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]],"
+              },
+              {
+                "line": 722,
+                "text": "                ensure_object_boundary_in_range=True,"
+              },
+              {
+                "line": 723,
+                "text": "                ensure_valid_placement=True,"
+              },
+              {
+                "line": 724,
+                "text": "                rotation=self.objects_dict[object_name].rotation,"
+              },
+              {
+                "line": 725,
+                "text": "                rotation_axis=self.objects_dict[object_name].rotation_axis,"
+              },
+              {
+                "line": 726,
+                "text": "            )"
+              },
+              {
+                "line": 727,
+                "text": "            self.conditional_placement_initializer.append_sampler("
+              },
+              {
+                "line": 728,
+                "text": "                sampler, {\"reference\": target_name, \"site_name\": region_name}"
+              },
+              {
+                "line": 729,
+                "text": "            )"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 56,
+            "statements": [
+              {
+                "line": 564,
+                "kind": "Assign",
+                "expression": "mapping_inv = {}"
+              },
+              {
+                "line": 565,
+                "kind": "For",
+                "expression": "(k, values) in self.parsed_problem['fixtures'].items()"
+              },
+              {
+                "line": 566,
+                "kind": "For",
+                "expression": "v in values"
+              },
+              {
+                "line": 567,
+                "kind": "Assign",
+                "expression": "mapping_inv[v] = k"
+              },
+              {
+                "line": 568,
+                "kind": "For",
+                "expression": "(k, values) in self.parsed_problem['objects'].items()"
+              },
+              {
+                "line": 569,
+                "kind": "For",
+                "expression": "v in values"
+              },
+              {
+                "line": 570,
+                "kind": "Assign",
+                "expression": "mapping_inv[v] = k"
+              },
+              {
+                "line": 572,
+                "kind": "Assign",
+                "expression": "regions = self.parsed_problem['regions']"
+              },
+              {
+                "line": 573,
+                "kind": "Assign",
+                "expression": "initial_state = self.parsed_problem['initial_state']"
+              },
+              {
+                "line": 574,
+                "kind": "Assign",
+                "expression": "problem_name = self.parsed_problem['problem_name']"
+              },
+              {
+                "line": 576,
+                "kind": "Assign",
+                "expression": "conditioned_initial_place_state_on_sites = []"
+              },
+              {
+                "line": 577,
+                "kind": "Assign",
+                "expression": "conditioned_initial_place_state_on_objects = []"
+              },
+              {
+                "line": 578,
+                "kind": "Assign",
+                "expression": "conditioned_initial_place_state_in_objects = []"
+              },
+              {
+                "line": 580,
+                "kind": "For",
+                "expression": "state in initial_state"
+              },
+              {
+                "line": 581,
+                "kind": "If",
+                "expression": "state[0] == 'on' and state[2] in self.objects_dict"
+              },
+              {
+                "line": 586,
+                "kind": "If",
+                "expression": "state[0] == 'in' and state[2] in regions"
+              },
+              {
+                "line": 590,
+                "kind": "If",
+                "expression": "state[0] == 'on' and state[2] in regions"
+              },
+              {
+                "line": 591,
+                "kind": "Assign",
+                "expression": "object_name = state[1]"
+              },
+              {
+                "line": 592,
+                "kind": "Assign",
+                "expression": "region_name = state[2]"
+              },
+              {
+                "line": 593,
+                "kind": "Assign",
+                "expression": "target_name = regions[region_name]['target']"
+              },
+              {
+                "line": 594,
+                "kind": "Assign",
+                "expression": "(x_ranges, y_ranges) = rectangle2xyrange(regions[region_name]['ranges'])"
+              },
+              {
+                "line": 595,
+                "kind": "Assign",
+                "expression": "yaw_rotation = regions[region_name]['yaw_rotation']"
+              },
+              {
+                "line": 596,
+                "kind": "If",
+                "expression": "target_name in self.objects_dict or target_name in self.fixtures_dict"
+              },
+              {
+                "line": 602,
+                "kind": "If",
+                "expression": "self.is_fixture(object_name)"
+              },
+              {
+                "line": 604,
+                "kind": "Assign",
+                "expression": "fixture_sampler = MultiRegionRandomSampler(f'{object_name}_sampler', mujoco_objects=self.fixtures_dict[object_name], x_ranges=x_ranges, y_ranges=y_ranges, rotation=yaw_rotation, rotation_axis='z', z_offset=self.z_offset, ensure_object_boundary_in_range=False, ensure_valid_placement=False, reference_pos=self.workspace_o"
+              },
+              {
+                "line": 619,
+                "kind": "Assign",
+                "expression": "region_sampler = get_region_samplers(problem_name, mapping_inv[target_name])(object_name, self.objects_dict[object_name], x_ranges=x_ranges, y_ranges=y_ranges, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation_axis, reference_pos=self.workspace_offset)"
+              },
+              {
+                "line": 631,
+                "kind": "If",
+                "expression": "state[0] in ['open', 'close']"
+              },
+              {
+                "line": 633,
+                "kind": "If",
+                "expression": "state[1] in self.object_states_dict and hasattr(self.object_states_dict[state[1]], 'set_joint')"
+              },
+              {
+                "line": 636,
+                "kind": "Assign",
+                "expression": "obj = self.get_object(state[1])"
+              },
+              {
+                "line": 637,
+                "kind": "If",
+                "expression": "state[0] == 'open'"
+              },
+              {
+                "line": 638,
+                "kind": "Assign",
+                "expression": "joint_ranges = obj.object_properties['articulation']['default_open_ranges']"
+              },
+              {
+                "line": 642,
+                "kind": "Assign",
+                "expression": "joint_ranges = obj.object_properties['articulation']['default_close_ranges']"
+              },
+              {
+                "line": 646,
+                "kind": "Assign",
+                "expression": "property_initializer = OpenCloseSampler(name=obj.name, state_type=state[0], joint_ranges=joint_ranges)"
+              },
+              {
+                "line": 652,
+                "kind": "If",
+                "expression": "state[0] in ['turnon', 'turnoff']"
+              },
+              {
+                "line": 654,
+                "kind": "If",
+                "expression": "state[1] in self.object_states_dict and hasattr(self.object_states_dict[state[1]], 'set_joint')"
+              },
+              {
+                "line": 657,
+                "kind": "Assign",
+                "expression": "obj = self.get_object(state[1])"
+              },
+              {
+                "line": 658,
+                "kind": "If",
+                "expression": "state[0] == 'turnon'"
+              },
+              {
+                "line": 659,
+                "kind": "Assign",
+                "expression": "joint_ranges = obj.object_properties['articulation']['default_turnon_ranges']"
+              },
+              {
+                "line": 663,
+                "kind": "Assign",
+                "expression": "joint_ranges = obj.object_properties['articulation']['default_turnoff_ranges']"
+              },
+              {
+                "line": 667,
+                "kind": "Assign",
+                "expression": "property_initializer = TurnOnOffSampler(name=obj.name, state_type=state[0], joint_ranges=joint_ranges)"
+              },
+              {
+                "line": 675,
+                "kind": "For",
+                "expression": "state in conditioned_initial_place_state_on_sites"
+              },
+              {
+                "line": 676,
+                "kind": "Assign",
+                "expression": "object_name = state[1]"
+              },
+              {
+                "line": 677,
+                "kind": "Assign",
+                "expression": "region_name = state[2]"
+              },
+              {
+                "line": 678,
+                "kind": "Assign",
+                "expression": "target_name = regions[region_name]['target']"
+              },
+              {
+                "line": 679,
+                "kind": "Assign",
+                "expression": "site_xy_size = self.object_sites_dict[region_name].size[:2]"
+              },
+              {
+                "line": 680,
+                "kind": "Assign",
+                "expression": "sampler = SiteRegionRandomSampler(f'{object_name}_sampler', mujoco_objects=self.objects_dict[object_name], x_ranges=[[-site_xy_size[0] / 2, site_xy_size[0] / 2]], y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]], ensure_object_boundary_in_range=True, ensure_valid_placement=True, rotation=self.objects_dict[object_"
+              },
+              {
+                "line": 694,
+                "kind": "For",
+                "expression": "state in conditioned_initial_place_state_on_objects"
+              },
+              {
+                "line": 695,
+                "kind": "Assign",
+                "expression": "object_name = state[1]"
+              },
+              {
+                "line": 696,
+                "kind": "Assign",
+                "expression": "other_object_name = state[2]"
+              },
+              {
+                "line": 697,
+                "kind": "Assign",
+                "expression": "sampler = ObjectBasedSampler(f'{object_name}_sampler', mujoco_objects=self.objects_dict[object_name], x_ranges=[[0.0, 0.0]], y_ranges=[[0.0, 0.0]], ensure_object_boundary_in_range=False, ensure_valid_placement=False, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation"
+              },
+              {
+                "line": 711,
+                "kind": "For",
+                "expression": "state in conditioned_initial_place_state_in_objects"
+              },
+              {
+                "line": 712,
+                "kind": "Assign",
+                "expression": "object_name = state[1]"
+              },
+              {
+                "line": 713,
+                "kind": "Assign",
+                "expression": "region_name = state[2]"
+              },
+              {
+                "line": 714,
+                "kind": "Assign",
+                "expression": "target_name = regions[region_name]['target']"
+              },
+              {
+                "line": 716,
+                "kind": "Assign",
+                "expression": "site_xy_size = self.object_sites_dict[region_name].size[:2]"
+              },
+              {
+                "line": 717,
+                "kind": "Assign",
+                "expression": "sampler = InSiteRegionRandomSampler(f'{object_name}_sampler', mujoco_objects=self.objects_dict[object_name], ensure_object_boundary_in_range=True, ensure_valid_placement=True, rotation=self.objects_dict[object_name].rotation, rotation_axis=self.objects_dict[object_name].rotation_axis)"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 26,
+            "calls": [
+              {
+                "line": 565,
+                "callee": "self.parsed_problem['fixtures'].items"
+              },
+              {
+                "line": 568,
+                "callee": "self.parsed_problem['objects'].items"
+              },
+              {
+                "line": 582,
+                "callee": "conditioned_initial_place_state_on_objects.append"
+              },
+              {
+                "line": 587,
+                "callee": "conditioned_initial_place_state_in_objects.append"
+              },
+              {
+                "line": 594,
+                "callee": "rectangle2xyrange"
+              },
+              {
+                "line": 600,
+                "callee": "conditioned_initial_place_state_on_sites.append"
+              },
+              {
+                "line": 602,
+                "callee": "self.is_fixture"
+              },
+              {
+                "line": 604,
+                "callee": "MultiRegionRandomSampler"
+              },
+              {
+                "line": 616,
+                "callee": "self.placement_initializer.append_sampler"
+              },
+              {
+                "line": 619,
+                "callee": "get_region_samplers"
+              },
+              {
+                "line": 619,
+                "callee": "get_region_samplers(problem_name, mapping_inv[target_name])"
+              },
+              {
+                "line": 630,
+                "callee": "self.placement_initializer.append_sampler"
+              },
+              {
+                "line": 633,
+                "callee": "hasattr"
+              },
+              {
+                "line": 636,
+                "callee": "self.get_object"
+              },
+              {
+                "line": 646,
+                "callee": "OpenCloseSampler"
+              },
+              {
+                "line": 651,
+                "callee": "self.object_property_initializers.append"
+              },
+              {
+                "line": 654,
+                "callee": "hasattr"
+              },
+              {
+                "line": 657,
+                "callee": "self.get_object"
+              },
+              {
+                "line": 667,
+                "callee": "TurnOnOffSampler"
+              },
+              {
+                "line": 672,
+                "callee": "self.object_property_initializers.append"
+              },
+              {
+                "line": 680,
+                "callee": "SiteRegionRandomSampler"
+              },
+              {
+                "line": 690,
+                "callee": "self.conditional_placement_initializer.append_sampler"
+              },
+              {
+                "line": 697,
+                "callee": "ObjectBasedSampler"
+              },
+              {
+                "line": 707,
+                "callee": "self.conditional_placement_on_objects_initializer.append_sampler"
+              },
+              {
+                "line": 717,
+                "callee": "InSiteRegionRandomSampler"
+              },
+              {
+                "line": 727,
+                "callee": "self.conditional_placement_initializer.append_sampler"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 66,
+          "relevant_lines": [
+            {
+              "line": 562,
+              "text": "def _add_placement_initializer(self):"
+            },
+            {
+              "line": 572,
+              "text": "regions = self.parsed_problem[\"regions\"]"
+            },
+            {
+              "line": 586,
+              "text": "if state[0] == \"in\" and state[2] in regions:"
+            },
+            {
+              "line": 590,
+              "text": "if state[0] == \"on\" and state[2] in regions:"
+            },
+            {
+              "line": 593,
+              "text": "target_name = regions[region_name][\"target\"]"
+            },
+            {
+              "line": 594,
+              "text": "x_ranges, y_ranges = rectangle2xyrange(regions[region_name][\"ranges\"])"
+            },
+            {
+              "line": 595,
+              "text": "yaw_rotation = regions[region_name][\"yaw_rotation\"]"
+            },
+            {
+              "line": 604,
+              "text": "fixture_sampler = MultiRegionRandomSampler("
+            },
+            {
+              "line": 605,
+              "text": "f\"{object_name}_sampler\","
+            },
+            {
+              "line": 607,
+              "text": "x_ranges=x_ranges,"
+            },
+            {
+              "line": 608,
+              "text": "y_ranges=y_ranges,"
+            },
+            {
+              "line": 609,
+              "text": "rotation=yaw_rotation,"
+            },
+            {
+              "line": 610,
+              "text": "rotation_axis=\"z\","
+            },
+            {
+              "line": 611,
+              "text": "z_offset=self.z_offset,  # -self.table_full_size[2],"
+            },
+            {
+              "line": 613,
+              "text": "ensure_valid_placement=False,"
+            },
+            {
+              "line": 614,
+              "text": "reference_pos=self.workspace_offset,"
+            },
+            {
+              "line": 616,
+              "text": "self.placement_initializer.append_sampler(fixture_sampler)"
+            },
+            {
+              "line": 619,
+              "text": "region_sampler = get_region_samplers("
+            },
+            {
+              "line": 624,
+              "text": "x_ranges=x_ranges,"
+            },
+            {
+              "line": 625,
+              "text": "y_ranges=y_ranges,"
+            },
+            {
+              "line": 626,
+              "text": "rotation=self.objects_dict[object_name].rotation,"
+            },
+            {
+              "line": 627,
+              "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+            },
+            {
+              "line": 628,
+              "text": "reference_pos=self.workspace_offset,"
+            },
+            {
+              "line": 630,
+              "text": "self.placement_initializer.append_sampler(region_sampler)"
+            },
+            {
+              "line": 638,
+              "text": "joint_ranges = obj.object_properties[\"articulation\"]["
+            },
+            {
+              "line": 639,
+              "text": "\"default_open_ranges\""
+            },
+            {
+              "line": 642,
+              "text": "joint_ranges = obj.object_properties[\"articulation\"]["
+            },
+            {
+              "line": 643,
+              "text": "\"default_close_ranges\""
+            },
+            {
+              "line": 646,
+              "text": "property_initializer = OpenCloseSampler("
+            },
+            {
+              "line": 649,
+              "text": "joint_ranges=joint_ranges,"
+            },
+            {
+              "line": 659,
+              "text": "joint_ranges = obj.object_properties[\"articulation\"]["
+            },
+            {
+              "line": 660,
+              "text": "\"default_turnon_ranges\""
+            },
+            {
+              "line": 663,
+              "text": "joint_ranges = obj.object_properties[\"articulation\"]["
+            },
+            {
+              "line": 664,
+              "text": "\"default_turnoff_ranges\""
+            },
+            {
+              "line": 667,
+              "text": "property_initializer = TurnOnOffSampler("
+            },
+            {
+              "line": 670,
+              "text": "joint_ranges=joint_ranges,"
+            },
+            {
+              "line": 678,
+              "text": "target_name = regions[region_name][\"target\"]"
+            },
+            {
+              "line": 680,
+              "text": "sampler = SiteRegionRandomSampler("
+            },
+            {
+              "line": 681,
+              "text": "f\"{object_name}_sampler\","
+            },
+            {
+              "line": 683,
+              "text": "x_ranges=[[-site_xy_size[0] / 2, site_xy_size[0] / 2]],"
+            },
+            {
+              "line": 684,
+              "text": "y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]],"
+            },
+            {
+              "line": 686,
+              "text": "ensure_valid_placement=True,"
+            },
+            {
+              "line": 687,
+              "text": "rotation=self.objects_dict[object_name].rotation,"
+            },
+            {
+              "line": 688,
+              "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+            },
+            {
+              "line": 690,
+              "text": "self.conditional_placement_initializer.append_sampler("
+            },
+            {
+              "line": 691,
+              "text": "sampler, {\"reference\": target_name, \"site_name\": region_name}"
+            },
+            {
+              "line": 697,
+              "text": "sampler = ObjectBasedSampler("
+            },
+            {
+              "line": 698,
+              "text": "f\"{object_name}_sampler\","
+            },
+            {
+              "line": 700,
+              "text": "x_ranges=[[0.0, 0.0]],"
+            },
+            {
+              "line": 701,
+              "text": "y_ranges=[[0.0, 0.0]],"
+            },
+            {
+              "line": 703,
+              "text": "ensure_valid_placement=False,"
+            },
+            {
+              "line": 704,
+              "text": "rotation=self.objects_dict[object_name].rotation,"
+            },
+            {
+              "line": 705,
+              "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+            },
+            {
+              "line": 707,
+              "text": "self.conditional_placement_on_objects_initializer.append_sampler("
+            },
+            {
+              "line": 708,
+              "text": "sampler, {\"reference\": other_object_name}"
+            },
+            {
+              "line": 710,
+              "text": "# Place objects inside some containing regions"
+            },
+            {
+              "line": 714,
+              "text": "target_name = regions[region_name][\"target\"]"
+            },
+            {
+              "line": 717,
+              "text": "sampler = InSiteRegionRandomSampler("
+            },
+            {
+              "line": 718,
+              "text": "f\"{object_name}_sampler\","
+            },
+            {
+              "line": 720,
+              "text": "# x_ranges=[[-site_xy_size[0] / 2, site_xy_size[0] / 2]],"
+            },
+            {
+              "line": 721,
+              "text": "# y_ranges=[[-site_xy_size[1] / 2, site_xy_size[1] / 2]],"
+            },
+            {
+              "line": 723,
+              "text": "ensure_valid_placement=True,"
+            },
+            {
+              "line": 724,
+              "text": "rotation=self.objects_dict[object_name].rotation,"
+            },
+            {
+              "line": 725,
+              "text": "rotation_axis=self.objects_dict[object_name].rotation_axis,"
+            },
+            {
+              "line": 727,
+              "text": "self.conditional_placement_initializer.append_sampler("
+            }
+          ],
+          "relevant_lines_truncated": true,
+          "source_executed": false
+        }
+      }
+    },
+    "envs/problems/libero_tabletop_manipulation.py": {
+      "sha256": "0defb17c0bbab8f6bd34c021ac15598ea101fe1e48690cb440d4ef92762880fe",
+      "functions": {
+        "Libero_Tabletop_Manipulation.__init__": {
+          "found": true,
+          "start_line": 12,
+          "end_line": 40,
+          "source": {
+            "start_line": 12,
+            "end_line": 40,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 12,
+                "text": "    def __init__(self, bddl_file_name, *args, **kwargs):"
+              },
+              {
+                "line": 13,
+                "text": "        self.workspace_name = \"main_table\""
+              },
+              {
+                "line": 14,
+                "text": "        self.visualization_sites_list = []"
+              },
+              {
+                "line": 15,
+                "text": "        if \"table_full_size\" in kwargs:"
+              },
+              {
+                "line": 16,
+                "text": "            self.table_full_size = table_full_size"
+              },
+              {
+                "line": 17,
+                "text": "        else:"
+              },
+              {
+                "line": 18,
+                "text": "            self.table_full_size = (1.0, 1.2, 0.05)"
+              },
+              {
+                "line": 19,
+                "text": "        self.table_offset = (0, 0, 0.90)"
+              },
+              {
+                "line": 20,
+                "text": "        # For z offset of environment fixtures"
+              },
+              {
+                "line": 21,
+                "text": "        self.z_offset = 0.01 - self.table_full_size[2]"
+              },
+              {
+                "line": 22,
+                "text": "        kwargs.update("
+              },
+              {
+                "line": 23,
+                "text": "            {\"robots\": [f\"Mounted{robot_name}\" for robot_name in kwargs[\"robots\"]]}"
+              },
+              {
+                "line": 24,
+                "text": "        )"
+              },
+              {
+                "line": 25,
+                "text": "        kwargs.update({\"workspace_offset\": self.table_offset})"
+              },
+              {
+                "line": 26,
+                "text": "        kwargs.update({\"arena_type\": \"table\"})"
+              },
+              {
+                "line": 27,
+                "text": ""
+              },
+              {
+                "line": 28,
+                "text": "        if \"scene_xml\" not in kwargs or kwargs[\"scene_xml\"] is None:"
+              },
+              {
+                "line": 29,
+                "text": "            kwargs.update({\"scene_xml\": \"scenes/libero_tabletop_base_style.xml\"})"
+              },
+              {
+                "line": 30,
+                "text": "        if \"scene_properties\" not in kwargs or kwargs[\"scene_properties\"] is None:"
+              },
+              {
+                "line": 31,
+                "text": "            kwargs.update("
+              },
+              {
+                "line": 32,
+                "text": "                {"
+              },
+              {
+                "line": 33,
+                "text": "                    \"scene_properties\": {"
+              },
+              {
+                "line": 34,
+                "text": "                        \"floor_style\": \"light-gray\","
+              },
+              {
+                "line": 35,
+                "text": "                        \"wall_style\": \"light-gray-plaster\","
+              },
+              {
+                "line": 36,
+                "text": "                    }"
+              },
+              {
+                "line": 37,
+                "text": "                }"
+              },
+              {
+                "line": 38,
+                "text": "            )"
+              },
+              {
+                "line": 39,
+                "text": ""
+              },
+              {
+                "line": 40,
+                "text": "        super().__init__(bddl_file_name, *args, **kwargs)"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 9,
+            "statements": [
+              {
+                "line": 13,
+                "kind": "Assign",
+                "expression": "self.workspace_name = 'main_table'"
+              },
+              {
+                "line": 14,
+                "kind": "Assign",
+                "expression": "self.visualization_sites_list = []"
+              },
+              {
+                "line": 15,
+                "kind": "If",
+                "expression": "'table_full_size' in kwargs"
+              },
+              {
+                "line": 16,
+                "kind": "Assign",
+                "expression": "self.table_full_size = table_full_size"
+              },
+              {
+                "line": 18,
+                "kind": "Assign",
+                "expression": "self.table_full_size = (1.0, 1.2, 0.05)"
+              },
+              {
+                "line": 19,
+                "kind": "Assign",
+                "expression": "self.table_offset = (0, 0, 0.9)"
+              },
+              {
+                "line": 21,
+                "kind": "Assign",
+                "expression": "self.z_offset = 0.01 - self.table_full_size[2]"
+              },
+              {
+                "line": 28,
+                "kind": "If",
+                "expression": "'scene_xml' not in kwargs or kwargs['scene_xml'] is None"
+              },
+              {
+                "line": 30,
+                "kind": "If",
+                "expression": "'scene_properties' not in kwargs or kwargs['scene_properties'] is None"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 7,
+            "calls": [
+              {
+                "line": 22,
+                "callee": "kwargs.update"
+              },
+              {
+                "line": 25,
+                "callee": "kwargs.update"
+              },
+              {
+                "line": 26,
+                "callee": "kwargs.update"
+              },
+              {
+                "line": 29,
+                "callee": "kwargs.update"
+              },
+              {
+                "line": 31,
+                "callee": "kwargs.update"
+              },
+              {
+                "line": 40,
+                "callee": "super"
+              },
+              {
+                "line": 40,
+                "callee": "super().__init__"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 3,
+          "relevant_lines": [
+            {
+              "line": 19,
+              "text": "self.table_offset = (0, 0, 0.90)"
+            },
+            {
+              "line": 21,
+              "text": "self.z_offset = 0.01 - self.table_full_size[2]"
+            },
+            {
+              "line": 25,
+              "text": "kwargs.update({\"workspace_offset\": self.table_offset})"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        },
+        "Libero_Tabletop_Manipulation._load_sites_in_arena": {
+          "found": true,
+          "start_line": 62,
+          "end_line": 129,
+          "source": {
+            "start_line": 62,
+            "end_line": 129,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 62,
+                "text": "    def _load_sites_in_arena(self, mujoco_arena):"
+              },
+              {
+                "line": 63,
+                "text": "        # Create site objects"
+              },
+              {
+                "line": 64,
+                "text": "        object_sites_dict = {}"
+              },
+              {
+                "line": 65,
+                "text": "        region_dict = self.parsed_problem[\"regions\"]"
+              },
+              {
+                "line": 66,
+                "text": "        for object_region_name in list(region_dict.keys()):"
+              },
+              {
+                "line": 67,
+                "text": ""
+              },
+              {
+                "line": 68,
+                "text": "            if \"main_table\" in object_region_name:"
+              },
+              {
+                "line": 69,
+                "text": "                ranges = region_dict[object_region_name][\"ranges\"][0]"
+              },
+              {
+                "line": 70,
+                "text": "                assert ranges[2] >= ranges[0] and ranges[3] >= ranges[1]"
+              },
+              {
+                "line": 71,
+                "text": "                zone_size = ((ranges[2] - ranges[0]) / 2, (ranges[3] - ranges[1]) / 2)"
+              },
+              {
+                "line": 72,
+                "text": "                zone_centroid_xy = ("
+              },
+              {
+                "line": 73,
+                "text": "                    (ranges[2] + ranges[0]) / 2,"
+              },
+              {
+                "line": 74,
+                "text": "                    (ranges[3] + ranges[1]) / 2,"
+              },
+              {
+                "line": 75,
+                "text": "                )"
+              },
+              {
+                "line": 76,
+                "text": "                target_zone = TargetZone("
+              },
+              {
+                "line": 77,
+                "text": "                    name=object_region_name,"
+              },
+              {
+                "line": 78,
+                "text": "                    rgba=region_dict[object_region_name][\"rgba\"],"
+              },
+              {
+                "line": 79,
+                "text": "                    zone_size=zone_size,"
+              },
+              {
+                "line": 80,
+                "text": "                    zone_centroid_xy=zone_centroid_xy,"
+              },
+              {
+                "line": 81,
+                "text": "                )"
+              },
+              {
+                "line": 82,
+                "text": "                object_sites_dict[object_region_name] = target_zone"
+              },
+              {
+                "line": 83,
+                "text": ""
+              },
+              {
+                "line": 84,
+                "text": "                mujoco_arena.table_body.append("
+              },
+              {
+                "line": 85,
+                "text": "                    new_site("
+              },
+              {
+                "line": 86,
+                "text": "                        name=target_zone.name,"
+              },
+              {
+                "line": 87,
+                "text": "                        pos=target_zone.pos,"
+              },
+              {
+                "line": 88,
+                "text": "                        quat=target_zone.quat,"
+              },
+              {
+                "line": 89,
+                "text": "                        rgba=target_zone.rgba,"
+              },
+              {
+                "line": 90,
+                "text": "                        size=target_zone.size,"
+              },
+              {
+                "line": 91,
+                "text": "                        type=\"box\","
+              },
+              {
+                "line": 92,
+                "text": "                    )"
+              },
+              {
+                "line": 93,
+                "text": "                )"
+              },
+              {
+                "line": 94,
+                "text": "                continue"
+              },
+              {
+                "line": 95,
+                "text": "            # Otherwise the processing is consistent"
+              },
+              {
+                "line": 96,
+                "text": "            for query_dict in [self.objects_dict, self.fixtures_dict]:"
+              },
+              {
+                "line": 97,
+                "text": "                for (name, body) in query_dict.items():"
+              },
+              {
+                "line": 98,
+                "text": "                    try:"
+              },
+              {
+                "line": 99,
+                "text": "                        if \"worldbody\" not in list(body.__dict__.keys()):"
+              },
+              {
+                "line": 100,
+                "text": "                            # This is a special case for CompositeObject, we skip this as this is very rare in our benchmark"
+              },
+              {
+                "line": 101,
+                "text": "                            continue"
+              },
+              {
+                "line": 102,
+                "text": "                    except:"
+              },
+              {
+                "line": 103,
+                "text": "                        continue"
+              },
+              {
+                "line": 104,
+                "text": "                    for part in body.worldbody.find(\"body\").findall(\".//body\"):"
+              },
+              {
+                "line": 105,
+                "text": "                        sites = part.findall(\".//site\")"
+              },
+              {
+                "line": 106,
+                "text": "                        joints = part.findall(\"./joint\")"
+              },
+              {
+                "line": 107,
+                "text": "                        if sites == []:"
+              },
+              {
+                "line": 108,
+                "text": "                            break"
+              },
+              {
+                "line": 109,
+                "text": "                        for site in sites:"
+              },
+              {
+                "line": 110,
+                "text": "                            site_name = site.get(\"name\")"
+              },
+              {
+                "line": 111,
+                "text": "                            if site_name == object_region_name:"
+              },
+              {
+                "line": 112,
+                "text": "                                object_sites_dict[object_region_name] = SiteObject("
+              },
+              {
+                "line": 113,
+                "text": "                                    name=site_name,"
+              },
+              {
+                "line": 114,
+                "text": "                                    parent_name=body.name,"
+              },
+              {
+                "line": 115,
+                "text": "                                    joints=[joint.get(\"name\") for joint in joints],"
+              },
+              {
+                "line": 116,
+                "text": "                                    size=site.get(\"size\"),"
+              },
+              {
+                "line": 117,
+                "text": "                                    rgba=site.get(\"rgba\"),"
+              },
+              {
+                "line": 118,
+                "text": "                                    site_type=site.get(\"type\"),"
+              },
+              {
+                "line": 119,
+                "text": "                                    site_pos=site.get(\"pos\"),"
+              },
+              {
+                "line": 120,
+                "text": "                                    site_quat=site.get(\"quat\"),"
+              },
+              {
+                "line": 121,
+                "text": "                                    object_properties=body.object_properties,"
+              },
+              {
+                "line": 122,
+                "text": "                                )"
+              },
+              {
+                "line": 123,
+                "text": "        self.object_sites_dict = object_sites_dict"
+              },
+              {
+                "line": 124,
+                "text": ""
+              },
+              {
+                "line": 125,
+                "text": "        # Keep track of visualization objects"
+              },
+              {
+                "line": 126,
+                "text": "        for query_dict in [self.fixtures_dict, self.objects_dict]:"
+              },
+              {
+                "line": 127,
+                "text": "            for name, body in query_dict.items():"
+              },
+              {
+                "line": 128,
+                "text": "                if body.object_properties[\"vis_site_names\"] != {}:"
+              },
+              {
+                "line": 129,
+                "text": "                    self.visualization_sites_list.append(name)"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 26,
+            "statements": [
+              {
+                "line": 64,
+                "kind": "Assign",
+                "expression": "object_sites_dict = {}"
+              },
+              {
+                "line": 65,
+                "kind": "Assign",
+                "expression": "region_dict = self.parsed_problem['regions']"
+              },
+              {
+                "line": 66,
+                "kind": "For",
+                "expression": "object_region_name in list(region_dict.keys())"
+              },
+              {
+                "line": 68,
+                "kind": "If",
+                "expression": "'main_table' in object_region_name"
+              },
+              {
+                "line": 69,
+                "kind": "Assign",
+                "expression": "ranges = region_dict[object_region_name]['ranges'][0]"
+              },
+              {
+                "line": 70,
+                "kind": "Assert",
+                "expression": "ranges[2] >= ranges[0] and ranges[3] >= ranges[1]"
+              },
+              {
+                "line": 71,
+                "kind": "Assign",
+                "expression": "zone_size = ((ranges[2] - ranges[0]) / 2, (ranges[3] - ranges[1]) / 2)"
+              },
+              {
+                "line": 72,
+                "kind": "Assign",
+                "expression": "zone_centroid_xy = ((ranges[2] + ranges[0]) / 2, (ranges[3] + ranges[1]) / 2)"
+              },
+              {
+                "line": 76,
+                "kind": "Assign",
+                "expression": "target_zone = TargetZone(name=object_region_name, rgba=region_dict[object_region_name]['rgba'], zone_size=zone_size, zone_centroid_xy=zone_centroid_xy)"
+              },
+              {
+                "line": 82,
+                "kind": "Assign",
+                "expression": "object_sites_dict[object_region_name] = target_zone"
+              },
+              {
+                "line": 96,
+                "kind": "For",
+                "expression": "query_dict in [self.objects_dict, self.fixtures_dict]"
+              },
+              {
+                "line": 97,
+                "kind": "For",
+                "expression": "(name, body) in query_dict.items()"
+              },
+              {
+                "line": 98,
+                "kind": "Try",
+                "expression": "Try"
+              },
+              {
+                "line": 99,
+                "kind": "If",
+                "expression": "'worldbody' not in list(body.__dict__.keys())"
+              },
+              {
+                "line": 104,
+                "kind": "For",
+                "expression": "part in body.worldbody.find('body').findall('.//body')"
+              },
+              {
+                "line": 105,
+                "kind": "Assign",
+                "expression": "sites = part.findall('.//site')"
+              },
+              {
+                "line": 106,
+                "kind": "Assign",
+                "expression": "joints = part.findall('./joint')"
+              },
+              {
+                "line": 107,
+                "kind": "If",
+                "expression": "sites == []"
+              },
+              {
+                "line": 109,
+                "kind": "For",
+                "expression": "site in sites"
+              },
+              {
+                "line": 110,
+                "kind": "Assign",
+                "expression": "site_name = site.get('name')"
+              },
+              {
+                "line": 111,
+                "kind": "If",
+                "expression": "site_name == object_region_name"
+              },
+              {
+                "line": 112,
+                "kind": "Assign",
+                "expression": "object_sites_dict[object_region_name] = SiteObject(name=site_name, parent_name=body.name, joints=[joint.get('name') for joint in joints], size=site.get('size'), rgba=site.get('rgba'), site_type=site.get('type'), site_pos=site.get('pos'), site_quat=site.get('quat'), object_properties=body.object_properties)"
+              },
+              {
+                "line": 123,
+                "kind": "Assign",
+                "expression": "self.object_sites_dict = object_sites_dict"
+              },
+              {
+                "line": 126,
+                "kind": "For",
+                "expression": "query_dict in [self.fixtures_dict, self.objects_dict]"
+              },
+              {
+                "line": 127,
+                "kind": "For",
+                "expression": "(name, body) in query_dict.items()"
+              },
+              {
+                "line": 128,
+                "kind": "If",
+                "expression": "body.object_properties['vis_site_names'] != {}"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 22,
+            "calls": [
+              {
+                "line": 66,
+                "callee": "list"
+              },
+              {
+                "line": 66,
+                "callee": "region_dict.keys"
+              },
+              {
+                "line": 76,
+                "callee": "TargetZone"
+              },
+              {
+                "line": 84,
+                "callee": "mujoco_arena.table_body.append"
+              },
+              {
+                "line": 85,
+                "callee": "new_site"
+              },
+              {
+                "line": 97,
+                "callee": "query_dict.items"
+              },
+              {
+                "line": 99,
+                "callee": "body.__dict__.keys"
+              },
+              {
+                "line": 99,
+                "callee": "list"
+              },
+              {
+                "line": 104,
+                "callee": "body.worldbody.find"
+              },
+              {
+                "line": 104,
+                "callee": "body.worldbody.find('body').findall"
+              },
+              {
+                "line": 105,
+                "callee": "part.findall"
+              },
+              {
+                "line": 106,
+                "callee": "part.findall"
+              },
+              {
+                "line": 110,
+                "callee": "site.get"
+              },
+              {
+                "line": 112,
+                "callee": "SiteObject"
+              },
+              {
+                "line": 115,
+                "callee": "joint.get"
+              },
+              {
+                "line": 116,
+                "callee": "site.get"
+              },
+              {
+                "line": 117,
+                "callee": "site.get"
+              },
+              {
+                "line": 118,
+                "callee": "site.get"
+              },
+              {
+                "line": 119,
+                "callee": "site.get"
+              },
+              {
+                "line": 120,
+                "callee": "site.get"
+              },
+              {
+                "line": 127,
+                "callee": "query_dict.items"
+              },
+              {
+                "line": 129,
+                "callee": "self.visualization_sites_list.append"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 10,
+          "relevant_lines": [
+            {
+              "line": 65,
+              "text": "region_dict = self.parsed_problem[\"regions\"]"
+            },
+            {
+              "line": 69,
+              "text": "ranges = region_dict[object_region_name][\"ranges\"][0]"
+            },
+            {
+              "line": 70,
+              "text": "assert ranges[2] >= ranges[0] and ranges[3] >= ranges[1]"
+            },
+            {
+              "line": 71,
+              "text": "zone_size = ((ranges[2] - ranges[0]) / 2, (ranges[3] - ranges[1]) / 2)"
+            },
+            {
+              "line": 72,
+              "text": "zone_centroid_xy = ("
+            },
+            {
+              "line": 73,
+              "text": "(ranges[2] + ranges[0]) / 2,"
+            },
+            {
+              "line": 74,
+              "text": "(ranges[3] + ranges[1]) / 2,"
+            },
+            {
+              "line": 76,
+              "text": "target_zone = TargetZone("
+            },
+            {
+              "line": 80,
+              "text": "zone_centroid_xy=zone_centroid_xy,"
+            },
+            {
+              "line": 119,
+              "text": "site_pos=site.get(\"pos\"),"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        }
+      }
+    },
+    "envs/regions/base_region_sampler.py": {
+      "sha256": "08c12685b443d723bdffc3e1820cfb1a9b54eeda54a261ccaeacb7f04f9ab88d",
+      "functions": {
+        "MultiRegionRandomSampler.__init__": {
+          "found": true,
+          "start_line": 38,
+          "end_line": 66,
+          "source": {
+            "start_line": 38,
+            "end_line": 66,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 38,
+                "text": "    def __init__("
+              },
+              {
+                "line": 39,
+                "text": "        self,"
+              },
+              {
+                "line": 40,
+                "text": "        name,"
+              },
+              {
+                "line": 41,
+                "text": "        mujoco_objects=None,"
+              },
+              {
+                "line": 42,
+                "text": "        x_ranges=[(0, 0)],"
+              },
+              {
+                "line": 43,
+                "text": "        y_ranges=[(0, 0)],"
+              },
+              {
+                "line": 44,
+                "text": "        rotation=None,"
+              },
+              {
+                "line": 45,
+                "text": "        rotation_axis=\"z\","
+              },
+              {
+                "line": 46,
+                "text": "        ensure_object_boundary_in_range=True,"
+              },
+              {
+                "line": 47,
+                "text": "        ensure_valid_placement=True,"
+              },
+              {
+                "line": 48,
+                "text": "        reference_pos=(0, 0, 0),"
+              },
+              {
+                "line": 49,
+                "text": "        z_offset=0.0,"
+              },
+              {
+                "line": 50,
+                "text": "    ):"
+              },
+              {
+                "line": 51,
+                "text": "        self.x_ranges = x_ranges"
+              },
+              {
+                "line": 52,
+                "text": "        self.y_ranges = y_ranges"
+              },
+              {
+                "line": 53,
+                "text": "        assert len(self.x_ranges) == len(self.y_ranges)"
+              },
+              {
+                "line": 54,
+                "text": "        self.num_ranges = len(self.x_ranges)"
+              },
+              {
+                "line": 55,
+                "text": "        self.rotation = rotation"
+              },
+              {
+                "line": 56,
+                "text": "        self.rotation_axis = rotation_axis"
+              },
+              {
+                "line": 57,
+                "text": "        self.idx = 0"
+              },
+              {
+                "line": 58,
+                "text": ""
+              },
+              {
+                "line": 59,
+                "text": "        super().__init__("
+              },
+              {
+                "line": 60,
+                "text": "            name=name,"
+              },
+              {
+                "line": 61,
+                "text": "            mujoco_objects=mujoco_objects,"
+              },
+              {
+                "line": 62,
+                "text": "            ensure_object_boundary_in_range=ensure_object_boundary_in_range,"
+              },
+              {
+                "line": 63,
+                "text": "            ensure_valid_placement=ensure_valid_placement,"
+              },
+              {
+                "line": 64,
+                "text": "            reference_pos=reference_pos,"
+              },
+              {
+                "line": 65,
+                "text": "            z_offset=z_offset,"
+              },
+              {
+                "line": 66,
+                "text": "        )"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 7,
+            "statements": [
+              {
+                "line": 51,
+                "kind": "Assign",
+                "expression": "self.x_ranges = x_ranges"
+              },
+              {
+                "line": 52,
+                "kind": "Assign",
+                "expression": "self.y_ranges = y_ranges"
+              },
+              {
+                "line": 53,
+                "kind": "Assert",
+                "expression": "len(self.x_ranges) == len(self.y_ranges)"
+              },
+              {
+                "line": 54,
+                "kind": "Assign",
+                "expression": "self.num_ranges = len(self.x_ranges)"
+              },
+              {
+                "line": 55,
+                "kind": "Assign",
+                "expression": "self.rotation = rotation"
+              },
+              {
+                "line": 56,
+                "kind": "Assign",
+                "expression": "self.rotation_axis = rotation_axis"
+              },
+              {
+                "line": 57,
+                "kind": "Assign",
+                "expression": "self.idx = 0"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 5,
+            "calls": [
+              {
+                "line": 53,
+                "callee": "len"
+              },
+              {
+                "line": 53,
+                "callee": "len"
+              },
+              {
+                "line": 54,
+                "callee": "len"
+              },
+              {
+                "line": 59,
+                "callee": "super"
+              },
+              {
+                "line": 59,
+                "callee": "super().__init__"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 16,
+          "relevant_lines": [
+            {
+              "line": 42,
+              "text": "x_ranges=[(0, 0)],"
+            },
+            {
+              "line": 43,
+              "text": "y_ranges=[(0, 0)],"
+            },
+            {
+              "line": 44,
+              "text": "rotation=None,"
+            },
+            {
+              "line": 45,
+              "text": "rotation_axis=\"z\","
+            },
+            {
+              "line": 47,
+              "text": "ensure_valid_placement=True,"
+            },
+            {
+              "line": 48,
+              "text": "reference_pos=(0, 0, 0),"
+            },
+            {
+              "line": 49,
+              "text": "z_offset=0.0,"
+            },
+            {
+              "line": 51,
+              "text": "self.x_ranges = x_ranges"
+            },
+            {
+              "line": 52,
+              "text": "self.y_ranges = y_ranges"
+            },
+            {
+              "line": 53,
+              "text": "assert len(self.x_ranges) == len(self.y_ranges)"
+            },
+            {
+              "line": 54,
+              "text": "self.num_ranges = len(self.x_ranges)"
+            },
+            {
+              "line": 55,
+              "text": "self.rotation = rotation"
+            },
+            {
+              "line": 56,
+              "text": "self.rotation_axis = rotation_axis"
+            },
+            {
+              "line": 63,
+              "text": "ensure_valid_placement=ensure_valid_placement,"
+            },
+            {
+              "line": 64,
+              "text": "reference_pos=reference_pos,"
+            },
+            {
+              "line": 65,
+              "text": "z_offset=z_offset,"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        },
+        "MultiRegionRandomSampler.sample": {
+          "found": true,
+          "start_line": 127,
+          "end_line": 217,
+          "source": {
+            "start_line": 127,
+            "end_line": 217,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 127,
+                "text": "    def sample(self, fixtures=None, reference=None, on_top=True):"
+              },
+              {
+                "line": 128,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 129,
+                "text": "        Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+              },
+              {
+                "line": 130,
+                "text": "        Args:"
+              },
+              {
+                "line": 131,
+                "text": "            fixtures (dict): dictionary of current object placements in the scene as well as any other relevant"
+              },
+              {
+                "line": 132,
+                "text": "                obstacles that should not be in contact with newly sampled objects. Used to make sure newly"
+              },
+              {
+                "line": 133,
+                "text": "                generated placements are valid. Should be object names mapped to (pos, quat, MujocoObject)"
+              },
+              {
+                "line": 134,
+                "text": "            reference (str or 3-tuple or None): if provided, sample relative placement. Can either be a string, which"
+              },
+              {
+                "line": 135,
+                "text": "                corresponds to an existing object found in @fixtures, or a direct (x,y,z) value. If None, will sample"
+              },
+              {
+                "line": 136,
+                "text": "                relative to this sampler's `'reference_pos'` value."
+              },
+              {
+                "line": 137,
+                "text": "            on_top (bool): if True, sample placement on top of the reference object. This corresponds to a sampled"
+              },
+              {
+                "line": 138,
+                "text": "                z-offset of the current sampled object's bottom_offset + the reference object's top_offset"
+              },
+              {
+                "line": 139,
+                "text": "                (if specified)"
+              },
+              {
+                "line": 140,
+                "text": "        Return:"
+              },
+              {
+                "line": 141,
+                "text": "            dict: dictionary of all object placements, mapping object_names to (pos, quat, obj), including the"
+              },
+              {
+                "line": 142,
+                "text": "                placements specified in @fixtures. Note quat is in (w,x,y,z) form"
+              },
+              {
+                "line": 143,
+                "text": "        Raises:"
+              },
+              {
+                "line": 144,
+                "text": "            RandomizationError: [Cannot place all objects]"
+              },
+              {
+                "line": 145,
+                "text": "            AssertionError: [Reference object name does not exist, invalid inputs]"
+              },
+              {
+                "line": 146,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 147,
+                "text": "        # Standardize inputs"
+              },
+              {
+                "line": 148,
+                "text": "        placed_objects = {} if fixtures is None else copy(fixtures)"
+              },
+              {
+                "line": 149,
+                "text": "        if reference is None:"
+              },
+              {
+                "line": 150,
+                "text": "            base_offset = self.reference_pos"
+              },
+              {
+                "line": 151,
+                "text": "        elif type(reference) is str:"
+              },
+              {
+                "line": 152,
+                "text": "            assert ("
+              },
+              {
+                "line": 153,
+                "text": "                reference in placed_objects"
+              },
+              {
+                "line": 154,
+                "text": "            ), \"Invalid reference received. Current options are: {}, requested: {}\".format("
+              },
+              {
+                "line": 155,
+                "text": "                placed_objects.keys(), reference"
+              },
+              {
+                "line": 156,
+                "text": "            )"
+              },
+              {
+                "line": 157,
+                "text": "            ref_pos, ref_quat, ref_obj = placed_objects[reference]"
+              },
+              {
+                "line": 158,
+                "text": "            base_offset = np.array(ref_pos)"
+              },
+              {
+                "line": 159,
+                "text": "            if on_top:"
+              },
+              {
+                "line": 160,
+                "text": "                base_offset += np.array((0, 0, ref_obj.top_offset[-1]))"
+              },
+              {
+                "line": 161,
+                "text": "        else:"
+              },
+              {
+                "line": 162,
+                "text": "            base_offset = np.array(reference)"
+              },
+              {
+                "line": 163,
+                "text": "            assert ("
+              },
+              {
+                "line": 164,
+                "text": "                base_offset.shape[0] == 3"
+              },
+              {
+                "line": 165,
+                "text": "            ), \"Invalid reference received. Should be (x,y,z) 3-tuple, but got: {}\".format("
+              },
+              {
+                "line": 166,
+                "text": "                base_offset"
+              },
+              {
+                "line": 167,
+                "text": "            )"
+              },
+              {
+                "line": 168,
+                "text": ""
+              },
+              {
+                "line": 169,
+                "text": "        # Sample pos and quat for all objects assigned to this sampler"
+              },
+              {
+                "line": 170,
+                "text": "        for obj in self.mujoco_objects:"
+              },
+              {
+                "line": 171,
+                "text": "            # First make sure the currently sampled object hasn't already been sampled"
+              },
+              {
+                "line": 172,
+                "text": "            assert ("
+              },
+              {
+                "line": 173,
+                "text": "                obj.name not in placed_objects"
+              },
+              {
+                "line": 174,
+                "text": "            ), \"Object '{}' has already been sampled!\".format(obj.name)"
+              },
+              {
+                "line": 175,
+                "text": ""
+              },
+              {
+                "line": 176,
+                "text": "            horizontal_radius = obj.horizontal_radius"
+              },
+              {
+                "line": 177,
+                "text": "            bottom_offset = obj.bottom_offset"
+              },
+              {
+                "line": 178,
+                "text": "            success = False"
+              },
+              {
+                "line": 179,
+                "text": "            for i in range(5000):  # 5000 retries"
+              },
+              {
+                "line": 180,
+                "text": "                self.idx = np.random.randint(self.num_ranges)"
+              },
+              {
+                "line": 181,
+                "text": "                object_x = self._sample_x(horizontal_radius) + base_offset[0]"
+              },
+              {
+                "line": 182,
+                "text": "                object_y = self._sample_y(horizontal_radius) + base_offset[1]"
+              },
+              {
+                "line": 183,
+                "text": "                object_z = self.z_offset + base_offset[2]"
+              },
+              {
+                "line": 184,
+                "text": "                if on_top:"
+              },
+              {
+                "line": 185,
+                "text": "                    object_z -= bottom_offset[-1]"
+              },
+              {
+                "line": 186,
+                "text": ""
+              },
+              {
+                "line": 187,
+                "text": "                # objects cannot overlap"
+              },
+              {
+                "line": 188,
+                "text": "                location_valid = True"
+              },
+              {
+                "line": 189,
+                "text": "                if self.ensure_valid_placement:"
+              },
+              {
+                "line": 190,
+                "text": "                    for (x, y, z), _, other_obj in placed_objects.values():"
+              },
+              {
+                "line": 191,
+                "text": "                        if ("
+              },
+              {
+                "line": 192,
+                "text": "                            np.linalg.norm((object_x - x, object_y - y))"
+              },
+              {
+                "line": 193,
+                "text": "                            <= other_obj.horizontal_radius + horizontal_radius"
+              },
+              {
+                "line": 194,
+                "text": "                        ) and ("
+              },
+              {
+                "line": 195,
+                "text": "                            object_z - z <= other_obj.top_offset[-1] - bottom_offset[-1]"
+              },
+              {
+                "line": 196,
+                "text": "                        ):"
+              },
+              {
+                "line": 197,
+                "text": "                            location_valid = False"
+              },
+              {
+                "line": 198,
+                "text": "                            break"
+              },
+              {
+                "line": 199,
+                "text": ""
+              },
+              {
+                "line": 200,
+                "text": "                if location_valid:"
+              },
+              {
+                "line": 201,
+                "text": "                    # random rotation"
+              },
+              {
+                "line": 202,
+                "text": "                    quat = self._sample_quat()"
+              },
+              {
+                "line": 203,
+                "text": ""
+              },
+              {
+                "line": 204,
+                "text": "                    # multiply this quat by the object's initial rotation if it has the attribute specified"
+              },
+              {
+                "line": 205,
+                "text": "                    if hasattr(obj, \"init_quat\"):"
+              },
+              {
+                "line": 206,
+                "text": "                        quat = quat_multiply(quat, obj.init_quat)"
+              },
+              {
+                "line": 207,
+                "text": ""
+              },
+              {
+                "line": 208,
+                "text": "                    # location is valid, put the object down"
+              },
+              {
+                "line": 209,
+                "text": "                    pos = (object_x, object_y, object_z)"
+              },
+              {
+                "line": 210,
+                "text": "                    placed_objects[obj.name] = (pos, quat, obj)"
+              },
+              {
+                "line": 211,
+                "text": "                    success = True"
+              },
+              {
+                "line": 212,
+                "text": "                    break"
+              },
+              {
+                "line": 213,
+                "text": ""
+              },
+              {
+                "line": 214,
+                "text": "            if not success:"
+              },
+              {
+                "line": 215,
+                "text": "                raise RandomizationError(\"Cannot place all objects ):\")"
+              },
+              {
+                "line": 216,
+                "text": ""
+              },
+              {
+                "line": 217,
+                "text": "        return placed_objects"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 37,
+            "statements": [
+              {
+                "line": 148,
+                "kind": "Assign",
+                "expression": "placed_objects = {} if fixtures is None else copy(fixtures)"
+              },
+              {
+                "line": 149,
+                "kind": "If",
+                "expression": "reference is None"
+              },
+              {
+                "line": 150,
+                "kind": "Assign",
+                "expression": "base_offset = self.reference_pos"
+              },
+              {
+                "line": 151,
+                "kind": "If",
+                "expression": "type(reference) is str"
+              },
+              {
+                "line": 152,
+                "kind": "Assert",
+                "expression": "reference in placed_objects"
+              },
+              {
+                "line": 157,
+                "kind": "Assign",
+                "expression": "(ref_pos, ref_quat, ref_obj) = placed_objects[reference]"
+              },
+              {
+                "line": 158,
+                "kind": "Assign",
+                "expression": "base_offset = np.array(ref_pos)"
+              },
+              {
+                "line": 159,
+                "kind": "If",
+                "expression": "on_top"
+              },
+              {
+                "line": 160,
+                "kind": "AugAssign",
+                "expression": "base_offset += np.array((0, 0, ref_obj.top_offset[-1]))"
+              },
+              {
+                "line": 162,
+                "kind": "Assign",
+                "expression": "base_offset = np.array(reference)"
+              },
+              {
+                "line": 163,
+                "kind": "Assert",
+                "expression": "base_offset.shape[0] == 3"
+              },
+              {
+                "line": 170,
+                "kind": "For",
+                "expression": "obj in self.mujoco_objects"
+              },
+              {
+                "line": 172,
+                "kind": "Assert",
+                "expression": "obj.name not in placed_objects"
+              },
+              {
+                "line": 176,
+                "kind": "Assign",
+                "expression": "horizontal_radius = obj.horizontal_radius"
+              },
+              {
+                "line": 177,
+                "kind": "Assign",
+                "expression": "bottom_offset = obj.bottom_offset"
+              },
+              {
+                "line": 178,
+                "kind": "Assign",
+                "expression": "success = False"
+              },
+              {
+                "line": 179,
+                "kind": "For",
+                "expression": "i in range(5000)"
+              },
+              {
+                "line": 180,
+                "kind": "Assign",
+                "expression": "self.idx = np.random.randint(self.num_ranges)"
+              },
+              {
+                "line": 181,
+                "kind": "Assign",
+                "expression": "object_x = self._sample_x(horizontal_radius) + base_offset[0]"
+              },
+              {
+                "line": 182,
+                "kind": "Assign",
+                "expression": "object_y = self._sample_y(horizontal_radius) + base_offset[1]"
+              },
+              {
+                "line": 183,
+                "kind": "Assign",
+                "expression": "object_z = self.z_offset + base_offset[2]"
+              },
+              {
+                "line": 184,
+                "kind": "If",
+                "expression": "on_top"
+              },
+              {
+                "line": 185,
+                "kind": "AugAssign",
+                "expression": "object_z -= bottom_offset[-1]"
+              },
+              {
+                "line": 188,
+                "kind": "Assign",
+                "expression": "location_valid = True"
+              },
+              {
+                "line": 189,
+                "kind": "If",
+                "expression": "self.ensure_valid_placement"
+              },
+              {
+                "line": 190,
+                "kind": "For",
+                "expression": "((x, y, z), _, other_obj) in placed_objects.values()"
+              },
+              {
+                "line": 191,
+                "kind": "If",
+                "expression": "np.linalg.norm((object_x - x, object_y - y)) <= other_obj.horizontal_radius + horizontal_radius and object_z - z <= other_obj.top_offset[-1] - bottom_offset[-1]"
+              },
+              {
+                "line": 197,
+                "kind": "Assign",
+                "expression": "location_valid = False"
+              },
+              {
+                "line": 200,
+                "kind": "If",
+                "expression": "location_valid"
+              },
+              {
+                "line": 202,
+                "kind": "Assign",
+                "expression": "quat = self._sample_quat()"
+              },
+              {
+                "line": 205,
+                "kind": "If",
+                "expression": "hasattr(obj, 'init_quat')"
+              },
+              {
+                "line": 206,
+                "kind": "Assign",
+                "expression": "quat = quat_multiply(quat, obj.init_quat)"
+              },
+              {
+                "line": 209,
+                "kind": "Assign",
+                "expression": "pos = (object_x, object_y, object_z)"
+              },
+              {
+                "line": 210,
+                "kind": "Assign",
+                "expression": "placed_objects[obj.name] = (pos, quat, obj)"
+              },
+              {
+                "line": 211,
+                "kind": "Assign",
+                "expression": "success = True"
+              },
+              {
+                "line": 214,
+                "kind": "If",
+                "expression": "not success"
+              },
+              {
+                "line": 217,
+                "kind": "Return",
+                "expression": "placed_objects"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 19,
+            "calls": [
+              {
+                "line": 148,
+                "callee": "copy"
+              },
+              {
+                "line": 151,
+                "callee": "type"
+              },
+              {
+                "line": 154,
+                "callee": "'Invalid reference received. Current options are: {}, requested: {}'.format"
+              },
+              {
+                "line": 155,
+                "callee": "placed_objects.keys"
+              },
+              {
+                "line": 158,
+                "callee": "np.array"
+              },
+              {
+                "line": 160,
+                "callee": "np.array"
+              },
+              {
+                "line": 162,
+                "callee": "np.array"
+              },
+              {
+                "line": 165,
+                "callee": "'Invalid reference received. Should be (x,y,z) 3-tuple, but got: {}'.format"
+              },
+              {
+                "line": 174,
+                "callee": "\"Object '{}' has already been sampled!\".format"
+              },
+              {
+                "line": 179,
+                "callee": "range"
+              },
+              {
+                "line": 180,
+                "callee": "np.random.randint"
+              },
+              {
+                "line": 181,
+                "callee": "self._sample_x"
+              },
+              {
+                "line": 182,
+                "callee": "self._sample_y"
+              },
+              {
+                "line": 190,
+                "callee": "placed_objects.values"
+              },
+              {
+                "line": 192,
+                "callee": "np.linalg.norm"
+              },
+              {
+                "line": 202,
+                "callee": "self._sample_quat"
+              },
+              {
+                "line": 205,
+                "callee": "hasattr"
+              },
+              {
+                "line": 206,
+                "callee": "quat_multiply"
+              },
+              {
+                "line": 215,
+                "callee": "RandomizationError"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 29,
+          "relevant_lines": [
+            {
+              "line": 127,
+              "text": "def sample(self, fixtures=None, reference=None, on_top=True):"
+            },
+            {
+              "line": 129,
+              "text": "Uniformly sample relative to this sampler's reference_pos or @reference (if specified)."
+            },
+            {
+              "line": 131,
+              "text": "fixtures (dict): dictionary of current object placements in the scene as well as any other relevant"
+            },
+            {
+              "line": 132,
+              "text": "obstacles that should not be in contact with newly sampled objects. Used to make sure newly"
+            },
+            {
+              "line": 133,
+              "text": "generated placements are valid. Should be object names mapped to (pos, quat, MujocoObject)"
+            },
+            {
+              "line": 134,
+              "text": "reference (str or 3-tuple or None): if provided, sample relative placement. Can either be a string, which"
+            },
+            {
+              "line": 135,
+              "text": "corresponds to an existing object found in @fixtures, or a direct (x,y,z) value. If None, will sample"
+            },
+            {
+              "line": 136,
+              "text": "relative to this sampler's `'reference_pos'` value."
+            },
+            {
+              "line": 137,
+              "text": "on_top (bool): if True, sample placement on top of the reference object. This corresponds to a sampled"
+            },
+            {
+              "line": 138,
+              "text": "z-offset of the current sampled object's bottom_offset + the reference object's top_offset"
+            },
+            {
+              "line": 141,
+              "text": "dict: dictionary of all object placements, mapping object_names to (pos, quat, obj), including the"
+            },
+            {
+              "line": 142,
+              "text": "placements specified in @fixtures. Note quat is in (w,x,y,z) form"
+            },
+            {
+              "line": 150,
+              "text": "base_offset = self.reference_pos"
+            },
+            {
+              "line": 158,
+              "text": "base_offset = np.array(ref_pos)"
+            },
+            {
+              "line": 160,
+              "text": "base_offset += np.array((0, 0, ref_obj.top_offset[-1]))"
+            },
+            {
+              "line": 162,
+              "text": "base_offset = np.array(reference)"
+            },
+            {
+              "line": 164,
+              "text": "base_offset.shape[0] == 3"
+            },
+            {
+              "line": 166,
+              "text": "base_offset"
+            },
+            {
+              "line": 169,
+              "text": "# Sample pos and quat for all objects assigned to this sampler"
+            },
+            {
+              "line": 171,
+              "text": "# First make sure the currently sampled object hasn't already been sampled"
+            },
+            {
+              "line": 174,
+              "text": "), \"Object '{}' has already been sampled!\".format(obj.name)"
+            },
+            {
+              "line": 180,
+              "text": "self.idx = np.random.randint(self.num_ranges)"
+            },
+            {
+              "line": 181,
+              "text": "object_x = self._sample_x(horizontal_radius) + base_offset[0]"
+            },
+            {
+              "line": 182,
+              "text": "object_y = self._sample_y(horizontal_radius) + base_offset[1]"
+            },
+            {
+              "line": 183,
+              "text": "object_z = self.z_offset + base_offset[2]"
+            },
+            {
+              "line": 189,
+              "text": "if self.ensure_valid_placement:"
+            },
+            {
+              "line": 201,
+              "text": "# random rotation"
+            },
+            {
+              "line": 202,
+              "text": "quat = self._sample_quat()"
+            },
+            {
+              "line": 204,
+              "text": "# multiply this quat by the object's initial rotation if it has the attribute specified"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        }
+      }
+    },
+    "envs/regions/workspace_region_sampler.py": {
+      "sha256": "66b8ce7f7eb18e316fdc1a44a4210ee0a25a24e9a9d49be88dde970960a58b75",
+      "functions": {
+        "TableRegionSampler.__init__": {
+          "found": true,
+          "start_line": 8,
+          "end_line": 33,
+          "source": {
+            "start_line": 8,
+            "end_line": 33,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 8,
+                "text": "    def __init__("
+              },
+              {
+                "line": 9,
+                "text": "        self,"
+              },
+              {
+                "line": 10,
+                "text": "        object_name,"
+              },
+              {
+                "line": 11,
+                "text": "        mujoco_objects=None,"
+              },
+              {
+                "line": 12,
+                "text": "        x_ranges=None,"
+              },
+              {
+                "line": 13,
+                "text": "        y_ranges=None,"
+              },
+              {
+                "line": 14,
+                "text": "        rotation=(np.pi / 2, np.pi / 2),"
+              },
+              {
+                "line": 15,
+                "text": "        rotation_axis=\"z\","
+              },
+              {
+                "line": 16,
+                "text": "        ensure_object_boundary_in_range=True,"
+              },
+              {
+                "line": 17,
+                "text": "        ensure_valid_placement=True,"
+              },
+              {
+                "line": 18,
+                "text": "        reference_pos=(0, 0, 0),"
+              },
+              {
+                "line": 19,
+                "text": "        z_offset=0.01,"
+              },
+              {
+                "line": 20,
+                "text": "    ):"
+              },
+              {
+                "line": 21,
+                "text": "        name = f\"table-middle-{object_name}\""
+              },
+              {
+                "line": 22,
+                "text": "        super().__init__("
+              },
+              {
+                "line": 23,
+                "text": "            object_name,"
+              },
+              {
+                "line": 24,
+                "text": "            mujoco_objects,"
+              },
+              {
+                "line": 25,
+                "text": "            x_ranges,"
+              },
+              {
+                "line": 26,
+                "text": "            y_ranges,"
+              },
+              {
+                "line": 27,
+                "text": "            rotation,"
+              },
+              {
+                "line": 28,
+                "text": "            rotation_axis,"
+              },
+              {
+                "line": 29,
+                "text": "            ensure_object_boundary_in_range,"
+              },
+              {
+                "line": 30,
+                "text": "            ensure_valid_placement,"
+              },
+              {
+                "line": 31,
+                "text": "            reference_pos,"
+              },
+              {
+                "line": 32,
+                "text": "            z_offset,"
+              },
+              {
+                "line": 33,
+                "text": "        )"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 1,
+            "statements": [
+              {
+                "line": 21,
+                "kind": "Assign",
+                "expression": "name = f'table-middle-{object_name}'"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 2,
+            "calls": [
+              {
+                "line": 22,
+                "callee": "super"
+              },
+              {
+                "line": 22,
+                "callee": "super().__init__"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 14,
+          "relevant_lines": [
+            {
+              "line": 12,
+              "text": "x_ranges=None,"
+            },
+            {
+              "line": 13,
+              "text": "y_ranges=None,"
+            },
+            {
+              "line": 14,
+              "text": "rotation=(np.pi / 2, np.pi / 2),"
+            },
+            {
+              "line": 15,
+              "text": "rotation_axis=\"z\","
+            },
+            {
+              "line": 17,
+              "text": "ensure_valid_placement=True,"
+            },
+            {
+              "line": 18,
+              "text": "reference_pos=(0, 0, 0),"
+            },
+            {
+              "line": 19,
+              "text": "z_offset=0.01,"
+            },
+            {
+              "line": 25,
+              "text": "x_ranges,"
+            },
+            {
+              "line": 26,
+              "text": "y_ranges,"
+            },
+            {
+              "line": 27,
+              "text": "rotation,"
+            },
+            {
+              "line": 28,
+              "text": "rotation_axis,"
+            },
+            {
+              "line": 30,
+              "text": "ensure_valid_placement,"
+            },
+            {
+              "line": 31,
+              "text": "reference_pos,"
+            },
+            {
+              "line": 32,
+              "text": "z_offset,"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        },
+        "TableRegionSampler._sample_quat": {
+          "found": true,
+          "start_line": 35,
+          "end_line": 94,
+          "source": {
+            "start_line": 35,
+            "end_line": 94,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 35,
+                "text": "    def _sample_quat(self):"
+              },
+              {
+                "line": 36,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 37,
+                "text": "        Samples the orientation for a given object"
+              },
+              {
+                "line": 38,
+                "text": "        Add multiple rotation options"
+              },
+              {
+                "line": 39,
+                "text": "        Returns:"
+              },
+              {
+                "line": 40,
+                "text": "            np.array: sampled (r,p,y) euler angle orientation"
+              },
+              {
+                "line": 41,
+                "text": "        Raises:"
+              },
+              {
+                "line": 42,
+                "text": "            ValueError: [Invalid rotation axis]"
+              },
+              {
+                "line": 43,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 44,
+                "text": "        if self.rotation is None:"
+              },
+              {
+                "line": 45,
+                "text": "            rot_angle = np.random.uniform(high=2 * np.pi, low=0)"
+              },
+              {
+                "line": 46,
+                "text": "        elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+              },
+              {
+                "line": 47,
+                "text": "            rot_angle = np.random.uniform("
+              },
+              {
+                "line": 48,
+                "text": "                high=max(self.rotation), low=min(self.rotation)"
+              },
+              {
+                "line": 49,
+                "text": "            )"
+              },
+              {
+                "line": 50,
+                "text": "        # multiple rotations"
+              },
+              {
+                "line": 51,
+                "text": "        elif isinstance(self.rotation, dict):"
+              },
+              {
+                "line": 52,
+                "text": "            quat = np.array("
+              },
+              {
+                "line": 53,
+                "text": "                [0.0, 0.0, 0.0, 1.0]"
+              },
+              {
+                "line": 54,
+                "text": "            )  # \\theta=0, in robosuite, quat = (x, y, z), w"
+              },
+              {
+                "line": 55,
+                "text": "            for i in range(len(self.rotation.keys())):"
+              },
+              {
+                "line": 56,
+                "text": "                rotation_axis = list(self.rotation.keys())[i]"
+              },
+              {
+                "line": 57,
+                "text": "                rot_angle = np.random.uniform("
+              },
+              {
+                "line": 58,
+                "text": "                    high=max(self.rotation[rotation_axis]),"
+              },
+              {
+                "line": 59,
+                "text": "                    low=min(self.rotation[rotation_axis]),"
+              },
+              {
+                "line": 60,
+                "text": "                )"
+              },
+              {
+                "line": 61,
+                "text": ""
+              },
+              {
+                "line": 62,
+                "text": "                if rotation_axis == \"x\":"
+              },
+              {
+                "line": 63,
+                "text": "                    current_quat = np.array("
+              },
+              {
+                "line": 64,
+                "text": "                        [np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)]"
+              },
+              {
+                "line": 65,
+                "text": "                    )"
+              },
+              {
+                "line": 66,
+                "text": "                elif rotation_axis == \"y\":"
+              },
+              {
+                "line": 67,
+                "text": "                    current_quat = np.array("
+              },
+              {
+                "line": 68,
+                "text": "                        [0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)]"
+              },
+              {
+                "line": 69,
+                "text": "                    )"
+              },
+              {
+                "line": 70,
+                "text": "                elif rotation_axis == \"z\":"
+              },
+              {
+                "line": 71,
+                "text": "                    current_quat = np.array("
+              },
+              {
+                "line": 72,
+                "text": "                        [0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)]"
+              },
+              {
+                "line": 73,
+                "text": "                    )"
+              },
+              {
+                "line": 74,
+                "text": ""
+              },
+              {
+                "line": 75,
+                "text": "                quat = quat_multiply(current_quat, quat)"
+              },
+              {
+                "line": 76,
+                "text": ""
+              },
+              {
+                "line": 77,
+                "text": "            return quat"
+              },
+              {
+                "line": 78,
+                "text": "        else:"
+              },
+              {
+                "line": 79,
+                "text": "            rot_angle = self.rotation"
+              },
+              {
+                "line": 80,
+                "text": ""
+              },
+              {
+                "line": 81,
+                "text": "        # Return angle based on axis requested"
+              },
+              {
+                "line": 82,
+                "text": "        if self.rotation_axis == \"x\":"
+              },
+              {
+                "line": 83,
+                "text": "            return np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 84,
+                "text": "        elif self.rotation_axis == \"y\":"
+              },
+              {
+                "line": 85,
+                "text": "            return np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 86,
+                "text": "        elif self.rotation_axis == \"z\":"
+              },
+              {
+                "line": 87,
+                "text": "            return np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 88,
+                "text": "        else:"
+              },
+              {
+                "line": 89,
+                "text": "            # Invalid axis specified, raise error"
+              },
+              {
+                "line": 90,
+                "text": "            raise ValueError("
+              },
+              {
+                "line": 91,
+                "text": "                \"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+              },
+              {
+                "line": 92,
+                "text": "                    self.rotation_axis"
+              },
+              {
+                "line": 93,
+                "text": "                )"
+              },
+              {
+                "line": 94,
+                "text": "            )"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 24,
+            "statements": [
+              {
+                "line": 44,
+                "kind": "If",
+                "expression": "self.rotation is None"
+              },
+              {
+                "line": 45,
+                "kind": "Assign",
+                "expression": "rot_angle = np.random.uniform(high=2 * np.pi, low=0)"
+              },
+              {
+                "line": 46,
+                "kind": "If",
+                "expression": "isinstance(self.rotation, tuple) or isinstance(self.rotation, list)"
+              },
+              {
+                "line": 47,
+                "kind": "Assign",
+                "expression": "rot_angle = np.random.uniform(high=max(self.rotation), low=min(self.rotation))"
+              },
+              {
+                "line": 51,
+                "kind": "If",
+                "expression": "isinstance(self.rotation, dict)"
+              },
+              {
+                "line": 52,
+                "kind": "Assign",
+                "expression": "quat = np.array([0.0, 0.0, 0.0, 1.0])"
+              },
+              {
+                "line": 55,
+                "kind": "For",
+                "expression": "i in range(len(self.rotation.keys()))"
+              },
+              {
+                "line": 56,
+                "kind": "Assign",
+                "expression": "rotation_axis = list(self.rotation.keys())[i]"
+              },
+              {
+                "line": 57,
+                "kind": "Assign",
+                "expression": "rot_angle = np.random.uniform(high=max(self.rotation[rotation_axis]), low=min(self.rotation[rotation_axis]))"
+              },
+              {
+                "line": 62,
+                "kind": "If",
+                "expression": "rotation_axis == 'x'"
+              },
+              {
+                "line": 63,
+                "kind": "Assign",
+                "expression": "current_quat = np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 66,
+                "kind": "If",
+                "expression": "rotation_axis == 'y'"
+              },
+              {
+                "line": 67,
+                "kind": "Assign",
+                "expression": "current_quat = np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 70,
+                "kind": "If",
+                "expression": "rotation_axis == 'z'"
+              },
+              {
+                "line": 71,
+                "kind": "Assign",
+                "expression": "current_quat = np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 75,
+                "kind": "Assign",
+                "expression": "quat = quat_multiply(current_quat, quat)"
+              },
+              {
+                "line": 77,
+                "kind": "Return",
+                "expression": "quat"
+              },
+              {
+                "line": 79,
+                "kind": "Assign",
+                "expression": "rot_angle = self.rotation"
+              },
+              {
+                "line": 82,
+                "kind": "If",
+                "expression": "self.rotation_axis == 'x'"
+              },
+              {
+                "line": 83,
+                "kind": "Return",
+                "expression": "np.array([np.sin(rot_angle / 2), 0, 0, np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 84,
+                "kind": "If",
+                "expression": "self.rotation_axis == 'y'"
+              },
+              {
+                "line": 85,
+                "kind": "Return",
+                "expression": "np.array([0, np.sin(rot_angle / 2), 0, np.cos(rot_angle / 2)])"
+              },
+              {
+                "line": 86,
+                "kind": "If",
+                "expression": "self.rotation_axis == 'z'"
+              },
+              {
+                "line": 87,
+                "kind": "Return",
+                "expression": "np.array([0, 0, np.sin(rot_angle / 2), np.cos(rot_angle / 2)])"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 37,
+            "calls": [
+              {
+                "line": 45,
+                "callee": "np.random.uniform"
+              },
+              {
+                "line": 46,
+                "callee": "isinstance"
+              },
+              {
+                "line": 46,
+                "callee": "isinstance"
+              },
+              {
+                "line": 47,
+                "callee": "np.random.uniform"
+              },
+              {
+                "line": 48,
+                "callee": "max"
+              },
+              {
+                "line": 48,
+                "callee": "min"
+              },
+              {
+                "line": 51,
+                "callee": "isinstance"
+              },
+              {
+                "line": 52,
+                "callee": "np.array"
+              },
+              {
+                "line": 55,
+                "callee": "len"
+              },
+              {
+                "line": 55,
+                "callee": "range"
+              },
+              {
+                "line": 55,
+                "callee": "self.rotation.keys"
+              },
+              {
+                "line": 56,
+                "callee": "list"
+              },
+              {
+                "line": 56,
+                "callee": "self.rotation.keys"
+              },
+              {
+                "line": 57,
+                "callee": "np.random.uniform"
+              },
+              {
+                "line": 58,
+                "callee": "max"
+              },
+              {
+                "line": 59,
+                "callee": "min"
+              },
+              {
+                "line": 63,
+                "callee": "np.array"
+              },
+              {
+                "line": 64,
+                "callee": "np.cos"
+              },
+              {
+                "line": 64,
+                "callee": "np.sin"
+              },
+              {
+                "line": 67,
+                "callee": "np.array"
+              },
+              {
+                "line": 68,
+                "callee": "np.cos"
+              },
+              {
+                "line": 68,
+                "callee": "np.sin"
+              },
+              {
+                "line": 71,
+                "callee": "np.array"
+              },
+              {
+                "line": 72,
+                "callee": "np.cos"
+              },
+              {
+                "line": 72,
+                "callee": "np.sin"
+              },
+              {
+                "line": 75,
+                "callee": "quat_multiply"
+              },
+              {
+                "line": 83,
+                "callee": "np.array"
+              },
+              {
+                "line": 83,
+                "callee": "np.cos"
+              },
+              {
+                "line": 83,
+                "callee": "np.sin"
+              },
+              {
+                "line": 85,
+                "callee": "np.array"
+              },
+              {
+                "line": 85,
+                "callee": "np.cos"
+              },
+              {
+                "line": 85,
+                "callee": "np.sin"
+              },
+              {
+                "line": 87,
+                "callee": "np.array"
+              },
+              {
+                "line": 87,
+                "callee": "np.cos"
+              },
+              {
+                "line": 87,
+                "callee": "np.sin"
+              },
+              {
+                "line": 90,
+                "callee": "ValueError"
+              },
+              {
+                "line": 91,
+                "callee": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 23,
+          "relevant_lines": [
+            {
+              "line": 35,
+              "text": "def _sample_quat(self):"
+            },
+            {
+              "line": 37,
+              "text": "Samples the orientation for a given object"
+            },
+            {
+              "line": 38,
+              "text": "Add multiple rotation options"
+            },
+            {
+              "line": 40,
+              "text": "np.array: sampled (r,p,y) euler angle orientation"
+            },
+            {
+              "line": 42,
+              "text": "ValueError: [Invalid rotation axis]"
+            },
+            {
+              "line": 44,
+              "text": "if self.rotation is None:"
+            },
+            {
+              "line": 46,
+              "text": "elif isinstance(self.rotation, tuple) or isinstance(self.rotation, list):"
+            },
+            {
+              "line": 48,
+              "text": "high=max(self.rotation), low=min(self.rotation)"
+            },
+            {
+              "line": 50,
+              "text": "# multiple rotations"
+            },
+            {
+              "line": 51,
+              "text": "elif isinstance(self.rotation, dict):"
+            },
+            {
+              "line": 55,
+              "text": "for i in range(len(self.rotation.keys())):"
+            },
+            {
+              "line": 56,
+              "text": "rotation_axis = list(self.rotation.keys())[i]"
+            },
+            {
+              "line": 58,
+              "text": "high=max(self.rotation[rotation_axis]),"
+            },
+            {
+              "line": 59,
+              "text": "low=min(self.rotation[rotation_axis]),"
+            },
+            {
+              "line": 62,
+              "text": "if rotation_axis == \"x\":"
+            },
+            {
+              "line": 66,
+              "text": "elif rotation_axis == \"y\":"
+            },
+            {
+              "line": 70,
+              "text": "elif rotation_axis == \"z\":"
+            },
+            {
+              "line": 79,
+              "text": "rot_angle = self.rotation"
+            },
+            {
+              "line": 82,
+              "text": "if self.rotation_axis == \"x\":"
+            },
+            {
+              "line": 84,
+              "text": "elif self.rotation_axis == \"y\":"
+            },
+            {
+              "line": 86,
+              "text": "elif self.rotation_axis == \"z\":"
+            },
+            {
+              "line": 91,
+              "text": "\"Invalid rotation axis specified. Must be 'x', 'y', or 'z'. Got: {}\".format("
+            },
+            {
+              "line": 92,
+              "text": "self.rotation_axis"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        }
+      }
+    },
+    "envs/objects/target_zones.py": {
+      "sha256": "49a14627103648fbb620c3a6c1ae14f52fae6e2f4db81b0074e602f01aaf7205",
+      "functions": {
+        "TargetZone.__init__": {
+          "found": true,
+          "start_line": 30,
+          "end_line": 56,
+          "source": {
+            "start_line": 30,
+            "end_line": 56,
+            "excerpt_truncated": false,
+            "source_lines": [
+              {
+                "line": 30,
+                "text": "    def __init__("
+              },
+              {
+                "line": 31,
+                "text": "        self,"
+              },
+              {
+                "line": 32,
+                "text": "        name,"
+              },
+              {
+                "line": 33,
+                "text": "        zone_height=0.007,"
+              },
+              {
+                "line": 34,
+                "text": "        z_offset=0.02,"
+              },
+              {
+                "line": 35,
+                "text": "        rgba=(1, 0, 0, 1),"
+              },
+              {
+                "line": 36,
+                "text": "        joints=None,"
+              },
+              {
+                "line": 37,
+                "text": "        zone_size=(0.15, 0.05),"
+              },
+              {
+                "line": 38,
+                "text": "        zone_centroid_xy=(0, 0),"
+              },
+              {
+                "line": 39,
+                "text": "        # site_type=\"box\","
+              },
+              {
+                "line": 40,
+                "text": "        # site_pos=\"0 0 0\","
+              },
+              {
+                "line": 41,
+                "text": "        # site_quat=\"1 0 0 0\","
+              },
+              {
+                "line": 42,
+                "text": "    ):"
+              },
+              {
+                "line": 43,
+                "text": "        self.category_name = \"_\".join("
+              },
+              {
+                "line": 44,
+                "text": "            re.sub(r\"([A-Z])\", r\" \\1\", self.__class__.__name__).split()"
+              },
+              {
+                "line": 45,
+                "text": "        ).lower()"
+              },
+              {
+                "line": 46,
+                "text": "        self.size = (zone_size[0], zone_size[1], zone_height)"
+              },
+              {
+                "line": 47,
+                "text": "        self.pos = zone_centroid_xy + (z_offset,)"
+              },
+              {
+                "line": 48,
+                "text": "        self.quat = (1, 0, 0, 0)"
+              },
+              {
+                "line": 49,
+                "text": "        super().__init__("
+              },
+              {
+                "line": 50,
+                "text": "            name=name,"
+              },
+              {
+                "line": 51,
+                "text": "            size=self.size,"
+              },
+              {
+                "line": 52,
+                "text": "            rgba=rgba,"
+              },
+              {
+                "line": 53,
+                "text": "            site_type=\"box\","
+              },
+              {
+                "line": 54,
+                "text": "            site_pos=array_to_string(self.pos),"
+              },
+              {
+                "line": 55,
+                "text": "            site_quat=array_to_string(self.quat),"
+              },
+              {
+                "line": 56,
+                "text": "        )"
+              }
+            ]
+          },
+          "ast": {
+            "statement_count": 4,
+            "statements": [
+              {
+                "line": 43,
+                "kind": "Assign",
+                "expression": "self.category_name = '_'.join(re.sub('([A-Z])', ' \\\\1', self.__class__.__name__).split()).lower()"
+              },
+              {
+                "line": 46,
+                "kind": "Assign",
+                "expression": "self.size = (zone_size[0], zone_size[1], zone_height)"
+              },
+              {
+                "line": 47,
+                "kind": "Assign",
+                "expression": "self.pos = zone_centroid_xy + (z_offset,)"
+              },
+              {
+                "line": 48,
+                "kind": "Assign",
+                "expression": "self.quat = (1, 0, 0, 0)"
+              }
+            ],
+            "statements_truncated": false,
+            "call_count": 8,
+            "calls": [
+              {
+                "line": 43,
+                "callee": "'_'.join"
+              },
+              {
+                "line": 43,
+                "callee": "'_'.join(re.sub('([A-Z])', ' \\\\1', self.__class__.__name__).split()).lower"
+              },
+              {
+                "line": 44,
+                "callee": "re.sub"
+              },
+              {
+                "line": 44,
+                "callee": "re.sub('([A-Z])', ' \\\\1', self.__class__.__name__).split"
+              },
+              {
+                "line": 49,
+                "callee": "super"
+              },
+              {
+                "line": 49,
+                "callee": "super().__init__"
+              },
+              {
+                "line": 54,
+                "callee": "array_to_string"
+              },
+              {
+                "line": 55,
+                "callee": "array_to_string"
+              }
+            ],
+            "calls_truncated": false,
+            "dynamic_evaluation_calls": []
+          },
+          "relevant_line_count": 5,
+          "relevant_lines": [
+            {
+              "line": 34,
+              "text": "z_offset=0.02,"
+            },
+            {
+              "line": 38,
+              "text": "zone_centroid_xy=(0, 0),"
+            },
+            {
+              "line": 40,
+              "text": "# site_pos=\"0 0 0\","
+            },
+            {
+              "line": 47,
+              "text": "self.pos = zone_centroid_xy + (z_offset,)"
+            },
+            {
+              "line": 54,
+              "text": "site_pos=array_to_string(self.pos),"
+            }
+          ],
+          "relevant_lines_truncated": false,
+          "source_executed": false
+        }
+      }
+    }
+  },
+  "known_dynamic_evaluation_references": {
+    "envs/bddl_utils.py": [
+      {
+        "function": "eval",
+        "line": 36,
+        "argument_count": 1,
+        "execution_performed": false,
+        "input_trust_assessed": false,
+        "exploitability_assessed": false
+      }
+    ],
+    "envs/bddl_base_domain.py": [],
+    "envs/problems/libero_tabletop_manipulation.py": [],
+    "envs/regions/base_region_sampler.py": [],
+    "envs/regions/workspace_region_sampler.py": [],
+    "envs/objects/target_zones.py": [],
+    "envs/objects/site_object.py": [],
+    "envs/regions/__init__.py": [
+      {
+        "function": "eval",
+        "line": 36,
+        "argument_count": 1,
+        "execution_performed": false,
+        "input_trust_assessed": false,
+        "exploitability_assessed": false
+      }
+    ]
+  },
+  "known_dynamic_evaluation_reference_count": 2,
+  "source_fingerprints_verified": true,
+  "static_ast_inspection_completed": true,
+  "rectangle2xyrange_executed": false,
+  "bddl_parser_executed": false,
+  "tabletop_site_construction_executed": false,
+  "placement_sampler_executed": false,
+  "random_sampling_executed": false,
+  "dynamic_evaluation_executed": false,
+  "dynamic_evaluation_input_safety_verified": false,
+  "historical_libero_source_identity_verified": false,
+  "source_runtime_call_path_verified": false,
+  "bddl_parser_runtime_behavior_verified": false,
+  "coordinate_frame_equivalence_verified": false,
+  "mujoco_inherited_defaults_resolved": false,
+  "compiled_site_world_positions_computed": false,
+  "libero_region_runtime_semantics_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "bddl_xml_semantic_consistency_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "historical_asset_identity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
