@@ -1,0 +1,380 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_dynamic_evaluation_input_trust_audit",
+  "baseline_commit": "ebacda3",
+  "recorded_at": "2026-10-25T01:10:17.085486+08:00",
+  "status": "STATIC_EVALUATION_TRUST_BOUNDARY_AUDIT_COMPLETED",
+  "prior_block4j_verified": true,
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "source_evaluation_sites": {
+    "envs/bddl_utils.py": {
+      "source_file": "envs/bddl_utils.py",
+      "source_sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "eval_line": 36,
+      "containing_function": "get_regions",
+      "containing_function_arguments": [
+        "t",
+        "regions",
+        "group"
+      ],
+      "eval_first_argument_expression": "x",
+      "eval_argument_identifiers": [
+        "x"
+      ],
+      "source_excerpt": [
+        {
+          "line": 28,
+          "source": "                for rect_range in attribute[1]:"
+        },
+        {
+          "line": 29,
+          "source": "                    assert ("
+        },
+        {
+          "line": 30,
+          "source": "                        len(rect_range) == 4"
+        },
+        {
+          "line": 31,
+          "source": "                    ), f\"Dimension of rectangular range mismatched!!, supposed to be 4, only found {len(rect_range)}\""
+        },
+        {
+          "line": 32,
+          "source": "                    region_dict[\"ranges\"].append([float(x) for x in rect_range])"
+        },
+        {
+          "line": 33,
+          "source": "            elif attribute[0] == \":yaw_rotation\":"
+        },
+        {
+          "line": 34,
+          "source": "                # print(attribute[1])"
+        },
+        {
+          "line": 35,
+          "source": "                for value in attribute[1]:"
+        },
+        {
+          "line": 36,
+          "source": "                    region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+        },
+        {
+          "line": 37,
+          "source": "            elif attribute[0] == \":rgba\":"
+        },
+        {
+          "line": 38,
+          "source": "                assert ("
+        },
+        {
+          "line": 39,
+          "source": "                    len(attribute[1]) == 4"
+        },
+        {
+          "line": 40,
+          "source": "                ), f\"Missing specification for rgba color, supposed to be 4 dimension, but only got  {attribute[1]}\""
+        }
+      ],
+      "preceding_assignment_loop_inventory": [
+        {
+          "line": 12,
+          "statement": "region = group.pop(0)"
+        },
+        {
+          "line": 13,
+          "statement": "region_name = region[0]"
+        },
+        {
+          "line": 14,
+          "statement": "target_name = None"
+        },
+        {
+          "line": 15,
+          "statement": "region_dict = {'target': None, 'ranges': [], 'extra': [], 'yaw_rotation': [0, 0], 'rgba': [0, 0, 1, 0]}"
+        },
+        {
+          "line": 22,
+          "statement": "for attribute in region[1:]:\n    if attribute[0] == ':target':\n        assert len(attribute) == 2\n        region_dict['target'] = attribute[1]\n        target_name = attribute[1]\n    elif attribute[0] == ':ranges':\n        for rect_range in attribute[1]:\n            assert len(rect_range) == 4, f'Dimension of rectangular range mismatched!!, supposed to be 4, only found {len(rect_range)}'\n          "
+        },
+        {
+          "line": 25,
+          "statement": "region_dict['target'] = attribute[1]"
+        },
+        {
+          "line": 26,
+          "statement": "target_name = attribute[1]"
+        },
+        {
+          "line": 28,
+          "statement": "for rect_range in attribute[1]:\n    assert len(rect_range) == 4, f'Dimension of rectangular range mismatched!!, supposed to be 4, only found {len(rect_range)}'\n    region_dict['ranges'].append([float(x) for x in rect_range])"
+        },
+        {
+          "line": 35,
+          "statement": "for value in attribute[1]:\n    region_dict['yaw_rotation'] = [eval(x) for x in value]"
+        },
+        {
+          "line": 36,
+          "statement": "region_dict['yaw_rotation'] = [eval(x) for x in value]"
+        }
+      ],
+      "static_input_provenance_assessment": "PARTIAL_SYNTACTIC_EVIDENCE_ONLY",
+      "input_fully_trusted": false,
+      "input_sanitization_verified": false,
+      "exploitability_verified": false,
+      "evaluation_executed": false
+    },
+    "envs/regions/__init__.py": {
+      "source_file": "envs/regions/__init__.py",
+      "source_sha256": "64fd7ecbbb1b7fe04b0c2240e0f6c79419cba1b29db8f7f13a91ab2718cce5ed",
+      "eval_line": 36,
+      "containing_function": "update_region_samplers",
+      "containing_function_arguments": [
+        "problem_name",
+        "region_sampler_name",
+        "region_sampler_class_name"
+      ],
+      "eval_first_argument_expression": "f'{problem_name}.{region_sampler_class_name}'",
+      "eval_argument_identifiers": [
+        "problem_name",
+        "region_sampler_class_name"
+      ],
+      "source_excerpt": [
+        {
+          "line": 28,
+          "source": "def update_region_samplers("
+        },
+        {
+          "line": 29,
+          "source": "    problem_name, region_sampler_name, region_sampler_class_name"
+        },
+        {
+          "line": 30,
+          "source": "):"
+        },
+        {
+          "line": 31,
+          "source": "    \"\"\""
+        },
+        {
+          "line": 32,
+          "source": "    This is for registering customized region samplers without adding to / modifying original codebase."
+        },
+        {
+          "line": 33,
+          "source": "    \"\"\""
+        },
+        {
+          "line": 34,
+          "source": "    if problem_name not in REGION_SAMPLERS:"
+        },
+        {
+          "line": 35,
+          "source": "        REGION_SAMPLERS[problem_name] = {}"
+        },
+        {
+          "line": 36,
+          "source": "    REGION_SAMPLERS[problem_name][region_sampler_name] = eval("
+        },
+        {
+          "line": 37,
+          "source": "        f\"{problem_name}.{region_sampler_class_name}\""
+        },
+        {
+          "line": 38,
+          "source": "    )"
+        },
+        {
+          "line": 39,
+          "source": ""
+        },
+        {
+          "line": 40,
+          "source": ""
+        }
+      ],
+      "preceding_assignment_loop_inventory": [
+        {
+          "line": 35,
+          "statement": "REGION_SAMPLERS[problem_name] = {}"
+        },
+        {
+          "line": 36,
+          "statement": "REGION_SAMPLERS[problem_name][region_sampler_name] = eval(f'{problem_name}.{region_sampler_class_name}')"
+        }
+      ],
+      "static_input_provenance_assessment": "PARTIAL_SYNTACTIC_EVIDENCE_ONLY",
+      "input_fully_trusted": false,
+      "input_sanitization_verified": false,
+      "exploitability_verified": false,
+      "evaluation_executed": false
+    }
+  },
+  "evaluation_site_count": 2,
+  "synthetic_numeric_token_results": {
+    "zero": {
+      "token": "0",
+      "accepted": true,
+      "expected": true,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "negative_decimal": {
+      "token": "-1.25",
+      "accepted": true,
+      "expected": true,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "signed_exponent": {
+      "token": "+2e-3",
+      "accepted": true,
+      "expected": true,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "positive_decimal": {
+      "token": "3.14159",
+      "accepted": true,
+      "expected": true,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "expression": {
+      "token": "1+2",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "function_call": {
+      "token": "float(1)",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "attribute_access": {
+      "token": "np.pi",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "nonfinite_nan": {
+      "token": "nan",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "nonfinite_inf": {
+      "token": "inf",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "list_literal": {
+      "token": "[1,2]",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    },
+    "import_expression": {
+      "token": "__import__('os').system('echo X')",
+      "accepted": false,
+      "expected": false,
+      "passed": true,
+      "libero_eval_executed": false
+    }
+  },
+  "synthetic_numeric_token_tests_passed": 11,
+  "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "recorded_bddl_yaw_regions": {
+    "cabinet_region": [
+      [
+        2.6613777765410678,
+        2.7242096296128633
+      ]
+    ]
+  },
+  "reconstruction_dependency_count": 21,
+  "dependent_reconstruction_nodes": [
+    "controller_action_compatibility",
+    "global_adapter_enforcement",
+    "global_policy_input_enforcement",
+    "live_causal_faithfulness_evaluation",
+    "live_libero_rollout",
+    "non_oracle_reasoning_generation",
+    "recorded_initialization_parity",
+    "runtime_region_semantics",
+    "training"
+  ],
+  "review_priorities": [
+    {
+      "item": "bddl_eval_input_validation",
+      "purpose": "Establish the complete origin and validation of yaw tokens before any runtime parser use",
+      "status": "OPEN"
+    },
+    {
+      "item": "sampler_registry_eval_boundary",
+      "purpose": "Determine how sampler class names enter the registry and whether they can be controlled",
+      "status": "OPEN"
+    },
+    {
+      "item": "safe_parser_design_review",
+      "purpose": "Assess whether a non-evaluating parser or explicit allowlist can replace dynamic evaluation",
+      "status": "PROPOSED_NOT_IMPLEMENTED"
+    },
+    {
+      "item": "controlled_runtime_security_validation",
+      "purpose": "Require separately authorized verification before enabling any simulator runtime",
+      "status": "NOT_AUTHORIZED"
+    }
+  ],
+  "source_fingerprints_verified": true,
+  "evaluation_sites_inspected_statically": true,
+  "independent_lexical_controls_verified": true,
+  "libero_parser_security_verified": false,
+  "dynamic_evaluation_input_safety_verified": false,
+  "dynamic_evaluation_exploitability_verified": false,
+  "dynamic_evaluation_executed": false,
+  "runtime_security_validation_authorized": false,
+  "historical_libero_source_identity_verified": false,
+  "historical_bddl_identity_verified": false,
+  "coordinate_frame_equivalence_verified": false,
+  "runtime_region_semantics_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "controller_action_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "original_hdf5_opened": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
