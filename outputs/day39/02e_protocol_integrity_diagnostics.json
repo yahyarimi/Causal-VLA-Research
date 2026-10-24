@@ -1,0 +1,104 @@
+{
+  "research_day": 39,
+  "block": 2,
+  "substep": "synthetic_protocol_integrity_and_replay_diagnostics",
+  "baseline_commit": "f8e800c",
+  "recorded_at": "2026-10-24T16:36:25.377006+08:00",
+  "status": "SYNTHETIC_PROTOCOL_INTEGRITY_GAPS_DOCUMENTED",
+  "prior_protocol_preflight_verified": true,
+  "existing_worker_sha256": "e8057bded4c0dcdafd9ded30fb6eaaaa902219b7be012da528370ee17a5f541f",
+  "synthetic_positive_control_passed": true,
+  "additional_negative_tests": {
+    "camera_out_of_range": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Image value outside [0,1]"
+    },
+    "nonfinite_robot_state": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Nonfinite tensor value"
+    },
+    "missing_robot_state": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Observation fields mismatch"
+    },
+    "incorrect_camera_shape": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Unexpected tensor shape"
+    },
+    "tampered_camera_fingerprint": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Tensor SHA256 mismatch"
+    },
+    "incorrect_sequence_number": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Unexpected sequence number"
+    },
+    "out_of_bounds_arm": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Synthetic action outside nominal controller bounds"
+    },
+    "incorrect_action_sequence": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Unexpected sequence number"
+    },
+    "missing_dispatch_flag": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "error_message": "Action fields mismatch"
+    }
+  },
+  "additional_negative_tests_passed": 9,
+  "repeated_action_packet_accepted": true,
+  "swapped_camera_payloads_accepted": true,
+  "synthetic_stub_action_unchanged_after_camera_swap": true,
+  "unresolved_protocol_gaps": {
+    "stateful_replay_protection": "NOT_IMPLEMENTED_OR_VERIFIED",
+    "camera_semantic_identity_binding": "NOT_IMPLEMENTED_OR_VERIFIED",
+    "observation_action_causal_binding": "NOT_IMPLEMENTED_OR_VERIFIED",
+    "packet_authenticity": "NOT_IMPLEMENTED_OR_VERIFIED",
+    "runtime_timing_and_deadlines": "NOT_EVALUATED",
+    "real_environment_runtime_integration": "NOT_EVALUATED"
+  },
+  "scientific_decision": "Synthetic serialization is demonstrated, but stateful replay rejection, camera identity, observation-action binding and actual integration remain unverified. Do not authorize execution.",
+  "real_model_inference_verified_this_step": false,
+  "real_simulator_integration_verified": false,
+  "runtime_controller_compatibility_verified": false,
+  "camera_state_runtime_continuity_verified": false,
+  "cross_process_runtime_latency_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "target_packages_imported_this_step": false,
+  "packages_installed_or_modified": false,
+  "original_dataset_values_read": false,
+  "expert_action_values_read": false,
+  "observation_dataset_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported_this_step": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "model_to_controller_calibration_verified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
