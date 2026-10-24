@@ -1,0 +1,136 @@
+{
+  "research_day": 39,
+  "block": 3,
+  "substep": "synthetic_state_transition_history_integrity",
+  "baseline_commit": "7e53977",
+  "recorded_at": "2026-10-24T17:11:54.791352+08:00",
+  "status": "SYNTHETIC_TRANSITION_HISTORY_DIAGNOSTICS_COMPLETED",
+  "prior_block3d_verified": true,
+  "synthetic_fixture_only": true,
+  "source_environment": "causal_vla",
+  "validator_environment": "smolvla_local",
+  "session_count": 2,
+  "steps_per_session": 2,
+  "transition_count": 8,
+  "fixture_genesis_sha256": "5ea99bd8efd90cccc762732936bfbe9d804768535b9f8a50f9882a9af28339bc",
+  "original_history_head_sha256": "82d113fa59fde5f4a5ef13c491971f66743bb6f539b2a0d963cb1714ac319561",
+  "positive_history_accepted": true,
+  "sessions_closed": 2,
+  "fixture_transition_continuity_verified": true,
+  "fixture_observation_action_binding_verified": true,
+  "fixture_hash_chain_verified": true,
+  "fixture_reference_matching_verified": true,
+  "negative_results": {
+    "missing_first_transition": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Anchor revision mismatch"
+    },
+    "missing_last_transition": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Anchor revision mismatch"
+    },
+    "broken_predecessor": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Transition predecessor mismatch"
+    },
+    "event_mutation_without_rehash": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Transition entry fingerprint mismatch"
+    },
+    "event_mutation_with_recomputed_hashes": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Event differs from trusted synthetic fixture"
+    },
+    "fabricated_state_with_recomputed_hashes": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Recorded state-transition mismatch"
+    },
+    "duplicate_action_with_recomputed_hashes": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Per-session sequence discontinuity"
+    },
+    "action_before_observation": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Action without pending observation"
+    },
+    "future_sequence_with_recomputed_hashes": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Unexpected event sequence"
+    },
+    "cross_session_observation_binding": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Event differs from trusted synthetic fixture"
+    },
+    "global_index_discontinuity": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Global transition index mismatch"
+    },
+    "anchor_revision_mismatch": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Anchor revision mismatch"
+    },
+    "anchor_head_mismatch": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "History head differs from supplied reference"
+    },
+    "unexpected_entry_field": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Transition entry fields mismatch"
+    },
+    "anchor_protocol_mismatch": {
+      "rejected": true,
+      "error_type": "ValueError",
+      "reason": "Anchor protocol mismatch"
+    }
+  },
+  "negative_tests_passed": 15,
+  "rewritten_history_rejected_under_original_anchor": true,
+  "rewritten_history_accepted_with_rewritten_anchor": true,
+  "real_event_chronology_authenticated": false,
+  "independently_trusted_history_anchor_verified": false,
+  "rollback_resistant_history_persistence_verified": false,
+  "concurrent_history_writer_safety_verified": false,
+  "real_camera_identity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "target_libraries_imported": false,
+  "original_dataset_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
