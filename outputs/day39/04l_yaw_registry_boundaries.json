@@ -1,0 +1,300 @@
+{
+  "research_day": 39,
+  "block": 4,
+  "substep": "static_bddl_yaw_and_sampler_registry_boundaries",
+  "baseline_commit": "d710f7d",
+  "recorded_at": "2026-10-25T01:16:48.983406+08:00",
+  "status": "STATIC_YAW_REGISTRY_BOUNDARY_AUDIT_COMPLETED",
+  "prior_block4k_verified": true,
+  "source_root": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero",
+  "evaluation_boundaries": {
+    "envs/bddl_utils.py": {
+      "file": "envs/bddl_utils.py",
+      "sha256": "f8148a5054e7818cee1ceddda300ff9f15272f8e6600389abd38f102e477cd8c",
+      "owner_function": "get_regions",
+      "owner_arguments": [
+        "t",
+        "regions",
+        "group"
+      ],
+      "eval_line": 36,
+      "eval_arguments": [
+        "x"
+      ],
+      "source_excerpt": [
+        {
+          "line": 29,
+          "source": "                    assert ("
+        },
+        {
+          "line": 30,
+          "source": "                        len(rect_range) == 4"
+        },
+        {
+          "line": 31,
+          "source": "                    ), f\"Dimension of rectangular range mismatched!!, supposed to be 4, only found {len(rect_range)}\""
+        },
+        {
+          "line": 32,
+          "source": "                    region_dict[\"ranges\"].append([float(x) for x in rect_range])"
+        },
+        {
+          "line": 33,
+          "source": "            elif attribute[0] == \":yaw_rotation\":"
+        },
+        {
+          "line": 34,
+          "source": "                # print(attribute[1])"
+        },
+        {
+          "line": 35,
+          "source": "                for value in attribute[1]:"
+        },
+        {
+          "line": 36,
+          "source": "                    region_dict[\"yaw_rotation\"] = [eval(x) for x in value]"
+        },
+        {
+          "line": 37,
+          "source": "            elif attribute[0] == \":rgba\":"
+        },
+        {
+          "line": 38,
+          "source": "                assert ("
+        },
+        {
+          "line": 39,
+          "source": "                    len(attribute[1]) == 4"
+        },
+        {
+          "line": 40,
+          "source": "                ), f\"Missing specification for rgba color, supposed to be 4 dimension, but only got  {attribute[1]}\""
+        },
+        {
+          "line": 41,
+          "source": "                region_dict[\"rgba\"] = [float(x) for x in attribute[1]]"
+        }
+      ],
+      "input_validation_verified": false,
+      "eval_executed": false
+    },
+    "envs/regions/__init__.py": {
+      "file": "envs/regions/__init__.py",
+      "sha256": "64fd7ecbbb1b7fe04b0c2240e0f6c79419cba1b29db8f7f13a91ab2718cce5ed",
+      "owner_function": "update_region_samplers",
+      "owner_arguments": [
+        "problem_name",
+        "region_sampler_name",
+        "region_sampler_class_name"
+      ],
+      "eval_line": 36,
+      "eval_arguments": [
+        "f'{problem_name}.{region_sampler_class_name}'"
+      ],
+      "source_excerpt": [
+        {
+          "line": 29,
+          "source": "    problem_name, region_sampler_name, region_sampler_class_name"
+        },
+        {
+          "line": 30,
+          "source": "):"
+        },
+        {
+          "line": 31,
+          "source": "    \"\"\""
+        },
+        {
+          "line": 32,
+          "source": "    This is for registering customized region samplers without adding to / modifying original codebase."
+        },
+        {
+          "line": 33,
+          "source": "    \"\"\""
+        },
+        {
+          "line": 34,
+          "source": "    if problem_name not in REGION_SAMPLERS:"
+        },
+        {
+          "line": 35,
+          "source": "        REGION_SAMPLERS[problem_name] = {}"
+        },
+        {
+          "line": 36,
+          "source": "    REGION_SAMPLERS[problem_name][region_sampler_name] = eval("
+        },
+        {
+          "line": 37,
+          "source": "        f\"{problem_name}.{region_sampler_class_name}\""
+        },
+        {
+          "line": 38,
+          "source": "    )"
+        },
+        {
+          "line": 39,
+          "source": ""
+        },
+        {
+          "line": 40,
+          "source": ""
+        },
+        {
+          "line": 41,
+          "source": "def get_region_samplers(problem_name, region_sampler_name):"
+        }
+      ],
+      "input_validation_verified": false,
+      "eval_executed": false
+    }
+  },
+  "evaluation_site_count": 2,
+  "bddl_yaw_token_evidence": {
+    "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+    "yaw_declaration_count": 1,
+    "declaration_excerpt": ":yaw_rotation (\n              (2.6613777765410678 2.7242096296128633)\n            )\n          )\n      )\n      (stove_region\n          (:target main_table)\n          (:ranges (\n              ",
+    "first_two_raw_tokens": [
+      "2.6613777765410678",
+      "2.7242096296128633"
+    ],
+    "strict_numeric_tokens": true,
+    "matches_prior_numeric_pair": true,
+    "prior_recorded_numeric_pair": [
+      2.6613777765410678,
+      2.7242096296128633
+    ],
+    "candidate_bddl_content_verified": true,
+    "historical_task_identity_verified": false,
+    "bddl_parser_executed": false
+  },
+  "registry_python_files_scanned": 56,
+  "registry_static_call_references": [],
+  "registry_static_call_count": 0,
+  "registry_scan_omissions": [],
+  "registry_declarations": [
+    {
+      "line": 14,
+      "expression": "{'libero_tabletop_manipulation': {'table': TableRegionSampler}, 'libero_floor_manipulation': {'floor': TableRegionSampler}, 'libero_coffee_table_manipulation': {'coffee_table': TableRegionSampler}, 'libero_living_room_tabletop_manipulation': {'living_room_table': Libero100TableRegionSampler}, 'libero_study_tabletop_manipulation': {'study_table': Libero100TableRegionSampler}, 'libero_kitchen_tabletop_manipulation': {'kitchen_table': Libero100TableRegionSampler}}"
+    }
+  ],
+  "synthetic_identifier_controls": {
+    "tabletop_module": {
+      "token": "libero_tabletop_manipulation",
+      "expected": true,
+      "accepted": true,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "sampler_class": {
+      "token": "TableRegionSampler",
+      "expected": true,
+      "accepted": true,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "simple_identifier": {
+      "token": "Region1",
+      "expected": true,
+      "accepted": true,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "dotted_reference": {
+      "token": "module.ClassName",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "function_call": {
+      "token": "ClassName()",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "dunder_reference": {
+      "token": "__import__",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "dunder_attribute": {
+      "token": "obj.__class__",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "quoted_expression": {
+      "token": "'ClassName'",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "whitespace": {
+      "token": "Class Name",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    },
+    "operator_expression": {
+      "token": "a+b",
+      "expected": false,
+      "accepted": false,
+      "passed": true,
+      "libero_registry_executed": false
+    }
+  },
+  "synthetic_identifier_tests_passed": 10,
+  "dependency_status_counts": {
+    "STATIC_SUPPORTED": 8,
+    "OPEN": 10,
+    "NOT_AUTHORIZED": 3
+  },
+  "source_fingerprints_verified": true,
+  "historical_bddl_identity_verified": false,
+  "historical_libero_source_identity_verified": false,
+  "bddl_yaw_runtime_parser_verified": false,
+  "sampler_registry_runtime_input_trust_verified": false,
+  "dynamic_evaluation_input_safety_verified": false,
+  "dynamic_evaluation_exploitability_verified": false,
+  "dynamic_evaluation_executed": false,
+  "registry_registration_executed": false,
+  "safe_parser_implemented": false,
+  "coordinate_frame_equivalence_verified": false,
+  "runtime_initialization_parity_verified": false,
+  "controller_action_compatibility_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "original_hdf5_opened": false,
+  "original_observation_values_read": false,
+  "original_state_values_read": false,
+  "original_init_state_values_read": false,
+  "expert_action_values_read": false,
+  "libero_runtime_modules_imported": false,
+  "simulator_model_loaded": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
