@@ -1,0 +1,107 @@
+{
+  "research_day": 39,
+  "block": 3,
+  "substep": "synthetic_cross_process_restart_replay_integrity",
+  "baseline_commit": "ea0d724",
+  "recorded_at": "2026-10-24T17:00:42.465409+08:00",
+  "status": "SYNTHETIC_RESTART_AND_ROLLBACK_DIAGNOSTICS_COMPLETED",
+  "prior_block3b_verified": true,
+  "synthetic_fixture_only": true,
+  "cross_process_snapshot_transfer_verified": true,
+  "latest_snapshot_restoration_verified_in_fixture": true,
+  "both_fixture_sessions_completed": true,
+  "replay_tests_after_initial_restore": {
+    "replay_consumed_A0_action": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "replay_consumed_B0_observation": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "future_A_observation_while_action_pending": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "wrong_observation_binding": {
+      "rejected": true,
+      "error_type": "ValueError"
+    }
+  },
+  "replay_tests_after_final_restore": {
+    "replay_fixture-A_0": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "replay_fixture-A_1": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "replay_fixture-B_0": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "replay_fixture-B_1": {
+      "rejected": true,
+      "error_type": "ValueError"
+    }
+  },
+  "malformed_snapshot_negative_tests": {
+    "corrupted_snapshot_checksum": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "wrong_snapshot_version": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "missing_session_with_recomputed_checksum": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "invalid_sequence_with_recomputed_checksum": {
+      "rejected": true,
+      "error_type": "ValueError"
+    },
+    "wrong_pending_hash_with_recomputed_checksum": {
+      "rejected": true,
+      "error_type": "ValueError"
+    }
+  },
+  "total_rejections_verified": 13,
+  "earlier_valid_snapshot_restorable": true,
+  "previously_consumed_action_reaccepted_after_rollback": true,
+  "rollback_resistant_persistence_verified": false,
+  "durable_snapshot_storage_verified": false,
+  "cryptographic_snapshot_authentication_verified": false,
+  "concurrent_writer_safety_verified": false,
+  "real_camera_identity_verified": false,
+  "live_causal_reasoning_action_faithfulness_verified": false,
+  "integrated_runtime_compatibility_verified": false,
+  "original_bddl_equivalence_verified": false,
+  "global_policy_input_enforcement_verified": false,
+  "global_adapter_enforcement_verified": false,
+  "target_libraries_imported": false,
+  "original_dataset_values_read": false,
+  "expert_action_values_read": false,
+  "model_weights_loaded": false,
+  "policy_inference_executed": false,
+  "simulator_imported": false,
+  "simulator_environment_created": false,
+  "simulator_actions_executed": false,
+  "packages_installed_or_modified": false,
+  "action_adapter_authorized": false,
+  "live_rollout_authorized": false,
+  "libero_task_success_evaluated": false,
+  "non_oracle_reasoning_generator_verified": false,
+  "adapter_conditioning_authorized": false,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "training_readiness": false,
+  "gates": {
+    "G5": "UNVERIFIED",
+    "G6": "UNVERIFIED",
+    "G7": "UNVERIFIED"
+  }
+}
