@@ -1,0 +1,72 @@
+{
+  "day": 40,
+  "block": 1,
+  "starting_commit": "f054f8305b3e632c2075e42a9868f8baa9312cc6",
+  "status": "G5_OFFLINE_PILOT_REVIEW_PASSED",
+  "packet_id": "task00_demo_0_slot1_t0019",
+  "conditioning_source": "offline_gold_reference",
+  "gradient_evidence_sha256": "3266c86b3c28b6e9d7dc6e7b65ad4d918550ddfc8fc969219bc5dbb15a3cae5d",
+  "optimizer_evidence_sha256": "3ea281e8aae537900dba0dd218ef0f10b664b2a57883b8fe2950ce3fe3605686",
+  "checkpoint_sha256": "036fac77b2f6502f3721b932d3485781050280450426c99ef3744e313e0e74e2",
+  "initial_adapter_fingerprint": {
+    "sha256": "148582898344ec375528adb4f47cdf5af3d37914a5a0082e1af5398417245508",
+    "parameter_tensors": 11,
+    "parameter_elements": 1000880
+  },
+  "updated_adapter_fingerprint": {
+    "sha256": "ae8d92254b9f1db7579b0eb043eec05a96faac4c068df5c2d2c2078e6c9a5084",
+    "parameter_tensors": 11,
+    "parameter_elements": 1000880
+  },
+  "independently_verified_changed_tensors": [
+    "projector.3.bias",
+    "projector.3.weight"
+  ],
+  "independently_measured_update_norms": {
+    "field_embeddings.0.weight": 0.0,
+    "field_embeddings.1.weight": 0.0,
+    "field_embeddings.2.weight": 0.0,
+    "field_embeddings.3.weight": 0.0,
+    "field_embeddings.4.weight": 0.0,
+    "projector.0.bias": 0.0,
+    "projector.0.weight": 0.0,
+    "projector.1.bias": 0.0,
+    "projector.1.weight": 0.0,
+    "projector.3.bias": 5.583164966083132e-05,
+    "projector.3.weight": 0.0005841864622198045
+  },
+  "learned_conditioning_norm": 0.006165966857224703,
+  "recorded_backbone_fingerprints_agree": true,
+  "backbone_independently_reloaded": false,
+  "native_loss_independently_reexecuted": false,
+  "native_loss_before": 0.45086413621902466,
+  "native_loss_after": 0.4477299749851227,
+  "native_loss_change": -0.0031341612339019775,
+  "relative_loss_reduction_percent": 0.6951453846352148,
+  "historical_optimizer_steps_verified": 1,
+  "additional_optimizer_steps": 0,
+  "denied_injection_entrypoints": [
+    "historical_direct",
+    "inference_guard",
+    "temporal_guard"
+  ],
+  "g5_parameter_isolation_pilot_scope": "VERIFIED",
+  "g5_general_training_scope": "UNVERIFIED",
+  "g6_status": "UNVERIFIED",
+  "g7_status": "UNVERIFIED",
+  "general_training_authorized": false,
+  "runtime_inference_authorized": false,
+  "training_readiness": false,
+  "generalization_verified": false,
+  "reasoning_specific_learning_verified": false,
+  "arc_evaluated": false,
+  "cpsr_evaluated": false,
+  "limitations": [
+    "Single TRAIN reference and one optimizer update",
+    "Offline gold-reference conditioning only",
+    "No independently rerun native-loss computation",
+    "No full-horizon semantic validity established",
+    "No validated non-oracle reasoning generator",
+    "No held-out policy performance established"
+  ]
+}
