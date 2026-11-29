@@ -1,0 +1,62 @@
+{
+  "day": 40,
+  "block": 2,
+  "starting_commit": "04d962f9fd3d9081ad5030e8485bfa498ae818ce",
+  "status": "NATIVE_FIRST_ACTION_MASKED_LOSS_VERIFIED",
+  "packet_id": "task00_demo_0_slot1_t0019",
+  "compute_device": "cpu",
+  "autocast_dtype": "bfloat16",
+  "noise_seed": 220709,
+  "flow_matching_time": 0.5,
+  "raw_native_loss_shape": [
+    1,
+    50,
+    32
+  ],
+  "raw_native_loss_dtype": "torch.float32",
+  "valid_action_positions": 1,
+  "masked_action_positions": 49,
+  "supervised_action_components": 7,
+  "first_position_component_losses": [
+    0.4418499171733856,
+    0.7234919667243958,
+    0.00952892191708088,
+    0.9309816360473633,
+    0.007774357218295336,
+    0.16650883853435516,
+    0.000754927983507514
+  ],
+  "manual_first_action_loss": 0.32584150937119766,
+  "native_masked_mean_loss": 0.32584148645401,
+  "native_per_sample_loss": 0.32584148645401,
+  "absolute_calculation_error": 2.2917187647575332e-08,
+  "comparison_tolerance": 1e-06,
+  "full_placeholder_chunk_diagnostic_mean": 1.2784696098601698,
+  "repeated_unreduced_loss_exact": true,
+  "mean_and_none_reductions_verified": true,
+  "backbone_before": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "backbone_after": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "pretrained_parameters_unchanged": true,
+  "temporary_capture_restored": true,
+  "future_expert_actions_supplied": false,
+  "adapter_injection": false,
+  "backward_executed": false,
+  "optimizer_steps": 0,
+  "general_training_authorized": false,
+  "runtime_inference_authorized": false,
+  "training_readiness": false,
+  "limitations": [
+    "Single TRAIN sample",
+    "Fixed noise and flow-matching time",
+    "Masked placeholders can influence model computation",
+    "No adapter learning or performance evaluation"
+  ]
+}
