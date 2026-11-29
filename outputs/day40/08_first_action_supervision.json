@@ -1,0 +1,361 @@
+{
+  "day": 40,
+  "block": 2,
+  "status": "FIRST_ACTION_SUPERVISION_PREPARED",
+  "eligible_train_samples": 7,
+  "excluded_samples": [
+    {
+      "packet_id": "task04_demo_0_slot2_t0056",
+      "reason": "Incomplete semantic reference"
+    }
+  ],
+  "held_out_rejected": 2,
+  "recovered_incomplete_chunks": [
+    "task02_demo_0_slot3_t0120",
+    "task08_demo_0_slot3_t0122"
+  ],
+  "subtask_distribution": {
+    "approach_object": 2,
+    "align_for_grasp": 3,
+    "align_for_place": 2
+  },
+  "unique_reasoning_conditions": 4,
+  "vocabularies": {
+    "q": [
+      "<unk>",
+      "align_for_grasp",
+      "align_for_place",
+      "approach_object",
+      "uncertain"
+    ],
+    "e": [
+      "<unk>",
+      "black_bowl",
+      "plate",
+      "uncertain"
+    ],
+    "rho": [
+      "<unk>",
+      "[\"black_bowl\",\"above_or_over_target\",\"plate\"]",
+      "[\"black_bowl\",\"near\",\"plate\"]",
+      "[\"end_effector\",\"moving_toward\",\"black_bowl\"]",
+      "[\"end_effector\",\"near\",\"black_bowl\"]"
+    ],
+    "u": [
+      "<unk>",
+      "[\"align_with_destination\",\"uncertain\"]",
+      "[\"align_with_object\",\"uncertain\"]",
+      "[\"move_into_grasp_pose\",\"uncertain\"]",
+      "[\"move_toward_object\",\"uncertain\"]",
+      "[\"uncertain\",\"uncertain\"]"
+    ],
+    "g": [
+      "<unk>",
+      "end_effector_aligned_with_target",
+      "end_effector_closer_to_target",
+      "object_aligned_with_destination",
+      "uncertain"
+    ]
+  },
+  "native_chunk_size": 50,
+  "supervised_action_positions": 1,
+  "masked_action_positions": 49,
+  "placeholder_value_normalized": 0.0,
+  "future_expert_actions_read": false,
+  "records": [
+    {
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "timestep": 19,
+      "subtask": "approach_object",
+      "reasoning_ids": [
+        3,
+        1,
+        3,
+        4,
+        2
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 79,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        1.4175190925598145,
+        0.9029814600944519,
+        -1.7120838165283203,
+        -0.01377915684133768,
+        -1.2890199422836304,
+        -0.24898919463157654,
+        -0.9515323638916016
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    },
+    {
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "timestep": 50,
+      "subtask": "align_for_grasp",
+      "reasoning_ids": [
+        1,
+        1,
+        4,
+        2,
+        1
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 53,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        0.30784669518470764,
+        -0.14453265070915222,
+        1.6005302667617798,
+        -0.01377915684133768,
+        1.7194252014160156,
+        -0.01538371667265892,
+        1.0509364604949951
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    },
+    {
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "timestep": 120,
+      "subtask": "align_for_place",
+      "reasoning_ids": [
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 33,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        0.09229879081249237,
+        -0.4701113700866699,
+        -0.45931336283683777,
+        -0.01377915684133768,
+        -0.5284579396247864,
+        -2.2277650833129883,
+        1.0509364604949951
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    },
+    {
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "timestep": 19,
+      "subtask": "approach_object",
+      "reasoning_ids": [
+        3,
+        1,
+        3,
+        4,
+        2
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 80,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        2.6070241928100586,
+        0.5561693906784058,
+        0.20320945978164673,
+        -2.116035223007202,
+        -0.6805703639984131,
+        0.0670652762055397,
+        -0.9515323638916016
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    },
+    {
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "timestep": 67,
+      "subtask": "align_for_grasp",
+      "reasoning_ids": [
+        1,
+        1,
+        4,
+        3,
+        1
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 70,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        1.736849308013916,
+        0.2659796178340912,
+        1.3716586828231812,
+        -1.8157129287719727,
+        -0.7312744855880737,
+        -0.8673566579818726,
+        1.0509364604949951
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    },
+    {
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "timestep": 122,
+      "subtask": "align_for_place",
+      "reasoning_ids": [
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 33,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        0.19608113169670105,
+        -0.2294662445783615,
+        -0.6942077875137329,
+        1.269416093826294,
+        0.13069574534893036,
+        -0.6749757528305054,
+        1.0509364604949951
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    },
+    {
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "timestep": 67,
+      "subtask": "align_for_grasp",
+      "reasoning_ids": [
+        1,
+        1,
+        4,
+        3,
+        1
+      ],
+      "component_masks": {
+        "q": true,
+        "e": true,
+        "rho_subject": true,
+        "rho_relation": true,
+        "rho_reference": true,
+        "u_arm": true,
+        "u_gripper": false,
+        "g": true
+      },
+      "remaining_episode_actions": 69,
+      "native_action_shape": [
+        1,
+        50,
+        7
+      ],
+      "valid_action_positions": 1,
+      "masked_action_positions": 49,
+      "normalized_first_action": [
+        -0.1871151328086853,
+        1.504594326019287,
+        2.311236619949341,
+        -0.8601420521736145,
+        -0.004515277687460184,
+        0.0670652762055397,
+        1.0509364604949951
+      ],
+      "future_expert_actions_read": false,
+      "offline_reference_only": true
+    }
+  ],
+  "native_masked_loss_executed": false,
+  "full_policy_loaded": false,
+  "optimizer_steps": 0,
+  "training_performed": false,
+  "general_training_authorized": false,
+  "runtime_inference_authorized": false,
+  "training_readiness": false
+}
