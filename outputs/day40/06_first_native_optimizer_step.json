@@ -1,0 +1,153 @@
+{
+  "day": 40,
+  "block": 1,
+  "starting_commit": "3c0ae27290fcd83b90171f244dede578b5717dbc",
+  "status": "SINGLE_NATIVE_OPTIMIZER_STEP_VERIFIED",
+  "packet_id": "task00_demo_0_slot1_t0019",
+  "reasoning_ids": [
+    3,
+    1,
+    3,
+    4,
+    2
+  ],
+  "conditioning_source": "offline_gold_reference",
+  "vocabularies": {
+    "q": [
+      "<unk>",
+      "align_for_grasp",
+      "align_for_place",
+      "approach_object",
+      "uncertain"
+    ],
+    "e": [
+      "<unk>",
+      "black_bowl",
+      "plate",
+      "uncertain"
+    ],
+    "rho": [
+      "<unk>",
+      "[\"black_bowl\",\"above_or_over_target\",\"plate\"]",
+      "[\"black_bowl\",\"near\",\"plate\"]",
+      "[\"end_effector\",\"moving_toward\",\"black_bowl\"]",
+      "[\"end_effector\",\"near\",\"black_bowl\"]"
+    ],
+    "u": [
+      "<unk>",
+      "[\"align_with_destination\",\"uncertain\"]",
+      "[\"align_with_object\",\"uncertain\"]",
+      "[\"move_into_grasp_pose\",\"uncertain\"]",
+      "[\"move_toward_object\",\"uncertain\"]",
+      "[\"uncertain\",\"uncertain\"]"
+    ],
+    "g": [
+      "<unk>",
+      "end_effector_aligned_with_target",
+      "end_effector_closer_to_target",
+      "object_aligned_with_destination",
+      "uncertain"
+    ]
+  },
+  "compute_device": "cpu",
+  "autocast_dtype": "bfloat16",
+  "optimizer": "SGD",
+  "learning_rate": 0.0001,
+  "momentum": 0.0,
+  "weight_decay": 0.0,
+  "optimizer_steps": 1,
+  "optimizer_parameter_count": 1000880,
+  "optimizer_ownership_controls": {
+    "frozen_parameter_rejected": true,
+    "missing_parameter_rejected": true,
+    "duplicate_parameter_rejected": true,
+    "unapproved_parameter_rejected": true
+  },
+  "noise_seed": 220709,
+  "flow_matching_time": 0.5,
+  "native_loss_before": 0.45086413621902466,
+  "native_loss_after": 0.4477299749851227,
+  "native_loss_change": -0.0031341612339019775,
+  "gradient_norms": {
+    "field_embeddings.0.weight": 0.0,
+    "field_embeddings.1.weight": 0.0,
+    "field_embeddings.2.weight": 0.0,
+    "field_embeddings.3.weight": 0.0,
+    "field_embeddings.4.weight": 0.0,
+    "projector.0.weight": 0.0,
+    "projector.0.bias": 0.0,
+    "projector.1.weight": 0.0,
+    "projector.1.bias": 0.0,
+    "projector.3.weight": 5.8419575691223145,
+    "projector.3.bias": 0.5583164095878601
+  },
+  "parameter_update_norms": {
+    "field_embeddings.0.weight": 0.0,
+    "field_embeddings.1.weight": 0.0,
+    "field_embeddings.2.weight": 0.0,
+    "field_embeddings.3.weight": 0.0,
+    "field_embeddings.4.weight": 0.0,
+    "projector.0.weight": 0.0,
+    "projector.0.bias": 0.0,
+    "projector.1.weight": 0.0,
+    "projector.1.bias": 0.0,
+    "projector.3.weight": 0.0005841864622198045,
+    "projector.3.bias": 5.583164966083132e-05
+  },
+  "sgd_update_max_absolute_errors": {
+    "field_embeddings.0.weight": 0.0,
+    "field_embeddings.1.weight": 0.0,
+    "field_embeddings.2.weight": 0.0,
+    "field_embeddings.3.weight": 0.0,
+    "field_embeddings.4.weight": 0.0,
+    "projector.0.weight": 0.0,
+    "projector.0.bias": 0.0,
+    "projector.1.weight": 0.0,
+    "projector.1.bias": 0.0,
+    "projector.3.weight": 0.0,
+    "projector.3.bias": 0.0
+  },
+  "changed_adapter_tensors": [
+    "projector.3.weight",
+    "projector.3.bias"
+  ],
+  "adapter_before": {
+    "sha256": "148582898344ec375528adb4f47cdf5af3d37914a5a0082e1af5398417245508",
+    "parameter_tensors": 11,
+    "parameter_elements": 1000880
+  },
+  "adapter_after": {
+    "sha256": "ae8d92254b9f1db7579b0eb043eec05a96faac4c068df5c2d2c2078e6c9a5084",
+    "parameter_tensors": 11,
+    "parameter_elements": 1000880
+  },
+  "backbone_before": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "backbone_after_step": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "backbone_final": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "pretrained_parameters_unchanged": true,
+  "learned_conditioning_norm": 0.006165966857224703,
+  "checkpoint_path": "/home/abbayahayya/msc_thesis/checkpoints/day40_offline_pilot/06_single_step_adapter.safetensors",
+  "checkpoint_sha256": "036fac77b2f6502f3721b932d3485781050280450426c99ef3744e313e0e74e2",
+  "learned_checkpoint_reload_verified": true,
+  "learned_checkpoint_output_exact": true,
+  "single_sample_pilot_update_performed": true,
+  "full_training_completed": false,
+  "general_training_authorized": false,
+  "runtime_inference_authorized": false,
+  "generalization_verified": false,
+  "causal_faithfulness_improvement_verified": false,
+  "g5_status": "PENDING_INDEPENDENT_REVIEW",
+  "training_readiness": false
+}
