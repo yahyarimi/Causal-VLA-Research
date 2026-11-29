@@ -1,0 +1,348 @@
+{
+  "day": 40,
+  "block": 2,
+  "starting_commit": "0fff64c005c19831ed42a3a872265a8ecabeadde",
+  "status": "MATCHED_REASONING_PROTOCOL_PREDEFINED",
+  "source_evidence_sha256": "b536b101600a972e74cd1a29aa1046211a60aec38ac20f578bf7898983d4f610",
+  "vocabularies": {
+    "q": [
+      "<unk>",
+      "align_for_grasp",
+      "align_for_place",
+      "approach_object",
+      "uncertain"
+    ],
+    "e": [
+      "<unk>",
+      "black_bowl",
+      "plate",
+      "uncertain"
+    ],
+    "rho": [
+      "<unk>",
+      "[\"black_bowl\",\"above_or_over_target\",\"plate\"]",
+      "[\"black_bowl\",\"near\",\"plate\"]",
+      "[\"end_effector\",\"moving_toward\",\"black_bowl\"]",
+      "[\"end_effector\",\"near\",\"black_bowl\"]"
+    ],
+    "u": [
+      "<unk>",
+      "[\"align_with_destination\",\"uncertain\"]",
+      "[\"align_with_object\",\"uncertain\"]",
+      "[\"move_into_grasp_pose\",\"uncertain\"]",
+      "[\"move_toward_object\",\"uncertain\"]",
+      "[\"uncertain\",\"uncertain\"]"
+    ],
+    "g": [
+      "<unk>",
+      "end_effector_aligned_with_target",
+      "end_effector_closer_to_target",
+      "object_aligned_with_destination",
+      "uncertain"
+    ]
+  },
+  "vocab_sizes": [
+    5,
+    4,
+    5,
+    6,
+    5
+  ],
+  "eligible_train_samples": 7,
+  "unique_reasoning_conditions": 4,
+  "configurations": {
+    "baseline": {
+      "trainable_adapter": false,
+      "reasoning_assignments": null,
+      "optimizer_steps": 0
+    },
+    "constant": {
+      "trainable_adapter": true,
+      "reasoning_assignments": {
+        "task00_demo_0_slot1_t0019": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task01_demo_0_slot2_t0050": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task02_demo_0_slot3_t0120": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task06_demo_0_slot1_t0019": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task07_demo_0_slot2_t0067": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task08_demo_0_slot3_t0122": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task09_demo_0_slot2_t0067": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ]
+      },
+      "optimizer_steps": 7
+    },
+    "shuffled": {
+      "trainable_adapter": true,
+      "reasoning_assignments": {
+        "task00_demo_0_slot1_t0019": [
+          2,
+          2,
+          1,
+          1,
+          3
+        ],
+        "task01_demo_0_slot2_t0050": [
+          3,
+          1,
+          3,
+          4,
+          2
+        ],
+        "task02_demo_0_slot3_t0120": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task06_demo_0_slot1_t0019": [
+          1,
+          1,
+          4,
+          2,
+          1
+        ],
+        "task07_demo_0_slot2_t0067": [
+          2,
+          2,
+          1,
+          1,
+          3
+        ],
+        "task08_demo_0_slot3_t0122": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task09_demo_0_slot2_t0067": [
+          3,
+          1,
+          3,
+          4,
+          2
+        ]
+      },
+      "optimizer_steps": 7
+    },
+    "factual": {
+      "trainable_adapter": true,
+      "reasoning_assignments": {
+        "task00_demo_0_slot1_t0019": [
+          3,
+          1,
+          3,
+          4,
+          2
+        ],
+        "task01_demo_0_slot2_t0050": [
+          1,
+          1,
+          4,
+          2,
+          1
+        ],
+        "task02_demo_0_slot3_t0120": [
+          2,
+          2,
+          1,
+          1,
+          3
+        ],
+        "task06_demo_0_slot1_t0019": [
+          3,
+          1,
+          3,
+          4,
+          2
+        ],
+        "task07_demo_0_slot2_t0067": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ],
+        "task08_demo_0_slot3_t0122": [
+          2,
+          2,
+          1,
+          1,
+          3
+        ],
+        "task09_demo_0_slot2_t0067": [
+          1,
+          1,
+          4,
+          3,
+          1
+        ]
+      },
+      "optimizer_steps": 7
+    }
+  },
+  "constant_selection_rule": "most_frequent_observed_condition_lexicographic_tie",
+  "shuffled_donors": {
+    "task00_demo_0_slot1_t0019": "task02_demo_0_slot3_t0120",
+    "task01_demo_0_slot2_t0050": "task00_demo_0_slot1_t0019",
+    "task02_demo_0_slot3_t0120": "task09_demo_0_slot2_t0067",
+    "task06_demo_0_slot1_t0019": "task01_demo_0_slot2_t0050",
+    "task07_demo_0_slot2_t0067": "task08_demo_0_slot3_t0122",
+    "task08_demo_0_slot3_t0122": "task07_demo_0_slot2_t0067",
+    "task09_demo_0_slot2_t0067": "task06_demo_0_slot1_t0019"
+  },
+  "shuffled_exact_condition_mismatches": 7,
+  "shuffled_frequency_preserved": true,
+  "adapter_initialization_seed": 4004,
+  "sample_order_seed": 4010,
+  "shuffle_seed": 4011,
+  "optimizer": "SGD",
+  "learning_rate": 0.0001,
+  "momentum": 0.0,
+  "weight_decay": 0.0,
+  "batch_size": 1,
+  "epochs": 1,
+  "training_schedule": [
+    {
+      "step": 1,
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "noise_seed": 401100,
+      "flow_matching_time": 0.5
+    },
+    {
+      "step": 2,
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "noise_seed": 401101,
+      "flow_matching_time": 0.5
+    },
+    {
+      "step": 3,
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "noise_seed": 401102,
+      "flow_matching_time": 0.5
+    },
+    {
+      "step": 4,
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "noise_seed": 401103,
+      "flow_matching_time": 0.5
+    },
+    {
+      "step": 5,
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "noise_seed": 401104,
+      "flow_matching_time": 0.5
+    },
+    {
+      "step": 6,
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "noise_seed": 401105,
+      "flow_matching_time": 0.5
+    },
+    {
+      "step": 7,
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "noise_seed": 401106,
+      "flow_matching_time": 0.5
+    }
+  ],
+  "evaluation_schedule": [
+    {
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "noise_seed": 401200,
+      "flow_matching_time": 0.5
+    },
+    {
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "noise_seed": 401201,
+      "flow_matching_time": 0.5
+    },
+    {
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "noise_seed": 401202,
+      "flow_matching_time": 0.5
+    },
+    {
+      "packet_id": "task06_demo_0_slot1_t0019",
+      "noise_seed": 401203,
+      "flow_matching_time": 0.5
+    },
+    {
+      "packet_id": "task07_demo_0_slot2_t0067",
+      "noise_seed": 401204,
+      "flow_matching_time": 0.5
+    },
+    {
+      "packet_id": "task08_demo_0_slot3_t0122",
+      "noise_seed": 401205,
+      "flow_matching_time": 0.5
+    },
+    {
+      "packet_id": "task09_demo_0_slot2_t0067",
+      "noise_seed": 401206,
+      "flow_matching_time": 0.5
+    }
+  ],
+  "evaluation_split": "train",
+  "supervised_action_positions": 1,
+  "masked_action_positions": 49,
+  "compute_device": "cpu",
+  "autocast_dtype": "bfloat16",
+  "planned_total_optimizer_steps": 21,
+  "executed_optimizer_steps": 0,
+  "full_policy_loaded": false,
+  "training_performed": false,
+  "general_training_authorized": false,
+  "runtime_inference_authorized": false,
+  "training_readiness": false,
+  "limitations": [
+    "Seven TRAIN transitions only",
+    "One predefined shuffled assignment",
+    "One adapter initialization seed",
+    "One pass through the pilot dataset",
+    "Offline reference reasoning only",
+    "No held-out generalization assessment",
+    "No ARC or CPSR evaluation"
+  ]
+}
