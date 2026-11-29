@@ -1,0 +1,113 @@
+{
+  "day": 40,
+  "block": 1,
+  "starting_commit": "970c163e55ff08c7c89f09ee281d8c2edb3dc973",
+  "status": "REAL_SEMANTIC_NATIVE_GRADIENT_VERIFIED",
+  "packet_id": "task00_demo_0_slot1_t0019",
+  "reasoning_ids": [
+    3,
+    1,
+    3,
+    4,
+    2
+  ],
+  "conditioning_source": "offline_gold_reference",
+  "purpose": "offline_reference_optimization_feasibility",
+  "compute_device": "cpu",
+  "autocast_dtype": "bfloat16",
+  "noise_seed": 220709,
+  "flow_matching_time": 0.5,
+  "native_loss": 0.45086413621902466,
+  "native_loss_executed": true,
+  "native_backward_executed": true,
+  "semantic_adapter_gradient_verified": true,
+  "adapter_gradients": {
+    "field_embeddings.0.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "field_embeddings.1.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "field_embeddings.2.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "field_embeddings.3.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "field_embeddings.4.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "projector.0.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "projector.0.bias": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "projector.1.weight": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "projector.1.bias": {
+      "present": true,
+      "norm": 0.0,
+      "nonzero_elements": 0
+    },
+    "projector.3.weight": {
+      "present": true,
+      "norm": 5.8419575691223145,
+      "nonzero_elements": 921600
+    },
+    "projector.3.bias": {
+      "present": true,
+      "norm": 0.5583164095878601,
+      "nonzero_elements": 960
+    }
+  },
+  "upstream_nonzero_gradient_elements": 0,
+  "backbone_gradients_absent": true,
+  "backbone_before": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "backbone_after": {
+    "sha256": "1601e4b3fda3d87ce4a401debe73fdde7c0340b291d2453e8eb4e48b502d7eb9",
+    "parameter_tensors": 788,
+    "parameter_elements": 604934176
+  },
+  "adapter_before": {
+    "sha256": "148582898344ec375528adb4f47cdf5af3d37914a5a0082e1af5398417245508",
+    "parameter_tensors": 11,
+    "parameter_elements": 1000880
+  },
+  "adapter_after": {
+    "sha256": "148582898344ec375528adb4f47cdf5af3d37914a5a0082e1af5398417245508",
+    "parameter_tensors": 11,
+    "parameter_elements": 1000880
+  },
+  "pretrained_parameter_integrity_verified": true,
+  "adapter_parameters_unchanged": true,
+  "temporary_hook_removed": true,
+  "optimizer_created": false,
+  "optimizer_steps": 0,
+  "learned_training_performed": false,
+  "runtime_inference_authorized": false,
+  "general_training_authorized": false,
+  "g5_status": "UNVERIFIED",
+  "training_readiness": false
+}
