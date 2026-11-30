@@ -1,0 +1,931 @@
+{
+  "day": 40,
+  "block": 4,
+  "starting_commit": "7133b7a56e45e633788cf0935e167257c456ecbc",
+  "status": "NATIVE_ACTION_DECODING_VERIFIED",
+  "source_evidence_sha256": "d8d57a900a33ec7876b4e04a9e9c97cacfe30cb85a8464901a90f58acac7a414",
+  "evaluation_split": "train",
+  "unique_train_transitions": 3,
+  "decoded_generated_actions": 21,
+  "native_postprocessor": "DataProcessorPipeline",
+  "action_space": "original_libero_action_coordinates",
+  "expert_roundtrip_verified": true,
+  "expert_roundtrip_max_absolute_error": 1.4901161193847656e-08,
+  "decoding_repeat_max_absolute_error": 0.0,
+  "normalized_ranking": [
+    "discriminative_S",
+    "factual_only_S",
+    "shuffled",
+    "baseline",
+    "discriminative_F",
+    "constant",
+    "factual_only_F"
+  ],
+  "decoded_ranking": [
+    "shuffled",
+    "factual_only_S",
+    "discriminative_S",
+    "baseline",
+    "discriminative_F",
+    "constant",
+    "factual_only_F"
+  ],
+  "ranking_preserved": false,
+  "per_sample_results": {
+    "task00_demo_0_slot1_t0019": {
+      "stage": "approach_object",
+      "packet_id": "task00_demo_0_slot1_t0019",
+      "original_expert_action": [
+        0.5383928418159485,
+        0.4285714328289032,
+        -0.8517857193946838,
+        0.0,
+        -0.07607142627239227,
+        -0.024642856791615486,
+        -1.0
+      ],
+      "decoded_expert_action": [
+        0.5383928418159485,
+        0.4285714328289032,
+        -0.8517857193946838,
+        1.1641532182693481e-10,
+        -0.07607141882181168,
+        -0.024642854928970337,
+        -1.0
+      ],
+      "expert_roundtrip_max_error": 7.450580596923828e-09,
+      "configurations": {
+        "baseline": {
+          "normalized_generated_action": [
+            1.2451457977294922,
+            0.6536269187927246,
+            -1.6772561073303223,
+            0.012578785419464111,
+            0.00390779972076416,
+            0.11336255073547363,
+            -0.9574017524719238
+          ],
+          "decoded_generated_action": [
+            0.48055753111839294,
+            0.33420395851135254,
+            -0.836296796798706,
+            0.0010343791218474507,
+            0.005891107022762299,
+            0.003609810024499893,
+            -1.0058621168136597
+          ],
+          "normalized_expert_l2_error": 1.3772412038652113,
+          "decoded_expert_l2_error": 0.14156819733198206,
+          "per_coordinate_absolute_error": [
+            0.05783531069755554,
+            0.09436747431755066,
+            0.015488922595977783,
+            0.0010343791218474507,
+            0.08196253329515457,
+            0.02825266681611538,
+            0.005862116813659668
+          ],
+          "maximum_absolute_action_coordinate": 1.0058621168136597,
+          "decoded_baseline_sensitivity_l2": 0.0
+        },
+        "constant": {
+          "normalized_generated_action": [
+            2.532743453979492,
+            0.7869687080383301,
+            -0.671640932559967,
+            -0.2099553942680359,
+            0.28558504581451416,
+            0.14719128608703613,
+            -0.9417767524719238
+          ],
+          "decoded_generated_action": [
+            0.9125770926475525,
+            0.3846667408943176,
+            -0.3890710175037384,
+            -0.0076986500062048435,
+            0.023747462779283524,
+            0.0062474459409713745,
+            -0.9902563691139221
+          ],
+          "normalized_expert_l2_error": 2.2393360309866415,
+          "decoded_expert_l2_error": 0.6059031274547854,
+          "per_coordinate_absolute_error": [
+            0.374184250831604,
+            0.04390469193458557,
+            0.46271470189094543,
+            0.0076986500062048435,
+            0.0998188853263855,
+            0.03089030273258686,
+            0.00974363088607788
+          ],
+          "maximum_absolute_action_coordinate": 0.9902563691139221,
+          "decoded_baseline_sensitivity_l2": 0.6243748099810077
+        },
+        "shuffled": {
+          "normalized_generated_action": [
+            1.4084758758544922,
+            0.7867331504821777,
+            -1.5610451698303223,
+            -0.006464183330535889,
+            0.08715975284576416,
+            0.17919278144836426,
+            -0.9495892524719238
+          ],
+          "decoded_generated_action": [
+            0.5353586077690125,
+            0.38457760214805603,
+            -0.7846145033836365,
+            0.00028706560260616243,
+            0.01116869505494833,
+            0.008742611855268478,
+            -0.9980592727661133
+          ],
+          "normalized_expert_l2_error": 1.4538486043938903,
+          "decoded_expert_l2_error": 0.123231136850502,
+          "per_coordinate_absolute_error": [
+            0.003034234046936035,
+            0.04399383068084717,
+            0.06717121601104736,
+            0.00028706560260616243,
+            0.08724012225866318,
+            0.033385470509529114,
+            0.0019407272338867188
+          ],
+          "maximum_absolute_action_coordinate": 0.9980592727661133,
+          "decoded_baseline_sensitivity_l2": 0.09125438548773314
+        },
+        "factual_only_F": {
+          "normalized_generated_action": [
+            2.482938766479492,
+            0.7939543724060059,
+            -0.736338198184967,
+            -0.1962835192680359,
+            0.27441561222076416,
+            0.14149975776672363,
+            -0.9425091743469238
+          ],
+          "decoded_generated_action": [
+            0.8958664536476135,
+            0.3873104453086853,
+            -0.4178437292575836,
+            -0.007162117399275303,
+            0.023039400577545166,
+            0.005803676322102547,
+            -0.9909878969192505
+          ],
+          "normalized_expert_l2_error": 2.174692418350032,
+          "decoded_expert_l2_error": 0.5733044255510058,
+          "per_coordinate_absolute_error": [
+            0.35747361183166504,
+            0.041260987520217896,
+            0.4339419901371002,
+            0.007162117399275303,
+            0.09911082684993744,
+            0.030446533113718033,
+            0.009012103080749512
+          ],
+          "maximum_absolute_action_coordinate": 0.9909878969192505,
+          "decoded_baseline_sensitivity_l2": 0.5924458387066056
+        },
+        "factual_only_S": {
+          "normalized_generated_action": [
+            1.3640422821044922,
+            0.645728588104248,
+            -1.6274514198303223,
+            0.01575261354446411,
+            0.00598299503326416,
+            0.08197522163391113,
+            -0.9556927680969238
+          ],
+          "decoded_generated_action": [
+            0.5204501152038574,
+            0.3312148451805115,
+            -0.8141472339630127,
+            0.001158931409008801,
+            0.006022659596055746,
+            0.0011625317856669426,
+            -1.0041552782058716
+          ],
+          "normalized_expert_l2_error": 1.3651596752369817,
+          "decoded_expert_l2_error": 0.13653156651699627,
+          "per_coordinate_absolute_error": [
+            0.017942726612091064,
+            0.09735658764839172,
+            0.03763848543167114,
+            0.001158931409008801,
+            0.08209408819675446,
+            0.025805387645959854,
+            0.004155278205871582
+          ],
+          "maximum_absolute_action_coordinate": 1.0041552782058716,
+          "decoded_baseline_sensitivity_l2": 0.045824572943955214
+        },
+        "discriminative_F": {
+          "normalized_generated_action": [
+            2.449735641479492,
+            0.8244185447692871,
+            -0.774912416934967,
+            -0.1854192614555359,
+            0.27014315128326416,
+            0.14911389350891113,
+            -0.9417767524719238
+          ],
+          "decoded_generated_action": [
+            0.8847259879112244,
+            0.39883953332901,
+            -0.4349987804889679,
+            -0.006735765375196934,
+            0.02276855707168579,
+            0.0063973525539040565,
+            -0.9902563691139221
+          ],
+          "normalized_expert_l2_error": 2.1375136224918028,
+          "decoded_expert_l2_error": 0.5526437660520795,
+          "per_coordinate_absolute_error": [
+            0.3463331460952759,
+            0.02973189949989319,
+            0.41678693890571594,
+            0.006735765375196934,
+            0.09883998334407806,
+            0.031040210276842117,
+            0.00974363088607788
+          ],
+          "maximum_absolute_action_coordinate": 0.9902563691139221,
+          "decoded_baseline_sensitivity_l2": 0.5737303635966278
+        },
+        "discriminative_S": {
+          "normalized_generated_action": [
+            1.3872356414794922,
+            0.6311278343200684,
+            -1.6215920448303223,
+            0.01965886354446411,
+            -0.01391446590423584,
+            0.05118298530578613,
+            -0.9571576118469238
+          ],
+          "decoded_generated_action": [
+            0.5282320380210876,
+            0.32568925619125366,
+            -0.8115414381027222,
+            0.0013122265227138996,
+            0.004761300515383482,
+            -0.0012383474968373775,
+            -1.0056183338165283
+          ],
+          "normalized_expert_l2_error": 1.3416994075142192,
+          "decoded_expert_l2_error": 0.1393648979074793,
+          "per_coordinate_absolute_error": [
+            0.01016080379486084,
+            0.10288217663764954,
+            0.04024428129196167,
+            0.0013122265227138996,
+            0.08083272725343704,
+            0.02340450882911682,
+            0.00561833381652832
+          ],
+          "maximum_absolute_action_coordinate": 1.0056183338165283,
+          "decoded_baseline_sensitivity_l2": 0.05461780178298537
+        }
+      },
+      "within_adapter_comparisons": {
+        "factual_only": {
+          "decoded_action_sensitivity_l2": 0.5492670942679155,
+          "decoded_factual_expert_error": 0.5733044255510058,
+          "decoded_shuffled_expert_error": 0.13653156651699627,
+          "decoded_expert_error_gap": -0.43677285903400953
+        },
+        "discriminative": {
+          "decoded_action_sensitivity_l2": 0.5243153609169707,
+          "decoded_factual_expert_error": 0.5526437660520795,
+          "decoded_shuffled_expert_error": 0.1393648979074793,
+          "decoded_expert_error_gap": -0.41327886814460024
+        }
+      }
+    },
+    "task01_demo_0_slot2_t0050": {
+      "stage": "align_for_grasp",
+      "packet_id": "task01_demo_0_slot2_t0050",
+      "original_expert_action": [
+        0.16607142984867096,
+        0.03214285895228386,
+        0.6214285492897034,
+        0.0,
+        0.11464285850524902,
+        -0.006428571417927742,
+        1.0
+      ],
+      "decoded_expert_action": [
+        0.16607144474983215,
+        0.03214286267757416,
+        0.6214285492897034,
+        1.1641532182693481e-10,
+        0.11464285105466843,
+        -0.006428571417927742,
+        1.0
+      ],
+      "expert_roundtrip_max_error": 1.4901161193847656e-08,
+      "configurations": {
+        "baseline": {
+          "normalized_generated_action": [
+            0.4272606372833252,
+            -0.41275322437286377,
+            0.6578056812286377,
+            -0.008437886834144592,
+            0.9113621711730957,
+            -0.7959904670715332,
+            1.0461699962615967
+          ],
+          "decoded_generated_action": [
+            0.20613765716552734,
+            -0.06936441361904144,
+            0.2021719515323639,
+            0.00020961050176993012,
+            0.06341733038425446,
+            -0.06729269027709961,
+            0.9952395558357239
+          ],
+          "normalized_expert_l2_error": 1.4957592111810294,
+          "decoded_expert_l2_error": 0.44049554501755944,
+          "per_coordinate_absolute_error": [
+            0.040066227316856384,
+            0.1015072762966156,
+            0.4192565977573395,
+            0.00020961050176993012,
+            0.05122552812099457,
+            0.06086412072181702,
+            0.004760444164276123
+          ],
+          "maximum_absolute_action_coordinate": 0.9952395558357239,
+          "decoded_baseline_sensitivity_l2": 0.0
+        },
+        "constant": {
+          "normalized_generated_action": [
+            0.6507713794708252,
+            -0.32162773609161377,
+            1.0230400562286377,
+            -0.0004422813653945923,
+            1.3235936164855957,
+            -0.7577824592590332,
+            1.0451934337615967
+          ],
+          "decoded_generated_action": [
+            0.2811307907104492,
+            -0.034878239035606384,
+            0.36460211873054504,
+            0.0005233863485045731,
+            0.08954990655183792,
+            -0.064313605427742,
+            0.9942641854286194
+          ],
+          "normalized_expert_l2_error": 1.0911023521406444,
+          "decoded_expert_l2_error": 0.29614828453547065,
+          "per_coordinate_absolute_error": [
+            0.11505936086177826,
+            0.06702110171318054,
+            0.2568264305591583,
+            0.0005233863485045731,
+            0.025092951953411102,
+            0.05788503587245941,
+            0.005735814571380615
+          ],
+          "maximum_absolute_action_coordinate": 0.9942641854286194,
+          "decoded_baseline_sensitivity_l2": 0.18409144960785662
+        },
+        "shuffled": {
+          "normalized_generated_action": [
+            0.5908348560333252,
+            -0.34146416187286377,
+            0.9283134937286377,
+            -0.006545796990394592,
+            1.1915135383605957,
+            -0.7615056037902832,
+            1.0461699962615967
+          ],
+          "decoded_generated_action": [
+            0.261020690202713,
+            -0.0423852801322937,
+            0.32247450947761536,
+            0.00028386281337589025,
+            0.08117695897817612,
+            -0.06460390239953995,
+            0.9952395558357239
+          ],
+          "normalized_expert_l2_error": 1.185834450637492,
+          "decoded_expert_l2_error": 0.329348449897478,
+          "per_coordinate_absolute_error": [
+            0.09494926035404205,
+            0.07452814280986786,
+            0.298954039812088,
+            0.00028386281337589025,
+            0.033465899527072906,
+            0.058175332844257355,
+            0.004760444164276123
+          ],
+          "maximum_absolute_action_coordinate": 0.9952395558357239,
+          "decoded_baseline_sensitivity_l2": 0.13614465067962636
+        },
+        "factual_only_F": {
+          "normalized_generated_action": [
+            0.5695946216583252,
+            -0.35977470874786377,
+            0.8999931812286377,
+            -0.0033719688653945923,
+            1.1805272102355957,
+            -0.7602238655090332,
+            1.0456817150115967
+          ],
+          "decoded_generated_action": [
+            0.25389406085014343,
+            -0.04931485652923584,
+            0.3098796606063843,
+            0.0004084150423295796,
+            0.08048050850629807,
+            -0.06450396031141281,
+            0.9947518706321716
+          ],
+          "normalized_expert_l2_error": 1.2045443714939659,
+          "decoded_expert_l2_error": 0.34055603149054453,
+          "per_coordinate_absolute_error": [
+            0.08782263100147247,
+            0.08145771920681,
+            0.3115488886833191,
+            0.0004084150423295796,
+            0.03416234999895096,
+            0.05807539075613022,
+            0.005248129367828369
+          ],
+          "maximum_absolute_action_coordinate": 0.9947518706321716,
+          "decoded_baseline_sensitivity_l2": 0.12075933027682961
+        },
+        "factual_only_S": {
+          "normalized_generated_action": [
+            0.5766746997833252,
+            -0.36108696460723877,
+            0.9038994312286377,
+            -0.006667867302894592,
+            1.1861424446105957,
+            -0.7524113655090332,
+            1.0451934337615967
+          ],
+          "decoded_generated_action": [
+            0.2562696039676666,
+            -0.0498114675283432,
+            0.3116168677806854,
+            0.0002790723228827119,
+            0.0808364748954773,
+            -0.06389481574296951,
+            0.9942641854286194
+          ],
+          "normalized_expert_l2_error": 1.1967216027924672,
+          "decoded_expert_l2_error": 0.33957873682327955,
+          "per_coordinate_absolute_error": [
+            0.09019817411899567,
+            0.08195433020591736,
+            0.30981168150901794,
+            0.0002790723228827119,
+            0.03380638360977173,
+            0.05746624618768692,
+            0.005735814571380615
+          ],
+          "maximum_absolute_action_coordinate": 0.9942641854286194,
+          "decoded_baseline_sensitivity_l2": 0.12324628920510586
+        },
+        "discriminative_F": {
+          "normalized_generated_action": [
+            0.5957176685333252,
+            -0.33896172046661377,
+            0.9439384937286377,
+            -0.0030667930841445923,
+            1.2149510383605957,
+            -0.7410588264465332,
+            1.0461699962615967
+          ],
+          "decoded_generated_action": [
+            0.2626589834690094,
+            -0.04143823683261871,
+            0.3294233977794647,
+            0.00042039123945869505,
+            0.08266273140907288,
+            -0.06300965696573257,
+            0.9952395558357239
+          ],
+          "normalized_expert_l2_error": 1.154565345458014,
+          "decoded_expert_l2_error": 0.322889033582866,
+          "per_coordinate_absolute_error": [
+            0.09658755362033844,
+            0.07358109951019287,
+            0.29200515151023865,
+            0.00042039123945869505,
+            0.03198012709617615,
+            0.05658108741044998,
+            0.004760444164276123
+          ],
+          "maximum_absolute_action_coordinate": 0.9952395558357239,
+          "decoded_baseline_sensitivity_l2": 0.14337446255334932
+        },
+        "discriminative_S": {
+          "normalized_generated_action": [
+            0.5630028247833252,
+            -0.36506950855255127,
+            0.8912041187286377,
+            -0.007461324334144592,
+            1.1653904914855957,
+            -0.7524724006652832,
+            1.0461699962615967
+          ],
+          "decoded_generated_action": [
+            0.2516823709011078,
+            -0.05131864547729492,
+            0.3059709072113037,
+            0.0002479342801962048,
+            0.07952094078063965,
+            -0.06389957666397095,
+            0.9952395558357239
+          ],
+          "normalized_expert_l2_error": 1.2112809593522311,
+          "decoded_expert_l2_error": 0.34404617240116125,
+          "per_coordinate_absolute_error": [
+            0.08561094105243683,
+            0.08346150815486908,
+            0.31545764207839966,
+            0.0002479342801962048,
+            0.035121917724609375,
+            0.057471007108688354,
+            0.004760444164276123
+          ],
+          "maximum_absolute_action_coordinate": 0.9952395558357239,
+          "decoded_baseline_sensitivity_l2": 0.1159527268054629
+        }
+      },
+      "within_adapter_comparisons": {
+        "factual_only": {
+          "decoded_action_sensitivity_l2": 0.003108062407098123,
+          "decoded_factual_expert_error": 0.34055603149054453,
+          "decoded_shuffled_expert_error": 0.33957873682327955,
+          "decoded_expert_error_gap": -0.000977294667264983
+        },
+        "discriminative": {
+          "decoded_action_sensitivity_l2": 0.02790735313723447,
+          "decoded_factual_expert_error": 0.322889033582866,
+          "decoded_shuffled_expert_error": 0.34404617240116125,
+          "decoded_expert_error_gap": 0.02115713881829523
+        }
+      }
+    },
+    "task02_demo_0_slot3_t0120": {
+      "stage": "align_for_place",
+      "packet_id": "task02_demo_0_slot3_t0120",
+      "original_expert_action": [
+        0.09375,
+        -0.09107142686843872,
+        -0.2946428656578064,
+        0.0,
+        -0.027857143431901932,
+        -0.17892856895923615,
+        1.0
+      ],
+      "decoded_expert_action": [
+        0.09375,
+        -0.09107142686843872,
+        -0.2946428656578064,
+        1.1641532182693481e-10,
+        -0.027857135981321335,
+        -0.17892855405807495,
+        1.0
+      ],
+      "expert_roundtrip_max_error": 1.4901161193847656e-08,
+      "configurations": {
+        "baseline": {
+          "normalized_generated_action": [
+            -0.523962676525116,
+            -0.40177416801452637,
+            0.378842830657959,
+            -0.02147504687309265,
+            -0.1162366271018982,
+            -1.7559243440628052,
+            1.0459651947021484
+          ],
+          "decoded_generated_action": [
+            -0.11302033811807632,
+            -0.06520941853523254,
+            0.07810918241739273,
+            -0.0003020138246938586,
+            -0.0017252047546207905,
+            -0.1421390026807785,
+            0.9950349926948547
+          ],
+          "normalized_expert_l2_error": 1.216387277114922,
+          "decoded_expert_l2_error": 0.42945081029219945,
+          "per_coordinate_absolute_error": [
+            0.20677033066749573,
+            0.025862008333206177,
+            0.37275204062461853,
+            0.0003020138246938586,
+            0.02613193914294243,
+            0.03678956627845764,
+            0.004965007305145264
+          ],
+          "maximum_absolute_action_coordinate": 0.9950349926948547,
+          "decoded_baseline_sensitivity_l2": 0.0
+        },
+        "constant": {
+          "normalized_generated_action": [
+            -0.51200932264328,
+            -0.40001940727233887,
+            0.342465877532959,
+            -0.02330610156059265,
+            -0.0923261046409607,
+            -1.7841531038284302,
+            1.0454769134521484
+          ],
+          "decoded_generated_action": [
+            -0.10900970548391342,
+            -0.06454533338546753,
+            0.061931319534778595,
+            -0.00037387089105322957,
+            -0.00020944559946656227,
+            -0.14434000849723816,
+            0.9945473074913025
+          ],
+          "normalized_expert_l2_error": 1.1832473387613311,
+          "decoded_expert_l2_error": 0.4134621103492448,
+          "per_coordinate_absolute_error": [
+            0.20275971293449402,
+            0.02652609348297119,
+            0.3565741777420044,
+            0.00037387089105322957,
+            0.027647698298096657,
+            0.034588560461997986,
+            0.00545269250869751
+          ],
+          "maximum_absolute_action_coordinate": 0.9945473074913025,
+          "decoded_baseline_sensitivity_l2": 0.016900721386298508
+        },
+        "shuffled": {
+          "normalized_generated_action": [
+            -0.5285860896110535,
+            -0.41315722465515137,
+            0.353940486907959,
+            -0.01805707812309265,
+            -0.1073102355003357,
+            -1.7976113557815552,
+            1.0488948822021484
+          ],
+          "decoded_generated_action": [
+            -0.11457160860300064,
+            -0.06951729953289032,
+            0.06703440099954605,
+            -0.00016788061475381255,
+            -0.0011593345552682877,
+            -0.1453893482685089,
+            0.9979609847068787
+          ],
+          "normalized_expert_l2_error": 1.1885048254828539,
+          "decoded_expert_l2_error": 0.42013659245951596,
+          "per_coordinate_absolute_error": [
+            0.20832160115242004,
+            0.0215541273355484,
+            0.36167725920677185,
+            0.00016788061475381255,
+            0.026697808876633644,
+            0.033539220690727234,
+            0.002039015293121338
+          ],
+          "maximum_absolute_action_coordinate": 0.9979609847068787,
+          "decoded_baseline_sensitivity_l2": 0.012770256017601636
+        },
+        "factual_only_F": {
+          "normalized_generated_action": [
+            -0.533514678478241,
+            -0.40580248832702637,
+            0.376401424407959,
+            -0.01903364062309265,
+            -0.1210584044456482,
+            -1.7743569612503052,
+            1.0462093353271484
+          ],
+          "decoded_generated_action": [
+            -0.11622526496648788,
+            -0.06673392653465271,
+            0.07702342420816422,
+            -0.00020620442228391767,
+            -0.002030871342867613,
+            -0.14357620477676392,
+            0.9952787756919861
+          ],
+          "normalized_expert_l2_error": 1.210702522491486,
+          "decoded_expert_l2_error": 0.42983354371839905,
+          "per_coordinate_absolute_error": [
+            0.20997527241706848,
+            0.02433750033378601,
+            0.37166628241539,
+            0.00020620442228391767,
+            0.02582627162337303,
+            0.03535236418247223,
+            0.004721224308013916
+          ],
+          "maximum_absolute_action_coordinate": 0.9952787756919861,
+          "decoded_baseline_sensitivity_l2": 0.0040002678850332325
+        },
+        "factual_only_S": {
+          "normalized_generated_action": [
+            -0.5299898982048035,
+            -0.39922595024108887,
+            0.357114315032959,
+            -0.02049848437309265,
+            -0.1077527403831482,
+            -1.7582741975784302,
+            1.0425472259521484
+          ],
+          "decoded_generated_action": [
+            -0.11504261940717697,
+            -0.0642450600862503,
+            0.06844589859247208,
+            -0.0002636900753714144,
+            -0.0011873859912157059,
+            -0.14232222735881805,
+            0.991621196269989
+          ],
+          "normalized_expert_l2_error": 1.2067941802531523,
+          "decoded_expert_l2_error": 0.42221918086480925,
+          "per_coordinate_absolute_error": [
+            0.20879262685775757,
+            0.026826366782188416,
+            0.3630887567996979,
+            0.0002636900753714144,
+            0.026669757440686226,
+            0.03660634160041809,
+            0.008378803730010986
+          ],
+          "maximum_absolute_action_coordinate": 0.991621196269989,
+          "decoded_baseline_sensitivity_l2": 0.010506043887041617
+        },
+        "discriminative_F": {
+          "normalized_generated_action": [
+            -0.524878203868866,
+            -0.4089229106903076,
+            0.384458065032959,
+            -0.01952192187309265,
+            -0.1179456114768982,
+            -1.7749673128128052,
+            1.0474300384521484
+          ],
+          "decoded_generated_action": [
+            -0.1133275255560875,
+            -0.06791484355926514,
+            0.08060643821954727,
+            -0.0002253662678413093,
+            -0.001833542250096798,
+            -0.14362378418445587,
+            0.9964979290962219
+          ],
+          "normalized_expert_l2_error": 1.2125152203967329,
+          "decoded_expert_l2_error": 0.4314688168784139,
+          "per_coordinate_absolute_error": [
+            0.2070775330066681,
+            0.023156583309173584,
+            0.37524929642677307,
+            0.0002253662678413093,
+            0.02602360025048256,
+            0.03530478477478027,
+            0.003502070903778076
+          ],
+          "maximum_absolute_action_coordinate": 0.9964979290962219,
+          "decoded_baseline_sensitivity_l2": 0.004244095441096162
+        },
+        "discriminative_S": {
+          "normalized_generated_action": [
+            -0.528570830821991,
+            -0.39530444145202637,
+            0.355161190032959,
+            -0.02135297656059265,
+            -0.1120099425315857,
+            -1.7557717561721802,
+            1.0445003509521484
+          ],
+          "decoded_generated_action": [
+            -0.11456648260354996,
+            -0.06276096403598785,
+            0.06757728010416031,
+            -0.00029722339240834117,
+            -0.00145726278424263,
+            -0.1421271115541458,
+            0.993571937084198
+          ],
+          "normalized_expert_l2_error": 1.2044705817546255,
+          "decoded_expert_l2_error": 0.4212996350886943,
+          "per_coordinate_absolute_error": [
+            0.20831647515296936,
+            0.028310462832450867,
+            0.3622201383113861,
+            0.00029722339240834117,
+            0.026399880647659302,
+            0.03680145740509033,
+            0.006428062915802002
+          ],
+          "maximum_absolute_action_coordinate": 0.993571937084198,
+          "decoded_baseline_sensitivity_l2": 0.011023563285381044
+        }
+      },
+      "within_adapter_comparisons": {
+        "factual_only": {
+          "decoded_action_sensitivity_l2": 0.009840333893547142,
+          "decoded_factual_expert_error": 0.42983354371839905,
+          "decoded_shuffled_expert_error": 0.42221918086480925,
+          "decoded_expert_error_gap": -0.007614362853589796
+        },
+        "discriminative": {
+          "decoded_action_sensitivity_l2": 0.014450074664208118,
+          "decoded_factual_expert_error": 0.4314688168784139,
+          "decoded_shuffled_expert_error": 0.4212996350886943,
+          "decoded_expert_error_gap": -0.010169181789719595
+        }
+      }
+    }
+  },
+  "configuration_summary": {
+    "baseline": {
+      "mean_normalized_expert_l2_error": 1.3631292307203875,
+      "mean_decoded_expert_l2_error": 0.33717151754724695,
+      "mean_decoded_baseline_sensitivity_l2": 0.0,
+      "maximum_absolute_action_coordinate": 1.0058621168136597
+    },
+    "constant": {
+      "mean_normalized_expert_l2_error": 1.5045619072962058,
+      "mean_decoded_expert_l2_error": 0.4385045074465002,
+      "mean_decoded_baseline_sensitivity_l2": 0.27512232699172096,
+      "maximum_absolute_action_coordinate": 0.9945473074913025
+    },
+    "shuffled": {
+      "mean_normalized_expert_l2_error": 1.2760626268380788,
+      "mean_decoded_expert_l2_error": 0.29090539306916535,
+      "mean_decoded_baseline_sensitivity_l2": 0.08005643072832037,
+      "maximum_absolute_action_coordinate": 0.9980592727661133
+    },
+    "factual_only_F": {
+      "mean_normalized_expert_l2_error": 1.5299797707784946,
+      "mean_decoded_expert_l2_error": 0.44789800025331644,
+      "mean_decoded_baseline_sensitivity_l2": 0.23906847895615616,
+      "maximum_absolute_action_coordinate": 0.9952787756919861
+    },
+    "factual_only_S": {
+      "mean_normalized_expert_l2_error": 1.256225152760867,
+      "mean_decoded_expert_l2_error": 0.299443161401695,
+      "mean_decoded_baseline_sensitivity_l2": 0.05985896867870089,
+      "maximum_absolute_action_coordinate": 1.0041552782058716
+    },
+    "discriminative_F": {
+      "mean_normalized_expert_l2_error": 1.5015313961155166,
+      "mean_decoded_expert_l2_error": 0.4356672055044532,
+      "mean_decoded_baseline_sensitivity_l2": 0.24044964053035775,
+      "maximum_absolute_action_coordinate": 0.9964979290962219
+    },
+    "discriminative_S": {
+      "mean_normalized_expert_l2_error": 1.2524836495403586,
+      "mean_decoded_expert_l2_error": 0.30157023513244496,
+      "mean_decoded_baseline_sensitivity_l2": 0.0605313639579431,
+      "maximum_absolute_action_coordinate": 1.0056183338165283
+    }
+  },
+  "intervention_summary": {
+    "factual_only": {
+      "mean_decoded_action_sensitivity_l2": 0.1874051635228536,
+      "mean_decoded_factual_expert_error": 0.44789800025331644,
+      "mean_decoded_shuffled_expert_error": 0.299443161401695,
+      "mean_decoded_expert_error_gap": -0.14845483885162145,
+      "factual_wins": 0,
+      "shuffled_wins": 3,
+      "exact_ties": 0
+    },
+    "discriminative": {
+      "mean_decoded_action_sensitivity_l2": 0.18889092957280443,
+      "mean_decoded_factual_expert_error": 0.4356672055044532,
+      "mean_decoded_shuffled_expert_error": 0.30157023513244496,
+      "mean_decoded_expert_error_gap": -0.1340969703720082,
+      "factual_wins": 1,
+      "shuffled_wins": 2,
+      "exact_ties": 0
+    }
+  },
+  "discriminative_decoded_factual_error_improvement": 0.012230794748863238,
+  "discriminative_decoded_gap_improvement": 0.014357868479613234,
+  "additional_model_generation_calls": 0,
+  "additional_optimizer_steps": 0,
+  "robot_actions_executed": 0,
+  "controller_action_bounds_verified": false,
+  "physical_action_semantics_verified": false,
+  "arc_evaluated": false,
+  "cpsr_evaluated": false,
+  "general_training_authorized": false,
+  "runtime_inference_authorized": false,
+  "training_readiness": false,
+  "limitations": [
+    "Three TRAIN transitions",
+    "Existing offline reference-conditioned actions",
+    "Decoded coordinates may have different physical meanings",
+    "L2 is not a physical displacement metric",
+    "Controller bounds and conventions not yet verified",
+    "No clipping applied by this experiment",
+    "No simulator execution"
+  ]
+}
