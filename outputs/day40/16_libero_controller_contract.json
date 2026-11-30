@@ -1,0 +1,533 @@
+{
+  "day": 40,
+  "block": 4,
+  "starting_commit": "dedf9e9e28a1263f64b439e13c6f7046ffae21d9",
+  "status": "LIBERO_CONTROLLER_PROBES_COMPLETED",
+  "benchmark": "libero_spatial",
+  "task_id": 0,
+  "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "initial_state_id": 0,
+  "seed": 0,
+  "bddl_path": "/home/abbayahayya/msc_thesis/third_party/LIBERO/libero/libero/bddl_files/libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+  "renderer": "egl",
+  "controller_class": "OperationalSpaceController",
+  "controller_details": {
+    "name": "OSC_POSE",
+    "control_dim": 6,
+    "input_min": [
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "input_max": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "output_min": [
+      -0.05,
+      -0.05,
+      -0.05,
+      -0.5,
+      -0.5,
+      -0.5
+    ],
+    "output_max": [
+      0.05,
+      0.05,
+      0.05,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "position_limits": null,
+    "orientation_limits": null,
+    "impedance_mode": "fixed",
+    "use_ori": true
+  },
+  "controller_scale_action_source": "    def scale_action(self, action):\n        \"\"\"\n        Clips @action to be within self.input_min and self.input_max, and then re-scale the values to be within\n        the range self.output_min and self.output_max\n\n        Args:\n            action (Iterable): Actions to scale\n\n        Returns:\n            np.array: Re-scaled action\n        \"\"\"\n\n        if self.action_scale is None:\n            self.action_scale = abs(self.output_max - self.output_min) / abs(self.input_max - self.input_min)\n            self.action_output_transform = (self.output_max + self.output_min) / 2.0\n            self.action_input_transform = (self.input_max + self.input_min) / 2.0\n        action = np.clip(action, self.input_min, self.input_max)\n        transformed_action = (action - self.action_input_transform) * self.action_scale + self.action_output_transform\n\n        return transformed_action\n",
+  "gripper_class": "PandaGripper",
+  "gripper_format_action_source": "    def format_action(self, action):\n        \"\"\"\n        Maps continuous action into binary output\n        -1 => open, 1 => closed\n\n        Args:\n            action (np.array): gripper-specific action\n\n        Raises:\n            AssertionError: [Invalid action dimension size]\n        \"\"\"\n        assert len(action) == self.dof\n        self.current_action = np.clip(\n            self.current_action + np.array([-1.0, 1.0]) * self.speed * np.sign(action), -1.0, 1.0\n        )\n        return self.current_action\n",
+  "action_dimension": 7,
+  "action_low": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "action_high": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "action_spec_verified": true,
+  "probe_results": {
+    "zero": {
+      "action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "executed_steps": 3,
+      "initial_eef_position": [
+        -0.21081486239297154,
+        -0.015159821457851788,
+        1.1756771209255326
+      ],
+      "initial_gripper_qpos": [
+        0.020833,
+        -0.020833
+      ],
+      "final_eef_position": [
+        -0.2110309487830178,
+        -0.011229913435879592,
+        1.1744857141427447
+      ],
+      "final_gripper_qpos": [
+        0.02073954578322541,
+        -0.02073574368423695
+      ],
+      "eef_displacement_vector": [
+        -0.00021608639004627728,
+        0.003929908021972196,
+        -0.0011914067827878405
+      ],
+      "eef_displacement_l2": 0.004112216009792958,
+      "gripper_joint_change": [
+        -9.345421677459109e-05,
+        9.725631576305155e-05
+      ],
+      "reset_eef_max_error": 0.0,
+      "reset_gripper_max_error": 0.0,
+      "trajectory": [
+        {
+          "step": 1,
+          "eef_position": [
+            -0.2107969314290317,
+            -0.013448927105074405,
+            1.1752509503851545
+          ],
+          "gripper_qpos": [
+            0.02081085694429636,
+            -0.020799437829580415
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 2,
+          "eef_position": [
+            -0.21087630189564965,
+            -0.011671248884662946,
+            1.1747070354010887
+          ],
+          "gripper_qpos": [
+            0.020773772131926667,
+            -0.020767614105905812
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 3,
+          "eef_position": [
+            -0.2110309487830178,
+            -0.011229913435879592,
+            1.1744857141427447
+          ],
+          "gripper_qpos": [
+            0.02073954578322541,
+            -0.02073574368423695
+          ],
+          "reward": 0.0,
+          "done": false
+        }
+      ]
+    },
+    "positive_x": {
+      "action": [
+        0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "executed_steps": 3,
+      "initial_eef_position": [
+        -0.21081486239297154,
+        -0.015159821457851788,
+        1.1756771209255326
+      ],
+      "initial_gripper_qpos": [
+        0.020833,
+        -0.020833
+      ],
+      "final_eef_position": [
+        -0.20533328458476163,
+        -0.011128462921604269,
+        1.1730205983537922
+      ],
+      "final_gripper_qpos": [
+        0.020739872377039382,
+        -0.02073511625284857
+      ],
+      "eef_displacement_vector": [
+        0.005481577808209903,
+        0.004031358536247519,
+        -0.0026565225717403163
+      ],
+      "eef_displacement_l2": 0.00730456426417078,
+      "gripper_joint_change": [
+        -9.3127622960619e-05,
+        9.7883747151431e-05
+      ],
+      "reset_eef_max_error": 0.0,
+      "reset_gripper_max_error": 0.0,
+      "trajectory": [
+        {
+          "step": 1,
+          "eef_position": [
+            -0.20959302974324467,
+            -0.01344047430424128,
+            1.1750636156712744
+          ],
+          "gripper_qpos": [
+            0.02081107889617905,
+            -0.02079888970991574
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 2,
+          "eef_position": [
+            -0.2075214357381342,
+            -0.011616585008598716,
+            1.173919599634507
+          ],
+          "gripper_qpos": [
+            0.020774108272538873,
+            -0.020766962579723523
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 3,
+          "eef_position": [
+            -0.20533328458476163,
+            -0.011128462921604269,
+            1.1730205983537922
+          ],
+          "gripper_qpos": [
+            0.020739872377039382,
+            -0.02073511625284857
+          ],
+          "reward": 0.0,
+          "done": false
+        }
+      ]
+    },
+    "negative_x": {
+      "action": [
+        -0.25,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "executed_steps": 3,
+      "initial_eef_position": [
+        -0.21081486239297154,
+        -0.015159821457851788,
+        1.1756771209255326
+      ],
+      "initial_gripper_qpos": [
+        0.020833,
+        -0.020833
+      ],
+      "final_eef_position": [
+        -0.21665031988584782,
+        -0.011332877134396853,
+        1.1759412535653
+      ],
+      "final_gripper_qpos": [
+        0.020739224614676522,
+        -0.02073624827118407
+      ],
+      "eef_displacement_vector": [
+        -0.005835457492876284,
+        0.0038269443234549352,
+        0.00026413263976743373
+      ],
+      "eef_displacement_l2": 0.006983396956881402,
+      "gripper_joint_change": [
+        -9.377538532347879e-05,
+        9.67517288159303e-05
+      ],
+      "reset_eef_max_error": 0.0,
+      "reset_gripper_max_error": 0.0,
+      "trajectory": [
+        {
+          "step": 1,
+          "eef_position": [
+            -0.21199257908853106,
+            -0.013457402479018665,
+            1.1754157083641326
+          ],
+          "gripper_qpos": [
+            0.020810633846616546,
+            -0.020799860872158668
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 2,
+          "eef_position": [
+            -0.21419629278759741,
+            -0.011727118499495499,
+            1.175463439004006
+          ],
+          "gripper_qpos": [
+            0.020773439826754787,
+            -0.020768139121556287
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 3,
+          "eef_position": [
+            -0.21665031988584782,
+            -0.011332877134396853,
+            1.1759412535653
+          ],
+          "gripper_qpos": [
+            0.020739224614676522,
+            -0.02073624827118407
+          ],
+          "reward": 0.0,
+          "done": false
+        }
+      ]
+    },
+    "positive_gripper": {
+      "action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "executed_steps": 3,
+      "initial_eef_position": [
+        -0.21081486239297154,
+        -0.015159821457851788,
+        1.1756771209255326
+      ],
+      "initial_gripper_qpos": [
+        0.020833,
+        -0.020833
+      ],
+      "final_eef_position": [
+        -0.21103104066337505,
+        -0.01123247659852972,
+        1.174485670875336
+      ],
+      "final_gripper_qpos": [
+        0.01417977599621756,
+        -0.014185420851759521
+      ],
+      "eef_displacement_vector": [
+        -0.00021617827040351645,
+        0.003927344859322068,
+        -0.0011914500501966074
+      ],
+      "eef_displacement_l2": 0.004109783925068522,
+      "gripper_joint_change": [
+        -0.006653224003782441,
+        0.00664757914824048
+      ],
+      "reset_eef_max_error": 0.0,
+      "reset_gripper_max_error": 0.0,
+      "trajectory": [
+        {
+          "step": 1,
+          "eef_position": [
+            -0.21079691191282204,
+            -0.01344850689578433,
+            1.1752509585596997
+          ],
+          "gripper_qpos": [
+            0.020206827611074268,
+            -0.020099908147591643
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 2,
+          "eef_position": [
+            -0.2108763511946267,
+            -0.01167255531664885,
+            1.1747070102818742
+          ],
+          "gripper_qpos": [
+            0.017745101888563156,
+            -0.01772231369222524
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 3,
+          "eef_position": [
+            -0.21103104066337505,
+            -0.01123247659852972,
+            1.174485670875336
+          ],
+          "gripper_qpos": [
+            0.01417977599621756,
+            -0.014185420851759521
+          ],
+          "reward": 0.0,
+          "done": false
+        }
+      ]
+    },
+    "negative_gripper": {
+      "action": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "executed_steps": 3,
+      "initial_eef_position": [
+        -0.21081486239297154,
+        -0.015159821457851788,
+        1.1756771209255326
+      ],
+      "initial_gripper_qpos": [
+        0.020833,
+        -0.020833
+      ],
+      "final_eef_position": [
+        -0.21103100384204976,
+        -0.011231564712083692,
+        1.1744856907857468
+      ],
+      "final_gripper_qpos": [
+        0.026199197733255776,
+        -0.026225345730935573
+      ],
+      "eef_displacement_vector": [
+        -0.00021614144907822208,
+        0.003928256745768096,
+        -0.0011914301397857319
+      ],
+      "eef_displacement_l2": 0.004110647633241268,
+      "gripper_joint_change": [
+        0.005366197733255775,
+        -0.005392345730935572
+      ],
+      "reset_eef_max_error": 0.0,
+      "reset_gripper_max_error": 0.0,
+      "trajectory": [
+        {
+          "step": 1,
+          "eef_position": [
+            -0.21079692061568078,
+            -0.013448682381959301,
+            1.1752509553829436
+          ],
+          "gripper_qpos": [
+            0.021108395648967316,
+            -0.02105497781177885
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 2,
+          "eef_position": [
+            -0.2108763311099077,
+            -0.011672010890779003,
+            1.1747070214556583
+          ],
+          "gripper_qpos": [
+            0.022963237990069756,
+            -0.022975660608054206
+          ],
+          "reward": 0.0,
+          "done": false
+        },
+        {
+          "step": 3,
+          "eef_position": [
+            -0.21103100384204976,
+            -0.011231564712083692,
+            1.1744856907857468
+          ],
+          "gripper_qpos": [
+            0.026199197733255776,
+            -0.026225345730935573
+          ],
+          "reward": 0.0,
+          "done": false
+        }
+      ]
+    }
+  },
+  "maximum_reset_eef_error": 0.0,
+  "maximum_reset_gripper_error": 0.0,
+  "positive_x_minus_zero_response": [
+    0.00569766419825618,
+    0.00010145051427532317,
+    -0.0014651157889524757
+  ],
+  "negative_x_minus_zero_response": [
+    -0.005619371102830006,
+    -0.00010296369851726071,
+    0.0014555394225552742
+  ],
+  "diagnostic_simulator_steps": 15,
+  "historical_demo_state_restored": false,
+  "full_simulator_reset_equivalence_verified": false,
+  "controller_semantics_reviewed": false,
+  "learned_policy_actions_executed": 0,
+  "additional_optimizer_steps": 0,
+  "arc_evaluated": false,
+  "cpsr_evaluated": false,
+  "runtime_inference_authorized": false,
+  "general_training_authorized": false,
+  "training_readiness": false
+}
