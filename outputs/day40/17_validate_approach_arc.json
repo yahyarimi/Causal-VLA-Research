@@ -1,0 +1,923 @@
+{
+  "day": 40,
+  "block": 4,
+  "starting_commit": "972bd14390d7d9781203ad79393ead488a361c09",
+  "status": "APPROACH_ARC_CONTROL_EXPERIMENT_COMPLETED",
+  "source_sha256": "21a9467726e1c1ccbfbea93042d5e81e27bdd39d19bedb232eff0b71909b705e",
+  "benchmark": "libero_spatial",
+  "task_id": 0,
+  "task_name": "pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+  "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+  "bddl_sha256": "9b59eb1287802868ad9bc78d58e6d36d4ba31134e679cfdbdf4b0feb660c959b",
+  "target_object": "akita_black_bowl_1",
+  "destination_object": "plate_1",
+  "initial_state_ids": [
+    0,
+    1,
+    2
+  ],
+  "seed": 0,
+  "criterion": "approach_object",
+  "criterion_threshold_m": 0.001,
+  "target_motion_limit_m": 0.002,
+  "reset_tolerance": 1e-08,
+  "execution_horizon": 3,
+  "command_amplitude": 0.25,
+  "results": {
+    "0": {
+      "zero": {
+        "probe": "zero",
+        "action": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.21081486239297154,
+          -0.015159821457851788,
+          1.1756771209255326
+        ],
+        "initial_target_position": [
+          -0.06348281771240429,
+          0.20206256199913958,
+          0.97
+        ],
+        "initial_distance": 0.33345970271789815,
+        "final_distance": 0.38073946430859185,
+        "raw_progress_m": -0.04727976159069369,
+        "maximum_target_motion_m": 0.07428256858170938,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.2107969314290317,
+              -0.013448927105074405,
+              1.1752509503851545
+            ],
+            "target_position": [
+              -0.06348258978049331,
+              0.20206156472938602,
+              0.9592234665752098
+            ],
+            "target_distance": 0.3388423838709219,
+            "target_motion": 0.010776533473344696,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.21087630189564965,
+              -0.011671248884662946,
+              1.1747070354010887
+            ],
+            "target_position": [
+              -0.06347964847101266,
+              0.20204865452170104,
+              0.9246846600515851
+            ],
+            "target_distance": 0.36043468025179837,
+            "target_motion": 0.04531534219337225,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.2110309487830178,
+              -0.011229913435879592,
+              1.1744857141427447
+            ],
+            "target_position": [
+              -0.06347425818294336,
+              0.20202536259751194,
+              0.8957174412258481
+            ],
+            "target_distance": 0.38073946430859185,
+            "target_motion": 0.07428256858170938,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": 0.0,
+        "evaluable": false,
+        "approach_consistency": null
+      },
+      "approach": {
+        "probe": "approach",
+        "action": [
+          0.11045715830107959,
+          0.16285504791620817,
+          -0.15419938245096762,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.21081486239297154,
+          -0.015159821457851788,
+          1.1756771209255326
+        ],
+        "initial_target_position": [
+          -0.06348281771240429,
+          0.20206256199913958,
+          0.97
+        ],
+        "initial_distance": 0.33345970271789815,
+        "final_distance": 0.3732839233087464,
+        "raw_progress_m": -0.039824220590848225,
+        "maximum_target_motion_m": 0.07428256858170938,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.21022831161182526,
+              -0.012554298136849147,
+              1.1743062624131853
+            ],
+            "target_position": [
+              -0.06348258978049331,
+              0.20206156472938602,
+              0.9592234665752098
+            ],
+            "target_distance": 0.33742389443413384,
+            "target_motion": 0.010776533473344696,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.20927275007655818,
+              -0.008986365451304958,
+              1.1717672476004046
+            ],
+            "target_position": [
+              -0.06347964847101266,
+              0.20204865452170104,
+              0.9246846600515851
+            ],
+            "target_distance": 0.3561477406928086,
+            "target_motion": 0.04531534219337225,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.2082978555868363,
+              -0.006528989187156714,
+              1.1693450995271277
+            ],
+            "target_position": [
+              -0.06347425818294336,
+              0.20202536259751194,
+              0.8957174412258481
+            ],
+            "target_distance": 0.3732839233087464,
+            "target_motion": 0.07428256858170938,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": 0.007455540999845467,
+        "evaluable": false,
+        "approach_consistency": null
+      },
+      "retreat": {
+        "probe": "retreat",
+        "action": [
+          -0.11045715830107959,
+          -0.16285504791620817,
+          0.15419938245096762,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.21081486239297154,
+          -0.015159821457851788,
+          1.1756771209255326
+        ],
+        "initial_target_position": [
+          -0.06348281771240429,
+          0.20206256199913958,
+          0.97
+        ],
+        "initial_distance": 0.33345970271789815,
+        "final_distance": 0.3881393759957888,
+        "raw_progress_m": -0.05467967327789064,
+        "maximum_target_motion_m": 0.07428256858170938,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.21134983789161155,
+              -0.014337312065803815,
+              1.1761820487784078
+            ],
+            "target_position": [
+              -0.06348258978049331,
+              0.20206156472938602,
+              0.9592234665752098
+            ],
+            "target_distance": 0.34024141919201517,
+            "target_motion": 0.010776533473344696,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.21248042116015262,
+              -0.014344290278438566,
+              1.1776033249038376
+            ],
+            "target_position": [
+              -0.06347964847101266,
+              0.20204865452170104,
+              0.9246846600515851
+            ],
+            "target_distance": 0.3646847787499267,
+            "target_motion": 0.04531534219337225,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.21379696471312576,
+              -0.015879411645597533,
+              1.17957086900487
+            ],
+            "target_position": [
+              -0.06347425818294336,
+              0.20202536259751194,
+              0.8957174412258481
+            ],
+            "target_distance": 0.3881393759957888,
+            "target_motion": 0.07428256858170938,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": -0.007399911687196947,
+        "evaluable": false,
+        "approach_consistency": null
+      }
+    },
+    "1": {
+      "zero": {
+        "probe": "zero",
+        "action": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.20670350994538791,
+          -0.030493240684180196,
+          1.1739322256550386
+        ],
+        "initial_target_position": [
+          -0.06431526512598114,
+          0.19697882270919667,
+          0.97
+        ],
+        "initial_distance": 0.3370553434494243,
+        "final_distance": 0.3821325583329436,
+        "raw_progress_m": -0.04507721488351929,
+        "maximum_target_motion_m": 0.07428256858170938,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.20682199967607556,
+              -0.027119886500992597,
+              1.1739043499387136
+            ],
+            "target_position": [
+              -0.06431503719407017,
+              0.19697782543944312,
+              0.9592234665752098
+            ],
+            "target_distance": 0.34149070343791277,
+            "target_motion": 0.010776533473344696,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.20688460338811385,
+              -0.023643391437045042,
+              1.1739372353608868
+            ],
+            "target_position": [
+              -0.06431209588458951,
+              0.19696491523175813,
+              0.9246846600515851
+            ],
+            "target_distance": 0.36210743042008725,
+            "target_motion": 0.04531534219337225,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.2068778664120377,
+              -0.022781532923907197,
+              1.1739628200868
+            ],
+            "target_position": [
+              -0.06430670559652021,
+              0.19694162330756904,
+              0.8957174412258481
+            ],
+            "target_distance": 0.3821325583329436,
+            "target_motion": 0.07428256858170938,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": 0.0,
+        "evaluable": false,
+        "approach_consistency": null
+      },
+      "approach": {
+        "probe": "approach",
+        "action": [
+          0.10561191773597586,
+          0.16872011363581113,
+          -0.15126019333204774,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.20670350994538791,
+          -0.030493240684180196,
+          1.1739322256550386
+        ],
+        "initial_target_position": [
+          -0.06431526512598114,
+          0.19697882270919667,
+          0.97
+        ],
+        "initial_distance": 0.3370553434494243,
+        "final_distance": 0.3747685087586803,
+        "raw_progress_m": -0.037713165309256,
+        "maximum_target_motion_m": 0.07428256858170938,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.20629392988286854,
+              -0.026193323671919136,
+              1.1729953661123096
+            ],
+            "target_position": [
+              -0.06431503719407017,
+              0.19697782543944312,
+              0.9592234665752098
+            ],
+            "target_distance": 0.3400908596191951,
+            "target_motion": 0.010776533473344696,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.20537167962608466,
+              -0.02087276115726304,
+              1.1711226339683258
+            ],
+            "target_position": [
+              -0.06431209588458951,
+              0.19696491523175813,
+              0.9246846600515851
+            ],
+            "target_distance": 0.35788648257244915,
+            "target_motion": 0.04531534219337225,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.20429061414382552,
+              -0.01792983359101905,
+              1.1690051971083664
+            ],
+            "target_position": [
+              -0.06430670559652021,
+              0.19694162330756904,
+              0.8957174412258481
+            ],
+            "target_distance": 0.3747685087586803,
+            "target_motion": 0.07428256858170938,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": 0.007364049574263287,
+        "evaluable": false,
+        "approach_consistency": null
+      },
+      "retreat": {
+        "probe": "retreat",
+        "action": [
+          -0.10561191773597586,
+          -0.16872011363581113,
+          0.15126019333204774,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.20670350994538791,
+          -0.030493240684180196,
+          1.1739322256550386
+        ],
+        "initial_target_position": [
+          -0.06431526512598114,
+          0.19697882270919667,
+          0.97
+        ],
+        "initial_distance": 0.3370553434494243,
+        "final_distance": 0.3895320644339927,
+        "raw_progress_m": -0.052476720984568404,
+        "maximum_target_motion_m": 0.07428256858170938,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.2073694202464198,
+              -0.028045323582278237,
+              1.174827034192415
+            ],
+            "target_position": [
+              -0.06431503719407017,
+              0.19697782543944312,
+              0.9592234665752098
+            ],
+            "target_distance": 0.3429065069015269,
+            "target_motion": 0.010776533473344696,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.20844605260585722,
+              -0.026408367203425993,
+              1.1767969117474781
+            ],
+            "target_position": [
+              -0.06431209588458951,
+              0.19696491523175813,
+              0.9246846600515851
+            ],
+            "target_distance": 0.3663752287493931,
+            "target_motion": 0.04531534219337225,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.2095556191145048,
+              -0.02759706371833567,
+              1.1789494316025286
+            ],
+            "target_position": [
+              -0.06430670559652021,
+              0.19694162330756904,
+              0.8957174412258481
+            ],
+            "target_distance": 0.3895320644339927,
+            "target_motion": 0.07428256858170938,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": -0.007399506101049114,
+        "evaluable": false,
+        "approach_consistency": null
+      }
+    },
+    "2": {
+      "zero": {
+        "probe": "zero",
+        "action": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.1952425934658358,
+          -0.00446694026865012,
+          1.194108135378771
+        ],
+        "initial_target_position": [
+          -0.0472248540439449,
+          0.19943806433943206,
+          0.97
+        ],
+        "initial_distance": 0.33721055504052416,
+        "final_distance": 0.36614391069554036,
+        "raw_progress_m": -0.028933355655016202,
+        "maximum_target_motion_m": 0.0842851216292794,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.19717466590925262,
+              -0.00405218702061853,
+              1.1914405997095858
+            ],
+            "target_position": [
+              -0.061977257615724694,
+              0.19954969555490903,
+              0.9701955562832945
+            ],
+            "target_distance": 0.3296686746390797,
+            "target_motion": 0.014754121964145005,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.19904808069870908,
+              -0.003658899957090104,
+              1.188745347447575
+            ],
+            "target_position": [
+              -0.07886258763820657,
+              0.19910847116996855,
+              0.9471194350716736
+            ],
+            "target_distance": 0.3375533158887071,
+            "target_motion": 0.03904580733034199,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.19989084847560007,
+              -0.0035643797902216367,
+              1.187828868079285
+            ],
+            "target_position": [
+              -0.09555007611797711,
+              0.1986103056630127,
+              0.9009495151709164
+            ],
+            "target_distance": 0.36614391069554036,
+            "target_motion": 0.0842851216292794,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": 0.0,
+        "evaluable": false,
+        "approach_consistency": null
+      },
+      "approach": {
+        "probe": "approach",
+        "action": [
+          0.1097368819046181,
+          0.1511703901020966,
+          -0.16614851761671498,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.1952425934658358,
+          -0.00446694026865012,
+          1.194108135378771
+        ],
+        "initial_target_position": [
+          -0.0472248540439449,
+          0.19943806433943206,
+          0.97
+        ],
+        "initial_distance": 0.33721055504052416,
+        "final_distance": 0.35867979926326693,
+        "raw_progress_m": -0.021469244222742767,
+        "maximum_target_motion_m": 0.08428512162927967,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.1966135148273059,
+              -0.003219661405904115,
+              1.1904341584052573
+            ],
+            "target_position": [
+              -0.061977257615725014,
+              0.19954969555490892,
+              0.9701955562832945
+            ],
+            "target_distance": 0.32824895390980435,
+            "target_motion": 0.014754121964145323,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.1974312539850865,
+              -0.0011625414558268207,
+              1.1856354272860685
+            ],
+            "target_position": [
+              -0.07886258763820721,
+              0.19910847116996835,
+              0.9471194350716736
+            ],
+            "target_distance": 0.33325198525958744,
+            "target_motion": 0.039045807330342505,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.19711377786002007,
+              0.000801915594342215,
+              1.1823884138797338
+            ],
+            "target_position": [
+              -0.09555007611797806,
+              0.1986103056630124,
+              0.9009495151709167
+            ],
+            "target_distance": 0.35867979926326693,
+            "target_motion": 0.08428512162927967,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": 0.007464111432273435,
+        "evaluable": false,
+        "approach_consistency": null
+      },
+      "retreat": {
+        "probe": "retreat",
+        "action": [
+          -0.1097368819046181,
+          -0.1511703901020966,
+          0.16614851761671498,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "initial_eef_position": [
+          -0.1952425934658358,
+          -0.00446694026865012,
+          1.194108135378771
+        ],
+        "initial_target_position": [
+          -0.0472248540439449,
+          0.19943806433943206,
+          0.97
+        ],
+        "initial_distance": 0.33721055504052416,
+        "final_distance": 0.37358826447103294,
+        "raw_progress_m": -0.036377709430508776,
+        "maximum_target_motion_m": 0.0842851216292794,
+        "reset_errors": {
+          "simulator_state": 0.0,
+          "actuator_control": 0.0,
+          "eef_position": 0.0,
+          "target_position": 0.0,
+          "gripper_qpos": 0.0,
+          "gripper_current_action": 0.0
+        },
+        "measured_reset_matched": true,
+        "executed_steps": 3,
+        "terminated": false,
+        "trajectory": [
+          {
+            "step": 1,
+            "eef_position": [
+              -0.1977412023551689,
+              -0.004879614541503875,
+              1.1924438906929304
+            ],
+            "target_position": [
+              -0.061977257615724694,
+              0.19954969555490903,
+              0.9701955562832945
+            ],
+            "target_distance": 0.33108535706909115,
+            "target_motion": 0.014754121964145005,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 2,
+            "eef_position": [
+              -0.20067766350134225,
+              -0.006125100216315885,
+              1.191861890063263
+            ],
+            "target_position": [
+              -0.07886258763820657,
+              0.19910847116996855,
+              0.9471194350716736
+            ],
+            "target_distance": 0.3418458728825327,
+            "target_motion": 0.03904580733034199,
+            "reward": 0.0,
+            "done": false
+          },
+          {
+            "step": 3,
+            "eef_position": [
+              -0.20268805599867382,
+              -0.007850042687618377,
+              1.1932913855495844
+            ],
+            "target_position": [
+              -0.09555007611797711,
+              0.1986103056630127,
+              0.9009495151709164
+            ],
+            "target_distance": 0.37358826447103294,
+            "target_motion": 0.0842851216292794,
+            "reward": 0.0,
+            "done": false
+          }
+        ],
+        "corrected_progress_m": -0.007444353775492574,
+        "evaluable": false,
+        "approach_consistency": null
+      }
+    }
+  },
+  "control_summary": {
+    "approach": {
+      "total_cases": 3,
+      "evaluable_cases": 0,
+      "unevaluable_cases": 3,
+      "consistent_cases": 0,
+      "consistency_rate_percent": null,
+      "mean_corrected_progress_m": null
+    },
+    "retreat": {
+      "total_cases": 3,
+      "evaluable_cases": 0,
+      "unevaluable_cases": 3,
+      "consistent_cases": 0,
+      "consistency_rate_percent": null,
+      "mean_corrected_progress_m": null
+    },
+    "zero": {
+      "total_cases": 3,
+      "evaluable_cases": 0,
+      "unevaluable_cases": 3,
+      "consistent_cases": 0,
+      "consistency_rate_percent": null,
+      "mean_corrected_progress_m": null
+    }
+  },
+  "criterion_supported_by_all_controls": false,
+  "diagnostic_simulator_steps": 27,
+  "environment_versions": {
+    "numpy": "1.26.4",
+    "robosuite": "1.4.1",
+    "mujoco": "2.3.7",
+    "bddl": "3.6.0"
+  },
+  "historical_demo_state_restored": false,
+  "full_simulator_reset_equivalence_verified": false,
+  "learned_policy_actions_executed": 0,
+  "model_arc_evaluated": false,
+  "cpsr_evaluated": false,
+  "additional_optimizer_steps": 0,
+  "runtime_inference_authorized": false,
+  "training_readiness": false,
+  "limitations": [
+    "Exploratory threshold and horizon",
+    "One task and three fresh benchmark states",
+    "Object center rather than validated grasp point",
+    "Measured state matching is not full reset equivalence",
+    "Zero-reference corrected progress is relative",
+    "Controls use privileged simulator geometry",
+    "No learned-policy or counterfactual success evaluation",
+    "Other reasoning stages are not validated"
+  ]
+}
